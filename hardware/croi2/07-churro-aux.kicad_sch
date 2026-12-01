@@ -944,7 +944,7 @@
         (size 1.1 1.1))
       (justify left))
     (uuid "40bd67b9-c567-560b-8f37-cd950faf2cf1"))
-  (text "What this does: Supplies limited 3.3 V power and a controlled monitoring bus to Churro and the local current monitor.\nConnects to: Optional rail + flight I2C -> Samtec mate and INA228 on 07a. Churro source protection starts independently of this auxiliary supply."
+  (text "What this does: Supplies limited 3.3 V power and a controlled monitoring bus to Churro and the local current monitor.\nConnects to: FLIGHT_3V3 + flight I2C -> J102 (6-pin GH) and INA228 on 07a. Churro source protection starts independently of this auxiliary supply."
     (exclude_from_sim no)
     (at 15.24 27.94 0)
     (effects

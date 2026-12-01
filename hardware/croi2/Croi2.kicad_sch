@@ -53,7 +53,7 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "06d58714-bbce-57a9-ad59-cb77a1e290eb"))
-  (text "44 pages, as captured 21 Nov 2026 (capture specification, D-21Nov.9): servos removed, magnetometer and CAN bus 2 added,\nfused arm feeds, comms MCU in LQFP64. Energy links R6310 / R6410 / R6510 remain DNP. No fabrication / flight release."
+  (text "42 pages since 27 Nov (D-27Nov.2 removed the services LDO and its limiter); captured 21 Nov 2026 (capture specification, D-21Nov.9): servos removed, magnetometer and CAN bus 2 added,\nfused arm feeds, comms MCU in LQFP64. Energy links R6310 / R6410 / R6510 remain DNP. No fabrication / flight release."
     (exclude_from_sim no)
     (at 15.24 43.18 0)
     (effects
@@ -61,7 +61,7 @@
         (size 1.4 1.4))
       (justify left top))
     (uuid "086da800-27ba-5917-b3c7-2696c347adeb"))
-  (text "P27  Radio / switched supply and isolation"
+  (text "P27  Radio / host-side pull-ups and decoupling"
     (exclude_from_sim no)
     (at 20.32 244.475 0)
     (effects
@@ -85,14 +85,6 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "2d9e01df-a61c-5324-ace2-acdd68083fd6"))
-  (text "P8  optional / nonheld preregulator branch limit"
-    (exclude_from_sim no)
-    (at 132.08 102.235 0)
-    (effects
-      (font
-        (size 1.25 1.25))
-      (justify left top))
-    (uuid "37224371-ddfe-51c7-9daf-a8dc66b28652"))
   (text "P26  GNSS / MAX-M10S / external passive antenna"
     (exclude_from_sim no)
     (at 467.36 208.915 0)
@@ -269,14 +261,6 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "c1b2c75e-9d3c-51fc-9915-a75be604b02c"))
-  (text "P11  OPTIONAL / quiet 3.3 V LDO"
-    (exclude_from_sim no)
-    (at 467.36 102.235 0)
-    (effects
-      (font
-        (size 1.25 1.25))
-      (justify left top))
-    (uuid "c782bfcd-ac0d-5de9-ae04-e73a44813b1c"))
   (text "P25  USB-C / service only"
     (exclude_from_sim no)
     (at 355.6 208.915 0)
@@ -405,7 +389,7 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "f7fcc61f-aeda-50c6-a51b-c71c101f52dd"))
-  (text "P38  Output ADC boundary"
+  (text "P38  Continuity ADC pull-downs"
     (exclude_from_sim no)
     (at 132.08 315.595 0)
     (effects

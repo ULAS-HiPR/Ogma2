@@ -3720,7 +3720,7 @@
 		)
 		(uuid "728a6b17-b73f-598f-b2c1-971d33217b82")
 	)
-	(text "Nano-Fit exact land pattern remains open. Samtec grounds are direct ground bonds. Only one battery source may be physically connected."
+	(text "J101 (Nano-Fit, footprint from Molex SD-105311-100) takes the pack or Churro's AV feed; J102 carries no battery (D-27Nov.3)."
 		(exclude_from_sim no)
 		(at 15.24 455.93 0)
 		(effects
@@ -3764,7 +3764,7 @@
 		)
 		(uuid "b7c7218b-050d-5da2-8ac0-e37795833977")
 	)
-	(text "Firmware drives PE5 high after launch detect; R1014 charges C1007 in about 0.5 s. If PE5 lets go\n(a reset aloft), C1007 keeps BAT_SHDN_N and, through J102.8, Churro's AV_SHDN_N above 2 V for\n>=0.75 s at the worst corner, against the ~0.6 s a restart and re-assert take (D-2Nov.4, D-2Nov.18).\nR1015 keeps PE5 low at reset. U101 MODE to GND: auto-retry after an overload (D-6.3)."
+	(text "Firmware drives PE14 (pad 45) high after launch detect; R1014 charges C1007 in about 0.5 s. If PE14 lets go\n(a reset aloft), C1007 keeps BAT_SHDN_N and, through J102.5 (EXT_IO1), Churro's AV_SHDN_N above 2 V for\n>=0.75 s at the worst corner, against the ~0.6 s a restart and re-assert take (D-2Nov.4, D-2Nov.18).\nR1015 keeps PE14 low at reset. U101 MODE to GND: auto-retry after an overload (D-6.3)."
 		(exclude_from_sim no)
 		(at 139.7 416.56 0)
 		(effects
@@ -6437,7 +6437,7 @@
 				)
 			)
 		)
-		(property "Implementation_Note" "Enable hold to Churro over J102.8 (D-6.3)"
+		(property "Implementation_Note" "Enable hold to Churro over J102.5, EXT_IO1 (D-6.3, D-27Nov.3)"
 			(at 205.74 400.05 0)
 			(hide yes)
 			(show_name no)
@@ -6652,7 +6652,7 @@
 				)
 			)
 		)
-		(property "Implementation_Note" "Holds PE5 low at reset without draining the hold (D-2Nov.18)"
+		(property "Implementation_Note" "Holds PE14 low at reset without draining the hold (D-2Nov.18)"
 			(at 160.02 397.51 0)
 			(hide yes)
 			(show_name no)
