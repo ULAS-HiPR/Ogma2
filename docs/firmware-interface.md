@@ -8,6 +8,13 @@ top. Where this page and [decisions.md](../decisions.md) disagree, the decisions
 win; the [capture specification](architecture/schematic-capture-spec.md) has the
 circuit detail. No target firmware exists yet. Anav owns the firmware.
 
+**Decided 1 December 2026, not yet in the sheets:** channel 3 is a plain third channel on the recovery arm, so
+the staging latch, its gate and their pins go: `NEW_FLIGHT_CLEAR_REQUEST` (PD7), `STAGE_INHIBIT_LATCHED` (PE0)
+and `STAGING_ARM_SENSE` (PD6) (D-1Dec.10). Two CAN "peer heard" LEDs on PE3 (pad 2) and PE8 (pad 39)
+(D-1Dec.6). Churro's fault `EXT_IO2` gets its own flight pin, one of pads 7, 15, 16 and 17 (D-1Dec.3).
+`FLIGHT_COMMS_EN` is pulled up, so comms stays on through a flight reset: drive it open-drain, low to shed
+or retry (D-1Dec.2). USB carries data only (D-1Dec.9).
+
 ## What changed since the 7 September handoff
 
 | Change | Decision | What firmware does differently |
@@ -170,7 +177,7 @@ listed are supplies, ground, VCAP or unused.
 | `CHURRO_RETURN_EN` | PE12 (43) | Out | Monitoring domain (Croí INA228 and Churro); enable standalone too |
 | `TP_STROBE` | PE10 (41) | Out | Timing strobe: toggle at loop start, at reset recovery and at each firing step (D-19Nov.3) |
 
-**Removed by D-27Nov.2 (proposed):** `SERVICE_POWER_EN` (PE8), `NOR_EN` (PE3), `GNSS_EN` and `LORA_EN` (comms PC5, PB1) and the three `ADC_PYROn_CURRENT` inputs (PC0–PC2) no longer exist; the pins are no-connect. NOR, CAN and AUX sit on `FLIGHT_3V3` behind their own limiters, and GNSS and radio sit on `COMMS_3V3` with no gate, so a restart is a comms MCU reset.
+**Removed by D-27Nov.2 (decided 1 Dec):** `SERVICE_POWER_EN` (PE8), `NOR_EN` (PE3), `GNSS_EN` and `LORA_EN` (comms PC5, PB1) and the three `ADC_PYROn_CURRENT` inputs (PC0–PC2) no longer exist; the pins are no-connect. NOR, CAN and AUX sit on `FLIGHT_3V3` behind their own limiters, and GNSS and radio sit on `COMMS_3V3` with no gate, so a restart is a comms MCU reset.
 | `FLIGHT_COMMS_EN` | PC6 (63) | Out | Comms branch, on battery |
 | `COMMS_RESET_REQUEST` | PB2 (37) | Out, open drain | Resets the comms MCU only |
 | `NOR_RESET_REQUEST` | PE6 (5) | Out, open drain | NOR reset |
@@ -247,8 +254,9 @@ Set `UCPD_DBDIS` here too.
 4. Low side off.
 
 Wait about 1 ms between steps to start with; set the gaps on the bench. Step 4 still breaks the circuit
-if the high side is stuck on. The per-channel current sense that used to show a stuck high side after step 3 was
-removed by D-27Nov.2 (proposed). OPEN, owner Seán: how firmware detects a stuck high side now. One channel at a time. Every pulse is bounded by the per-flight configuration;
+if the high side is stuck on. A stuck high side shows before firing, in the after-arming check below
+(D-1Dec.11): the current sense that used to show it after step 3 went with D-27Nov.2, and after a fire the
+bridge is usually open, so a reading then proves nothing. One channel at a time. Every pulse is bounded by the per-flight configuration;
 nothing in hardware shortens it now. Channel 3's high side also needs the latch
 set, and the latch is cleared by any flight reset.
 
@@ -292,7 +300,7 @@ side when it's commanded closed; zero with the low side open on a channel that
 read present before can also mean a shorted low side. The test current comes
 from `FLIGHT_3V3` (the services rail merged into it, D-27Nov.2), which is on whenever the flight MCU is.
 
-**Staging latch:** pulse PD7 only on the pad, with staging disarmed (PD6
+*(Goes with D-1Dec.10.)* **Staging latch:** pulse PD7 only on the pad, with staging disarmed (PD6
 high). Then PE0 reads low (eligible). Any reset or power-up sets PE0 high
 (inhibited), and only a new PD7 edge while disarmed clears it. A profile can't
 move ignition onto channels 1 or 2.
@@ -302,7 +310,9 @@ move ignition onto channels 1 or 2.
 - Drive `FC_POWER_HOLD` high at launch detect, never earlier. On the pad, J103
   and Churro's enable must still switch the vehicle off.
 - Release it by driving PE14 low (not high-Z), at LANDED plus the configured
-  delay, or at the configured maximum flight time, whichever comes first.
+  delay, or at the configured maximum flight time, whichever comes first. The
+  maximum flight time counts from the checkpoint's launch time, so a reset loop
+  can't restart it (D-1Dec.5).
 - After any reset, if the checkpoint says in flight, drive it high within 50 ms.
   The RC keeps the enables on for about 1 s (≥0.75 s worst case, D-2Nov.18),
   longer than the worst-case 550 ms restart.

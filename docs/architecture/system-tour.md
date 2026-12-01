@@ -1,5 +1,7 @@
 # System tour
 
+> **Decided 27 Nov–1 Dec, after this tour was written:** Burrito is 60 × 150 mm (D-1Dec.1); Churro feeds it through J101 and talks over J102, a 6-pin GH, instead of the Samtec pair (D-27Nov.3); two LDO domains, not three (D-27Nov.2); channel 3 is a third recovery-armed channel with no latch (D-1Dec.10); USB carries data only (D-1Dec.9).
+
 Start here. Ogma2 is HiPR's workhorse flight computer: two boards we own,
 **Burrito** (Croí2) and **Churro** (Foinse2), talking to **Fajita**, the
 engine controller, ours too but its own project (D-20Nov.2). Ogma2 exists as

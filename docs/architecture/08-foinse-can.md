@@ -1,5 +1,7 @@
 # 08 Churro and the vehicle CAN link
 
+> **Decided 27 Nov–1 Dec:** the Samtec pair is gone. Churro feeds Burrito through J101 (Nano-Fit, VBAT / GND), and J102 is a 6-pin JST GH: 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold) (D-27Nov.3, D-1Dec.5). The TXU0304 boundaries in front of the CAN transceivers go (D-1Dec.3), and each CAN connector gets a "peer heard" LED (D-1Dec.6). The drawings below still show the Samtec and the boundaries.
+
 **21 November:** Churro gains an ACT branch for Salsa beside PROP, both from one
 6S actuator pack (D-21Nov.1); a charger per pack (D-21Nov.2); and damping on
 each umbilical pair (D-21Nov.3). The circuits below predate them; the Churro

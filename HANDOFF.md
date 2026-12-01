@@ -1,5 +1,7 @@
 # Burrito: hand-off to Seán (25 November 2026)
 
+> **1 Dec 2026:** overtaken in part. PYRO3_CS_HALF, R6733, R6735 and C1601 went with D-27Nov.2; U6001's cluster goes with D-1Dec.10 and the CAN boundaries with D-1Dec.3. The board is being re-placed to 60 × 150 mm in D-1Dec.4's zones. The eight `HOLE*_WASHER` keep-outs still sit at the 80 mm hole positions (x 104 and 176) and no longer match the six holes.
+
 From here the board is edited by hand in KiCad (D-25Nov.1). Open `hardware/croi2/Croi2.kicad_pro` (saved by KiCad 9.0.8).
 Coordinates below are KiCad's, as the DRC report gives them (the build's board millimetres plus 100, 50).
 

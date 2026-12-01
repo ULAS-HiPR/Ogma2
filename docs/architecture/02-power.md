@@ -1,5 +1,7 @@
 # 02 Power
 
+> **1 Dec 2026, decided, not yet in the sheets:** USB carries data only, and the TPS2121 mux, the bootstrap supply and its logic go (D-1Dec.9); the comms branch is on by default and the flight MCU pulls it low to shed or retry (D-1Dec.2); C1006 on the enable becomes 4.7 µF (D-1Dec.5). The text below still describes the sheets.
+
 One 2S Li-ion pack (21700 cells by default, [D-2Nov.6](../../decisions.md))
 feeds two things: the logic chain and the pyro outputs (no servos, D-19Nov.2). Logic goes
 through the Croí eFuse U101, a 4.0 V buck and three LDO domains. Pyro
@@ -107,7 +109,7 @@ Two domains, so a comms-regulator fault can't also take recording and CAN
 ([FF-01](../../interfaces/flight-fault-contract.md)). Both still share the battery, mux, buck, ground
 and PCB; they are not independent computers. A current limiter is not
 over-voltage protection: a shorted regulator pass element needs its own check.
-D-27Nov.2 (proposed, applied to the sheets on `power-squash-applied`) removed the third domain: the services LDO (U1901)
+D-27Nov.2 (decided 1 Dec, in the sheets) removed the third domain: the services LDO (U1901)
 and limiter (U1601) are gone, `3V3_OPTIONAL` and `NOR_3V3` are now `FLIGHT_3V3`, and GNSS and radio sit straight on
 `COMMS_3V3`. Check the load on `FLIGHT_3V3` against the LM73100's 5.5 A and C1403's hold-up (PWR-01) before it is marked Decided.
 

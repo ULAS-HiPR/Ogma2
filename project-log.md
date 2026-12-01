@@ -5988,3 +5988,36 @@ What the sheets show, read from the step-16 netlist:
 - Seán found J102 (Samtec MPT-08) using the whole bottom edge for two power lines. Churro's battery feed moves to J101 (the bench-battery Micro-Fit), and J102 becomes a 6-pin JST GH: `EXT_3V3`, `EXT_SCL`, `EXT_SDA`, GND, `EXT_IO1` (power hold to Churro), `EXT_IO2` (fault from Churro); also usable as an I²C sensor port. Pyros stay at the top (D-27Nov.4).
 - `hardware/croi2/tools/apply_j102_gh.py` swapped J102's symbol and footprint (KiCad standard `JST_GH_BM06B-GHS-TBT_1x06-1MP`, copied into the local Connector_JST library), relabelled its pins, removed the VBAT and second GND rows, and renamed the five nets on every sheet (`CHURRO_AUX_3V3_PRELINK` and `_ILIM` too). The MPT symbol in Ogma2.kicad_sym is replaced. netcheck: only the renames and J102's pins change. Checker updated (J102 pinout, J101-only feed, A14 hold now J102.5, A17 retired); passes on a netlist rebuilt from expected pins, not a KiCad export. Docs: current-system, boundary, power-contract, 09-connectors-arming, core-parts.csv, test-points, passives.
 - Not done: Churro's side (J301 and its lead), 08-foinse-can, churro.md IR-2/IR-3, burrito.md B-36, system-tour and the layout guide still describe the Samtec pair; layout/spec.py still places the old J102; capture steps (tools/capture/steps) are history and keep the old names.
+
+## 1 December 2026: Fable's architecture review, decided and logged
+
+- Seán asked for one last architecture look at Burrito before routing more of it. Fable, at the reasoning layer,
+  read decisions.md, current-system.md, both schematics and PR #3: the two-MCU split, the protection chain and the
+  pyro chain stand. Its calls: the comms branch on by default (A1); five boundary parts and the radio's 470 Ω out
+  (A2–A6); two reopens, USB data only (R1) and channel 3 a plain recovery-armed channel (R2); POWER_HOLD kept with
+  three fixes; "peer heard" CAN LEDs; five placement zones, pyro alone forward and RF mid-board; no length matching;
+  the order route.
+- Seán, 1 Dec: "I’ve read through all of fables architecture calls here and I agree with each. I have no notes. Both
+  the issues with fixes and reopened ones." "I also agree with the zoning." On the BMP390: "will keep in mind."
+- Size. Asked first, Seán called it: "Yes it fits but hella tight. 3/5 conf." The model's count (Opus), after the
+  cuts: 427 parts, 4,497 mm² of courtyard plus 384 mm² of washer keep-outs, 54% of 60 × 150. The scripted 80 × 160
+  board (tag burrito-scripted-final), which the router took to 292 of 293 nets, was at 53% (566 parts, 6,296 mm²
+  plus 512). About 136 mm long at 60% packing and 148 mm at 55%. The same call, 3/5; both bets are in the taste
+  ledger.
+- Logged: D-1Dec.1–.13 decided (Fable's .1–.8 keep their numbers; R1 is .9, R2 .10, the pyro calls .11, test points
+  and file names .12, the USB plug .13); D-27Nov.1–.4 decided; 18 older rows annotated. Open rows added: Churro
+  Rev A's scope and date, the BMP390 above 9.2 km, ACT and PROP sharing the 6S pack, the reads before the schematic
+  script. Closed: J6601's TVS, U6001's via-less cluster. Standing rules: D-1Dec.12 supersedes D-23Nov.21.
+- Fixed where the repo disagreed: current-system (size, the power path with two LDO domains, CAN, outputs,
+  interfaces, state, next); decisions.md's header; requirements B-03, B-11, B-14, B-24, B-31, B-33, B-35, B-36 and
+  Churro IR-2 to IR-4 and C-20; the power contract and the boundary (J102's pins, USB, the hold); banners on 02, 03,
+  06, 08, 09, the system tour, power-domains and the layout guide; HANDOFF.md. In the sheets, text only (netcheck:
+  connectivity unchanged): 01-power's hold note and notes (PE5 → PE14, J102.8 → J102.5, the Samtec ground note),
+  07-churro-aux's note, 01a's label, and the root sheet's page labels (P8 and P11, orphaned since D-27Nov.2, gone;
+  P27, P38; 44 → 42 pages).
+- Corrected: J101 is a Molex Nano-Fit 1053111102, not a Micro-Fit, in D-27Nov.3 and in the docs of 28 Nov, so its
+  6 A rating is the Nano-Fit's to check; 43650-0215 is J103.
+- Found: the PCB's eight `HOLE*_WASHER` keep-outs still sit at the 80 mm hole positions (x 104 and 176) and no
+  longer match the six holes. Seán's board; not touched.
+- Not yet done: D-1Dec.2, .3, .5, .6, .9 and .10 in the sheets (one script, after the reads); D-1Dec.7 in the project
+  files and D-1Dec.12's rename, both after Seán pushes his board. PR #3 now conflicts in more files.

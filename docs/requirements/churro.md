@@ -11,9 +11,9 @@ Burrito's side is frozen ([B-36](burrito.md)). Every Churro change keeps to thes
 | Rule | Why |
 | --- | --- |
 | IR-1. Everything new on Churro is read over I²C4, behind Churro's own buffer, at addresses that don't clash. Taken: 0x40 (Burrito's monitor), 0x41, 0x48; added 0x44, 0x49 and 0x20 (D-22Nov.4, D-22Nov.5) | I²C takes any number of devices: Burrito's firmware changes, its hardware doesn't |
-| IR-2. New faults wire-OR onto the open-drain fault line (Samtec pin 7); the detail is read over I²C | One line says "something faulted", however much Churro grows |
-| IR-3. No new Burrito–Churro signal. The Samtec stays eight contacts with today's pinout and meanings, and Churro's J301 mates Burrito's J102 where it sits now | The one change that would make Burrito's order wrong |
-| IR-4. AV at Burrito stays as today: ≤8.4 V nominal from pack, umbilical or charger, with tolerance under Churro's 8.99 V and Burrito's TPS2121 trips; a current limit no lower than today's ≈6 A; auto-retry; a shutdown input that keeps the pin-8 hold's timing (D-2Nov.18) | Burrito's over-voltage trips, all-fire margin (B-05) and reset ride-through (B-14) stay valid |
+| IR-2. New faults wire-OR onto the open-drain fault line (`EXT_IO2`, J102 pin 5 since D-1Dec.5); the detail is read over I²C | One line says "something faulted", however much Churro grows |
+| IR-3. No new Burrito–Churro signal. J102's six pins keep D-27Nov.3's meanings in D-1Dec.5's order; Churro's J301 is the same GH, joined by a short lead, and Churro feeds Burrito through J101 (the Samtec pair is gone) | The one change that would make Burrito's order wrong |
+| IR-4. AV at Burrito stays as today: ≤8.4 V nominal from pack, umbilical or charger, with tolerance under Churro's 8.99 V and Burrito's U101 trip (the TPS2121 goes, D-1Dec.9); a current limit no lower than today's ≈6 A; auto-retry; a shutdown input that keeps the J102 hold's timing (`EXT_IO1`, D-2Nov.18) | Burrito's over-voltage trips, all-fire margin (B-05) and reset ride-through (B-14) stay valid |
 | IR-5. Churro's monitors stay within AUX's 109–152 mA limit; chargers and actuator branches never run from AUX | AUX is a monitoring supply from Burrito's limiter |
 | IR-6. Actuator return current never routes through Burrito: actuator returns go to the actuator pack through Churro's ground | Burrito's CAN references and ground plane aren't sized for it; Burrito limits each reference (B-39) |
 | IR-7. Burrito only reads Churro. Any I²C-set output ever added powers up in its safe state and holds it through a Burrito reset | A Burrito reset never switches power on Churro |
@@ -58,5 +58,5 @@ Burrito's side is frozen ([B-36](burrito.md)). Every Churro change keeps to thes
 | C-22 | The actuator pack's voltage shows on its pack side while the umbilical carries the load | Seán, 21 Nov (every pack monitored); D-2Nov.7 | PROP's divider (R6111) moves to the pack side of its diode, like AV's | Bench: umbilical connected, pack removed | Open |
 | C-18 | No MCU on Churro | Capture spec | MCU-less design | Inspection | Met |
 | C-19 | No charger or propulsion current passes through Burrito | Boundary contract | Topology | Assertion | Met |
-| C-20 | 80 mm wide; length as needed; held independently of the Samtec mate | D-21Nov.6; D-21Nov.22; layout guide | Outline, 80 × 120 mm working (D-21Nov.22); separate supports | Mockup | Decided D-22Nov.7: 80 × 120 mm until S6; 140 mm if needed |
+| C-20 | 80 mm wide; length as needed; held independently of its leads | D-21Nov.6; D-21Nov.22; layout guide | Outline, 80 × 120 mm working (D-21Nov.22); separate supports | Mockup | Decided D-22Nov.7: 80 × 120 mm until S6; 140 mm if needed |
 | C-21 | No LiPo and no lithium primary cell in any pack | LV-0300 | 2S and 6S metal-can cylindrical Li-ion | Inspection | Met |

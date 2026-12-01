@@ -118,6 +118,8 @@ placement/reference reservation, not a copper keepout or an Edge.Cuts cutout.
 
 ### C01. Interboard mate and mechanical datums
 
+*(Since D-27Nov.3 J102 is a 6-pin GH and Churro's feed comes through J101; since D-1Dec.1 and D-1Dec.4 Burrito is 60 × 150 mm in five zones. This section describes the Samtec-era plan.)*
+
 Place **J102 MPT-08-01-01-L-RA-SD first** when fixing the final board envelope.
 Its provisional working-outline origin is (40, 230), rotation
 0°. Its footprint datum is the board edge. Reserve its complete body, six tails

@@ -1,5 +1,7 @@
 # 09 Connectors, enable and arm
 
+> **1 Dec 2026, decided, not yet in the sheets:** one arm, J6101, for all three channels; J6102 and F6102 go (D-1Dec.10). J102's pins 5 and 6 swap (D-1Dec.5).
+
 Separate operator actions: **switch the computer on** (J103 enable), **arm
 recovery** (J6101) and **arm staging** (J6102, D-7.2). A powered computer or a
 green lamp never means the outputs are armed, and an open enable never means
@@ -61,8 +63,8 @@ continuity values close.
 
 | Ref | Part | Job | Status |
 | --- | --- | --- | --- |
-| J101 | Molex Nano-Fit 1053111102 | Standalone 2S | Footprint to draw from the Molex drawing; never fitted with J102 |
-| J102 | JST GH BM06B-GHS-TBT (proposed, D-27Nov.3; was Samtec MPT-08) | External port: Churro or an I²C sensor | 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO1` (hold), 6 `EXT_IO2` (fault). Churro's battery feed is on J101 |
+| J101 | Molex Nano-Fit 1053111102 | The 2S pack or Churro's AV feed (D-27Nov.3) | Footprint drawn from the Molex drawing (capture step 15) |
+| J102 | JST GH BM06B-GHS-TBT (D-27Nov.3; was Samtec MPT-08) | External port: Churro or an I²C sensor | 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold), in D-1Dec.5's order. Churro's battery feed is on J101 |
 | J103 | Harwin Gecko 2-contact (was JST GH, D-19Nov.5) | FC battery enable | Series and lock at capture |
 | J6101 | 2-contact, keyed apart from J701 | Recovery arm switch | Function decided; connector and switch parts open |
 | J6102 | 2-contact, keyed apart from J6101 and J701 | Staging arm switch | Function decided (D-7.2); connector and switch parts open |
@@ -81,8 +83,8 @@ The umbilical plug falls under the same EuRoC access rule as the arm switches.
 
 ## Mix-ups to design out
 
-- **Two batteries:** fit J101 or J102, never both. A note beside two fitted
-  connectors doesn't make them exclusive; use assembly variants.
+- **Two batteries:** J101 takes one source, the pack or Churro's lead; J102
+  carries no battery since D-27Nov.3.
 - **Servo vs output harness:** moot since D-19Nov.2; J6602 is gone.
 - **GNSS vs radio SMA:** identical; radio transmit into the GNSS input may
   damage it. Use a different connector type or gender for GNSS, or retained,

@@ -17,22 +17,24 @@ also the [current system](../current-system.md), the
 Accepted 7 September ([batch acceptance](../docs/archive/architecture-acceptance-2026-09-07.md)),
 amended 6 October:
 
-- 2S source → TPS2121 battery/USB selection for logic → TPSM63603RDHR buck at
-  4.0 V → two TPS7A9101DSKR regulators (flight, comms) at 3.352 V (services folded into flight by D-27Nov.2, proposed)
-  proposed. A TPS70933 bootstrap supply. No logic boost and no VIOC loop.
+- 2S source → TPSM63603RDHR buck at 4.0 V → two TPS7A9101DSKR regulators
+  (flight, comms) at 3.352 V (services folded into flight by D-27Nov.2). No USB
+  selection and no bootstrap supply since D-1Dec.9. No logic boost and no VIOC loop.
 - The LM73100 sits in front of the held flight-core regulator input. A short
   from that regulator's input to output is not contained, and that's stated
   openly.
-- Hold-up: C1403 1000 µF gives about 2 ms. It covers brief dips, not outages,
+- Hold-up: C1403 1000 µF gives about 2 ms at 200 mA and about 1.1 ms at 400 mA
+  (D-27Nov.2). It covers brief dips, not outages,
   and it isn't a test result. (The 7 September figure was about 1 ms at 204 mA
   and 800 µF effective.)
-- USB enters the logic mux only. U4401 limits it to 387–491 mA from attach
-  (D-6.5). USB never powers pyro or servo energy and never charges the battery.
+- USB carries data only (D-1Dec.9): VBUS reaches its ESD part and the comms
+  MCU's sense divider and powers nothing. USB never powers pyro energy and never
+  charges the battery.
 - Flight-core power depends on source presence only (D-6.5), never on the
   comms processor.
 - Pyro energy leaves before U101 at `ENERGY_TAP`, after Q101 (D-6.1,
-  D-2Nov.5), through its own fuses: F6101 recovery, F6102 staging. It then
-  passes the J6101 / J6102 arm switches. Burrito has no servo branch
+  D-2Nov.5), through its own fuse F6101, then the one J6101 arm switch for all
+  three channels (D-1Dec.10). Burrito has no servo branch
   (D-19Nov.2).
 
 Foinse (Churro):
@@ -52,7 +54,7 @@ Foinse (Churro):
   through its arm key), PROP and ACT from one 6S actuator pack (D-21Nov.1). The
   CATS Vega has its own cell, charged through its own lead (D-18Nov.2,
   D-21Nov.2). Nothing takes actuator power from Croí.
-- *(Dropped by D-27Nov.3, proposed: the Samtec pair is gone. J102's single GH GND pin is not rated for the 6 A return if J101's GND contact opens; accepted.)* Each Samtec ground path must carry the full 6 A as an alternate fault return.
+- *(Dropped by D-27Nov.3: the Samtec pair is gone. J102's single GH GND pin is not rated for the 6 A return if J101's GND contact opens; accepted.)* Each Samtec ground path must carry the full 6 A as an alternate fault return.
 
 All branch limits, energy estimates and rail-sequencing requirements in the
 accepted power appendix stand. Separate power coupons before ordering are no
@@ -74,7 +76,8 @@ reopens the selected parts or brings back the old ≈3.8 V intermediate.
 3. **Buck then LDO.** A switching preregulator followed by a low-noise LDO is the
    baseline. Direct-buck logic power is a comparison option, not the default.
    The exact intermediate voltage follows headroom, noise and thermal evidence.
-4. **USB is service only.** USB alone supports configuration, readback and log
+4. **USB is service only.** *(Since D-1Dec.9 USB powers nothing: servicing needs the
+   pack or a supply on J101.)* USB alone supports configuration, readback and log
    download, with no USB path able to power pyro or servo loads. Battery plus USB
    must not backfeed or charge either source. Charging comes from the umbilical
    (D-20Nov.1), never from USB; standalone servicing must not add an
@@ -118,8 +121,8 @@ pull-downs. The MODE, UVLO, OVP, limit and slew networks are otherwise unchanged
 
 **What OFF means.**
 
-- OFF does not disconnect the pack. Entry, bias and sensing stay live, and USB
-  can still run Croí service logic.
+- OFF does not disconnect the pack. Entry, bias and sensing stay live; USB runs
+  nothing on Croí (D-1Dec.9).
 - Bias alone draws about 0.5 mA at nominal 2S and 2.3 mA at nominal 6S, plus
   existing leakage, sensing and shutdown currents. These are upstream of the
   discharge shunts, so they aren't measured. Unplug packs for storage.
@@ -137,11 +140,12 @@ bounce. The 100 nF filter doesn't guarantee debounce.
 **Enable hold (D-6.3, D-2Nov.4, D-2Nov.18).** Cycling SHDN resets a latched
 eFuse fault and can cause repeated board resets. So from 6 October, firmware
 holds SHDN high in flight through `FC_POWER_HOLD`: Croí directly, Churro AV over
-Samtec pin 8. U101 and U1001 auto-retry. The hold RC keeps SHDN above 2 V for
+J102 pin 6 (`EXT_IO1`, D-27Nov.3, D-1Dec.5). U101 and U1001 auto-retry. The hold RC keeps SHDN above 2 V for
 about 1 s after the GPIO lets go (≥0.75 s worst case), sized with both 22.1 kΩ
 pull-downs; keep those values, or resize the RC. Firmware asserts the hold only
 after launch detect, re-asserts it within 50 ms of a reset in flight, and
-releases it at LANDED plus a delay or at a maximum flight time.
+releases it at LANDED plus a delay or at a maximum flight time counted from the
+checkpoint's launch time (D-1Dec.5). C1006 on SHDN is 4.7 µF (D-1Dec.5).
 
 **Limits.** The 6 A Croí / avionics and ≈3 A propulsion
 starting limits are unchanged, provisional and not load-qualified. The switch
@@ -161,13 +165,14 @@ actuators are the active board's, powered through Foinse's ACT branch
   Foinse keeps propulsion INA228 0x41 and ADS1115 0x48, and adds ACT INA237
   0x44, ADS1115 0x49 and charger-status TCA9535 0x20, all only read by Croí
   (D-22Nov.4, D-22Nov.5).
-- Power authority is unchanged. The Samtec pinout is unchanged except pin 8,
-  now `BURRITO_POWER_HOLD`.
+- Power authority is unchanged. The Samtec pair is gone: J101 carries the AV feed
+  and J102 (6-pin GH) the bus, the hold and the fault (D-27Nov.3, D-1Dec.5).
 - `CHURRO_RETURN_EN` must also enable Croí-local monitoring when Foinse isn't
   there.
 - No duplicate Foinse AV shunt. Croí logic takeoffs come after its shunt.
 - Pyro and servo energy leave before U101 and bypass the shunt (D-6.1).
-  Per-channel current comes from the TPS1H100 sense outputs.
+  No per-channel current sense since D-27Nov.2; a stuck high side shows on the
+  continuity reading (D-1Dec.11).
 - USB, charging and propulsion are outside the measured path.
 - Monitoring never enables autonomous protection.
 
@@ -179,15 +184,15 @@ schematic release.
 
 ```mermaid
 flowchart TB
-  SA["Standalone 2S
+  SA["2S pack
 J101"] --> Q["Q101 reverse blocking"]
   CH["Churro AV
-autonomous protection"] -->|"J102 Samtec"| Q
+autonomous protection"] -->|"J101, the same lead"| Q
   Q --> TAP(("ENERGY_TAP"))
   TAP --> U101["U101 eFuse"] --> LOGIC["Buck → two LDOs
 Ogma logic"]
-  TAP -->|"own fuses"| OUT["Pyro, via J6101 / J6102 arms"]
-  USB["USB-C"] -->|"logic mux only"| LOGIC
+  TAP -->|"own fuse"| OUT["Pyro, via the J6101 arm"]
+  USB["USB-C: data only, no power"]
   LOGIC -.->|"protected 3.3 V return
 not needed to start"| CL["Churro low-power
 devices"]
@@ -199,7 +204,7 @@ self-governing"]
 
 Rules the drawing implies:
 
-- USB joins only the logic supply. It must work across the permitted USB voltage
+- *(Since D-1Dec.9 USB joins no supply.)* USB joins only the logic supply. It must work across the permitted USB voltage
   and current and every battery state, and must not feed back into the battery
   or actuator paths through conversion or signals.
 - The returned auxiliary supply is never needed to start. Foinse source and
@@ -234,8 +239,8 @@ power and signal paths in every powered and unpowered combination.
 | No source | Nothing powered; output defaults stay defined | Discharge, retained-domain state, output bias |
 | Standalone battery only | Starts on its own into the right validated mode | Battery envelope, inrush, input protection, startup |
 | Foinse source only | Same Ogma logic chain; source path doesn't depend on the returned auxiliary power | Device dependency drawing; absent-return test |
-| USB only | Configuration, readback, log download. No actuator power from USB | USB budget, entry point, rail sequencing, backfeed tests |
-| One vehicle source plus USB | Servicing works with no contention, backfeed or unintended charging | Priority / ORing mechanism; attach and remove tests |
+| USB only | Retired by D-1Dec.9: USB powers nothing, so servicing needs the pack or a supply on J101 | — |
+| One vehicle source plus USB | Servicing works with no backfeed into VBUS and no charging | Backfeed tests |
 | Umbilical on the rail (Churro-fed) | The umbilical carries the load through its own ideal diode; the pack's diode stops it charging the pack. Pulling it hands each branch to its pack with no reset (D-2Nov.7) | Switchover transient, diode heating, source reporting threshold |
 | Charging | On board, from the umbilical, ending at Go (D-20Nov.1); design open | Charger design, charge/arm exclusion, thermal limits |
 | Standalone battery and Foinse together | Not allowed. Physically exclude it, or review and protect it explicitly first | Exact connector and source arrangement |

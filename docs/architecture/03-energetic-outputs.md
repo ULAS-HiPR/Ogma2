@@ -1,5 +1,7 @@
 # 03 Recovery and staging outputs
 
+> **1 Dec 2026, decided, not yet in the sheets:** channel 3 is a plain third channel on the recovery arm; J6102, F6102, the latch U6001 and the gate U6502 go (D-1Dec.10). A stuck high side shows on the continuity reading after arming, and J6601 gets no TVS on Rev A (D-1Dec.11). Pyro sits alone at the forward end (D-1Dec.4).
+
 **2 November · three channels ([D-7.1](../../decisions.md)), each with a
 high-side and a low-side switch (D-6.2 amended by D-2Nov.1). Recovery and staging
 have separate fuses and arm switches (D-6.1, D-2Nov.2, D-7.2). Values wait for
@@ -34,7 +36,7 @@ Logic power never feeds these outputs. A fault on an output can blow its fuse
 or trip its switch; it can't pull down U101 or the flight rail. A staging short
 blows F6102, not the fuse recovery needs.
 
-> **D-27Nov.2 (proposed):** 06c output diagnostics (U6701, per-channel current sense to the ADC) is removed; the TPS1H100 sense pins (pin 14) are no-connect. The continuity test (06e / 06f) stays, fed from `FLIGHT_3V3`. Check TI's TPS1H100-Q1 datasheet for an unused sense pin before layout.
+> **D-27Nov.2 (decided 1 Dec):** 06c output diagnostics (U6701, per-channel current sense to the ADC) is removed; the TPS1H100 sense pins (pin 14) are no-connect. The continuity test (06e / 06f) stays, fed from `FLIGHT_3V3`. Check TI's TPS1H100-Q1 datasheet for an unused sense pin before layout.
 
 ## One channel, with its continuity sense
 

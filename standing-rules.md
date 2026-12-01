@@ -72,6 +72,9 @@ approved them, with his go-ahead quoted.
 
 > "We are not deleting any test points so don’t worry about renumbering…."
 
+*Superseded by D-1Dec.12 (1 Dec 2026): test points are renumbered once the islands are placed, and D-27Nov.2,
+D-1Dec.9 and D-1Dec.10 take test points out with their circuits.*
+
 ## D-22Nov.25 (22 Nov 2026): pin swaps
 
 > "yes you may swap any pin you want so long as it’s justified and verified and documented"
@@ -311,3 +314,11 @@ Proposed by Claude (Fable) after the trial first counted plane pads; approved by
 > on out."
 
 *Supersedes D-21Nov.21 for Burrito's board.*
+
+## D-1Dec.12 (1 Dec 2026): test points are renumbered once the islands are placed
+
+> "Renumber the test points once the islands are placed." (1 Dec, in his brief for Fable's review)
+>
+> "I’ve read through all of fables architecture calls here and I agree with each. I have no notes." (1 Dec)
+
+*Supersedes D-23Nov.21.*

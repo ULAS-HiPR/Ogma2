@@ -120,8 +120,8 @@ production third node and doesn't bridge the vehicle bus to GSE.
   cleanly, local Foinse regulation needs a recorded review before dependent
   layout is frozen. It isn't chosen here.
 - Croí takes one protected 2S feed, provisional 6 A aggregate, through J101
-  (Molex Micro-Fit, VBAT / return), the same connector a bench battery uses.
-  Proposed D-27Nov.3; replaces the Samtec MPS/MPT-08 pair. Monitoring and
+  (Molex Nano-Fit 1053111102, VBAT / return), the same connector a bench battery
+  uses. D-27Nov.3 (decided 1 Dec); replaces the Samtec MPS/MPT-08 pair. Monitoring and
   control cross on J102, a 6-pin JST GH (positive latch):
 
   | Pin | Signal |
@@ -129,8 +129,8 @@ production third node and doesn't bridge the vehicle bus to GSE.
   | 1 | `EXT_3V3` (protected auxiliary 3.3 V, U7001) |
   | 2 / 3 | SCL / SDA |
   | 4 | GND |
-  | 5 | `EXT_IO1`: power hold to Churro (D-6.3) |
-  | 6 | `EXT_IO2`: nFAULT from Churro |
+  | 5 | `EXT_IO2`: nFAULT from Churro (pin 5 since D-1Dec.5) |
+  | 6 | `EXT_IO1`: power hold to Churro (D-6.3; pin 6 since D-1Dec.5) |
 
   Each ground path must carry the full alternate fault return on its own. No
   charger or propulsion current goes through Croí. The coplanar assembly needs a
