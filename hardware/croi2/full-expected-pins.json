@@ -31,42 +31,6 @@
   "1": "POWER_HOLD_RC",
   "2": "GND"
  },
- "C1101": {
-  "1": "MUX_SS",
-  "2": "GND"
- },
- "C1102": {
-  "1": "VBAT_PROTECTED",
-  "2": "GND"
- },
- "C1103": {
-  "1": "USB_LIMITED",
-  "2": "GND"
- },
- "C1104": {
-  "1": "LOGIC_SELECTED",
-  "2": "GND"
- },
- "C1105": {
-  "1": "LOGIC_SELECTED",
-  "2": "GND"
- },
- "C1106": {
-  "1": "BOOT_3V3",
-  "2": "GND"
- },
- "C1201": {
-  "1": "BOOT_3V3",
-  "2": "GND"
- },
- "C1202": {
-  "1": "BOOT_3V3",
-  "2": "GND"
- },
- "C1204": {
-  "1": "BOOT_3V3",
-  "2": "GND"
- },
  "C1301": {
   "1": "BUCK_VCC",
   "2": "GND"
@@ -76,11 +40,11 @@
   "2": "GND"
  },
  "C1303": {
-  "1": "LOGIC_SELECTED",
+  "1": "VBAT_PROTECTED",
   "2": "GND"
  },
  "C1304": {
-  "1": "LOGIC_SELECTED",
+  "1": "VBAT_PROTECTED",
   "2": "GND"
  },
  "C1305": {
@@ -423,10 +387,6 @@
   "1": "COMMS_3V3",
   "2": "GND"
  },
- "C4305": {
-  "1": "BOOT_3V3",
-  "2": "GND"
- },
  "C4306": {
   "1": "COMMS_3V3",
   "2": "GND"
@@ -491,27 +451,11 @@
   "1": "CAN_3V3",
   "2": "GND"
  },
- "C503": {
-  "1": "FLIGHT_3V3",
-  "2": "GND"
- },
- "C504": {
-  "1": "CAN_3V3",
-  "2": "GND"
- },
  "C505": {
   "1": "CAN_3V3",
   "2": "GND"
  },
  "C506": {
-  "1": "CAN_3V3",
-  "2": "GND"
- },
- "C507": {
-  "1": "FLIGHT_3V3",
-  "2": "GND"
- },
- "C508": {
   "1": "CAN_3V3",
   "2": "GND"
  },
@@ -521,10 +465,6 @@
  },
  "C510": {
   "1": "CAN_3V3",
-  "2": "GND"
- },
- "C6001": {
-  "1": "FLIGHT_3V3",
   "2": "GND"
  },
  "C6103": {
@@ -537,10 +477,6 @@
  },
  "C6404": {
   "1": "PYRO2_ENERGY",
-  "2": "GND"
- },
- "C6502": {
-  "1": "FLIGHT_3V3",
   "2": "GND"
  },
  "C6504": {
@@ -583,10 +519,6 @@
   "1": "EXT_3V3",
   "2": "GND"
  },
- "C7003": {
-  "1": "EXT_3V3",
-  "2": "GND"
- },
  "C7101": {
   "1": "BURRITO_IN_PLUS",
   "2": "BURRITO_IN_MINUS"
@@ -600,19 +532,15 @@
   "2": "GND"
  },
  "C8001": {
-  "1": "VEHICLE_VBAT_SCALED",
+  "1": "ADC_VEHICLE_VBAT",
   "2": "GND"
  },
  "C8002": {
-  "1": "FLIGHT_3V3_SCALED",
+  "1": "ADC_FLIGHT_3V3",
   "2": "GND"
  },
  "C8003": {
-  "1": "PYRO_RAIL_SCALED",
-  "2": "GND"
- },
- "C8005": {
-  "1": "FLIGHT_3V3",
+  "1": "ADC_PYRO_RAIL",
   "2": "GND"
  },
  "C9101": {
@@ -666,6 +594,14 @@
   "2": "CAN2-",
   "3": "GND"
  },
+ "D503": {
+  "1": "GND",
+  "2": "Net-(D503-A)"
+ },
+ "D504": {
+  "1": "GND",
+  "2": "Net-(D504-A)"
+ },
  "D9001": {
   "1": "GND",
   "2": "FLIGHT_STATUS_LED1_A"
@@ -698,10 +634,6 @@
   "1": "ENERGY_TAP",
   "2": "RECOVERY_ARM_FEED"
  },
- "F6102": {
-  "1": "ENERGY_TAP",
-  "2": "STAGING_ARM_FEED"
- },
  "J101": {
   "1": "VBAT_BURRITO_INPUT",
   "2": "GND"
@@ -711,8 +643,8 @@
   "2": "EXT_SCL",
   "3": "EXT_SDA",
   "4": "GND",
-  "5": "EXT_IO1",
-  "6": "EXT_IO2"
+  "5": "EXT_IO2",
+  "6": "EXT_IO1"
  },
  "J103": {
   "1": "BAT_SWITCH_3V",
@@ -780,10 +712,6 @@
  "J6101": {
   "1": "RECOVERY_ARM_FEED",
   "2": "RECOVERY_ARMED_VBAT"
- },
- "J6102": {
-  "1": "STAGING_ARM_FEED",
-  "2": "STAGING_ARMED_VBAT"
  },
  "J6601": {
   "1": "OUTPUT1_HIGH",
@@ -877,7 +805,7 @@
   "2": "GND"
  },
  "R1010": {
-  "1": "BOOT_3V3",
+  "1": "FLIGHT_3V3",
   "2": "BAT_SOURCE_PG"
  },
  "R1011": {
@@ -900,68 +828,20 @@
   "1": "FC_POWER_HOLD",
   "2": "GND"
  },
- "R1101": {
-  "1": "VBAT_PROTECTED",
-  "2": "MUX_PR_BAT"
- },
- "R1102": {
-  "1": "MUX_PR_BAT",
-  "2": "GND"
- },
- "R1103": {
-  "1": "VBAT_PROTECTED",
-  "2": "MUX_OV_BAT"
- },
- "R1104": {
-  "1": "MUX_OV_BAT",
-  "2": "GND"
- },
- "R1105": {
-  "1": "USB_LIMITED",
-  "2": "MUX_OV_USB"
- },
- "R1106": {
-  "1": "MUX_OV_USB",
-  "2": "GND"
- },
- "R1107": {
-  "1": "MUX_ILIM",
-  "2": "GND"
- },
- "R1108": {
-  "1": "BOOT_3V3",
-  "2": "MUX_SOURCE_STATUS"
- },
- "R1201": {
-  "1": "VBAT_PROTECTED",
-  "2": "BAT_VALID_DIV"
- },
- "R1202": {
-  "1": "BAT_VALID_DIV",
-  "2": "GND"
- },
- "R1203": {
-  "1": "BOOT_3V3",
-  "2": "BAT_VALID"
- },
  "R1204": {
   "1": "CORE_INPUT_EN",
   "2": "GND"
  },
  "R1205": {
   "1": "FLIGHT_COMMS_EN",
-  "2": "GND"
- },
- "R1207": {
-  "1": "COMMS_BRANCH_EN",
-  "2": "GND"
+  "2": "FLIGHT_3V3"
  },
  "R1208": {
   "1": "USB_VBUS",
-  "2": "USB_PRESENT_DIV"
+  "2": "USB_VBUS_PRESENT"
  },
  "R1209": {
-  "1": "USB_PRESENT_DIV",
+  "1": "USB_VBUS_PRESENT",
   "2": "GND"
  },
  "R1210": {
@@ -981,7 +861,7 @@
   "2": "GND"
  },
  "R1304": {
-  "1": "BOOT_3V3",
+  "1": "FLIGHT_3V3",
   "2": "BUCK_PG"
  },
  "R1401": {
@@ -1001,7 +881,7 @@
   "2": "GND"
  },
  "R1405": {
-  "1": "BOOT_3V3",
+  "1": "FLIGHT_3V3",
   "2": "CORE_INPUT_PG"
  },
  "R1406": {
@@ -1011,10 +891,6 @@
  "R1501": {
   "1": "COMMS_LDO_IN_PRELINK",
   "2": "COMMS_LDO_IN"
- },
- "R1502": {
-  "1": "COMMS_BRANCH_EN",
-  "2": "GND"
  },
  "R1503": {
   "1": "COMMS_LDO_IN",
@@ -1248,10 +1124,6 @@
   "1": "USB_CC2",
   "2": "GND"
  },
- "R4403": {
-  "1": "USB_ILIM",
-  "2": "GND"
- },
  "R4405": {
   "1": "USB_D+",
   "2": "USB_CONN_D+"
@@ -1259,10 +1131,6 @@
  "R4406": {
   "1": "USB_D-",
   "2": "USB_CONN_D-"
- },
- "R4407": {
-  "1": "BOOT_3V3",
-  "2": "USB_LIMIT_FAULT_N"
  },
  "R4504": {
   "1": "COMMS_3V3",
@@ -1292,21 +1160,9 @@
   "1": "LORA_NCS",
   "2": "LORA_NCS_MOD"
  },
- "R4618": {
-  "1": "LORA_RESET_N",
-  "2": "LORA_RESET_N_MOD"
- },
- "R4619": {
-  "1": "LORA_BUSY",
-  "2": "LORA_BUSY_MOD"
- },
- "R4620": {
-  "1": "LORA_DIO1",
-  "2": "LORA_DIO1_MOD"
- },
  "R4621": {
   "1": "COMMS_3V3",
-  "2": "LORA_BUSY_MOD"
+  "2": "LORA_BUSY"
  },
  "R501": {
   "1": "CAN_SWITCH_OUT",
@@ -1332,14 +1188,6 @@
   "1": "FLIGHT_3V3",
   "2": "CAN_RX"
  },
- "R507": {
-  "1": "CAN_3V3",
-  "2": "CAN_TX_ISO"
- },
- "R508": {
-  "1": "CAN_3V3",
-  "2": "CAN_STB_ISO"
- },
  "R509": {
   "1": "CAN_3V3",
   "2": "GND"
@@ -1356,14 +1204,6 @@
   "1": "FLIGHT_3V3",
   "2": "CAN2_RX"
  },
- "R513": {
-  "1": "CAN_3V3",
-  "2": "CAN2_TX_ISO"
- },
- "R514": {
-  "1": "CAN_3V3",
-  "2": "CAN2_STB_ISO"
- },
  "R515": {
   "1": "CAN2+",
   "2": "CAN2-"
@@ -1376,13 +1216,13 @@
   "1": "CAN2_REF",
   "2": "Net-(F502-Pad1)"
  },
- "R6001": {
-  "1": "NEW_FLIGHT_CLEAR_REQUEST",
-  "2": "GND"
+ "R518": {
+  "1": "CAN_PEER_LED",
+  "2": "Net-(D503-A)"
  },
- "R6005": {
-  "1": "Net-(U6001-~{Q})",
-  "2": "STAGE_INHIBIT_LATCHED"
+ "R519": {
+  "1": "CAN2_PEER_LED",
+  "2": "Net-(D504-A)"
  },
  "R6101": {
   "1": "RECOVERY_ARMED_VBAT",
@@ -1392,29 +1232,13 @@
   "1": "REC_ARM_DIV",
   "2": "GND"
  },
- "R6103": {
-  "1": "STAGING_ARMED_VBAT",
-  "2": "STAGE_ARM_DIV"
- },
- "R6104": {
-  "1": "STAGE_ARM_DIV",
-  "2": "GND"
- },
  "R6105": {
   "1": "FLIGHT_3V3",
   "2": "RECOVERY_ARM_VALID"
  },
- "R6106": {
-  "1": "FLIGHT_3V3",
-  "2": "STAGE_ARM_INVALID"
- },
  "R6107": {
   "1": "RECOVERY_ARM_VALID",
   "2": "RECOVERY_ARM_SENSE"
- },
- "R6108": {
-  "1": "STAGE_ARM_INVALID",
-  "2": "STAGING_ARM_SENSE"
  },
  "R6302": {
   "1": "PYRO1_LS_SELECT",
@@ -1472,10 +1296,6 @@
   "1": "PYRO3_LS_SELECT",
   "2": "GND"
  },
- "R6503": {
-  "1": "PYRO3_HS_ENABLE",
-  "2": "GND"
- },
  "R6504": {
   "1": "PYRO3_LS_SELECT",
   "2": "PYRO3_GATE"
@@ -1485,7 +1305,7 @@
   "2": "GND"
  },
  "R6510": {
-  "1": "STAGING_ARMED_VBAT",
+  "1": "RECOVERY_ARMED_VBAT",
   "2": "PYRO3_ENERGY"
  },
  "R6514": {
@@ -1605,12 +1425,12 @@
   "2": "GND"
  },
  "R7005": {
-  "1": "FLIGHT_3V3",
-  "2": "CHURRO_SCL"
+  "1": "EXT_3V3",
+  "2": "EXT_SCL"
  },
  "R7006": {
-  "1": "FLIGHT_3V3",
-  "2": "CHURRO_SDA"
+  "1": "EXT_3V3",
+  "2": "EXT_SDA"
  },
  "R7007": {
   "1": "FLIGHT_3V3",
@@ -1646,10 +1466,10 @@
  },
  "R8002": {
   "1": "VEHICLE_VBAT_MID",
-  "2": "VEHICLE_VBAT_SCALED"
+  "2": "ADC_VEHICLE_VBAT"
  },
  "R8003": {
-  "1": "VEHICLE_VBAT_SCALED",
+  "1": "ADC_VEHICLE_VBAT",
   "2": "GND"
  },
  "R8004": {
@@ -1658,10 +1478,10 @@
  },
  "R8005": {
   "1": "FLIGHT_3V3_MID",
-  "2": "FLIGHT_3V3_SCALED"
+  "2": "ADC_FLIGHT_3V3"
  },
  "R8006": {
-  "1": "FLIGHT_3V3_SCALED",
+  "1": "ADC_FLIGHT_3V3",
   "2": "GND"
  },
  "R8007": {
@@ -1670,10 +1490,10 @@
  },
  "R8008": {
   "1": "PYRO_RAIL_MID",
-  "2": "PYRO_RAIL_SCALED"
+  "2": "ADC_PYRO_RAIL"
  },
  "R8009": {
-  "1": "PYRO_RAIL_SCALED",
+  "1": "ADC_PYRO_RAIL",
   "2": "GND"
  },
  "R9001": {
@@ -1741,9 +1561,6 @@
  "TP20": {
   "1": "USB_VBUS"
  },
- "TP21": {
-  "1": "STAGING_ARM_SENSE"
- },
  "TP22": {
   "1": "RECOVERY_ARM_SENSE"
  },
@@ -1765,12 +1582,6 @@
  "TP28": {
   "1": "FC_POWER_HOLD"
  },
- "TP29": {
-  "1": "USB_LIMITED"
- },
- "TP30": {
-  "1": "BOOT_3V3"
- },
  "TP31": {
   "1": "COMMS_3V3"
  },
@@ -1782,9 +1593,6 @@
  },
  "TP36": {
   "1": "BUCK_PG"
- },
- "TP37": {
-  "1": "LOGIC_SELECTED"
  },
  "TP38": {
   "1": "FLIGHT_LDO_PG"
@@ -1857,51 +1665,6 @@
   "8": "GND",
   "9": "BAT_SLEW"
  },
- "U1101": {
-  "1": "LOGIC_SELECTED",
-  "10": "MUX_ILIM",
-  "11": "MUX_SS",
-  "12": "GND",
-  "2": "USB_LIMITED",
-  "3": "GND",
-  "4": "MUX_OV_USB",
-  "5": "MUX_OV_BAT",
-  "6": "MUX_PR_BAT",
-  "7": "VBAT_PROTECTED",
-  "8": "LOGIC_SELECTED",
-  "9": "MUX_SOURCE_STATUS"
- },
- "U1102": {
-  "1": "LOGIC_SELECTED",
-  "2": "GND",
-  "3": "LOGIC_SELECTED",
-  "4": null,
-  "5": "BOOT_3V3"
- },
- "U1201": {
-  "1": "BAT_VALID",
-  "2": "GND",
-  "3": "BAT_VALID_DIV",
-  "4": "GND",
-  "5": "BOOT_3V3",
-  "6": null
- },
- "U1202": {
-  "1": "USB_PRESENT",
-  "2": "GND",
-  "3": "FLIGHT_COMMS_EN",
-  "4": "COMMS_BRANCH_EN",
-  "5": "BOOT_3V3",
-  "6": "BAT_VALID"
- },
- "U1204": {
-  "1": "USB_PRESENT_DIV",
-  "2": "GND",
-  "3": "GND",
-  "4": "USB_PRESENT",
-  "5": "BOOT_3V3",
-  "6": "GND"
- },
  "U1301": {
   "1": "BUCK_RT",
   "10": "4V_PRE",
@@ -1912,9 +1675,9 @@
   "15": "4V_PRE",
   "16": "GND",
   "17": "GND",
-  "18": "LOGIC_SELECTED",
-  "19": "LOGIC_SELECTED",
-  "2": "LOGIC_SELECTED",
+  "18": "VBAT_PROTECTED",
+  "19": "VBAT_PROTECTED",
+  "2": "VBAT_PROTECTED",
   "20": null,
   "21": null,
   "22": "4V_PRE",
@@ -1925,9 +1688,9 @@
   "27": "GND",
   "28": "GND",
   "29": "GND",
-  "3": "LOGIC_SELECTED",
+  "3": "VBAT_PROTECTED",
   "30": "4V_PRE",
-  "4": "LOGIC_SELECTED",
+  "4": "VBAT_PROTECTED",
   "5": "GND",
   "6": "GND",
   "7": "4V_PRE",
@@ -1949,7 +1712,7 @@
  "U1501": {
   "1": "4V_PRE",
   "2": "GND",
-  "3": "COMMS_BRANCH_EN",
+  "3": "FLIGHT_COMMS_EN",
   "4": "BRANCH_FAULT_N",
   "5": "COMMS_LDO_IN_ILIM",
   "6": "COMMS_LDO_IN_PRELINK"
@@ -1988,12 +1751,12 @@
   "12": "FLIGHT_HSE_IN",
   "13": "FLIGHT_HSE_OUT",
   "14": "FLIGHT_NRST",
-  "15": null,
+  "15": "EXT_IO2",
   "16": null,
   "17": null,
   "18": "ADC_PYRO1_CONTINUITY",
   "19": "GND",
-  "2": null,
+  "2": "CAN_PEER_LED",
   "20": "GND",
   "21": "FLIGHT_VDDA",
   "22": "FLIGHT_VDDA",
@@ -2014,7 +1777,7 @@
   "36": "PYRO2_LS_SELECT",
   "37": "COMMS_RESET_REQUEST",
   "38": "PYRO1_FIRE",
-  "39": null,
+  "39": "CAN2_PEER_LED",
   "4": "BRANCH_FAULT_N",
   "40": "PYRO2_FIRE",
   "41": "TP_STROBE",
@@ -2067,8 +1830,8 @@
   "84": "MAG_INT",
   "85": "PYRO3_LS_SELECT",
   "86": "BUZZER_DRIVE",
-  "87": "STAGING_ARM_SENSE",
-  "88": "NEW_FLIGHT_CLEAR_REQUEST",
+  "87": null,
+  "88": null,
   "89": "TE_SDA",
   "9": "FLIGHT_LSE_OUT",
   "90": "HG_INT1",
@@ -2076,9 +1839,9 @@
   "92": "BMP_SCL",
   "93": "BMP_SDA",
   "94": "FLIGHT_BOOT0",
-  "95": "CHURRO_SCL",
-  "96": "CHURRO_SDA",
-  "97": "STAGE_INHIBIT_LATCHED",
+  "95": "EXT_SCL",
+  "96": "EXT_SDA",
+  "97": null,
   "98": "FLIGHT_VCAP",
   "99": "GND"
  },
@@ -2211,7 +1974,7 @@
  },
  "U401": {
   "1": "COMMS_3V3",
-  "10": "CC_BAT_VALID",
+  "10": null,
   "11": null,
   "12": "GND",
   "13": "COMMS_VDDA",
@@ -2301,30 +2064,6 @@
   "5": "FLIGHT_3V3",
   "6": "COMMS_3V3"
  },
- "U4303": {
-  "1": "BOOT_3V3",
-  "10": "GND",
-  "11": null,
-  "12": "USB_VBUS_PRESENT",
-  "13": "CC_BAT_VALID",
-  "14": "COMMS_3V3",
-  "2": "BAT_VALID",
-  "3": "USB_PRESENT",
-  "4": "GND",
-  "5": null,
-  "6": null,
-  "7": "GND",
-  "8": "BOOT_3V3",
-  "9": null
- },
- "U4401": {
-  "1": "USB_VBUS",
-  "2": "GND",
-  "3": "USB_VBUS",
-  "4": "USB_LIMIT_FAULT_N",
-  "5": "USB_ILIM",
-  "6": "USB_LIMITED"
- },
  "U4504": {
   "1": "GND",
   "10": "GND",
@@ -2357,16 +2096,16 @@
   "17": null,
   "18": null,
   "19": null,
-  "2": "LORA_DIO1_MOD",
+  "2": "LORA_DIO1",
   "20": "GND",
   "21": null,
   "22": null,
-  "3": "LORA_RESET_N_MOD",
+  "3": "LORA_RESET_N",
   "4": "LORA_MISO_MOD",
   "5": "LORA_MOSI_MOD",
   "6": "LORA_SCK_MOD",
   "7": "LORA_NCS_MOD",
-  "8": "LORA_BUSY_MOD",
+  "8": "LORA_BUSY",
   "9": "GND"
  },
  "U501": {
@@ -2377,83 +2116,41 @@
   "5": "CAN_ILIM",
   "6": "CAN_SWITCH_OUT"
  },
- "U502": {
-  "1": "FLIGHT_3V3",
-  "10": "CAN_RX_ISO",
-  "11": null,
-  "12": "CAN_STB_ISO",
-  "13": "CAN_TX_ISO",
-  "14": "CAN_3V3",
-  "2": "CAN_TX",
-  "3": "CAN_STB",
-  "4": "GND",
-  "5": "CAN_RX",
-  "6": null,
-  "7": "GND",
-  "8": "CAN_POWER_EN",
-  "9": null
- },
  "U503": {
-  "1": "CAN_TX_ISO",
+  "1": "CAN_TX",
   "2": "GND",
   "3": "CAN_3V3",
-  "4": "CAN_RX_ISO",
+  "4": "CAN_RX",
   "5": "CAN_3V3",
   "6": "CAN-",
   "7": "CAN+",
-  "8": "CAN_STB_ISO",
+  "8": "CAN_STB",
   "9": "GND"
  },
- "U504": {
-  "1": "FLIGHT_3V3",
-  "10": "CAN2_RX_ISO",
-  "11": null,
-  "12": "CAN2_STB_ISO",
-  "13": "CAN2_TX_ISO",
-  "14": "CAN_3V3",
-  "2": "CAN2_TX",
-  "3": "CAN_STB",
-  "4": "GND",
-  "5": "CAN2_RX",
-  "6": null,
-  "7": "GND",
-  "8": "CAN_POWER_EN",
-  "9": null
- },
  "U505": {
-  "1": "CAN2_TX_ISO",
+  "1": "CAN2_TX",
   "2": "GND",
   "3": "CAN_3V3",
-  "4": "CAN2_RX_ISO",
+  "4": "CAN2_RX",
   "5": "CAN_3V3",
   "6": "CAN2-",
   "7": "CAN2+",
-  "8": "CAN2_STB_ISO",
+  "8": "CAN_STB",
   "9": "GND"
- },
- "U6001": {
-  "1": "NEW_FLIGHT_CLEAR_REQUEST",
-  "2": "STAGE_ARM_INVALID",
-  "3": "Net-(U6001-~{Q})",
-  "4": "GND",
-  "5": "STAGE_ELIGIBLE",
-  "6": "FLIGHT_NRST",
-  "7": "FLIGHT_3V3",
-  "8": "FLIGHT_3V3"
  },
  "U6103": {
   "1": "RECOVERY_ARM_VALID",
   "2": "GND",
   "3": "REC_ARM_DIV",
-  "4": "STAGE_ARM_DIV",
+  "4": "GND",
   "5": "FLIGHT_3V3",
-  "6": "STAGE_ARM_INVALID"
+  "6": null
  },
  "U6304": {
   "1": null,
   "10": "PYRO1_ENERGY",
   "11": null,
-  "12": "FLIGHT_3V3",
+  "12": "GND",
   "13": "PYRO1_CL",
   "14": null,
   "15": "GND",
@@ -2470,7 +2167,7 @@
   "1": null,
   "10": "PYRO2_ENERGY",
   "11": null,
-  "12": "FLIGHT_3V3",
+  "12": "GND",
   "13": "PYRO2_CL",
   "14": null,
   "15": "GND",
@@ -2483,23 +2180,16 @@
   "8": "PYRO2_ENERGY",
   "9": "PYRO2_ENERGY"
  },
- "U6502": {
-  "1": "PYRO3_FIRE",
-  "2": "STAGE_ELIGIBLE",
-  "3": "GND",
-  "4": "PYRO3_HS_ENABLE",
-  "5": "FLIGHT_3V3"
- },
  "U6504": {
   "1": null,
   "10": "PYRO3_ENERGY",
   "11": null,
-  "12": "FLIGHT_3V3",
+  "12": "GND",
   "13": "PYRO3_CL",
   "14": null,
   "15": "GND",
   "2": "GND",
-  "3": "PYRO3_HS_ENABLE",
+  "3": "PYRO3_FIRE",
   "4": null,
   "5": "OUTPUT3_HIGH",
   "6": "OUTPUT3_HIGH",
@@ -2531,22 +2221,6 @@
   "5": "EXT_3V3_ILIM",
   "6": "EXT_3V3_PRELINK"
  },
- "U7002": {
-  "1": "CHURRO_RETURN_EN",
-  "10": "CHURRO_RETURN_EN",
-  "11": null,
-  "12": null,
-  "13": "GND",
-  "14": "EXT_3V3",
-  "2": "CHURRO_SCL",
-  "3": "EXT_SCL",
-  "4": "CHURRO_RETURN_EN",
-  "5": "CHURRO_SDA",
-  "6": "EXT_SDA",
-  "7": "GND",
-  "8": "EXT_IO2",
-  "9": "BRANCH_FAULT_N"
- },
  "U7101": {
   "1": "GND",
   "10": "BURRITO_IN_PLUS",
@@ -2558,22 +2232,6 @@
   "7": "GND",
   "8": "BURRITO_VBUS_FILTER",
   "9": "BURRITO_IN_MINUS"
- },
- "U8001": {
-  "1": "FLIGHT_3V3",
-  "10": "FLIGHT_3V3",
-  "11": null,
-  "12": null,
-  "13": "FLIGHT_3V3",
-  "14": "FLIGHT_3V3",
-  "2": "VEHICLE_VBAT_SCALED",
-  "3": "ADC_VEHICLE_VBAT",
-  "4": "FLIGHT_3V3",
-  "5": "FLIGHT_3V3_SCALED",
-  "6": "ADC_FLIGHT_3V3",
-  "7": "GND",
-  "8": "ADC_PYRO_RAIL",
-  "9": "PYRO_RAIL_SCALED"
  },
  "U9101": {
   "1": null,

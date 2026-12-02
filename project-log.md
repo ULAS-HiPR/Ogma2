@@ -6021,3 +6021,29 @@ What the sheets show, read from the step-16 netlist:
   longer match the six holes. Seán's board; not touched.
 - Not yet done: D-1Dec.2, .3, .5, .6, .9 and .10 in the sheets (one script, after the reads); D-1Dec.7 in the project
   files and D-1Dec.12's rename, both after Seán pushes his board. PR #3 now conflicts in more files.
+
+## 2 December 2026: the reads, and the 1 December decisions in the sheets
+
+- Seán: "Merge is done. Execute 2 and 3": the datasheet reads, then one script for D-1Dec.2, .3, .5, .6, .9 and .10,
+  dry run first, on a branch.
+- Reads (observed): TI SLLSFS8A, the TCAN3413's bus and logic pins are high impedance unpowered, TXD and STB 6 V
+  absolute to GND. TI SLVSCM2D, the TPS1H100's DIAG_EN goes to GND if unused, CS floats, and the current limit doesn't
+  depend on DIAG_EN. TI SLVSE94G, SHDN 2 V rising, 0.8 V falling, nothing on slow edges: C1006 at 4.7 µF stands.
+  u-blox, MAX-M10S V_BCKP left open with no backup supply. TI INA228 and TCA4307: bus pins safe unpowered. ST DS14258
+  rev 6 table 17: an FT pin takes VDD + 4.0 V at most, so PC6 pulled to `4V_PRE` would sit at the limit while
+  `FLIGHT_3V3` is down. Seeed's Wio-LR2021 PCB guide asks for 470 Ω on the four SPI lines.
+- Two rows met their own conditions: D-1Dec.3 keeps R4614–R4617 (Seeed names them) and drops R4618–R4620; D-1Dec.2's
+  pull-up goes to `FLIGHT_3V3`, the fallback the row names. That rail is an open row for Seán, against a divider
+  from `4V_PRE`.
+- `tools/apply_1dec.py` on branch `apply-1dec`: 66 parts out, 4 in (the CAN peer LEDs). Choices inside the
+  decisions, each in the script's header: `EXT_IO2` on PC0 (pad 15); the CAN pull-ups to `CAN_3V3` go with the
+  translators, so a driven line can't feed the switched rail; the PG pull-ups left on `BOOT_3V3` go to `FLIGHT_3V3`;
+  TPS1H100 DIAG_EN to GND on all three channels (D-1Dec.11's check).
+- Checked: `tools/netcheck.py --diff` shows every pin change is one of these (netcheck no longer names a net after
+  PWR_FLAG, which had merged the rails in its report); `full-expected-pins.json` by `tools/patch_expected_1dec.py`;
+  checker and pinout CSVs updated; 378 checks pass on a netlist rebuilt from the expected pins. The checker's A24 now
+  ignores an ADC divider's bottom leg: PA2's divider is on the pin directly since U8001 went, and a pull-down there
+  enables nothing.
+- Found: F6101 now feeds all three channels; two firing at once is 4 A, its rating, three would exceed it.
+- Not yet done: KiCad ERC and a fresh export on the Mac; Update PCB from Schematic; `layout/spec.py` and
+  `layout/placement.json` still name the removed parts until placement is redone for 60 × 150 (D-1Dec.4).

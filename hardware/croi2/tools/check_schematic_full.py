@@ -17,17 +17,16 @@ import xml.etree.ElementTree as ET
 
 HW = Path(__file__).resolve().parents[1]
 ENERGETIC = re.compile(r'PYRO|ARM|STAGE|OUTPUT\d|SERVO')
-OUTPUT_ENABLES = re.compile(r'^(PYRO\d_(FIRE|LS_SELECT|HS_ENABLE|GATE)|STAGE_ELIGIBLE|STAGE_INHIBIT_LATCHED|STAGE_ARM_INVALID)$')
+OUTPUT_ENABLES = re.compile(r'^PYRO\d_(FIRE|LS_SELECT|GATE)$')
 # Test points (D-22Nov.9): three sizes, by what the probe does there.
 TP_GND = ('TestPoint:TestPoint_Keystone_5010-5014_Multipurpose', '5011', 'C238127')     # black loop, board edge
 TP_LOOP = ('Ogma2:TestPoint_Keystone_5190TR_ColorKeyed', '5194TR', 'C22388408')         # yellow SMT loop, probe stays on (D-22Nov.24)
 TP_PAD = ('TestPoint:TestPoint_Pad_D1.0mm', None, None)                                  # 1.0 mm pad, probe touches
 TP_LOOP_NETS = frozenset({   # each regulator or switch output, the strobe, PPS
-    'VBAT_BURRITO_INPUT', 'VBAT_PROTECTED', 'LOGIC_SELECTED', '4V_PRE', 'CORE_HELD_4V', 'FLIGHT_3V3', 'COMMS_3V3',
-    'CAN_3V3', 'BOOT_3V3', 'EXT_3V3', 'USB_VBUS',
-    'USB_LIMITED', 'TP_STROBE_PAD', 'GNSS_PPS'})
+    'VBAT_BURRITO_INPUT', 'VBAT_PROTECTED', '4V_PRE', 'CORE_HELD_4V', 'FLIGHT_3V3', 'COMMS_3V3',
+    'CAN_3V3', 'EXT_3V3', 'USB_VBUS', 'TP_STROBE_PAD', 'GNSS_PPS'})
 TP_SENSE_ONLY = frozenset({f'ADC_PYRO{n}_{k}' for n in (1, 2, 3) for k in ('CONTINUITY', 'CURRENT')}
-                          | {'RECOVERY_ARM_SENSE', 'STAGING_ARM_SENSE', 'ADC_PYRO_RAIL'})
+                          | {'RECOVERY_ARM_SENSE', 'ADC_PYRO_RAIL'})
 
 
 # Reset-state rules for the MCU pins (D-22Nov.25, stage B2 brief step 7.9).
@@ -44,7 +43,7 @@ BOOT_PINS = BOOT_DRIVES | {'PA10', 'PA3', 'PD9', 'PA4', 'PA5', 'PA7', 'PB10', 'P
 # STM32H563VITx.xml (STM32_open_pin_data 45c0459, libraries/inputs/st-open-pin-data).
 FLIGHT_SPECIAL_PINS = frozenset({'PE2', 'PE3', 'PE4', 'PE5', 'PE6', 'PC13', 'PC1', 'PA0', 'PA1', 'PA2', 'PB2', 'PC7', 'PC8',
                                  'PC12', 'PD2'})
-FIRE_OR_ARM = re.compile(r'^(PYRO\d_(FIRE|LS_SELECT)|RECOVERY_ARM_SENSE|STAGING_ARM_SENSE|STAGE_INHIBIT_LATCHED|NEW_FLIGHT_CLEAR_REQUEST)$')
+FIRE_OR_ARM = re.compile(r'^(PYRO\d_(FIRE|LS_SELECT)|RECOVERY_ARM_SENSE)$')
 
 
 def reset_pin_faults(root):
@@ -53,8 +52,9 @@ def reset_pin_faults(root):
     actual = node_map(root)
     port = {(n.get('ref'), n.get('pin')): re.match(r'P[A-K]\d+', n.get('pinfunction') or '')
             for net in root.findall('nets/net') for n in net.findall('node')}
-    pulled_down = {net for (r, p), net in actual.items() if r.startswith('R') and net != 'GND'
-                   and actual.get((r, '1' if p == '2' else '2')) == 'GND'}
+    pulled_down = {net for (r, p), net in actual.items() if r.startswith('R') and net != 'GND' and not net.startswith('ADC_')
+                   and actual.get((r, '1' if p == '2' else '2')) == 'GND'}   # an ADC divider's bottom leg enables nothing
+                                                                             # (PA2's divider, direct since D-1Dec.3)
     a24, a25 = [], []
     for (r, p), net in sorted(actual.items()):
         m = port.get((r, p)) if r in ('U201', 'U401') else None
@@ -150,7 +150,7 @@ def check(project, netlist, erc):
             else:
                 require(got == row['net'], f"{ref}.{row['pad']}: as-captured allocation {row['net']}")
     for ref, mpn in [('U201', 'STM32H563VIT6'), ('U401', 'STM32H563RIT6'), ('U3604', 'MX66L2G45GMI00'),
-                     ('U4504', 'MAX-M10S-00B'), ('U4606', 'Wio-LR2021'), ('U3701', 'MMC5983MA'), ('U6502', 'SN74LVC1G08DBVR'),
+                     ('U4504', 'MAX-M10S-00B'), ('U4606', 'Wio-LR2021'), ('U3701', 'MMC5983MA'),
                      ('U3104', 'LSM6DSV32XTR'), ('BZ9001', 'SMT-1028-T-2-R'), ('Q9001', 'AO3400A')]:
         require(value(ref) == mpn, f'{ref}: accepted exact device')
     require(set(parts) == {ref for ref in expected if not ref.startswith('#')}, 'Every native component covered')
@@ -182,18 +182,21 @@ def check(project, netlist, erc):
     require(nets['GNSS_RF'] == {('U4504', '11'), ('J4501', '1'), ('D4501', '1')}, 'Single passive GNSS RF path with ESD; no bias supply')
     require(actual[('J4501', '2')] == actual[('D4501', '2')] == 'GND', 'GNSS SMA and ESD returns')
     require(value('J4501') == '132134' and value('D4501') == 'PESD5V0F1BL,315', 'GNSS SMA and low-capacitance ESD selections (D-22Nov.8)')
-    for pin, net in {'1': 'COMMS_3V3', '2': 'LORA_DIO1_MOD', '3': 'LORA_RESET_N_MOD', '4': 'LORA_MISO_MOD', '5': 'LORA_MOSI_MOD',
-                     '6': 'LORA_SCK_MOD', '7': 'LORA_NCS_MOD', '8': 'LORA_BUSY_MOD', '9': 'GND', '10': 'LORA_RF_SUBG',
+    for pin, net in {'1': 'COMMS_3V3', '2': 'LORA_DIO1', '3': 'LORA_RESET_N', '4': 'LORA_MISO_MOD', '5': 'LORA_MOSI_MOD',
+                     '6': 'LORA_SCK_MOD', '7': 'LORA_NCS_MOD', '8': 'LORA_BUSY', '9': 'GND', '10': 'LORA_RF_SUBG',
                      '11': 'GND', '12': 'GND', '14': 'GND', '15': 'GND', '20': 'GND'}.items():
         require(actual[('U4606', pin)] == net, f'Wio manufacturer pin {pin}: {net}')
     for pin in ['13', '16', '17', '18', '19', '21', '22']:
         require(actual[('U4606', pin)].startswith('unconnected-'), f'Wio unused RF/DIO pin {pin} NC')
     require(nets['LORA_RF_SUBG'] == {('U4606', '10'), ('J4601', '1'), ('D4601', '1')} and actual[('J4601', '2')] == 'GND', 'Single sub-GHz host RF path with ESD (D4601, D-22Nov.20)')
     require(value('J4601') == '132134' and parts['J4601'].findtext('footprint') == 'Ogma2:SMA_Amphenol_132134_Vertical', 'Approved vertical SMA')
-    require(actual[('R4621', '1')] == 'COMMS_3V3' and actual[('R4621', '2')] == 'LORA_BUSY_MOD', 'Open-drain BUSY pulled to COMMS_3V3 (D-27Nov.2)')
-    for i, sig in enumerate(['SCK', 'MOSI', 'MISO', 'NCS', 'RESET_N', 'BUSY', 'DIO1']):
+    require(actual[('R4621', '1')] == 'COMMS_3V3' and actual[('R4621', '2')] == 'LORA_BUSY', 'Open-drain BUSY pulled to COMMS_3V3 (D-27Nov.2)')
+    for i, sig in enumerate(['SCK', 'MOSI', 'MISO', 'NCS']):
         ref = f'R{4614 + i}'
-        require(actual[(ref, '1')] == f'LORA_{sig}' and actual[(ref, '2')] == f'LORA_{sig}_MOD' and value(ref) == '470R', f'{sig} series boundary')
+        require(actual[(ref, '1')] == f'LORA_{sig}' and actual[(ref, '2')] == f'LORA_{sig}_MOD' and value(ref) == '470R',
+                f"{sig}: 470R at the module, as Seeed's Wio-LR2021 PCB guide asks (D-1Dec.3)")
+    require(not {'R4618', 'R4619', 'R4620'} & set(parts) and refs('LORA_RESET_N') == {'U401', 'U4606', 'R4605'}
+            and refs('LORA_DIO1') == {'U401', 'U4606'}, 'BUSY, DIO1 and NRESET wire direct; their 470R went (D-1Dec.3)')
     require(not {'U4605', 'C4605', 'R4606', 'R4607'} & set(parts), 'Obsolete external RF-switch control components removed')
     require(not {'U4501', 'U4502', 'U4503', 'U4601', 'U4602', 'U4603', 'U4604'} & set(parts), 'GNSS and radio gates and isolators removed (D-27Nov.2)')
 
@@ -205,8 +208,15 @@ def check(project, netlist, erc):
         for pin, net in pins.items():
             require(actual[(ref, pin)] == net, f'External master {ref}.{pin}: {net}')
     require(refs('BAT_SHDN_N') == {'U101', 'R1006', 'J103', 'C1006', 'D1003'}, 'Master-enable return: no firmware path except the FC_POWER_HOLD diode')
-    for pin, net in {'1': 'EXT_3V3', '2': 'EXT_SCL', '3': 'EXT_SDA', '4': 'GND', '5': 'EXT_IO1', '6': 'EXT_IO2'}.items():
-        require(actual[('J102', pin)] == net, f'External port J102.{pin} / {net} (D-27Nov.3)')
+    require(value('C1006').startswith('4.7u'), 'C1006 4.7 uF rides through a chattering J103 loop (D-1Dec.5)')
+    for pin, net in {'1': 'EXT_3V3', '2': 'EXT_SCL', '3': 'EXT_SDA', '4': 'GND', '5': 'EXT_IO2', '6': 'EXT_IO1'}.items():
+        require(actual[('J102', pin)] == net, f'External port J102.{pin} / {net} (D-27Nov.3, pins 5 / 6 by D-1Dec.5)')
+    require(refs('EXT_IO2') == {'J102', 'R7008', 'U201'} and pfunc[('U201', '15')].startswith('PC0')
+            and {actual[('R7008', '1')], actual[('R7008', '2')]} == {'EXT_3V3', 'EXT_IO2'},
+            'EXT_IO2 on its own flight pin (PC0), pulled to EXT_3V3; it never reaches BRANCH_FAULT_N (D-1Dec.3)')
+    require(refs('EXT_SCL') == {'J102', 'U201', 'U7101', 'R7005'} and refs('EXT_SDA') == {'J102', 'U201', 'U7101', 'R7006'}
+            and actual[('R7005', '1')] == actual[('R7006', '1')] == 'EXT_3V3',
+            'I2C4 wires straight to J102 and U7101, pulled up on EXT_3V3 (D-1Dec.3)')
     require(refs('VBAT_BURRITO_INPUT') & {'J101', 'J102'} == {'J101'}, 'Battery or Churro feed through J101 only; J102 carries no battery (D-27Nov.3)')
     require(actual[('U101', '17')] == actual[('U101', '18')] == 'VBAT_SHUNT_IN', 'Both eFuse OUT pads feed upstream shunt node')
     require(actual[('R7101', '1')] == 'VBAT_SHUNT_IN' and actual[('R7101', '2')] == 'VBAT_PROTECTED', 'Bulk shunt separates source protection from loads')
@@ -227,10 +237,16 @@ def check(project, netlist, erc):
         for net, pin in [(f'CAN{bus}+', '1'), (f'CAN{bus}-', '2')]:
             require(nets[net] == {(j, pin), (d, pin), (r, pin), (u, '7' if pin == '1' else '6')}, f'Exact {net} conductors; no H/L short')
         require(value(j) == 'G125-MS10605M2P' and all(actual[(j, p)].startswith('unconnected-') for p in '456'), f'{j}: Gecko-SL, spare contacts NC')
-    require(actual[('U502', '1')] != actual[('U502', '14')], 'CAN translator supply domains remain separate')
     require(actual[('U503', '3')] == actual[('U503', '5')] == actual[('U505', '3')] == actual[('U505', '5')] == 'CAN_3V3', 'Both transceivers on the switched CAN rail')
-    require(refs('CAN_STB') == {'U201', 'R505', 'U502', 'U504'} and actual[('U201', '62')] == 'CAN_STB',
-            'One standby line (PD15) for both buses (D-5Nov.3, D-22Nov.25)')
+    for net, u, r in (('CAN_TX', 'U503', 'R504'), ('CAN_RX', 'U503', 'R506'), ('CAN2_TX', 'U505', 'R511'), ('CAN2_RX', 'U505', 'R512')):
+        require(refs(net) == {'U201', u, r} and {actual[(r, '1')], actual[(r, '2')]} == {'FLIGHT_3V3', net},
+                f'{net}: flight pin straight to {u}, pulled up on FLIGHT_3V3 only, no translator (D-1Dec.3)')
+    require(refs('CAN_STB') == {'U201', 'R505', 'U503', 'U505'} and actual[('U201', '62')] == 'CAN_STB',
+            'One standby line (PD15) for both buses, wired direct (D-5Nov.3, D-22Nov.25, D-1Dec.3)')
+    for net, pad, port, r, d in (('CAN_PEER_LED', '2', 'PE3', 'R518', 'D503'), ('CAN2_PEER_LED', '39', 'PE8', 'R519', 'D504')):
+        require(actual[('U201', pad)] == net and pfunc[('U201', pad)].startswith(port) and refs(net) == {'U201', r}
+                and actual[(r, '2')] == actual[(d, '2')] and refs(actual[(d, '2')]) == {r, d} and actual[(d, '1')] == 'GND',
+                f'{net}: {port} -> {r} -> {d} -> GND, a peer-heard LED (D-1Dec.6)')
 
     # ---- status and service
     for pin, net in {'2': 'FLIGHT_STATUS_LED1', '3': 'GND', '4': 'FLIGHT_NOT_READY', '5': 'FLIGHT_3V3'}.items():
@@ -240,12 +256,23 @@ def check(project, netlist, erc):
             and actual[('D9002', '2')] == actual[('BZ9001', '2')] == actual[('Q9001', '3')] == 'BUZZER_LOW'
             and refs('BUZZER_LOW') == {'BZ9001', 'D9002', 'Q9001'} and actual[('Q9001', '2')] == 'GND',
             'Magnetic sounder: one flyback diode (D9002) across its coil, no bleed resistor, AO3400A low side (D-21Nov.20)')
-    require(not [n for n in nets if 'USB_CONFIG_OK' in n] and actual[('U4303', '10')] == 'GND'
-            and actual[('U4303', '5')].startswith('unconnected-'), 'USB_CONFIG_OK dropped; its translator channel tied off (D-21Nov.14)')
+    require(not [n for n in nets if 'USB_CONFIG_OK' in n] and refs('USB_VBUS_PRESENT') == {'U401', 'R1208', 'R1209'}
+            and actual[('U401', '15')] == 'USB_VBUS_PRESENT', 'Comms reads VBUS through the R1208 / R1209 divider alone (D-21Nov.14, D-1Dec.3)')
+    require(not {'U502', 'U504', 'U4303', 'U8001', 'U7002'} & set(parts), 'Boundary parts without a job removed (D-1Dec.3)')
+    for adc, pad, top, bot, c in (('ADC_VEHICLE_VBAT', '34', 'R8002', 'R8003', 'C8001'), ('ADC_FLIGHT_3V3', '35', 'R8005', 'R8006', 'C8002'),
+                                  ('ADC_PYRO_RAIL', '25', 'R8008', 'R8009', 'C8003')):
+        require(refs(adc) == {'U201', top, bot, c} and actual[('U201', pad)] == adc, f'{adc}: divider straight to the ADC, no switch (D-1Dec.3)')
+    require(not {'U1101', 'U1102', 'U1201', 'U1202', 'U1204', 'U4401'} & set(parts)
+            and not {'BOOT_3V3', 'LOGIC_SELECTED', 'USB_LIMITED', 'BAT_VALID', 'USB_PRESENT'} & set(nets)
+            and all(actual[('U1301', p)] == 'VBAT_PROTECTED' for p in ('2', '3', '4', '18', '19')),
+            'USB carries data only; the buck takes VBAT_PROTECTED directly (D-1Dec.9)')
+    require(refs('FLIGHT_COMMS_EN') == {'U201', 'R1205', 'U1501'} and actual[('U1501', '3')] == 'FLIGHT_COMMS_EN'
+            and {actual[('R1205', '1')], actual[('R1205', '2')]} == {'FLIGHT_COMMS_EN', 'FLIGHT_3V3'},
+            'Comms branch on by default: FLIGHT_COMMS_EN pulled up, drives U1501 EN directly, no pull-down (D-1Dec.2)')
     require(not [n for n in nets if 'SERVO' in n] and not [r for r in parts if r.startswith(('U68', 'J6602'))], 'No servo nets or parts (D-19Nov.2)')
 
     # ---- capture safety assertions (11-verification.md)
-    for n, fire, sel in ((1, 'U6304', 'Q6301'), (2, 'U6404', 'Q6401'), (3, 'U6502', 'Q6501')):
+    for n, fire, sel in ((1, 'U6304', 'Q6301'), (2, 'U6404', 'Q6401'), (3, 'U6504', 'Q6501')):
         for net in (f'PYRO{n}_FIRE', f'PYRO{n}_LS_SELECT'):
             pulls = [r for r in refs(net) if r.startswith('R') and value(r) == '100k' and 'GND' in {actual[(r, '1')], actual[(r, '2')]}]
             drivers = {k for k in nets[net] if k[0] == 'U201' or ptype[k].startswith(('output', 'bidirectional', 'tri_state', 'power_out', 'open'))}
@@ -259,17 +286,17 @@ def check(project, netlist, erc):
         require(fp != sp, f'A2: channel {n} fire ({fp}) and low-side select ({sp}) on different ports')
         low = refs(f'OUTPUT{n}_LOW')
         require(low == {'J6601', sel, f'R69{n}3', f'R69{n}5', f'C660{2 * n}'} and actual[('J6601', str(n + 3))] == f'OUTPUT{n}_LOW', f'A3: OUTPUT{n}_LOW only on its low-side drain, continuity network, its RF bypass and J6601')
-    require(refs('ENERGY_TAP') == {'Q101', 'U101', 'F6101', 'F6102', 'R7104', 'C1004', 'C1005'}, 'A4: ENERGY_TAP only Q101 drain, U101 IN, F6101 / F6102, its sense tap and decoupling')
-    for f, j in (('F6101', 'J6101'), ('F6102', 'J6102')):
-        require(refs(actual[(f, '2')]) == {f, j}, f'A5: {f} feeds only {j}')
-    require(refs('RECOVERY_ARMED_VBAT') == {'J6101', 'R6310', 'R6410', 'R6101', 'R8007'}, 'A6: recovery armed rail only to channels 1 / 2, its arm sense and its ADC divider')
-    require(refs('STAGING_ARMED_VBAT') == {'J6102', 'R6510', 'R6103'}, 'A6: staging armed rail only to channel 3 and its arm sense')
-    require(refs(actual[('U6504', '3')]) == {'U6504', 'U6502', 'R6503'} and actual[('U6502', '1')] == 'PYRO3_FIRE'
-            and actual[('U6502', '2')] == 'STAGE_ELIGIBLE', 'A7: U6504 IN only from U6502 (PYRO3_FIRE AND STAGE_ELIGIBLE)')
-    require(actual[('U6001', '6')] == 'FLIGHT_NRST' and actual[('U6001', '2')] == 'STAGE_ARM_INVALID' and actual[('U6001', '1')] == 'NEW_FLIGHT_CLEAR_REQUEST'
-            and actual[('U201', '88')] == 'NEW_FLIGHT_CLEAR_REQUEST' and pfunc[('U201', '88')].startswith('PD7')
-            and 'R6001' in refs('NEW_FLIGHT_CLEAR_REQUEST') and value('R6001') == '100k',
-            'A8: U6001 CLR = FLIGHT_NRST, D = STAGE_ARM_INVALID, CLK = PD7 with pull-down (PD15 until D-22Nov.25)')
+    require(refs('ENERGY_TAP') == {'Q101', 'U101', 'F6101', 'R7104', 'C1004', 'C1005'}, 'A4: ENERGY_TAP only Q101 drain, U101 IN, F6101, its sense tap and decoupling')
+    require(refs(actual[('F6101', '2')]) == {'F6101', 'J6101'}, 'A5: F6101 feeds only J6101')
+    require(refs('RECOVERY_ARMED_VBAT') == {'J6101', 'R6310', 'R6410', 'R6510', 'R6101', 'R8007'},
+            'A6: the armed rail only to channels 1-3, its arm sense and its ADC divider (D-1Dec.10)')
+    require(refs('PYRO3_FIRE') == {'U201', 'R6501', 'U6504'} and actual[('U6504', '3')] == 'PYRO3_FIRE',
+            'A7: PYRO3_FIRE drives U6504 IN directly, like channels 1 and 2 (D-1Dec.10)')
+    require(not {'J6102', 'F6102', 'U6001', 'U6502'} & set(parts) and not [n for n in nets if n.startswith(('STAGE', 'STAGING'))]
+            and actual[('U6103', '4')] == 'GND' and actual[('U6103', '6')].startswith('unconnected-'),
+            "A8: no staging arm, fuse, latch or gate; U6103's staging input tied off (D-1Dec.10)")
+    require(all(actual[(u, '12')] == 'GND' and actual[(u, '14')].startswith('unconnected-') for u in ('U6304', 'U6404', 'U6504')),
+            'TPS1H100 DIAG_EN to GND and CS open: current sense unused (TI SLVSCM2D; D-1Dec.11)')
     require(all(refs(f'OUTPUT{n}_HIGH') == {'J6601', f'U6{n + 2}04', f'R69{n}2', f'C660{2 * n - 1}'} and refs(f'PYRO{n}_ENERGY') == {f'U6{n + 2}04', f'R6{n + 2}10', f'C6{n + 2}04'}
                 and actual[(f'R69{n}1', '1')] == 'FLIGHT_3V3' and refs(actual[(f'R69{n}1', '2')]) == {f'R69{n}1', f'R69{n}2'} for n in (1, 2, 3)),
             'A9: no logic rail on an armed rail; the only logic-rail path to J6601 is R69x1 / R69x2')
@@ -282,7 +309,7 @@ def check(project, netlist, erc):
     require(refs('FC_POWER_HOLD') == {'U201', 'R1014', 'R1015'} and value('R1014') == '330R' and value('C1007').startswith('470u')
             and refs(actual[('R1014', '2')]) == {'R1014', 'C1007', 'D1003', 'D1004'} and actual[('D1003', '1')] == 'BAT_SHDN_N'
             and actual[('D1004', '1')] == 'EXT_IO1' and refs('EXT_IO1') == {'D1004', 'J102'},
-            'A14: FC_POWER_HOLD reaches BAT_SHDN_N and J102.5 (EXT_IO1) only through diodes, 330R / 470uF')
+            'A14: FC_POWER_HOLD reaches BAT_SHDN_N and J102.6 (EXT_IO1) only through diodes, 330R / 470uF')
     for ref, rail in (('R3101', 'ST_3V3'), ('R3201', 'TDK_3V3'), ('R3301', 'HG_3V3'), ('R3401', 'BMP_3V3'), ('R3501', 'TE_3V3'), ('R3701', 'MAG_3V3')):
         want = '22R' if ref == 'R3701' else '47R 1%'
         require(value(ref) == want and actual[(ref, '1')] == 'FLIGHT_3V3' and actual[(ref, '2')] == rail, f'A15: {rail} fed through {ref} {want}')
@@ -293,7 +320,7 @@ def check(project, netlist, erc):
     require(mag_mcu == {'PA8', 'PC9', 'PD3'} and refs('MAG_INT') == {'U201', 'U3701'}
             and all(refs(n) <= {'U201', 'R3702', 'R3703', 'R3704', 'R3705'} for n in ('MAG_SCL', 'MAG_SDA')),
             'A16: magnetometer nets land on PA8, PC9 and PD3 only (INT on PE6 until D-22Nov.25)')
-    require(refs('USB_VBUS') == {'J4401', 'D4401', 'C4401', 'C4402', 'U4401', 'R1208'}, 'A18: USB VBUS only to its ESD, decoupling, U4401 and the R1208 divider')
+    require(refs('USB_VBUS') == {'J4401', 'D4401', 'C4401', 'C4402', 'R1208'}, 'A18: USB VBUS only to its ESD, decoupling and the R1208 divider (D-1Dec.9)')
     for ref in ('R1701', 'R1801'):
         bottom = next(r for r in refs(actual[(ref, '2')]) if r.startswith('R') and r != ref)
         require(value(ref) == '32k 0.1%' and value(bottom).startswith('10k'), f'A19: {ref} 32k over {bottom} 10k (D-21Nov.18)')
@@ -310,8 +337,7 @@ def check(project, netlist, erc):
         require(refs(ref_net) == {j, r} and refs(actual[(r, '2')]) == {r, f} and actual[(f, '2')] == 'GND', f'A22: {j} reference reaches GND only through {r} / {f}')
 
     chain = {}                                          # fire-chain net -> (pad, port) on U201
-    for n in [f'PYRO{k}_{x}' for k in (1, 2, 3) for x in ('FIRE', 'LS_SELECT')] + ['NEW_FLIGHT_CLEAR_REQUEST', 'RECOVERY_ARM_SENSE',
-                                                                              'STAGING_ARM_SENSE', 'STAGE_INHIBIT_LATCHED']:
+    for n in [f'PYRO{k}_{x}' for k in (1, 2, 3) for x in ('FIRE', 'LS_SELECT')] + ['RECOVERY_ARM_SENSE']:
         pad = next(k[1] for k in nets[n] if k[0] == 'U201')
         chain[n] = (int(pad), re.match(r'P[A-K]\d+', pfunc[('U201', pad)]).group(0))
     fire = [chain[f'PYRO{k}_FIRE'] for k in (1, 2, 3)]
@@ -322,21 +348,19 @@ def check(project, netlist, erc):
             'A26: fire pins on port E; the three low-side selects on three other ports (03-energetic-outputs.md)')
     require(not [1 for a, _ in fire + low for b, _ in fire + low if beside(a, b)],
             'A26: no fire pin or low-side select beside another (one solder bridge never joins two inhibits, D-22Nov.25)')
-    # the rest of D-22Nov.25's neighbour rule: nor beside an arm sense, the staging latch, the new-flight request or a
-    # supply pad (VDD, VSS, VCAP, VBAT, VREF, VDDA, VDDUSB)
+    # the rest of D-22Nov.25's neighbour rule: nor beside the arm sense or a supply pad (VDD, VSS, VCAP, VBAT, VREF,
+    # VDDA, VDDUSB); the staging latch and new-flight request went with D-1Dec.10
     supply = re.compile(r'^(VDD|VSS|VCAP|VBAT|VREF|VDDA|VSSA|VDDUSB)')
-    held = {chain[n][0] for n in ('RECOVERY_ARM_SENSE', 'STAGING_ARM_SENSE', 'STAGE_INHIBIT_LATCHED', 'NEW_FLIGHT_CLEAR_REQUEST')}
+    held = {chain['RECOVERY_ARM_SENSE'][0]}
     held |= {int(p) for (r, p), f in pfunc.items() if r == 'U201' and p.isdigit() and supply.match(f)}
     require(not [(a, b) for a, _ in fire + low for b in held if beside(a, b)],
-            'A26: no fire pin or low-side select beside an arm sense, the staging latch, the new-flight request or a supply '
-            'pad (D-22Nov.25)')
+            'A26: no fire pin or low-side select beside the arm sense or a supply pad (D-22Nov.25)')
     require(not [n for n, (_, p) in chain.items() if p in FLIGHT_SPECIAL_PINS],
-            'A26: fire, low-side, new-flight, arm-sense and latch pins carry no trace, debug-trigger, tamper, RTC_OUT or LSCO '
-            'output (D-22Nov.25)')
+            'A26: fire, low-side and arm-sense pins carry no trace, debug-trigger, tamper, RTC_OUT or LSCO output (D-22Nov.25)')
     a24, a25 = reset_pin_faults(root)
     require(not a24, 'A24: no pulled-down net (an output off by default) on a debug pin pulled up from reset (PA13, PA15, PB4) '
                      'or a pin the ROM bootloader drives (D-22Nov.25)')
-    require(not a25, 'A25: no fire, low-side, arm-sense or staging-latch net on a pin the ROM bootloader drives or reads (D-22Nov.25)')
+    require(not a25, 'A25: no fire, low-side or arm-sense net on a pin the ROM bootloader drives or reads (D-22Nov.25)')
 
     # ---- test points (D-22Nov.9)
     field = lambda ref, k: parts[ref].findtext(f"fields/field[@name='{k}']")
@@ -359,10 +383,10 @@ def check(project, netlist, erc):
     require(missing == [], 'Every part has a footprint (J101 since capture step 15)')
     fp = lambda ref: parts[ref].findtext('footprint')
     require(fp('J101') == 'Ogma2:105311-1102', 'J101 is Nano-Fit 105311-1102, from Molex drawing SD-105311-100 (step 15)')
-    families = {r: fp(r).split(':')[1].split('_')[1] for r in ('J6101', 'J6102', 'J103')}
-    require(fp('J6101').startswith('Connector_Molex:Molex_Mini-Fit_Jr') and fp('J6102').startswith('Connector_JST:JST_VH')
-            and len(set(families.values())) == 3 and not {'Micro-Fit', 'Nano-Fit', 'GH', 'Gecko'} & {families['J6101'], families['J6102']},
-            'A13: J6101 (Mini-Fit Jr.) and J6102 (JST VH): different families, neither Micro-Fit (J701), Nano-Fit (J101), GH or Gecko')
+    families = {r: fp(r).split(':')[1].split('_')[1] for r in ('J6101', 'J103')}
+    require(fp('J6101').startswith('Connector_Molex:Molex_Mini-Fit_Jr') and len(set(families.values())) == 2
+            and families['J6101'] not in {'Micro-Fit', 'Nano-Fit', 'GH', 'Gecko'},
+            'A13: J6101 (Mini-Fit Jr.) is neither Micro-Fit (J103, J701), Nano-Fit (J101), GH or Gecko (J6102 went with D-1Dec.10)')
     require(fp('J103') == 'Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical' and value('J103') == '43650-0215',
             'A13b: J103 is a single-row Micro-Fit 3.0 header (43650), which mates 43645 / 171850 only, not the dual-row '
             '43025 plug of Churro J701 (D-22Nov.18)')

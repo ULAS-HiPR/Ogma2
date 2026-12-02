@@ -133,14 +133,6 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "515d7cbf-4c45-5e26-bf74-8c0b77d63249"))
-  (text "P32  Staging reset latch"
-    (exclude_from_sim no)
-    (at 20.32 280.035 0)
-    (effects
-      (font
-        (size 1.25 1.25))
-      (justify left top))
-    (uuid "66289ced-b7d5-56da-ac25-39d831d859e7"))
   (text "P43  External source switches / bounded low-energy loops"
     (exclude_from_sim no)
     (at 132.08 351.155 0)
@@ -229,14 +221,6 @@
         (size 1.25 1.25))
       (justify left top))
     (uuid "9b04b006-9a64-500a-bc65-da1dd5a428c3"))
-  (text "P3  Logic source mux / battery priority"
-    (exclude_from_sim no)
-    (at 132.08 66.675 0)
-    (effects
-      (font
-        (size 1.25 1.25))
-      (justify left top))
-    (uuid "a8904075-b78b-5049-a951-86dfaef3fd2e"))
   (text "P19  BMP pressure / independent I2C and power"
     (exclude_from_sim no)
     (at 243.84 173.355 0)
@@ -373,7 +357,7 @@
         (size 1.5 1.5))
       (justify left top))
     (uuid "f0e4cf58-7f2f-5cc7-ab96-0dbf6f638831"))
-  (text "P36  PYRO3 / staging domain"
+  (text "P36  PYRO3 / recovery domain"
     (exclude_from_sim no)
     (at 467.36 280.035 0)
     (effects
@@ -1421,39 +1405,6 @@
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e"
           (page "26")))))
   (sheet
-    (at 17.78 275.59)
-    (size 104.14 24.13)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "b10f5548-0f9f-500e-b426-85c55e30a1c5")
-    (property "Sheetname" "06-outputs"
-      (at 17.78 273.05 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.05 1.05))
-        (justify left)))
-    (property "Sheetfile" "06-outputs.kicad_sch"
-      (at 17.78 302.26 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.05 1.05))
-        (justify left)))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e"
-          (page "32")))))
-  (sheet
     (at 464.82 311.15)
     (size 104.14 24.13)
     (exclude_from_sim no)
@@ -1618,39 +1569,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e"
           (page "34")))))
-  (sheet
-    (at 129.54 62.23)
-    (size 104.14 24.13)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "e807e997-b1fd-5faf-a756-90a492527420")
-    (property "Sheetname" "01a-source-mux"
-      (at 129.54 59.69 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.05 1.05))
-        (justify left)))
-    (property "Sheetfile" "01a-source-mux.kicad_sch"
-      (at 129.54 88.9 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.05 1.05))
-        (justify left)))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e"
-          (page "3")))))
   (sheet
     (at 353.06 62.23)
     (size 104.14 24.13)

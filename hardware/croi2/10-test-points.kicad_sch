@@ -130,7 +130,7 @@
         (size 1.524 1.524))
       (justify left))
     (uuid "333c6ad8-2397-5ae1-ba5c-56fcf6f26e25"))
-  (text "What this does: test points on key nets not served elsewhere, in three sizes (D-22Nov.9). Silkscreen: TP number only.\nBlack Keystone 5011 loops on GND at the board edges; yellow Keystone 5194TR surface-mount loops where a probe stays clipped on\n(rails, GNSS PPS); 1.0 mm round pads for nets you only touch. Each joins its net by global label.\nNo test point on a fire net or on a line that drives a fire switch: OUTPUTx_HIGH / LOW, PYROx_ENERGY, the armed rails,\nPYROx_FIRE / GATE / LS_SELECT, STAGE_ELIGIBLE, PYRO3_HS_ENABLE (B-02). Their scaled ADC nodes are under PYRO DIAGNOSTICS."
+  (text "What this does: test points on key nets not served elsewhere, in three sizes (D-22Nov.9). Silkscreen: TP number only.\nBlack Keystone 5011 loops on GND at the board edges; yellow Keystone 5194TR surface-mount loops where a probe stays clipped on\n(rails, GNSS PPS); 1.0 mm round pads for nets you only touch. Each joins its net by global label.\nNo test point on a fire net or on a line that drives a fire switch: OUTPUTx_HIGH / LOW, PYROx_ENERGY, the armed rails,\nPYROx_FIRE / GATE / LS_SELECT (B-02). Their scaled ADC nodes are under PYRO DIAGNOSTICS."
     (exclude_from_sim no)
     (at 15.24 25.4 0)
     (effects
@@ -186,14 +186,6 @@
       (width 0)
       (type default))
     (uuid "3fa058b5-77a2-5775-b76f-a3b1731c52e6"))
-  (wire
-    (pts
-      (xy 55.88 63.5)
-      (xy 60.96 63.5))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "521e32ff-4e1d-5cd1-9d09-2f76cff7049c"))
   (wire
     (pts
       (xy 101.6 71.12)
@@ -252,22 +244,6 @@
     (uuid "da0340d5-7022-5144-9b75-dda9d7a60289"))
   (wire
     (pts
-      (xy 193.04 116.84)
-      (xy 198.12 116.84))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "de7f2e79-22a4-536a-858d-8713cbbd5d7d"))
-  (wire
-    (pts
-      (xy 55.88 101.6)
-      (xy 60.96 101.6))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "ea5ed2d3-171a-5e9f-95cb-20b5ccbf31ca"))
-  (wire
-    (pts
       (xy 147.32 93.98)
       (xy 152.4 93.98))
     (stroke
@@ -308,22 +284,6 @@
     (uuid "06686461-2579-5041-9ab4-bae945d99af9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 147.32 86.36 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
-  (global_label "STAGING_ARM_SENSE"
-    (shape bidirectional)
-    (at 193.04 116.84 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "273fba47-4971-5b82-b033-4f68ba9deb16")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 193.04 116.84 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -522,22 +482,6 @@
       (effects
         (font
           (size 1.27 1.27)))))
-  (global_label "BOOT_3V3"
-    (shape bidirectional)
-    (at 55.88 63.5 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "c99a0a0d-7be7-555e-9491-7d0170864fbe")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
   (global_label "COMMS_LDO_PG"
     (shape bidirectional)
     (at 147.32 101.6 180)
@@ -548,22 +492,6 @@
     (uuid "e2dff611-9b23-5d7a-99da-8d6828bceb13")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 147.32 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
-  (global_label "USB_LIMITED"
-    (shape bidirectional)
-    (at 55.88 101.6 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "eb4175f6-7e24-5af8-9745-a8ec440d8e63")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 101.6 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -602,121 +530,6 @@
       (effects
         (font
           (size 1.27 1.27)))))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 60.96 101.6 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "0485684a-d2c2-52d3-a33f-a45b33c288b5")
-    (property "Reference" "TP29"
-      (at 63.5 97.79 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "USB_LIMITED"
-      (at 63.5 97.79 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Ogma2:TestPoint_Keystone_5190TR_ColorKeyed"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" "https://www.mouser.com/pdfDocs/KeystoneSMTTestPoints.pdf"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "test point"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "test point tp"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "Pin* Test*"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "5194TR"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Manufacturer" "Keystone Electronics"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C22388408"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Implementation_Note" "Test point on USB_LIMITED: yellow surface-mount loop, Keystone 5194TR (D-22Nov.24); silkscreen shows TP29 only"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Library_Check" "Keystone SMT Test Points catalogue page (5190TR-5199TR colour keyed): pad .118 x .059 in (3.0 x 1.5 mm), base 3.0 x 2.4 mm; footprint ours (capture step 18)"
-      (at 60.96 101.6 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "fc5223ef-cf24-575f-aede-4e99c0d2f8f3"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
-          (reference "TP29")
-          (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 106.68 63.5 0)
@@ -823,121 +636,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
           (reference "TP1")
-          (unit 1)))))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 60.96 63.5 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "22f41da2-e776-508a-b87d-64f1b4812a59")
-    (property "Reference" "TP30"
-      (at 63.5 59.69 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "BOOT_3V3"
-      (at 63.5 59.69 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Ogma2:TestPoint_Keystone_5190TR_ColorKeyed"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" "https://www.mouser.com/pdfDocs/KeystoneSMTTestPoints.pdf"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "test point"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "test point tp"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "Pin* Test*"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "5194TR"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Manufacturer" "Keystone Electronics"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C22388408"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Implementation_Note" "Test point on BOOT_3V3: yellow surface-mount loop, Keystone 5194TR (D-22Nov.24); silkscreen shows TP30 only"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Library_Check" "Keystone SMT Test Points catalogue page (5190TR-5199TR colour keyed): pad .118 x .059 in (3.0 x 1.5 mm), base 3.0 x 2.4 mm; footprint ours (capture step 18)"
-      (at 60.96 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "0b8c3210-b828-5a78-8bfc-09f8f1ba3ec9"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
-          (reference "TP30")
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
@@ -1824,89 +1522,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
           (reference "TP28")
-          (unit 1)))))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 198.12 116.84 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "8ee99ce9-b090-53e8-a2c4-3a0e42168482")
-    (property "Reference" "TP21"
-      (at 200.66 113.03 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "STAGING_ARM_SENSE"
-      (at 200.66 113.03 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "test point"
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "test point tp"
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "Pin* Test*"
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Implementation_Note" "Test point on STAGING_ARM_SENSE: 1.0 mm pad (D-22Nov.9); silkscreen shows TP21 only"
-      (at 198.12 116.84 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "59ddf233-e359-599d-936a-4f781d760e13"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
-          (reference "TP21")
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")

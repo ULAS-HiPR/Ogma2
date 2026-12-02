@@ -76,6 +76,8 @@ def sheet_nets(path, notes):
         pins = sheet_pins(t, s)
         isp = lid.startswith('power:')
         for n, p in pins.items():
+            if isp and K.props(s)['Value'] == 'PWR_FLAG':
+                continue                               # a flag marks a net, it doesn't name one
             if isp:
                 members.append((p, 'net', K.props(s)['Value']))
             else:
@@ -163,9 +165,10 @@ def named(board=BOARD):
     return res, notes
 
 
-def diff(before, after):
+def diff(before, after, script='apply_power_squash'):
+    """Compare two sets of sheets; `script` is the apply_* module whose RELABEL map says which renames are expected."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from apply_power_squash import RELABEL, PARTS, EMPTY_SHEETS
+    RELABEL = __import__(script).RELABEL
     b, _ = named(Path(before)); bn = dict(ALLN); ALLN.clear(); a, _ = named(Path(after)); an = dict(ALLN)
     gone = [p for p in b if p not in a]
     print(f'pins before {len(b)}, after {len(a)}, gone {len(gone)}')
@@ -198,7 +201,8 @@ def diff(before, after):
 
 if __name__ == '__main__':
     if '--diff' in sys.argv:
-        i = sys.argv.index('--diff'); diff(sys.argv[i + 1], sys.argv[i + 2]); sys.exit()
+        i = sys.argv.index('--diff')
+        diff(sys.argv[i + 1], sys.argv[i + 2], *sys.argv[i + 3:i + 4]); sys.exit()
     res, notes = named()
     if '--dump' in sys.argv:
         json.dump({f'{a}.{b}': n for (a, b), n in sorted(res.items())}, open(sys.argv[sys.argv.index('--dump') + 1], 'w'), indent=0)

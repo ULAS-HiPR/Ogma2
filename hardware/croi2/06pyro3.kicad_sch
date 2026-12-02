@@ -2116,7 +2116,7 @@
           (fill
             (type none))))
       (embedded_fonts no)))
-  (text "CS can reach 4.9 V: never connect it directly to the 3.3 V ADC. Analog closure on next sheet."
+  (text "Current sense unused: DIAG_EN (pin 12) to GND, CS (pin 14) open (TI SLVSCM2D; D-1Dec.11)."
     (exclude_from_sim no)
     (at 15.24 421.64 0)
     (effects
@@ -2132,7 +2132,7 @@
         (size 1.4 1.4))
       (justify left))
     (uuid "23e89ae8-6911-5a08-8abc-1fc7a449b344"))
-  (text "1  HIGH-SIDE REQUEST: PYRO3_FIRE AND STAGE_ELIGIBLE (U6502)"
+  (text "1  HIGH-SIDE REQUEST: PYRO3_FIRE DIRECT TO U6504 IN"
     (exclude_from_sim no)
     (at 15.24 58.42 0)
     (effects
@@ -2140,7 +2140,7 @@
         (size 1.4 1.4))
       (justify left))
     (uuid "83fc5113-b9ea-5075-acfe-b3ff4ab5a332"))
-  (text "2  HIGH-SIDE ENERGY SWITCH / CURRENT REPORT"
+  (text "2  HIGH-SIDE ENERGY SWITCH"
     (exclude_from_sim no)
     (at 15.24 220.98 0)
     (effects
@@ -2148,7 +2148,7 @@
         (size 1.4 1.4))
       (justify left))
     (uuid "8e15aa99-f9f9-5024-b176-2dbd80d592e3"))
-  (text "PYRO3 / STAGING DOMAIN"
+  (text "PYRO3 / RECOVERY DOMAIN"
     (exclude_from_sim no)
     (at 15.24 15.24 0)
     (effects
@@ -2156,7 +2156,7 @@
         (size 2.54 2.54))
       (justify left))
     (uuid "ad7f7a64-e240-5998-b5a3-77e793fca2ce"))
-  (text "What this does: Shows the two switched sides for the staging channel: PE12 through the latch AND gate drives the high side, PD14 the low side.\nConnects to: STAGING_ARMED_VBAT (06a), STAGE_ELIGIBLE (06-outputs) and the flight MCU -> J6601 load pair on 06b; current report -> 06c. Energy link remains DNP: do not connect an initiator."
+  (text "What this does: Shows the two switched sides for channel 3, a plain third channel on the recovery arm (D-1Dec.10): PYRO3_FIRE drives the high side.\nConnects to: RECOVERY_ARMED_VBAT (06a) and the flight MCU -> J6601 load pair on 06b. Energy link remains DNP: do not connect an initiator."
     (exclude_from_sim no)
     (at 15.24 27.94 0)
     (effects
@@ -2209,22 +2209,6 @@
     (uuid "004b2aae-c10e-5baa-8dd0-a789286b5c30"))
   (wire
     (pts
-      (xy 269.24 143.51)
-      (xy 269.24 148.59))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "040815e0-8d54-53a8-ac67-6741f6ae2ea9"))
-  (wire
-    (pts
-      (xy 213.36 104.14)
-      (xy 205.74 104.14))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "0768698d-cb67-5e27-b439-d16ae68db018"))
-  (wire
-    (pts
       (xy 251.46 284.48)
       (xy 251.46 300.99))
     (stroke
@@ -2265,22 +2249,6 @@
     (uuid "21d0c997-5c48-58c3-bc33-22d78194f01f"))
   (wire
     (pts
-      (xy 228.6 96.52)
-      (xy 228.6 81.28))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "3911f3f0-2ed6-5686-8539-5a68d446ceb7"))
-  (wire
-    (pts
-      (xy 213.36 109.22)
-      (xy 205.74 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "3f1d7f5d-3c67-58f9-ad78-13045b0dbfb8"))
-  (wire
-    (pts
       (xy 127 269.24)
       (xy 185.42 269.24))
     (stroke
@@ -2313,14 +2281,6 @@
     (uuid "4b4c2d7d-2e40-5aa4-afa1-1315894fd54a"))
   (wire
     (pts
-      (xy 254 81.28)
-      (xy 254 90.17))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "5da7310c-815a-59c7-8dd0-d8ab51708666"))
-  (wire
-    (pts
       (xy 127 269.24)
       (xy 127 276.86))
     (stroke
@@ -2337,14 +2297,6 @@
     (uuid "630efdd1-7c79-52be-b721-73b24de84bad"))
   (wire
     (pts
-      (xy 228.6 81.28)
-      (xy 254 81.28))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "7de2d77a-3149-55ac-8cb1-a550e0cfa221"))
-  (wire
-    (pts
       (xy 40.64 143.51)
       (xy 40.64 148.59))
     (stroke
@@ -2359,22 +2311,6 @@
       (width 0)
       (type default))
     (uuid "80c16851-b569-58ee-8f57-462bbffcf593"))
-  (wire
-    (pts
-      (xy 241.3 106.68)
-      (xy 269.24 106.68))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "87e19298-38b0-5ef4-9ac6-2521509cb4df"))
-  (wire
-    (pts
-      (xy 254 97.79)
-      (xy 254 102.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "8a8811bc-637b-5e71-8c20-7ce75ec4a533"))
   (wire
     (pts
       (xy 312.42 347.98)
@@ -2425,14 +2361,6 @@
     (uuid "b32c6e1d-3866-5d92-aab3-8fc588461bf0"))
   (wire
     (pts
-      (xy 228.6 116.84)
-      (xy 228.6 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "b7140db0-f6f9-576f-b55f-1d79007d1761"))
-  (wire
-    (pts
       (xy 151.13 251.46)
       (xy 156.21 251.46))
     (stroke
@@ -2479,14 +2407,6 @@
       (width 0)
       (type default))
     (uuid "df4dcd0c-918e-5ba2-83da-27d4fea646d1"))
-  (wire
-    (pts
-      (xy 269.24 106.68)
-      (xy 269.24 135.89))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "dffddbe5-ad77-5a1f-86b5-4024ff50b71e"))
   (wire
     (pts
       (xy 185.42 276.86)
@@ -2551,7 +2471,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "FLIGHT_3V3"
+  (global_label "GND"
     (shape bidirectional)
     (at 111.76 281.94 180)
     (effects
@@ -2599,7 +2519,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "PYRO3_HS_ENABLE"
+  (global_label "PYRO3_FIRE"
     (shape bidirectional)
     (at 88.9 312.42 180)
     (effects
@@ -2615,22 +2535,6 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "STAGE_ELIGIBLE"
-    (shape bidirectional)
-    (at 205.74 109.22 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "555c839e-7690-5298-aa84-96008bf8a5e0")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 205.74 109.22 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
   (global_label "PYRO3_ENERGY"
     (shape bidirectional)
     (at 163.83 251.46 0)
@@ -2681,22 +2585,6 @@
           (size 1 1)))))
   (global_label "GND"
     (shape bidirectional)
-    (at 269.24 148.59 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "8e0f7c1a-e3d4-52ed-997e-fb3ab7fa6a96")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 269.24 148.59 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "GND"
-    (shape bidirectional)
     (at 373.38 373.38 180)
     (effects
       (font
@@ -2711,22 +2599,6 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "PYRO3_FIRE"
-    (shape bidirectional)
-    (at 205.74 104.14 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "96e4b6e3-8f3b-5031-a58f-8b4bc0669a13")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 205.74 104.14 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
   (global_label "GND"
     (shape bidirectional)
     (at 91.44 372.11 180)
@@ -2769,22 +2641,6 @@
     (uuid "a11aa967-70c1-5929-b109-f493680d13a1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 111.76 337.82 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "PYRO3_HS_ENABLE"
-    (shape bidirectional)
-    (at 243.84 106.68 0)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify left))
-    (uuid "a32b1208-6fb8-55da-84ba-12a33275ce3d")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 243.84 106.68 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -2839,39 +2695,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 228.6 121.92 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "d11fd1c0-7a65-5a2f-8a12-44f56a834013")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 228.6 121.92 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
-  (global_label "FLIGHT_3V3"
-    (shape bidirectional)
-    (at 228.6 81.28 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "d6673b86-f646-5eee-b0f4-4dac31f95593")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 228.6 81.28 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "STAGING_ARMED_VBAT"
+  (global_label "RECOVERY_ARMED_VBAT"
     (shape bidirectional)
     (at 151.13 251.46 180)
     (effects
@@ -2897,22 +2721,6 @@
     (uuid "e012194e-4604-56ca-b925-00161b678e76")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 149.86 304.8 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 254 102.87 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "ebaf6cac-113e-55f6-b092-ec727a3adfa8")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 254 102.87 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -3098,112 +2906,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/f11e9b04-ff70-5739-858f-03f7090d699c"
           (reference "#FLG024")
-          (unit 1)))))
-  (symbol
-    (lib_id "Ogma2:SN74LVC1G08DBVR")
-    (at 228.6 106.68 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "1d6cff71-6bde-5109-81c2-82e1925aebc2")
-    (property "Reference" "U6502"
-      (at 233.68 97.79 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "SN74LVC1G08DBVR"
-      (at 233.68 115.57 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Single AND Gate, Low-Voltage CMOS"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "Single Gate AND LVC CMOS"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "SOT?23* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "SN74LVC1G08DBVR"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Manufacturer" "Texas Instruments"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Implementation_Note" "True 2-input AND: PYRO3_FIRE AND STAGE_ELIGIBLE -> PYRO3_HS_ENABLE (D-7.2). Not the 1G97: its configuration gave A AND NOT B"
-      (at 228.6 106.68 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "2e4ce7a2-f83d-56b7-905b-663869b331fb"))
-    (pin "2"
-      (uuid "1cf83213-3ca5-53f6-b41d-bc7fa28ad87a"))
-    (pin "5"
-      (uuid "0f9e1da9-863b-5941-869c-2f02d0013d2f"))
-    (pin "3"
-      (uuid "1b8a5358-1380-5c1b-90d3-82fa9737b887"))
-    (pin "4"
-      (uuid "74387f77-cfdb-5a78-b84f-ea9bc0c53cac"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/f11e9b04-ff70-5739-858f-03f7090d699c"
-          (reference "U6502")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -3610,82 +3312,6 @@
           (reference "R6510")
           (unit 1)))))
   (symbol
-    (lib_id "Device:R")
-    (at 269.24 139.7 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "cdb7da83-24a6-529b-8679-602169e18288")
-    (property "Reference" "R6503"
-      (at 273.05 138.43 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "100k"
-      (at 273.05 140.97 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 269.24 139.7 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 269.24 139.7 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 269.24 139.7 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 269.24 139.7 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 269.24 139.7 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "e4cd0019-b9ed-5d0b-9d88-ff1fa056c8d7"))
-    (pin "2"
-      (uuid "724401ed-3c58-54ea-a277-c652472598c2"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/f11e9b04-ff70-5739-858f-03f7090d699c"
-          (reference "R6503")
-          (unit 1)))))
-  (symbol
     (lib_id "Device:C")
     (at 185.42 289.56 0)
     (unit 1)
@@ -3760,82 +3386,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/f11e9b04-ff70-5739-858f-03f7090d699c"
           (reference "C6504")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:C")
-    (at 254 93.98 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "d9a573f4-b8de-5ae1-ba2f-cb2a6b6ab5c8")
-    (property "Reference" "C6502"
-      (at 257.81 92.71 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "100n 16V X7R"
-      (at 257.81 95.25 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 254 93.98 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 254 93.98 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Unpolarized capacitor"
-      (at 254 93.98 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "cap capacitor"
-      (at 254 93.98 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "C_*"
-      (at 254 93.98 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "e57e8c74-5f4d-5515-a6c0-4dae7610899e"))
-    (pin "2"
-      (uuid "d135476f-3ec1-5ac9-9657-a598ae15e51b"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/f11e9b04-ff70-5739-858f-03f7090d699c"
-          (reference "C6502")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")

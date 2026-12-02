@@ -14,9 +14,9 @@ This is a tracked engineering draft in the Ogma2 monorepo, not manufacturing or 
   interface is not a constraint.
 - Croí must operate standalone. Flight must complete with comms held in reset.
   The processors separate responsibilities; they are not redundant.
-- Preserve the accepted Samtec, CAN and output pinouts. No servo outputs
-  (D-19Nov.2): J6602 and sheet 06d are gone. J6101 (Mini-Fit Jr.) and
-  J6102 (JST VH) are two families so the arm plugs can't cross-mate (D-21Nov.12). Igniter values and
+- Preserve the accepted CAN and output pinouts; J102 is the 6-pin GH external port (D-27Nov.3, D-1Dec.5). No servo
+  outputs (D-19Nov.2): J6602 and sheet 06d are gone. One arm connector, J6101 (Mini-Fit Jr.), feeds all three
+  pyro channels; J6102 and the staging latch went with D-1Dec.10. Igniter values and
   output release remain unresolved. Keep the three DNP energy links
   R6310 / R6410 / R6510 and the other documented DNP safeguards.
 - Native KiCad files are current working CAD. The PCB is the output of the

@@ -1954,7 +1954,7 @@
           (fill
             (type none))))
       (embedded_fonts no)))
-  (text "2  HIGH-SIDE ENERGY SWITCH / CURRENT REPORT"
+  (text "2  HIGH-SIDE ENERGY SWITCH"
     (exclude_from_sim no)
     (at 15.24 220.98 0)
     (effects
@@ -1970,7 +1970,7 @@
         (size 1.4 1.4))
       (justify left))
     (uuid "2d0ef7fb-c37e-5b86-88c6-cb30c678defd"))
-  (text "What this does: Shows the two switched sides for recovery channel 1: PE7 drives the high side, PA9 the low side.\nConnects to: RECOVERY_ARMED_VBAT (06a) and the flight MCU -> J6601 load pair on 06b; current report -> 06c. Energy link remains DNP: do not connect an initiator."
+  (text "What this does: Shows the two switched sides for recovery channel 1: PE7 drives the high side, PA9 the low side.\nConnects to: RECOVERY_ARMED_VBAT (06a) and the flight MCU -> J6601 load pair on 06b. Energy link remains DNP: do not connect an initiator."
     (exclude_from_sim no)
     (at 15.24 27.94 0)
     (effects
@@ -1978,7 +1978,7 @@
         (size 1.4 1.4))
       (justify left top))
     (uuid "8124d6a7-e889-51b8-ad56-90591adaf8bd"))
-  (text "CS can reach 4.9 V: never connect it directly to the 3.3 V ADC. Analog closure on next sheet."
+  (text "Current sense unused: DIAG_EN (pin 12) to GND, CS (pin 14) open (TI SLVSCM2D; D-1Dec.11)."
     (exclude_from_sim no)
     (at 15.24 421.64 0)
     (effects
@@ -2557,7 +2557,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "FLIGHT_3V3"
+  (global_label "GND"
     (shape bidirectional)
     (at 111.76 281.94 180)
     (effects

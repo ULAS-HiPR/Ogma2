@@ -1164,7 +1164,7 @@
         (size 1.15 1.15))
       (justify left))
     (uuid "0c3e462f-78c1-5f75-9598-abcb4f9fe37a"))
-  (text "470-ohm values are initial damping choices; verify SPI edge/timing margin on the first PCBA."
+  (text "R4614-R4617: 470 ohm on the four SPI lines, as Seeed's Wio-LR2021 PCB guide asks; BUSY, DIO1 and NRESET wire direct (D-1Dec.3)."
     (exclude_from_sim no)
     (at 15.24 261.62 0)
     (effects
@@ -1204,7 +1204,7 @@
         (size 1.27 1.27))
       (justify left top))
     (uuid "cf6f682c-d0cf-5372-a331-5815ed91d1e6"))
-  (text "What this does: Sends telemetry over the sub-GHz radio link.\nConnects to: Comms SPI/status signals through 04e -> Wio-LR2021 -> vertical SMA/external antenna. Flight does not wait for radio to succeed."
+  (text "What this does: Sends telemetry over the sub-GHz radio link.\nConnects to: Comms SPI and status pins -> Wio-LR2021 -> vertical SMA/external antenna. Flight does not wait for radio to succeed."
     (exclude_from_sim no)
     (at 15.24 27.94 0)
     (effects
@@ -1288,14 +1288,6 @@
       (width 0)
       (type default))
     (uuid "1e421907-357f-5fc4-8a5d-4a87569e04b8"))
-  (wire
-    (pts
-      (xy 87.63 175.26)
-      (xy 118.11 175.26))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "22ef6be6-b40f-54e6-a7e1-83b4e1d27f35"))
   (wire
     (pts
       (xy 231.14 144.78)
@@ -1402,14 +1394,6 @@
     (uuid "977e8c3a-fdea-55ff-992d-56adb2d7f519"))
   (wire
     (pts
-      (xy 87.63 195.58)
-      (xy 118.11 195.58))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "9ecad42d-9974-5a4d-8d6d-5402ccae761e"))
-  (wire
-    (pts
       (xy 294.64 149.86)
       (xy 294.64 160.02))
     (stroke
@@ -1424,14 +1408,6 @@
       (width 0)
       (type default))
     (uuid "ae8d4f23-9ce0-50d7-ad0e-267d75833058"))
-  (wire
-    (pts
-      (xy 87.63 185.42)
-      (xy 118.11 185.42))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "b28eac95-5656-588c-bb65-e35d3054d541"))
   (wire
     (pts
       (xy 205.74 81.28)
@@ -1504,7 +1480,7 @@
       (width 0)
       (type default))
     (uuid "ffadfde4-3924-5d71-8d4f-a730450bfd95"))
-  (global_label "LORA_BUSY_MOD"
+  (global_label "LORA_BUSY"
     (shape bidirectional)
     (at 125.73 185.42 0)
     (effects
@@ -1514,22 +1490,6 @@
     (uuid "0a2791c6-5863-5644-9752-86dd8b22b14c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 125.73 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "LORA_RESET_N"
-    (shape bidirectional)
-    (at 87.63 175.26 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "0bde3de6-1bf2-5490-bbeb-7b22e991bbee")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 87.63 175.26 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1567,7 +1527,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "LORA_BUSY_MOD"
+  (global_label "LORA_BUSY"
     (shape bidirectional)
     (at 330.2 222.25 180)
     (effects
@@ -1599,7 +1559,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "LORA_RESET_N_MOD"
+  (global_label "LORA_RESET_N"
     (shape bidirectional)
     (at 125.73 175.26 0)
     (effects
@@ -1647,7 +1607,7 @@
       (effects
         (font
           (size 1 1)))))
-  (global_label "LORA_DIO1_MOD"
+  (global_label "LORA_DIO1"
     (shape bidirectional)
     (at 125.73 195.58 0)
     (effects
@@ -1673,22 +1633,6 @@
     (uuid "902b2334-c1f5-5072-af0e-f6ff339359fb")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 205.74 81.28 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "LORA_BUSY"
-    (shape bidirectional)
-    (at 87.63 185.42 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "966f2c1e-3a88-56c1-84f6-0eefc7067355")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 87.63 185.42 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1790,22 +1734,6 @@
       (effects
         (font
           (size 1.27 1.27)))))
-  (global_label "LORA_DIO1"
-    (shape bidirectional)
-    (at 87.63 195.58 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "c2de81ac-37b8-5744-a071-cd36dbbe5e7a")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 87.63 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
   (global_label "LORA_RF_SUBG"
     (shape bidirectional)
     (at 231.14 144.78 0)
@@ -1969,186 +1897,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/54913143-31a3-5c14-9626-89e466cdfe5c"
           (reference "R4621")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 121.92 195.58 90)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "08dbc132-eada-5476-b848-0aeaa38c1824")
-    (property "Reference" "R4620"
-      (at 121.92 190.5 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Value" "470R"
-      (at 121.92 193.04 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "0402WGF4700TCE"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C25117"
-      (at 121.92 195.58 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "3731897d-fb5d-50b7-a04a-ee7a869876b4"))
-    (pin "2"
-      (uuid "1d44467d-54bd-519e-908f-628125673a13"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/54913143-31a3-5c14-9626-89e466cdfe5c"
-          (reference "R4620")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 121.92 175.26 90)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "26fd9cec-95dd-559b-be06-2f2ec38bcabf")
-    (property "Reference" "R4618"
-      (at 121.92 170.18 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Value" "470R"
-      (at 121.92 172.72 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "0402WGF4700TCE"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C25117"
-      (at 121.92 175.26 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "26a0cbb2-3634-5c75-b171-cd08e777e0ac"))
-    (pin "2"
-      (uuid "97526407-e132-5616-8ad9-c8c88ec88bed"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/54913143-31a3-5c14-9626-89e466cdfe5c"
-          (reference "R4618")
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
@@ -2687,96 +2435,6 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/54913143-31a3-5c14-9626-89e466cdfe5c"
           (reference "C4612")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 121.92 185.42 90)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "b3dbe346-230e-5375-925b-7e733ad9dbed")
-    (property "Reference" "R4619"
-      (at 121.92 180.34 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Value" "470R"
-      (at 121.92 182.88 90)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "0402WGF4700TCE"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C25117"
-      (at 121.92 185.42 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "f5bde085-4f2b-5348-8ea5-daeb5a8475b3"))
-    (pin "2"
-      (uuid "190389f9-7161-5689-b273-3a28f71a2d6f"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/54913143-31a3-5c14-9626-89e466cdfe5c"
-          (reference "R4619")
           (unit 1)))))
   (symbol
     (lib_id "Ogma2_Readable_IO:Wio_LR2021_Review")

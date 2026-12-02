@@ -110,7 +110,7 @@ def labels_at(tree, points, kinds=('global_label', 'label', 'hierarchical_label'
 
 
 def global_label(text, at, angle=0, sheet='', serial=0, size=0.9):
-    justify = 'left' if angle == 180 else 'right' if angle == 0 else None
+    justify = 'right' if angle == 180 else 'left' if angle == 0 else None    # as KiCad writes them (fixed 2 Dec)
     return el('global_label', text, el('shape', A('bidirectional')),
               el('at', num(at[0]), num(at[1]), num(angle)), fx(size, justify),
               el('uuid', ident(sheet, 'label', text, serial)),
