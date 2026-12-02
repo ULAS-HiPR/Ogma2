@@ -6059,3 +6059,18 @@ What the sheets show, read from the step-16 netlist:
 - `tools/apply_2dec.py`: R1205 to `4V_PRE`, R1211 220 kΩ (C25767) to GND, about 2.75 V. Seán's KiCad export of
   `apply-1dec` before it: ERC 0, 378 checks, 437 parts (49cdf55). With R1211: 378 checks on a rebuilt netlist, 438
   parts; ERC on the Mac still to run. The fire sequence's one-slot invariant is in the firmware interface.
+
+## 2 December 2026, evening: step 0 and a rough arrangement for hand routing
+
+- Seán asked for a routing brief, then step 0 (without parking parts), then: "can you please roughly arrange the
+  components you state in the diagram ... keep subcircuits arranged the way they are preferrably."
+- Step 0 (b2e875d): 60 × 150 outline; old tracks, vias and stale rule areas out; planes reshaped; rules for today's
+  nets (D-1Dec.7). The fire-logic escape rule reads the parts' courtyards.
+- The arrangement: 116 islands (each of Seán's packed subcircuits, kept whole and unrotated; parts left from the
+  scripted board grouped by sheet) placed zone by zone, forward to aft, by script. The zones came out 18, 39, 29, 21
+  and 43 mm long (pyro, flight, comms, CAN and port, power). Anchored: J6601 on the forward edge, the Wio on the
+  left edge, the MAX-M10S and the USB-C island on the right, J101 and J103 on the aft edge. Six holes: two at the top
+  of the flight zone, two at the top of the CAN zone, two at the aft corners. Test points, fiducials and the logo wait
+  in a row under the board. No courtyard overlap was added.
+- On staging, Seán, 2 Dec: "cats will do staging"; "this fc is so big, we aint using it for no ... 2 stage launches.
+  it is for our core competitions, question every requirement."
