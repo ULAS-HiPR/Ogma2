@@ -1,5 +1,5 @@
 {
-  "status": "connectivity checks pass; engineering draft, not release; checked on a netlist rebuilt from full-expected-pins.json (2 Dec), until the next KiCad export",
+  "status": "connectivity checks pass; engineering draft, not release",
   "physical_component_count": 437,
   "checked_pin_count": 1383,
   "architecture_checks": 378,
@@ -15,9 +15,7 @@
     "A20": "Churro",
     "A21": "Churro"
   },
-  "erc_categories": {
-    "excluded / warning / pin_to_pin": 3
-  },
+  "erc_categories": {},
   "checks": [
     "flight: 100 allocation rows",
     "U201.1: as-captured allocation NOR_IO2",
@@ -398,7 +396,7 @@
     "Negative test: analog-supply bypass short rejected",
     "ERC: no unexcluded finding"
   ],
-  "netlist_sha256": "f87d5eb6927e542f30ab51d489f97fe67831dde5d37aaa3d6d93234b2943d3f6",
+  "netlist_sha256": "3fd868a51b97e2cf3bfa78e1e459917525184a518e547fc6a00d7c91e472e048",
   "schematic_sha256": {
     "01-power.kicad_sch": "281eb2b5a680e74b03a9c15bfef0c72401fd8e418c56dd04bbd95b9f88c61d3b",
     "01b-bootstrap.kicad_sch": "c5e853a6b6db5dacde9c72e96c55947f45fc1b3f45b29ce0039d8ebee6917c94",

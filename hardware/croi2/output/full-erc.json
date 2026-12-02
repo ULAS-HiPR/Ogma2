@@ -1,13 +1,30 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-23T19:37:02+0000",
+    "date": "2026-12-02T02:29:11",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
     "included_severities": [
         "error",
-        "warning",
-        "exclusion"
+        "warning"
     ],
-    "kicad_version": "9.0.8",
+    "kicad_version": "10.0.7",
     "sheets": [
         {
             "path": "/",
@@ -17,11 +34,6 @@
         {
             "path": "/01-power/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/1ed0d183-0300-4b05-9ff2-c54b7708c528",
-            "violations": []
-        },
-        {
-            "path": "/01a-source-mux/",
-            "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/e807e997-b1fd-5faf-a756-90a492527420",
             "violations": []
         },
         {
@@ -45,11 +57,6 @@
             "violations": []
         },
         {
-            "path": "/01optional-limit/",
-            "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc43b5d3-3ff4-5f31-8d66-13baa28d5194",
-            "violations": []
-        },
-        {
             "path": "/01flight-ldo/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/0b3c2728-5f14-5ec0-a412-b97eb3c423f9",
             "violations": []
@@ -57,11 +64,6 @@
         {
             "path": "/01comms-ldo/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/060a88b6-44d3-5064-82dd-27c8b5956035",
-            "violations": []
-        },
-        {
-            "path": "/01optional-ldo/",
-            "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/1a241fa4-d997-534d-b97c-07faa10f0334",
             "violations": []
         },
         {
@@ -87,58 +89,7 @@
         {
             "path": "/03st-sensor/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/12f6be2c-cd81-5c18-a6c2-c9f149762673",
-            "violations": [
-                {
-                    "comment": "U3104 pin 2 (LSM6DSV32X aux pin, unused) strapped to GND as the datasheet allows; GND carries a PWR_FLAG. Correct as drawn (baseline)",
-                    "description": "Conflict problem between pins",
-                    "excluded": true,
-                    "items": [
-                        {
-                            "description": "Symbol U3104 Pin 2 [GND_[2,3,6,7], Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.921,
-                                "y": 2.9591
-                            },
-                            "uuid": "251173d1-477c-575d-9a5b-e09d2c0af87e"
-                        },
-                        {
-                            "description": "Symbol #FLG001 Pin 1 [Power output, Line]",
-                            "pos": {
-                                "x": 2.8448,
-                                "y": 2.921
-                            },
-                            "uuid": "725c78f9-eaff-5a43-b2c6-e1aecaedd15e"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "comment": "U3104 pin 3 (LSM6DSV32X aux pin, unused) strapped to GND as the datasheet allows; GND carries a PWR_FLAG. Correct as drawn (baseline)",
-                    "description": "Conflict problem between pins",
-                    "excluded": true,
-                    "items": [
-                        {
-                            "description": "Symbol U3104 Pin 3 [Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.921,
-                                "y": 2.9591
-                            },
-                            "uuid": "f4743fb4-d2f8-520d-8f93-80fcb42aa1f6"
-                        },
-                        {
-                            "description": "Symbol #FLG001 Pin 1 [Power output, Line]",
-                            "pos": {
-                                "x": 2.8448,
-                                "y": 2.921
-                            },
-                            "uuid": "725c78f9-eaff-5a43-b2c6-e1aecaedd15e"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                }
-            ]
+            "violations": []
         },
         {
             "path": "/03tdk-sensor/",
@@ -153,33 +104,7 @@
         {
             "path": "/03bmp-pressure/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/92bc9dab-010d-59bf-bfc3-b2b5d70f928e",
-            "violations": [
-                {
-                    "comment": "U3403 pin 5 (BMP390 SDO, I2C address select) tied to GND for address 0x76; GND carries a PWR_FLAG. Correct as drawn (baseline)",
-                    "description": "Conflict problem between pins",
-                    "excluded": true,
-                    "items": [
-                        {
-                            "description": "Symbol U3403 Pin 5 [Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.9464,
-                                "y": 2.9083
-                            },
-                            "uuid": "9f69283e-cf1e-59f9-a6d6-460f2304b6db"
-                        },
-                        {
-                            "description": "Symbol #FLG001 Pin 1 [Power output, Line]",
-                            "pos": {
-                                "x": 2.8448,
-                                "y": 2.921
-                            },
-                            "uuid": "725c78f9-eaff-5a43-b2c6-e1aecaedd15e"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                }
-            ]
+            "violations": []
         },
         {
             "path": "/03te-pressure/",
@@ -239,11 +164,6 @@
         {
             "path": "/09-indicators/",
             "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/19f2a247-3d06-5066-a7d5-68c74944b77e",
-            "violations": []
-        },
-        {
-            "path": "/06-outputs/",
-            "uuid_path": "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/b10f5548-0f9f-500e-b426-85c55e30a1c5",
             "violations": []
         },
         {
