@@ -537,7 +537,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.45,
         "via_drill": 0.2,
@@ -744,15 +744,7 @@
       },
       {
         "netclass": "PYRO_RAIL",
-        "pattern": "*STAGING_ARM_FEED"
-      },
-      {
-        "netclass": "PYRO_RAIL",
         "pattern": "RECOVERY_ARMED_VBAT"
-      },
-      {
-        "netclass": "PYRO_RAIL",
-        "pattern": "STAGING_ARMED_VBAT"
       },
       {
         "netclass": "FIRE",
@@ -827,24 +819,12 @@
         "pattern": "PYRO3_LS_SELECT"
       },
       {
-        "netclass": "FIRE_LOGIC",
-        "pattern": "PYRO3_HS_ENABLE"
-      },
-      {
-        "netclass": "FIRE_LOGIC",
-        "pattern": "STAGE_ELIGIBLE"
-      },
-      {
         "netclass": "LOGIC_FEED",
         "pattern": "VBAT_SHUNT_IN"
       },
       {
         "netclass": "LOGIC_FEED",
         "pattern": "VBAT_PROTECTED"
-      },
-      {
-        "netclass": "LOGIC_FEED",
-        "pattern": "LOGIC_SELECTED"
       },
       {
         "netclass": "LOGIC_FEED",
@@ -864,43 +844,7 @@
       },
       {
         "netclass": "RAIL_3V3",
-        "pattern": "3V3_OPTIONAL"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "3V3_OPTIONAL_PRELINK"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "BOOT_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
         "pattern": "CAN_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "NOR_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "NOR_3V3_PRELINK"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "GNSS_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "LORA_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "CHURRO_AUX_3V3"
-      },
-      {
-        "netclass": "RAIL_3V3",
-        "pattern": "CHURRO_AUX_3V3_PRELINK"
       },
       {
         "netclass": "RAIL_3V3",
@@ -944,7 +888,15 @@
       },
       {
         "netclass": "RAIL_3V3",
-        "pattern": "USB_LIMITED"
+        "pattern": "EXT_3V3"
+      },
+      {
+        "netclass": "RAIL_3V3",
+        "pattern": "EXT_3V3_PRELINK"
+      },
+      {
+        "netclass": "RAIL_3V3",
+        "pattern": "CAN_SWITCH_OUT"
       },
       {
         "netclass": "RF50",
