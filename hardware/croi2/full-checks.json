@@ -1,7 +1,7 @@
 {
   "status": "connectivity checks pass; engineering draft, not release",
-  "physical_component_count": 437,
-  "checked_pin_count": 1383,
+  "physical_component_count": 438,
+  "checked_pin_count": 1385,
   "architecture_checks": 378,
   "dnp_count": 3,
   "dnp_refs": [
@@ -317,7 +317,7 @@
     "ADC_FLIGHT_3V3: divider straight to the ADC, no switch (D-1Dec.3)",
     "ADC_PYRO_RAIL: divider straight to the ADC, no switch (D-1Dec.3)",
     "USB carries data only; the buck takes VBAT_PROTECTED directly (D-1Dec.9)",
-    "Comms branch on by default: FLIGHT_COMMS_EN pulled up, drives U1501 EN directly, no pull-down (D-1Dec.2)",
+    "Comms branch on by default, even with FLIGHT_3V3 dead: 100k / 220k from 4V_PRE, about 2.75 V on PC6 (FT_h) and U1501 EN (VIH 1.1 V) (D-1Dec.2, D-2Dec.1)",
     "No servo nets or parts (D-19Nov.2)",
     "A1: PYRO1_FIRE has one 100k pull-down and no driver but its MCU pin",
     "A1: PYRO1_LS_SELECT has one 100k pull-down and no driver but its MCU pin",
@@ -396,10 +396,10 @@
     "Negative test: analog-supply bypass short rejected",
     "ERC: no unexcluded finding"
   ],
-  "netlist_sha256": "3fd868a51b97e2cf3bfa78e1e459917525184a518e547fc6a00d7c91e472e048",
+  "netlist_sha256": "fbce626cf97c158587a16a25921a2e633e7b6f668c4cefb53942ea39966dcb29",
   "schematic_sha256": {
     "01-power.kicad_sch": "281eb2b5a680e74b03a9c15bfef0c72401fd8e418c56dd04bbd95b9f88c61d3b",
-    "01b-bootstrap.kicad_sch": "c5e853a6b6db5dacde9c72e96c55947f45fc1b3f45b29ce0039d8ebee6917c94",
+    "01b-bootstrap.kicad_sch": "f2e529b84bad40dea32b96775570527ceb1b4b80ab3e068f83a5ec97a0842b30",
     "01c-preregulator.kicad_sch": "c9187484c6f3ecbbc2cf11a478025b8154cc91746f5d993f891f1a672c138185",
     "01comms-ldo.kicad_sch": "e86ba883e0196711edf3cccf5ad46fa7a221a785d6520157c38b05ee95640668",
     "01comms-limit.kicad_sch": "55846c21c402942fae53515e5f0f462102e05be314d2480e1574cc2802e2931c",

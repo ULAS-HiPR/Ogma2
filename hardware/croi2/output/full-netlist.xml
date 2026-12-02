@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/sean/Critical/HiPR/ogma2/ogma2/hardware/croi2/Croi2.kicad_sch</source>
-    <date>2026-12-02T02:29:13</date>
+    <date>2026-12-02T18:30:02</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1866,6 +1866,39 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/01b-bootstrap/" tstamps="/1a1c026a-4813-53f4-ba31-05bebceed320/"/>
       <tstamps>0106512c-a3d9-5fc8-b5c6-95c0bc2e55e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1211">
+      <value>220k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="ki_keywords">R res resistor</field>
+        <field name="ki_fp_filters">R_*</field>
+        <field name="MPN">0402WGF2203TCE</field>
+        <field name="LCSC">C25767</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <property name="MPN" value="0402WGF2203TCE"/>
+      <property name="LCSC" value="C25767"/>
+      <property name="Sheetname" value="01b-bootstrap"/>
+      <property name="Sheetfile" value="01b-bootstrap.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/01b-bootstrap/" tstamps="/1a1c026a-4813-53f4-ba31-05bebceed320/"/>
+      <tstamps>50037df0-ec0b-5a99-9e72-35c44e3d271f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -16913,6 +16946,7 @@
       <node ref="C1306" pin="1" pintype="passive"/>
       <node ref="C1401" pin="1" pintype="passive"/>
       <node ref="C1501" pin="1" pintype="passive"/>
+      <node ref="R1205" pin="2" pintype="passive"/>
       <node ref="R1210" pin="1" pintype="passive"/>
       <node ref="R1301" pin="1" pintype="passive"/>
       <node ref="R1401" pin="1" pintype="passive"/>
@@ -17498,7 +17532,6 @@
       <node ref="D9002" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J2301" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R1010" pin="1" pintype="passive"/>
-      <node ref="R1205" pin="2" pintype="passive"/>
       <node ref="R1304" pin="1" pintype="passive"/>
       <node ref="R1405" pin="1" pintype="passive"/>
       <node ref="R1703" pin="1" pintype="passive"/>
@@ -17586,6 +17619,7 @@
     </net>
     <net code="103" name="FLIGHT_COMMS_EN" class="Default">
       <node ref="R1205" pin="1" pintype="passive"/>
+      <node ref="R1211" pin="1" pintype="passive"/>
       <node ref="U1501" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U201" pin="63" pinfunction="PC6_63" pintype="bidirectional"/>
     </net>
@@ -17862,6 +17896,7 @@
       <node ref="R1015" pin="2" pintype="passive"/>
       <node ref="R1204" pin="2" pintype="passive"/>
       <node ref="R1209" pin="2" pintype="passive"/>
+      <node ref="R1211" pin="2" pintype="passive"/>
       <node ref="R1302" pin="2" pintype="passive"/>
       <node ref="R1303" pin="2" pintype="passive"/>
       <node ref="R1402" pin="2" pintype="passive"/>
