@@ -266,9 +266,11 @@ def check(project, netlist, erc):
             and not {'BOOT_3V3', 'LOGIC_SELECTED', 'USB_LIMITED', 'BAT_VALID', 'USB_PRESENT'} & set(nets)
             and all(actual[('U1301', p)] == 'VBAT_PROTECTED' for p in ('2', '3', '4', '18', '19')),
             'USB carries data only; the buck takes VBAT_PROTECTED directly (D-1Dec.9)')
-    require(refs('FLIGHT_COMMS_EN') == {'U201', 'R1205', 'U1501'} and actual[('U1501', '3')] == 'FLIGHT_COMMS_EN'
-            and {actual[('R1205', '1')], actual[('R1205', '2')]} == {'FLIGHT_COMMS_EN', 'FLIGHT_3V3'},
-            'Comms branch on by default: FLIGHT_COMMS_EN pulled up, drives U1501 EN directly, no pull-down (D-1Dec.2)')
+    require(refs('FLIGHT_COMMS_EN') == {'U201', 'R1205', 'R1211', 'U1501'} and actual[('U1501', '3')] == 'FLIGHT_COMMS_EN'
+            and {actual[('R1205', '1')], actual[('R1205', '2')]} == {'FLIGHT_COMMS_EN', '4V_PRE'} and value('R1205') == '100k'
+            and {actual[('R1211', '1')], actual[('R1211', '2')]} == {'FLIGHT_COMMS_EN', 'GND'} and value('R1211') == '220k',
+            'Comms branch on by default, even with FLIGHT_3V3 dead: 100k / 220k from 4V_PRE, about 2.75 V on PC6 (FT_h) '
+            'and U1501 EN (VIH 1.1 V) (D-1Dec.2, D-2Dec.1)')
     require(not [n for n in nets if 'SERVO' in n] and not [r for r in parts if r.startswith(('U68', 'J6602'))], 'No servo nets or parts (D-19Nov.2)')
 
     # ---- capture safety assertions (11-verification.md)

@@ -256,9 +256,15 @@ Set `UCPD_DBDIS` here too.
 Wait about 1 ms between steps to start with; set the gaps on the bench. Step 4 still breaks the circuit
 if the high side is stuck on. A stuck high side shows before firing, in the after-arming check below
 (D-1Dec.11): the current sense that used to show it after step 3 went with D-27Nov.2, and after a fire the
-bridge is usually open, so a reading then proves nothing. One channel at a time. Every pulse is bounded by the per-flight configuration;
-nothing in hardware shortens it now. Channel 3's high side also needs the latch
-set, and the latch is cleared by any flight reset.
+bridge is usually open, so a reading then proves nothing. Every pulse is bounded by the per-flight configuration;
+nothing in hardware shortens it now.
+
+**One channel energised at a time (D-2Dec.2).** There is one fire slot: a channel starts only after the previous
+channel's step 4 and a gap (50–100 ms to start with). This is an invariant of the fire sequence, not a
+preference: all three channels share F6101 (4 A) on the one arm since D-1Dec.10, and each high side limits at about
+2.0 A. Two at once is 4 A, the fuse's rating; three is 6 A, 150%, for which Littelfuse gives no opening time.
+Staggering also halves the battery sag during a fire. A firmware bug that fires all three for a short pulse
+stays below the fuse's melting I²t (3.15 A²s at 8 ms: 6 A for 50 ms is 1.8 A²s); a long one may not.
 
 **Before arming (arms open):** for each channel, read continuity with both
 switches open (expect the mid-level reading), close the low side alone (expect

@@ -6047,3 +6047,15 @@ What the sheets show, read from the step-16 netlist:
 - Found: F6101 now feeds all three channels; two firing at once is 4 A, its rating, three would exceed it.
 - Not yet done: KiCad ERC and a fresh export on the Mac; Update PCB from Schematic; `layout/spec.py` and
   `layout/placement.json` still name the removed parts until placement is redone for 60 × 150 (D-1Dec.4).
+
+## 2 December 2026: Fable's two calls, decided
+
+- Fable on the two calls left by the apply: the comms enable from a divider on `4V_PRE`, not `FLIGHT_3V3`, so a
+  dead flight rail still leaves a beacon (4/5); F6101 stays 4 A and firmware energises one channel at a time (4/5).
+  Seán, 2 Dec: "i agree with fables calls here." D-2Dec.1 and D-2Dec.2.
+- Reads (observed): TI SLVS841, the TPS2553's EN is high above 1.1 V and low below 0.66 V, ±0.5 µA, 7 V absolute.
+  ST DS14258 table 14: PC6 is FT_h. Littelfuse 451 series 4 A: melting I²t 3.152 A²s at 8 ms; 4 h minimum at 100%,
+  5 s maximum at 200%.
+- `tools/apply_2dec.py`: R1205 to `4V_PRE`, R1211 220 kΩ (C25767) to GND, about 2.75 V. Seán's KiCad export of
+  `apply-1dec` before it: ERC 0, 378 checks, 437 parts (49cdf55). With R1211: 378 checks on a rebuilt netlist, 438
+  parts; ERC on the Mac still to run. The fire sequence's one-slot invariant is in the firmware interface.

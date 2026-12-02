@@ -1163,7 +1163,7 @@
         (size 1.15 1.15))
       (justify left))
     (uuid "04ac4700-88af-50fa-8e35-bd24bae2d8f4"))
-  (text "Comms enable: FLIGHT_COMMS_EN, pulled up by R1205 (on by default); the flight MCU pulls it low, open-drain, to shed or retry (D-1Dec.2)."
+  (text "Comms enable: FLIGHT_COMMS_EN, R1205 100k from 4V_PRE over R1211 220k, about 2.75 V (on by default, and with FLIGHT_3V3 dead, D-2Dec.1); the flight MCU pulls it low, open-drain, to shed or retry (D-1Dec.2)."
     (exclude_from_sim no)
     (at 15.24 411.48 0)
     (effects
@@ -1360,7 +1360,7 @@
       (effects
         (font
           (size 1.27 1.27)))))
-  (global_label "FLIGHT_3V3"
+  (global_label "4V_PRE"
     (shape bidirectional)
     (at 295.91 364.49 180)
     (effects
@@ -1859,4 +1859,138 @@
       (project "Croi2"
         (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/1a1c026a-4813-53f4-ba31-05bebceed320"
           (reference "R1208")
-          (unit 1))))))
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 308.61 355.6 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "50037df0-ec0b-5a99-9e72-35c44e3d271f")
+    (property "Reference" "R1211"
+      (at 312.42 354.33 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.016 1.016))
+        (justify left)))
+    (property "Value" "220k"
+      (at 312.42 356.87 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.016 1.016))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" ""
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Description" "Resistor"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_keywords" "R res resistor"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "ki_fp_filters" "R_*"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "MPN" "0402WGF2203TCE"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "LCSC" "C25767"
+      (at 308.61 355.6 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "6e8d6759-b48b-510b-bf9f-b42e2e91cc4c"))
+    (pin "2"
+      (uuid "47f9391c-4996-531e-ac0b-79b402108b64"))
+    (instances
+      (project "Croi2"
+        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/1a1c026a-4813-53f4-ba31-05bebceed320"
+          (reference "R1211")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 308.61 351.79)
+      (xy 308.61 346.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d93af06a-eb5b-563d-a924-f97bb9bfe2b0"))
+  (global_label "FLIGHT_COMMS_EN"
+    (shape bidirectional)
+    (at 308.61 346.71 90)
+    (effects
+      (font
+        (size 0.9 0.9)))
+    (uuid "6fd69df2-b46f-552c-99d9-34c6d1599e78")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 308.61 346.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes))))
+  (wire
+    (pts
+      (xy 308.61 359.41)
+      (xy 308.61 364.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5bcd3e34-857a-58c3-938c-d0ba588bc62e"))
+  (global_label "GND"
+    (shape bidirectional)
+    (at 308.61 364.49 270)
+    (effects
+      (font
+        (size 0.9 0.9)))
+    (uuid "cef8ecc0-abee-5e0b-8083-60dea153b8ce")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 308.61 364.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))))

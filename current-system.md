@@ -1,11 +1,11 @@
 # Ogma 2 current system
 
-Updated 1 December 2026. Decisions live in [decisions.md](decisions.md); this
+Updated 2 December 2026. Decisions live in [decisions.md](decisions.md); this
 file states what is true now. Burrito's schematic is captured from the
 [capture specification](docs/architecture/schematic-capture-spec.md) (21 November;
 [status](hardware/croi2/schematic-status.md)), and its PCB has been Seán's, by hand,
-since 25 November (D-25Nov.1). D-1Dec.2, .3, .5, .6, .9 and .10 are decided but
-not yet in the sheets. Churro's CAD is still the 8 September draft. No fabrication,
+since 25 November (D-25Nov.1). D-1Dec.2, .3, .5, .6, .9, .10 and D-2Dec.1 are in the
+sheets on branch `apply-1dec`. Churro's CAD is still the 8 September draft. No fabrication,
 firmware or flight release exists.
 
 ## The system
@@ -39,7 +39,8 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   physical arm switch, J6101, for all three channels (D-1Dec.10).
 - Three pyro channels are a core requirement (D-7.1; its servos went in D-19Nov.2). Each
   channel has a current-limited TPS1H100 high side (≈2.0 A) and a CSD17318 low
-  side, driven from different GPIO ports (D-2Nov.1). One channel fires at a time.
+  side, driven from different GPIO ports (D-2Nov.1). One channel is energised at a time: one fire
+  slot in firmware, since all three share F6101 (D-2Dec.2).
   Channels 1 and 2 are recovery; channel 3 is a third channel on the same arm,
   with no latch (D-1Dec.10). No channel ignites a motor: a staged vehicle brings
   a staging arm and latch back in a new revision.
@@ -99,8 +100,9 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
 (≈6.0 A, auto-retry) → 5 mΩ shunt → TPSM63603 4.0 V buck (no USB mux since
 D-1Dec.9) → two TPS7A91 domains at 3.352 V (D-27Nov.2): flight, behind the
 LM73100 held core and its 1000 µF (about 1.1 ms at 400 mA, to be measured), and
-comms, behind the U1501 limiter. The comms branch is on by default; the flight
-MCU pulls it low to shed or retry (D-1Dec.2). NOR, CAN and the external port's
+comms, behind the U1501 limiter. The comms branch is on by default, enabled from a
+divider on `4V_PRE` so it stays up with `FLIGHT_3V3` dead; the flight MCU pulls it low to shed or retry
+(D-1Dec.2, D-2Dec.1). NOR, CAN and the external port's
 3.3 V run from FLIGHT_3V3, the last two behind their own limiters; GNSS and the
 radio run from COMMS_3V3. Flight VBAT has its own Schottky and 100 µF (D-6.4). Sensors run from
 FLIGHT_3V3 through 47 Ω links (D-6.6, D-2Nov.3); the magnetometer through 22 Ω.
@@ -251,7 +253,7 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 
 | Item | State |
 | --- | --- |
-| Croí CAD | Schematic: 42 pages, 499 parts since D-27Nov.2 (67 out) and D-27Nov.3 (J102 a 6-pin GH); ERC clean and 369 checks on Seán's KiCad export of 27 Nov; the J102 change checked on a rebuilt netlist only (368 checks). Decided, not yet in the sheets: D-1Dec.2, .3, .5, .6, .9 and .10 (about −72 parts, +7). PCB: Seán's, by hand, since 25 Nov (D-25Nov.1, [HANDOFF.md](HANDOFF.md)); six layers on JLC06161H-3313 (D-22Nov.29); on main (fbcf81c, 28 Nov) a 60 × 160 outline with six plated M3 holes and 293 of 509 footprints inside it, being re-placed to 60 × 150 in D-1Dec.4's zones. The scripted layout's history is in the [project log](project-log.md). |
+| Croí CAD | Schematic on branch `apply-1dec`: 40 pages, 438 parts after D-1Dec.2, .3, .5, .6, .9, .10 (66 out, 4 in) and D-2Dec.1 (+1); ERC 0 and 378 checks on Seán's KiCad export of 2 Dec (437 parts, before D-2Dec.1's R1211, which is checked on a rebuilt netlist only). PCB: Seán's, by hand, since 25 Nov (D-25Nov.1, [HANDOFF.md](HANDOFF.md)); six layers on JLC06161H-3313 (D-22Nov.29); on main (fbcf81c, 28 Nov) a 60 × 160 outline with six plated M3 holes, to be updated from the schematic and re-placed to 60 × 150 in D-1Dec.4's zones. The scripted layout's history is in the [project log](project-log.md). |
 | Foinse CAD | 12 pages, 113 parts, unrouted, 60 × 80 mm; ERC clean; DRC 24 + unrouted. The 8 September draft: none of D-21Nov.1, D-21Nov.2, D-22Nov.4–7 or D-27Nov.3 is drawn (Open: Churro Rev A) |
 | Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/croi2/libraries/3d/GENERATED.md)); Burrito's re-placement and routing, by hand; Churro's capture |
 | Firmware | [Firmware interface](docs/firmware-interface.md); build-pipeline brief v0.1.0 (Anav); no target code yet |
@@ -259,10 +261,10 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 
 ## Next
 
-1. Burrito: the reads in decisions.md's Open table, then one script applies D-1Dec.2,
-   .3, .5, .6, .9 and .10 to the sheets; ERC and the export on Seán's Mac; the
-   KiCad files renamed (D-1Dec.12); re-placed in D-1Dec.4's zones at 60 × 150, and
-   Seán routes. Burrito limits each CAN reference (B-39, D-21Nov.11).
+1. Burrito: ERC and the export on Seán's Mac for D-2Dec.1; merge `apply-1dec`; Update PCB
+   from Schematic; the KiCad files renamed and D-1Dec.7's net classes (D-1Dec.12); re-placed
+   in D-1Dec.4's zones at 60 × 150 (`layout/spec.py` and `placement.json` still name the removed
+   parts), and Seán routes. Burrito limits each CAN reference (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
    and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,

@@ -61,7 +61,7 @@
 "flight","STM32H563VIT6","60","PD13","NOR_IO3","OCTOSPI1_IO3","AF9",""
 "flight","STM32H563VIT6","61","PD14","ST_NCS","GPIO","","Pull high to isolated sensor rail; from PA4 (pad 29) (D-22Nov.25)"
 "flight","STM32H563VIT6","62","PD15","CAN_STB","GPIO","","Output; standby for both transceivers, wired direct (D-5Nov.3, D-1Dec.3); R505 47k pull-up to FLIGHT_3V3; from PE10 (pad 41) (D-22Nov.25)"
-"flight","STM32H563VIT6","63","PC6","FLIGHT_COMMS_EN","GPIO","","Open drain; comms branch on by default through R1205 100k pull-up to FLIGHT_3V3, low to shed or retry; drives U1501 EN directly (D-1Dec.2); from PA12 (pad 71) (D-22Nov.25); from PB0 (pad 35) (D-23Nov.25)"
+"flight","STM32H563VIT6","63","PC6","FLIGHT_COMMS_EN","GPIO","","Open drain; comms branch on by default through R1205 100k from 4V_PRE over R1211 220k (about 2.75 V; PC6 is FT_h), low to shed or retry; drives U1501 EN directly (D-1Dec.2, D-2Dec.1); from PA12 (pad 71) (D-22Nov.25); from PB0 (pad 35) (D-23Nov.25)"
 "flight","STM32H563VIT6","64","PC7","ST_DRDY","GPIO","","EXTI7; from PE0 (pad 97) (D-22Nov.25)"
 "flight","STM32H563VIT6","65","PC8","TDK_NCS","GPIO","","Pull high to isolated sensor rail; from PB12 (pad 51) (D-22Nov.25)"
 "flight","STM32H563VIT6","66","PC9","MAG_SDA","I2C3_SDA","AF4","Via R3705 22R; R3703 2.7k pull-up (D-2Nov.11)"
