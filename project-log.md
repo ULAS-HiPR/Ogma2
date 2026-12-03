@@ -6116,3 +6116,27 @@ What the sheets show, read from the step-16 netlist:
   BAT_SOURCE_PG, BAT_OV_DIV, BAT_BLOCK_GATE, and six ratsnest crossings in the source path. Fire, 6 A and 4 V feed
   copper waits for the safety pass. Seán: "it looks lovely".
 - Test-point numbers in the two bands are out of order; they get renumbered after the last band. Next: comms band.
+
+## 3 December 2026, evening: comms, flight and CAN·port bands; the board closed up to 60 × 126.95 mm
+
+- Comms band (seven islands: LoRa, GNSS, USB-C, MCU, reset and Tag-Connect, UART translator, reset-request translator):
+  24.2 mm deep, was 29.2. The MAX-M10S sits inboard of J4501 (D-3Dec.2). Seeed's keep-clears measured pad to pad:
+  USB to RF 12.3 mm, crystal to RF 18.0 mm. 14 island nets routed, both RF lines short and without vias; the USB pair
+  is Seán's (it crosses over at the USB-C). Seán: "it looks lovely".
+- Flight band (MCU core, reset and Tag-Connect, NOR, six sensors, rail dividers, the continuity mux from the pyro band,
+  four small groups): U201 turned 180° so its fire pins face the pyro band; the sensors keep ST's spacing (D-3Dec.3);
+  IMUs share one turn; the magnetometer is on the left, away from the corridor; the pyro-rail divider sits by the
+  corridor (D-3Dec.4). No copper under any LGA sensor. Not routed: the sensors' own 3V3 rails, three damping links,
+  the 32 kHz crystal; U201's GND pins 10, 27, 49, 73, 99 have no via room (tie each to its cap).
+- CAN·port band (CAN bus 1 and 2 as strips beside J501/J502, CAN power switch, external port, sounder, status LEDs):
+  H5/H6 ride with it, one row. Both CAN pairs are Seán's. Sounder 58 mm from the magnetometer.
+- Silk: each indicator LED has its label beside it (PWR, READY, NOT RDY, COMMS; CAN1 and CAN2 at the peer LEDs),
+  placed as part of its island; J102's pin names moved with J102. Seán asked for the LED labels on 3 Dec.
+- Closing up (D-3Dec.5): comms 1.2 mm forward, CAN·port 1.1, power 11.45, courtyards allowed to touch across bands
+  as inside one; the aft edge 138.4 → 126.95, the planes' outlines with it. Back-silk art past the new edge removed
+  (1,458 items; the back silk is redrawn in its own pass). Half-routed tracks of nets that failed to route removed.
+- Checks by script: no courtyard overlaps anywhere on the board (the four inherited in comms and the indicators are
+  gone); no clearance breaks on L1 (pads, tracks, vias, by the DRU's classes); every footprint's pad nets unchanged.
+- Test points renumbered TP1–TP35 fore to aft in rows of 6 mm, in the sheets and the board (D-1Dec.12, tentative);
+  `hardware/croi2/test-points.md` maps them to the 2 December numbers.
+- Seán's call on the final length: 130 mm, 2/5. Result: 126.95 mm.
