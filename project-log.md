@@ -6140,3 +6140,29 @@ What the sheets show, read from the step-16 netlist:
 - Test points renumbered TP1–TP35 fore to aft in rows of 6 mm, in the sheets and the board (D-1Dec.12, tentative);
   `hardware/croi2/test-points.md` maps them to the 2 December numbers.
 - Seán's call on the final length: 130 mm, 2/5. Result: 126.95 mm.
+
+## 3 December 2026, late: front silk, two GND loops, the power band off the left edge
+
+- Seán's list after the 3D view: the LED labels clashed, two GND loops out and TP23 inboard (D-3Dec.6), CAN 2's name
+  above its connector, BURRITO and its ID box in the open space left of centre below halfway, the HiPR logo in the
+  empty space on the right, the pyro text and the test point numbers tidied, a visible name on every edge connector,
+  and the power band's left side off the edge.
+- LED labels: the evening's PWR, READY, NOT RDY and COMMS doubled the labels the LEDs carry in their own footprints
+  (POWER, CHECKS OK, NOT READY, COMMS: the board's words since stop 1). The doubles are gone; the footprint labels sit
+  beside their LEDs. CAN1 and CAN2 stay at the peer LEDs.
+- Edge connectors: CAN 2 above J502, CAN 1 below J501, LORA above J4601, GNSS below J4501, USB below J4401, 2S PACK
+  above J101, ENABLE above J103, ARM beside J6101 ("RECOVERY ARM" has no room there), PYRO 1 2 3 under J6601's pins
+  with the polarity beside the housing as "+1-3 -4-6" (the 2 Dec "+ PINS 1-3, - PINS 4-6" has no room left), and
+  J102's pin names, unchanged.
+- Test point numbers: 1.0 mm, each beside its own test point and at least 0.8 mm nearer it than any other. Nine test
+  points without copper moved up to 10 mm so their number fits: TP3, TP4, TP7, TP8, TP11, TP12, TP17, TP34, TP35.
+  `hardware/croi2/test-points.md` has the new positions.
+- BURRITO R1.0 and the ID box sit by H5; the ULAS HiPR logo (`layout/art`), 19 mm long and upright, by H6.
+- An up arrow with THIS WAY UP in the top-right corner, pointing to the forward edge (Seán asked for it).
+- Power band (D-3Dec.6): the comms LDO, limiter, arm sense and buck islands moved, rigidly with their copper; the
+  name block's space by H5 was kept free.
+- Checks by script: no courtyard overlaps, washer circles included; no L1 clearance breaks; no new dangling track
+  ends; every footprint's pad nets unchanged; every front-silk text 0.15 mm or more from pads and other texts and
+  clear of bodies and washers (J102's pin names sit inside its courtyard, as before). Not run here: KiCad's ERC and DRC.
+- Open: J102's pin names are 0.8 mm text, under the 1.0 mm the layout tools hold for JLC. The board-axes mark (MK1)
+  and the fiducials are still parked off the board.

@@ -212,14 +212,6 @@
     (uuid "ae64ceb5-c729-56d1-a74b-79b61aec98b6"))
   (wire
     (pts
-      (xy 101.6 63.5)
-      (xy 106.68 63.5))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "bc6af941-c841-5053-b5db-43729b893aa6"))
-  (wire
-    (pts
       (xy 147.32 116.84)
       (xy 152.4 116.84))
     (stroke
@@ -284,22 +276,6 @@
     (uuid "06686461-2579-5041-9ab4-bae945d99af9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 147.32 86.36 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27)))))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 101.6 63.5 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "276508a2-d1e7-57e4-97b5-c27c9f1fd5c7")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 101.6 63.5 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -530,113 +506,6 @@
       (effects
         (font
           (size 1.27 1.27)))))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 106.68 63.5 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "081ab3a3-c242-5207-9a02-8ffd45d07b39")
-    (property "Reference" "TP1"
-      (at 109.22 59.69 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "GND"
-      (at 109.22 59.69 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5010-5014_Multipurpose"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" "https://www.keyelco.com/product-pdf.cfm?p=1319"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "test point"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "test point tp"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "Pin* Test*"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "MPN" "5011"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Manufacturer" "Keystone Electronics"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "LCSC" "C238127"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Implementation_Note" "Test point on GND: black loop at an edge, Keystone 5011 (D-22Nov.9); silkscreen shows TP4 only"
-      (at 106.68 63.5 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "57267923-fbce-5896-a6ca-5f6e1ccf152a"))
-    (instances
-      (project "Croi2"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/6e0e07e7-a777-50b9-a456-15f7b91a5a13"
-          (reference "TP1")
-          (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 106.68 71.12 0)
