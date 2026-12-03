@@ -40,9 +40,9 @@ Take Burrito from "placed at 80 × 180" to "routed, DRC clean, ready for Seán t
 - Build: `chroot /opt/resolute env HOME=/tmp python3 /work/tools/layout/build.py croi2 --to place
   [--length L] [--out DIR]`. Two builds must give the same bytes.
 - DRC: `kicad-cli pcb drc --format json --severity-all --schematic-parity`, in the chroot with `HOME=/root`.
-- Schematic check, from `hardware/croi2`:
+- Schematic check, from `hardware/burrito`:
   `python3 tools/check_schematic_full.py . output/full-netlist.xml output/full-erc.json`.
-- A capture step is a script under `hardware/croi2/tools/capture/steps/` with its own check, one commit,
+- A capture step is a script under `hardware/burrito/tools/capture/steps/` with its own check, one commit,
   and a row in `schematic-status.md`. The next is step 14.
 - Renders: `kicad-cli pcb export svg --layers "B.Cu,B.SilkS,Edge.Cuts" --mirror` then `rsvg-convert` for
   the back; `kicad-cli pcb render --side top` or `bottom` for 3D.
@@ -184,7 +184,7 @@ Follow sweep §8 steps 3 to 5, with these fixed:
 
 Follow sweep §6:
 
-- Router passes in order. Each accepted pass is frozen under `hardware/croi2/layout/routes/` and replayed
+- Router passes in order. Each accepted pass is frozen under `hardware/burrito/layout/routes/` and replayed
   by `build.py` (D-22Nov.17).
 - The metrics table, then teardrops, stitching and fill. DRC clean with nothing unrouted.
 - Outputs: gerbers, drill, BOM and CPL.

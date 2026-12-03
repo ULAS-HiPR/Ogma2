@@ -33,8 +33,8 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--pcb', help="the board (default the repo's)")
     a = ap.parse_args()
-    spec = build.load_spec('croi2')
-    pcb = a.pcb or build.ROOT / 'hardware' / 'croi2' / f'{spec.NAME}.kicad_pcb'
+    spec = build.load_spec('burrito')
+    pcb = a.pcb or build.ROOT / 'hardware' / 'burrito' / f'{spec.NAME}.kicad_pcb'
     refs = set(a.refs)
 
     # the trial's fan-out on the repo's board, and the parts' share of it

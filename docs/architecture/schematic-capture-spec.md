@@ -26,7 +26,7 @@ energetic outputs, or to fly.
 
 ## Starting point
 
-- Start from native `hardware/croi2/` and `hardware/foinse2/` at review-branch
+- Start from native `hardware/burrito/` and `hardware/foinse2/` at review-branch
   baseline **9a8c2a2**, plus any manual changes reviewed since.
 - The 22 September audit exported both native schematics and matched the stored
   netlists on pins, nets, references, values and footprints: 2179 / 306
@@ -58,7 +58,7 @@ energetic outputs, or to fly.
 
 ### Processors
 
-*After capture, D-22Nov.25 (capture step 19) moved 36 flight and 12 comms nets for the placement and four reset-state faults. The pads below are as captured; the pin maps in `hardware/croi2/libraries/inputs` and the [firmware interface](../firmware-interface.md#pin-changes-d-22nov25) are current.*
+*After capture, D-22Nov.25 (capture step 19) moved 36 flight and 12 comms nets for the placement and four reset-state faults. The pads below are as captured; the pin maps in `hardware/burrito/libraries/inputs` and the [firmware interface](../firmware-interface.md#pin-changes-d-22nov25) are current.*
 
 | Block | Instruction | Why |
 | --- | --- | --- |

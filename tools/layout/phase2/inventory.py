@@ -2,7 +2,7 @@
 every connector, and the large parts. Read-only: loads the netlist and the
 footprints, writes a JSON report. Run inside the KiCad 9.0.8 chroot:
 
-    python3 /work/tools/layout/phase2/inventory.py > /work/hardware/croi2/output/layout/inventory.json
+    python3 /work/tools/layout/phase2/inventory.py > /work/hardware/burrito/output/layout/inventory.json
 """
 import sys, json
 sys.path.insert(0, '/work/tools/layout/phase1/engine')
@@ -10,8 +10,8 @@ import pcbnew as K
 import netlist, board as B
 from place import geometry
 
-NET = '/work/hardware/croi2/output/full-netlist.xml'
-LIB = '/work/hardware/croi2/libraries'
+NET = '/work/hardware/burrito/output/full-netlist.xml'
+LIB = '/work/hardware/burrito/libraries'
 
 comps, nets = netlist.load(NET)
 b = B.new_board('/tmp/inventory.kicad_pcb')

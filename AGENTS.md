@@ -58,7 +58,7 @@ hardware, measurements, and tests outrank prose.
 
 ## Current architecture rules
 
-- Ogma2 is one monorepo. Active CAD is tracked directly in `hardware/croi2/`
+- Ogma2 is one monorepo. Active CAD is tracked directly in `hardware/burrito/`
   and `hardware/foinse2/`, not nested repositories or submodules. Read each
   board's README, AGENTS, schematic status and native reports before editing.
   Keep board dependencies local and never regenerate over manual CAD edits.

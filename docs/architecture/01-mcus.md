@@ -157,5 +157,5 @@ Keep the powered-off UART, reset and bootstrap boundaries.
 Sources: [ST H563 datasheet](https://www.st.com/resource/en/datasheet/stm32h563ri.pdf)
 (Figure 5, Tables 14–16) · [AN5711](https://www.st.com/resource/en/application_note/an5711-getting-started-with-stm32h5-mcu-hardware-development-stmicroelectronics.pdf) ·
 [ES0565 errata](https://www.st.com/resource/en/errata_sheet/es0565-stm32h562xx563xx573xx-device-errata-stmicroelectronics.pdf) ·
-[installed flight map](../../hardware/croi2/libraries/inputs/flight-pinout.csv) ·
+[installed flight map](../../hardware/burrito/libraries/inputs/flight-pinout.csv) ·
 [dependency audit](../archive/architecture/2026-09-22-schematic-readiness.md#dependency-closure)

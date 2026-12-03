@@ -3,7 +3,7 @@
 
     python3 /work/tools/layout/keep_routes.py /root/layers/d25-832b743a/routed.kicad_pcb
 
-Run in the KiCad chroot. BOARD (default the repo's hardware/croi2/Croi2.kicad_pcb) gets every track, arc and via of
+Run in the KiCad chroot. BOARD (default the repo's hardware/burrito/Burrito.kicad_pcb) gets every track, arc and via of
 ROUTED that it lacks: the router's routes and the trial fan-out's plane vias and stubs. Nets are matched by name; a
 fire-logic waiver twin (NET_WAIVED, meter.fan_out) goes back to its own net. Nothing else comes across: no rule areas
 (the trial's keep-outs), no twin nets, no zones; BOARD keeps its own zones, refilled afterwards under the project's
@@ -40,7 +40,7 @@ def key(t, net, b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('routed')
-    ap.add_argument('--board', default=str(HERE.parent.parent / 'hardware' / 'croi2' / 'Croi2.kicad_pcb'))
+    ap.add_argument('--board', default=str(HERE.parent.parent / 'hardware' / 'burrito' / 'Burrito.kicad_pcb'))
     ap.add_argument('--out')
     a = ap.parse_args()
     out = a.out or a.board

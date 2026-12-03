@@ -1,6 +1,6 @@
 """Routability meter (stage B2, burrito-stage-b2-brief.md step 1): our pipeline in miniature, on a scratch copy.
 
-    python3 tools/layout/meter.py /work/hardware/croi2/Croi2.kicad_pcb --out /cap/meter/base [--freerouting]
+    python3 tools/layout/meter.py /work/hardware/burrito/Burrito.kicad_pcb --out /cap/meter/base [--freerouting]
 
 1. A via for each surface-mount pad of a plane net (engine/fanout.py): GND to L2, and each rail of four loads or
    more to its L3 island (D-22Nov.15). Each pad its own via.
@@ -460,7 +460,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pcb')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--board', default='croi2')
+    ap.add_argument('--board', default='burrito')
     ap.add_argument('--length', type=float)
     ap.add_argument('--quick', default='1')
     ap.add_argument('--freerouting', action='store_true')

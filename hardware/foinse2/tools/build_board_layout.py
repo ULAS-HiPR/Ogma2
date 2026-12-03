@@ -127,7 +127,7 @@ def note(board,text,x,y,size=1.0):
 
 
 def floorplan(board,parts,missing,pin_nets,project,name):
-    height=120 if name=='Croi2' else 80
+    height=120 if name=='Burrito' else 80
     free={'F':[[1,1,58,height-2]],'B':[[1,1,58,height-2]]}
     placed={};padding=.12
     def occupy(ref):
@@ -138,12 +138,12 @@ def floorplan(board,parts,missing,pin_nets,project,name):
                      'position_mm':[k.ToMM(fp.GetPosition().x),k.ToMM(fp.GetPosition().y)],
                      'rotation_deg':fp.GetOrientationDegrees(),'staged':False}
     # Exact footprint origins are the PCB-edge centres, not courtyard centres.
-    mate='J102' if name=='Croi2' else 'J301'
-    parts[mate]['fp'].SetPosition(k.VECTOR2I_MM(30,height if name=='Croi2' else 0))
-    parts[mate]['fp'].SetOrientationDegrees(0 if name=='Croi2' else 180)
+    mate='J102' if name=='Burrito' else 'J301'
+    parts[mate]['fp'].SetPosition(k.VECTOR2I_MM(30,height if name=='Burrito' else 0))
+    parts[mate]['fp'].SetOrientationDegrees(0 if name=='Burrito' else 180)
     occupy(mate)
     # Unverified mechanical reservation only; deliberately no fabricated electrical pads.
-    reserve=[1,92,14,18] if name=='Croi2' else [1,20,13,18]
+    reserve=[1,92,14,18] if name=='Burrito' else [1,20,13,18]
     for side in free:free[side]=remove_rect(free[side],reserve)
     x,y,w,h=reserve
     drawing(board,[(x,y),(x+w,y),(x+w,y+h),(x,y+h),(x,y)])
@@ -151,10 +151,10 @@ def floorplan(board,parts,missing,pin_nets,project,name):
     note(board,'NOT A LAND PATTERN',x,y+4,.6)
     # Horizontal housing mouths face a board edge. Final overhang/mating travel is open.
     connectors=({'J4401':(1,36,270),'J6601':(44.9,77,270),'J6602':(44.9,92,270)}
-        if name=='Croi2' else {'J201':(44.9,23,270),'J701':(44.9,66,270)})
+        if name=='Burrito' else {'J201':(44.9,23,270),'J701':(44.9,66,270)})
     for ref,(x,y,angle) in connectors.items():
         position(parts[ref]['fp'],x,y,angle);occupy(ref)
-    if name=='Croi2':
+    if name=='Burrito':
         # Quiet RF end. The 50 x 50 ground reference is NOT a cutout or split plane.
         for side in free:free[side]=remove_rect(free[side],[0,0,60,35])
         gnss_refs=[r for r,p in parts.items() if p['block']=='GNSS']
@@ -211,7 +211,7 @@ def floorplan(board,parts,missing,pin_nets,project,name):
             x+=w+.6;row_height=max(row_height,h)
         stage_y=y+row_height+6
     drawing(board,[(0,0),(60,0),(60,height),(0,height),(0,0)],k.Edge_Cuts,.05)
-    if name=='Croi2':
+    if name=='Burrito':
         drawing(board,[(5,0),(55,0),(55,50),(5,50),(5,0)])
         note(board,'50 x 50 GNSS ground-reference study; continuous plane',0,-7,.8)
         note(board,'Quiet RF end to y=35; no noisy blocks on either face',0,-4,.8)
@@ -221,7 +221,7 @@ def floorplan(board,parts,missing,pin_nets,project,name):
     note(board,'F: components/signals | In1: continuous GND | In2: power/slow | B: components/slow',0,height+22,.8)
     for i,item in enumerate(missing):
         note(board,f'NO FOOTPRINT: {item["ref"]} / {item["value"]}',75,stage_y+4+i*3,.85)
-    for i,title in enumerate((['GNSS'] if name=='Croi2' else [])+order):
+    for i,title in enumerate((['GNSS'] if name=='Burrito' else [])+order):
         rows=[r for r in placed.values() if r['block']==title]
         front=sum(r['side']=='F' and not r['staged'] for r in rows)
         back=sum(r['side']=='B' and not r['staged'] for r in rows)
@@ -254,7 +254,7 @@ def floorplan(board,parts,missing,pin_nets,project,name):
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('project',type=Path);ap.add_argument('name',choices=['Croi2','Foinse2'])
+    ap=argparse.ArgumentParser();ap.add_argument('project',type=Path);ap.add_argument('name',choices=['Burrito','Foinse2'])
     ap.add_argument('netlist',type=Path);ap.add_argument('--inventory',action='store_true');args=ap.parse_args()
     app=wx.App(False)
     board,parts,missing,pin_nets=load(args.project,args.name,args.netlist)

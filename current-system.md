@@ -3,7 +3,7 @@
 Updated 2 December 2026. Decisions live in [decisions.md](decisions.md); this
 file states what is true now. Burrito's schematic is captured from the
 [capture specification](docs/architecture/schematic-capture-spec.md) (21 November;
-[status](hardware/croi2/schematic-status.md)), and its PCB has been Seán's, by hand,
+[status](hardware/burrito/schematic-status.md)), and its PCB has been Seán's, by hand,
 since 25 November (D-25Nov.1). D-1Dec.2, .3, .5, .6, .9, .10 and D-2Dec.1 are in the
 sheets on branch `apply-1dec`. Churro's CAD is still the 8 September draft. No fabrication,
 firmware or flight release exists.
@@ -123,7 +123,7 @@ held off above 45 °C (D-22Nov.5).
 
 | Block | Selection |
 | --- | --- |
-| MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). Pins: the maps in `hardware/croi2/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
+| MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
 | Low-g IMUs | ST LSM6DSV32XTR (D-21Nov.16), TDK ICM-42688-P |
 | High-g | ADI ADXL375BCCZ, ±200 g nominal |
 | Pressure | Bosch BMP390 (300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |
@@ -255,7 +255,7 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 | --- | --- |
 | Croí CAD | Schematic on branch `apply-1dec`: 40 pages, 438 parts after D-1Dec.2, .3, .5, .6, .9, .10 (66 out, 4 in) and D-2Dec.1 (+1); ERC 0 and 378 checks on Seán's KiCad export of 2 Dec (437 parts, before D-2Dec.1's R1211, which is checked on a rebuilt netlist only). PCB: Seán's, by hand, since 25 Nov (D-25Nov.1, [HANDOFF.md](HANDOFF.md)); six layers on JLC06161H-3313 (D-22Nov.29); on main (fbcf81c, 28 Nov) a 60 × 160 outline with six plated M3 holes, to be updated from the schematic and re-placed to 60 × 150 in D-1Dec.4's zones. The scripted layout's history is in the [project log](project-log.md). |
 | Foinse CAD | 12 pages, 113 parts, unrouted, 60 × 80 mm; ERC clean; DRC 24 + unrouted. The 8 September draft: none of D-21Nov.1, D-21Nov.2, D-22Nov.4–7 or D-27Nov.3 is drawn (Open: Churro Rev A) |
-| Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/croi2/libraries/3d/GENERATED.md)); Burrito's re-placement and routing, by hand; Churro's capture |
+| Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)); Burrito's re-placement and routing, by hand; Churro's capture |
 | Firmware | [Firmware interface](docs/firmware-interface.md); build-pipeline brief v0.1.0 (Anav); no target code yet |
 | Tests | Host checkpoint model only (12 tests); no hardware tests. Gates and campaigns in [11 Verification](docs/architecture/11-verification.md) |
 

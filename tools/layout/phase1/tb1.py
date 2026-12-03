@@ -6,8 +6,8 @@ import netlist, board as B
 from place import Placer
 
 T0 = time.time()
-NET = '/work/hardware/croi2/output/full-netlist.xml'
-LIB = '/work/hardware/croi2/libraries'
+NET = '/work/hardware/burrito/output/full-netlist.xml'
+LIB = '/work/hardware/burrito/libraries'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/lab/tb1/tb1.kicad_pcb'
 SHEETS = {'mcu': ['/02-flight-mcu/', '/02a-flight-support/', '/02flight-reset-debug/'],
           'can': ['/05-can/'], 'usb': ['/04c-usb-service/']}

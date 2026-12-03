@@ -153,7 +153,7 @@ LV-0300, D-2Nov.6). A smaller pack can fly a shorter declared mission; it
 doesn't meet 8 h + 4 h by default. Nothing here approves buying or building a
 pack.
 
-Sources: [netlist](../../../hardware/croi2/output/full-netlist.xml),
+Sources: [netlist](../../../hardware/burrito/output/full-netlist.xml),
 [TPS2553](https://www.ti.com/lit/ds/symlink/tps2553.pdf),
 [TPS7A91](https://www.ti.com/lit/ds/symlink/tps7a91.pdf),
 [TPS3808](https://www.ti.com/lit/ds/symlink/tps3808.pdf),

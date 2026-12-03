@@ -1,6 +1,6 @@
 """Move each MCU's capacitors to their pins (D-23Nov.1), as edits to placement.json (D-22Nov.30).
 
-    python3 tools/layout/caps_to_pins.py croi2 [--refs U201 U401] [--no-room] [--others MM] [--depth N]
+    python3 tools/layout/caps_to_pins.py burrito [--refs U201 U401] [--no-room] [--others MM] [--depth N]
         [--plan FILE] [--write [--yes]]
 
 For every `supply_caps` row of spec.NEAR on the named MCUs, tightest distance first, each pin gets its own

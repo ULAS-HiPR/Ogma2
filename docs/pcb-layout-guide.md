@@ -5,7 +5,7 @@ This supersedes the 6 September layout chapter where this guide is more specific
 These are provisional engineering layouts, not files to order unchanged.
 
 **Current Croí placement:** the reviewed clusters are installed in the
-[working Croí PCB](../hardware/croi2/Croi2.kicad_pcb). All 629 assigned footprints
+[working Croí PCB](../hardware/burrito/Burrito.kicad_pcb). All 629 assigned footprints
 have front/back placement and grouped ground, thermal and quiet reservations.
 The flexible placement separates 25 coarse subsystems into small circuit cells;
 96 remain after the Wio radio revision removed one obsolete isolation cell.
@@ -51,7 +51,7 @@ Where this guide and [decisions.md](../decisions.md) disagree, the decisions win
 
 ## Open these
 
-- [Croí project](../hardware/croi2/Croi2.kicad_pro).
+- [Croí project](../hardware/burrito/Burrito.kicad_pro).
 - [Foinse project](../hardware/foinse2/Foinse2.kicad_pro).
 - [Manufacturer page index](../../layout-reference-2026-09-07/DATASHEET-PAGES.md).
 - [Power sensing, indicators and RTC decision](archive/sensing-indication-time-review-2026-09-07.md).
@@ -478,7 +478,7 @@ Croí's 20 raised points now use **Keystone 5000 red supplies (17)** and
 top loop, nominally 4.6 mm above the PCB. Use the assigned miniature Keystone
 footprint, not the old generic bare loop. Its pad/drill centre is unchanged.
 The schematic and PCB carry the actual MPNs. The 31 flat pads remain unchanged.
-[Package dimensions, sources and model limitation](../hardware/croi2/libraries/testpoint-selection.md).
+[Package dimensions, sources and model limitation](../hardware/burrito/libraries/testpoint-selection.md).
 The exact 3D model is absent: check installed height and clip access manually;
 do not mistake the missing rendered body for free space. Confirm the finished
 hole/insertion fit and through-hole assembly step. Foinse was not changed.

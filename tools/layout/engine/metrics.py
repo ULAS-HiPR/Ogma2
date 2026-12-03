@@ -1,6 +1,6 @@
 """Yardsticks for a placement, in seconds (stage B2, burrito-stage-b2-brief.md step 1).
 
-    python3 tools/layout/engine/metrics.py hardware/croi2/Croi2.kicad_pcb [--spec croi2] [--md out.md]
+    python3 tools/layout/engine/metrics.py hardware/burrito/Burrito.kicad_pcb [--spec burrito] [--md out.md]
 
 Reads a placed board and returns, all in board mm (x across from the left edge, y aft from the forward edge):
 
@@ -643,7 +643,7 @@ if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     ap = argparse.ArgumentParser()
     ap.add_argument('pcb')
-    ap.add_argument('--spec', default='croi2')
+    ap.add_argument('--spec', default='burrito')
     ap.add_argument('--length', type=float)
     ap.add_argument('--json')
     ap.add_argument('--md')

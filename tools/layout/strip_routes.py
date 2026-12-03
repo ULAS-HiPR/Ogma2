@@ -2,7 +2,7 @@
 (Seán, 25 Nov 2026: "delete all routing now ... and unlock everything"; keep the placement, the rules, the fire copper
 and the copper zones).
 
-    python3 tools/layout/strip_routes.py hardware/croi2/Croi2.kicad_pcb
+    python3 tools/layout/strip_routes.py hardware/burrito/Burrito.kicad_pcb
 
 Works on the file's text, so it reads a board saved by KiCad 10 (which KiCad 9's pcbnew can't load) and changes
 nothing else in it. Kept: tracks, arcs and vias of the FIRE class (PYRO*_ENERGY, OUTPUT*_HIGH, OUTPUT*_LOW) and the

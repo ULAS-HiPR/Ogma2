@@ -59,6 +59,6 @@ All from the brief's block-template table; open it for the full wording.
 
 - The brief cites the TPS2663 datasheet for U101, but the part on the board is TPS26630RGER. The two are related
   but are different documents: check the page numbers against the TPS26630 datasheet before relying on pp. 38–40.
-- The pair rules (width, gap, skew) for CAN and USB are in `Croi2.kicad_dru`. Whether KiCad's router takes the `opt`
+- The pair rules (width, gap, skew) for CAN and USB are in `Burrito.kicad_dru`. Whether KiCad's router takes the `opt`
   values from custom rules when X is pressed is **unverified**: if it does not, set the net-class values.
 - Test point renumbering waits until the island layout is done.

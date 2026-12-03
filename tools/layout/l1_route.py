@@ -22,7 +22,7 @@ from engine import metrics as M                   # noqa: E402
 from shapely.geometry import LineString, Point, Polygon, box   # noqa: E402
 from shapely.ops import unary_union               # noqa: E402
 
-spec = build.load_spec('croi2')
+spec = build.load_spec('burrito')
 OX, OY = spec.ORIGIN
 TM = K.ToMM
 CL = {c['name']: c['clearance'] for c in spec.NETCLASSES} if isinstance(spec.NETCLASSES[0], dict) else \

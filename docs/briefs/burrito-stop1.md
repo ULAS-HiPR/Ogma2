@@ -26,7 +26,7 @@ One line each, all skippable.
 | A1 J102 | No change. Samtec's right-angle MPT ordering code always ends in -RA-SD, and Churro's mate is MPS-08-01-01-L-RA-SD, also -SD. The part is orderable: DigiKey SAM9733-ND quotes a 10-week factory lead; RS 767-6994 is back-ordered to 4 Jan 2027. Samtec's own store wasn't checked. Samtec's drawing marks -SD "existing business only" (the sweep's reading). | – |
 | A3 J103 | Molex 43650-0215, Micro-Fit 3.0 vertical, single row, 2 circuits, polarizing peg, through-hole, JLC C293740. Harwin's G125 has no 2-contact housing (6 to 50), so D-22Nov.18 stands. Molex lists 43650's mates as 43645 and 171850 only, not the dual-row 43025 that Churro's J701 (raw PROP) takes. | step 14 |
 | A2 J101 | `Ogma2:105311-1102`, drawn by script from Molex SD-105311-100 rev H. The peg is on the latch side: the drawing's views and KiCad's footprint for the sister part 105309-xx02 agree. The clips have no net; the peg hole is unplated. Courtyard 7.3 × 9.9 mm, on the left edge with the latch to the edge. The 20 × 22 mm block is gone. | step 15 |
-| A4 0402 | 200 of 387 0603 parts (105 R, 95 C), 522 mm² of courtyard, each with its JLC part pinned: 22 types, 15 Basic, 7 Extended. Every part and its reason: [passives-0402.md](../../hardware/croi2/passives-0402.md). The placer already had JLC's 0402 spacing. | step 16 |
+| A4 0402 | 200 of 387 0603 parts (105 R, 95 C), 522 mm² of courtyard, each with its JLC part pinned: 22 types, 15 Basic, 7 Extended. Every part and its reason: [passives-0402.md](../../hardware/burrito/passives-0402.md). The placer already had JLC's 0402 spacing. | step 16 |
 | A5 | See below. The checker now asserts the three pyro gate pull-downs (A1b). | checker |
 
 How the A4 rules were read, where the brief left room:
@@ -79,7 +79,7 @@ How the A4 rules were read, where the brief left room:
 | 145 | build stopped: RuntimeError: left edge full: J101 would end at 155.0 mm on a 145 mm board | | | | | |
 | 140 | build stopped: RuntimeError: left edge full: J101 would end at 150.0 mm on a 140 mm board | | | | | |
 
-From `tools/layout/sweep.py` ([table](../../hardware/croi2/output/layout/length-sweep.md)). MK2 is the S/N box.
+From `tools/layout/sweep.py` ([table](../../hardware/burrito/output/layout/length-sweep.md)). MK2 is the S/N box.
 
 The back keeps every block at every length that builds, down to 155 mm (renders at 180, 170 and 165 mm).
 Below 165 mm the board starts losing what it carries: at 160 the S/N box, at 155 two loops. At 150 mm and
@@ -112,7 +112,7 @@ Seán's answers:
    the rocket keeps its size.
 2. **J102:** he had an agent look for earlier stock. Mouser Ireland holds 706 of
    MPT-08-01-01-L-RA-SD and Arrow 32 in the Netherlands (22 Nov,
-   [jlc-stock.md](../../hardware/croi2/jlc-stock.md)). Whether J102 keeps -SD is still his call.
+   [jlc-stock.md](../../hardware/burrito/jlc-stock.md)). Whether J102 keeps -SD is still his call.
    Later the same day: “Yes keep it and we’ll order from mouser.” (D-22Nov.22.)
 3. **A5:** “Yes absolutely add the esd protect and the 1nf caps.” Capture step 17 (D-22Nov.20).
 4. **Test point numbers:** kept.

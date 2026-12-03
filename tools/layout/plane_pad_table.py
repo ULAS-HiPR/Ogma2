@@ -35,7 +35,7 @@ VR = FO.VIA_D / 2
 
 def main():
     trial, out = Path(sys.argv[1]), sys.argv[2]
-    spec = build.load_spec('croi2')
+    spec = build.load_spec('burrito')
     b = K.LoadBoard(str(trial / 'fanned.kicad_pcb'))
     opened = json.load(open(trial / 'meter.json'))['plane_pads']['open']
     bd = M.BoardData(b, spec.ORIGIN, (spec.W, spec.H))

@@ -255,13 +255,13 @@ The brief and the review go together. The accepted points become decision rows.
   - `build.py` is the entry point;
   - `board.py`, `place.py`, `route.py`, `pours.py`, `checks.py`, `outputs.py`;
   - `env.sh` sets up the environment.
-- `hardware/croi2/layout/` holds Burrito's spec, which is data:
+- `hardware/burrito/layout/` holds Burrito's spec, which is data:
   - outline and holes, fixed parts, floorplan regions, net classes, rules;
   - the critical routes;
   - stored router results, such as an SES file.
 - `python3 tools/layout/build.py croi2 --to <stage>` writes
-  `Croi2.kicad_pcb` from the netlist and the spec, from nothing.
-- Reports go to `hardware/croi2/output/layout/`.
+  `Burrito.kicad_pcb` from the netlist and the spec, from nothing.
+- Reports go to `hardware/burrito/output/layout/`.
 - A router's result is stored in the repo and replayed by the build. Running the
   router again is an explicit flag, so every rebuild gives the same board.
 - The 8 September PCB moves to `history/` before the first generated board.
@@ -434,7 +434,7 @@ Each gate is checked by a script or tool, and its output kept.
 - [x] S1 phase 1: bench, TB1, T1–T7, TB2, report (docs/briefs/layout-pipeline.md); Seán picked the KiCadRoutingTools hybrid (D-22Nov.1)
 - [x] access-panel brief's J6101 / J6102 line fixed
 - [x] S2: Burrito's routing brief and Churro's power review, accepted 22 Nov (D-22Nov.2–7); churro.md frozen
-- [x] Footprint audit (capture steps 11, 11a; hardware/croi2/footprint-audit.md): C1403 to CP_Elec_8x10, MMC5983MA checked, USB-C closed, TXU0101 lands fixed; J101 waits for Molex's drawing
+- [x] Footprint audit (capture steps 11, 11a; hardware/burrito/footprint-audit.md): C1403 to CP_Elec_8x10, MMC5983MA checked, USB-C closed, TXU0101 lands fixed; J101 waits for Molex's drawing
 - [x] Sensor, crystal and Tag-Connect layout notes in the brief (§3a), 22 Nov
 - [x] Burrito D4501 swap: Nexperia PESD5V0F1BL, SOD882 (D-22Nov.8, capture step 10)
 - [x] Test points in three sizes, lean set of 47, TP1–TP47 fore to aft (D-22Nov.9; capture steps 12, 13)

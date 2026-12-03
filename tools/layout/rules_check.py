@@ -3,13 +3,13 @@ the handoff: "Plant one violation per custom rule and see DRC report it").
 
     python3 tools/layout/rules_check.py [SCRATCH_DIR]
 
-Each test adds copper to a fresh copy of hardware/croi2/Croi2.kicad_pcb, with the project's rules, and passes when
+Each test adds copper to a fresh copy of hardware/burrito/Burrito.kicad_pcb, with the project's rules, and passes when
 DRC's errors name the rule expected (or, for a test expecting none, when there are none). Board-local mm.
 """
 import json, shutil, subprocess, os, sys
 from pathlib import Path
 import pcbnew as K
-SRC = str(Path(__file__).resolve().parents[2] / 'hardware' / 'croi2' / 'Croi2')
+SRC = str(Path(__file__).resolve().parents[2] / 'hardware' / 'burrito' / 'Burrito')
 OX, OY = 100.0, 50.0
 V = lambda x, y: K.VECTOR2I(K.FromMM(OX + x), K.FromMM(OY + y))
 def track(b, net, layer, a, c, w=0.15):

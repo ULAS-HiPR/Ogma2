@@ -174,7 +174,7 @@ def main():
     ap.add_argument('--win', type=float, default=3.0)
     a = ap.parse_args()
     import build
-    spec = build.load_spec('croi2')
+    spec = build.load_spec('burrito')
     cu = Copper(K.LoadBoard(a.board), spec, netcl=a.netcl)
     print(json.dumps({p: pocket(cu, p, a.grid, a.win) for p in a.pins}, indent=1))
 

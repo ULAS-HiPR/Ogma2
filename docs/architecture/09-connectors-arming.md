@@ -105,7 +105,7 @@ the [capture delta](schematic-capture-spec.md#burrito-changes), and Churro's J80
 per the [Churro changes](schematic-capture-spec.md#churro-changes). Codex
 captures and places after the go-ahead; Seán routes.
 
-Sources: [netlist](../../hardware/croi2/output/full-netlist.xml) ·
+Sources: [netlist](../../hardware/burrito/output/full-netlist.xml) ·
 [connector revision](../archive/connector-servo-readiness-revision-2026-09-07.md#connectors) ·
 [meeting extraction](../archive/architecture/2026-09-18-meeting-change-ledger.md) ·
 [outputs](03-energetic-outputs.md)

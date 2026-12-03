@@ -27,8 +27,8 @@ VIA_R = 0.225
 
 def main():
     refs = sys.argv[1:] or ['U201']
-    spec = build.load_spec('croi2')
-    pcb = build.ROOT / 'hardware' / 'croi2' / f'{spec.NAME}.kicad_pcb'
+    spec = build.load_spec('burrito')
+    pcb = build.ROOT / 'hardware' / 'burrito' / f'{spec.NAME}.kicad_pcb'
     K = B.K
     b = K.LoadBoard(str(pcb))
     ox, oy = spec.ORIGIN

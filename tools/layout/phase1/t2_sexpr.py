@@ -1,6 +1,6 @@
 """T2: S-expression round trip and edits on TB1, checked by loading in pcbnew."""
 import sys, hashlib
-sys.path.insert(0, '/work/hardware/croi2/tools/capture')
+sys.path.insert(0, '/work/hardware/burrito/tools/capture')
 import sexpr as S
 import pcbnew as K
 src = '/lab/tb1/tb1.kicad_pcb'

@@ -44,7 +44,7 @@ or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carr
 
 ## Pin changes (D-22Nov.25)
 
-Pins moved on 22 November so each sits nearer what it connects to on the placed board, and to clear four reset-state faults: `CHURRO_RETURN_EN` on PA15, whose reset pull-up switched Foinse's aux rail on at every power-up until firmware ran, and three outputs on pins the ROM bootloader drives (PA9, PA11, PA12). Seán agreed the swaps; capture step 19 made them. The tables below are as captured; the pin maps in [libraries/inputs](../hardware/croi2/libraries/inputs) are the record.
+Pins moved on 22 November so each sits nearer what it connects to on the placed board, and to clear four reset-state faults: `CHURRO_RETURN_EN` on PA15, whose reset pull-up switched Foinse's aux rail on at every power-up until firmware ran, and three outputs on pins the ROM bootloader drives (PA9, PA11, PA12). Seán agreed the swaps; capture step 19 made them. The tables below are as captured; the pin maps in [libraries/inputs](../hardware/burrito/libraries/inputs) are the record.
 
 **Flight MCU (U201)**
 
@@ -149,7 +149,7 @@ the kernel mux sources, VOS and flash wait states.
 
 ## Flight MCU pins
 
-STM32H563VIT6, LQFP100 (as captured: [flight map](../hardware/croi2/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
+STM32H563VIT6, LQFP100 (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
 and power-off: pulled down externally, or open drain and released. Pins not
 listed are supplies, ground, VCAP or unused.
 
@@ -230,7 +230,7 @@ against the reference manual's source-impedance table); the rail dividers have
 
 ## Comms MCU pins
 
-STM32H563RIT6, LQFP64 ([64-pad map](architecture/proposed-comms-pinout.csv); as captured: [comms map](../hardware/croi2/libraries/inputs/comms-pinout.csv)).
+STM32H563RIT6, LQFP64 ([64-pad map](architecture/proposed-comms-pinout.csv); as captured: [comms map](../hardware/burrito/libraries/inputs/comms-pinout.csv)).
 
 | Function | Pins |
 | --- | --- |

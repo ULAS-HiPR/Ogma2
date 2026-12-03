@@ -46,7 +46,7 @@ def main():
                                    "board mm, on their layers (default the router's); e.g. other pins' pads and lanes "
                                    'on every layer, so a net leaves its pin off the row (D-24Nov.17, item 4)')
     a = ap.parse_args()
-    spec = build.load_spec('croi2')
+    spec = build.load_spec('burrito')
     ox, oy = spec.ORIGIN
     src = Path(a.fanned)
     WORK.mkdir(exist_ok=True)

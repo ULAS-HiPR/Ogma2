@@ -25,7 +25,7 @@ OFFSET, REACH, STEP = 0.6, 1.0, 0.05
 
 
 def main():
-    board = sys.argv[1] if len(sys.argv) > 1 else 'croi2'
+    board = sys.argv[1] if len(sys.argv) > 1 else 'burrito'
     spec = build.load_spec(board)
     b = K.LoadBoard(str(build.ROOT / 'hardware' / board / f'{spec.NAME}.kicad_pcb'))
     ox, oy = spec.ORIGIN

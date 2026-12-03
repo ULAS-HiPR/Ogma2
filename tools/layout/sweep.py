@@ -1,7 +1,7 @@
 """Length sweep (execution brief B3): build the board at each length into scratch, then tabulate what each build
 reports. Never writes the repository's board.
 
-    python3 tools/layout/sweep.py croi2 180 140 5 /cap/sweep     # inside the chroot: builds; prints the table
+    python3 tools/layout/sweep.py burrito 180 140 5 /cap/sweep     # inside the chroot: builds; prints the table
 
 Per length: unplaced parts and marks, density per band (courtyard area over band area), the densest band, JLC
 spacing breaches, parts grown out of their regions, whether the back's art fits and what it dropped, and the

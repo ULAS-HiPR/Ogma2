@@ -2,13 +2,13 @@
 art.board_art on the top silk after placing, D-22Nov.23.)
 Written as board-only footprints in the project library, so the placer finds them room like any part.
 
-    python3 tools/layout/marks.py      # writes hardware/croi2/libraries/Ogma2.pretty/MARK_*.kicad_mod
+    python3 tools/layout/marks.py      # writes hardware/burrito/libraries/Ogma2.pretty/MARK_*.kicad_mod
 
 Board axes: X to the nose (the forward edge, -y on the board), Y to the left, Z out of the top face: right-handed.
 It is the board's frame, not any one chip's: firmware maps each sensor into it."""
 from pathlib import Path
 
-LIB = Path(__file__).resolve().parents[2] / 'hardware' / 'croi2' / 'libraries' / 'Ogma2.pretty'
+LIB = Path(__file__).resolve().parents[2] / 'hardware' / 'burrito' / 'libraries' / 'Ogma2.pretty'
 W, TXT, TH = 0.15, 1.0, 0.15          # line width, text height, text stroke (JLC minimums: 1.0 mm, 0.15 mm; spec.RULES)
 
 

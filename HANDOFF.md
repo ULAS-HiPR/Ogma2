@@ -2,17 +2,17 @@
 
 > **1 Dec 2026:** overtaken in part. PYRO3_CS_HALF, R6733, R6735 and C1601 went with D-27Nov.2; U6001's cluster goes with D-1Dec.10 and the CAN boundaries with D-1Dec.3. The board is being re-placed to 60 × 150 mm in D-1Dec.4's zones. The eight `HOLE*_WASHER` keep-outs still sit at the 80 mm hole positions (x 104 and 176) and no longer match the six holes.
 
-From here the board is edited by hand in KiCad (D-25Nov.1). Open `hardware/croi2/Croi2.kicad_pro` (saved by KiCad 9.0.8).
+From here the board is edited by hand in KiCad (D-25Nov.1). Open `hardware/burrito/Burrito.kicad_pro` (saved by KiCad 9.0.8).
 Coordinates below are KiCad's, as the DRC report gives them (the build's board millimetres plus 100, 50).
 
 ## What the board is
 
-- `hardware/croi2/Croi2.kicad_pcb`, sha256 `de46421a`. The last scripted board (832b743a, commit ebf6bb5, tag
+- `hardware/burrito/Burrito.kicad_pcb`, sha256 `de46421a`. The last scripted board (832b743a, commit ebf6bb5, tag
   `burrito-scripted-final`) plus routing trial d25-832b743a's copper: 3,827 tracks and 1,142 vias (the router's
   routes and the trial fan-out's plane vias), carried over by `tools/layout/keep_routes.py` and refilled.
 - The trial routed 292 of 293 signal nets and joined all 623 plane pads. 724 router vias, 7.5 m of track.
-- KiCad DRC under the project rules (`Croi2.kicad_dru`): **0 errors, 20 unconnected items**
-  (`hardware/croi2/output/pcb-drc.json`):
+- KiCad DRC under the project rules (`Burrito.kicad_dru`): **0 errors, 20 unconnected items**
+  (`hardware/burrito/output/pcb-drc.json`):
   - PYRO3_CS_HALF: R6733.1 (145.30, 87.78) to R6735.2 (139.90, 90.58). R6733.1 is boxed in by the router's
     NEW_FLIGHT_CLEAR_REQUEST.
   - FLIGHT_3V3: a track at (113.59, 113.00) to a via at (111.49, 116.03).
@@ -72,7 +72,7 @@ Coordinates below are KiCad's, as the DRC report gives them (the build's board m
 
 ## Getting the scripted board back
 
-- `git show burrito-scripted-final:hardware/croi2/Croi2.kicad_pcb` gives the last scripted board.
+- `git show burrito-scripted-final:hardware/burrito/Burrito.kicad_pcb` gives the last scripted board.
   `build.py croi2 --out DIR` at that tag rebuilds it.
 - The cloud session couldn't push the tag (HTTP 403). It's in your clone: `git push origin burrito-scripted-final`.
 - The datasheets stay in `Claude outputs/2026-11-22-burrito/` on the Mac and never go in the repository.

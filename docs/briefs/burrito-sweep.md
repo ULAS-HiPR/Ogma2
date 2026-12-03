@@ -188,7 +188,7 @@ untested [U].
 4. **Autoroute in passes, each locked before the next:** sensor buses, then inter-MCU and GPIO, then
    status and LEDs. L2 is closed to routing. L3 is closed outside allowed areas.
 5. **Freeze each accepted pass as data.** Write its tracks and vias to
-   `hardware/croi2/layout/routes/<pass>.json`, commit it, and have `build.py` replay it. Then:
+   `hardware/burrito/layout/routes/<pass>.json`, commit it, and have `build.py` replay it. Then:
    - the build stays byte-identical without trusting the router's own repeatability;
    - a routed net can be diffed and reviewed;
    - a placement change invalidates only nets whose pads moved (hash the pad positions per net);

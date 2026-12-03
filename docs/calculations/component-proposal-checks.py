@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 # These desk checks are against the 8 September baseline, so they read its archived exports
-# (hardware/croi2/history/baseline-2026-09-08), not the as-captured CAD of 21 November.
-BASELINE = ROOT / 'hardware/croi2/history/baseline-2026-09-08'
+# (hardware/burrito/history/baseline-2026-09-08), not the as-captured CAD of 21 November.
+BASELINE = ROOT / 'hardware/burrito/history/baseline-2026-09-08'
 netlist = ET.parse(BASELINE / 'full-netlist.xml').getroot()
 pins = {}
 native_ports = {}

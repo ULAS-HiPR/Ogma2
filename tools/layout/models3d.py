@@ -1,6 +1,6 @@
 """Draw the 3D models KiCad's library doesn't have for Burrito's parts, with CadQuery (22 Nov 2026).
 
-    python3 tools/layout/models3d.py [part]   # writes hardware/croi2/libraries/3d/<lib>.3dshapes/<name>.step
+    python3 tools/layout/models3d.py [part]   # writes hardware/burrito/libraries/3d/<lib>.3dshapes/<name>.step
                                               # (all, or the outputs whose path contains `part`)
 
 Each model is a simplified body at the maker's size: XY from the footprint's F.Fab outline (itself from the
@@ -14,7 +14,7 @@ from pathlib import Path
 import cadquery as cq
 
 ROOT = Path(__file__).resolve().parents[2]
-LIB = ROOT / 'hardware' / 'croi2' / 'libraries'
+LIB = ROOT / 'hardware' / 'burrito' / 'libraries'
 OUT = LIB / '3d'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine import sexpr as S                         # noqa: E402

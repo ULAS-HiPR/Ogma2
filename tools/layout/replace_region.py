@@ -1,6 +1,6 @@
 """Re-place the small parts of a region of the board, as edits to placement.json (D-22Nov.30).
 
-    python3 tools/layout/replace_region.py croi2 --box X0,Y0,X1,Y1 [--box ...] [--mcus U201 U401] [--stamp]
+    python3 tools/layout/replace_region.py burrito --box X0,Y0,X1,Y1 [--box ...] [--mcus U201 U401] [--stamp]
         [--also REFS] [--keep REFS] [--block] [--plan FILE] [--write]
 
 Every movable part whose courtyard centre lies in a box is lifted: resistors, capacitors, inductors, diodes, FETs,

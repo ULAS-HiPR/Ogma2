@@ -31,7 +31,7 @@ full effort and log the count: it takes about 7 minutes [O], and on an unchanged
 **0. Freeze the placement as data. Do this first.**
 - The placer reshuffles the whole board on any small change: four near-identical placements metered 84 to 100 [O].
   Scripted copper and frozen routes can't sit on that.
-- Write `positions` from `build.json` to `hardware/croi2/layout/placement.json`. `build.py` places from it and
+- Write `positions` from `build.json` to `hardware/burrito/layout/placement.json`. `build.py` places from it and
   runs the placer only when asked.
 - Exit: a build from the file gives the same bytes as 7451d7d4.
 - A later nudge is one edited entry, checked by `Placer.ok`, and it moves nothing else.

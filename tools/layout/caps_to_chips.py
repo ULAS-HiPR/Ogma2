@@ -1,7 +1,7 @@
 """Move every passive to the pin it serves (D-24Nov.1), as edits to placement.json (D-22Nov.30).
 
-    python3 tools/layout/caps_to_chips.py croi2 [--room MM] [--depth N] [--step MM] [--plan FILE] [--write]
-    python3 tools/layout/caps_to_chips.py croi2 --apply PLAN    (a saved plan's moves, without searching again)
+    python3 tools/layout/caps_to_chips.py burrito [--room MM] [--depth N] [--step MM] [--plan FILE] [--write]
+    python3 tools/layout/caps_to_chips.py burrito --apply PLAN    (a saved plan's moves, without searching again)
 
 caps_to_pins.py does it for the two MCUs (D-23Nov.1); this does it for every other passive, from the spec's D-24Nov.1
 rows (spec.CAP_PINS and spec.PASSIVE_PINS): each names the part, the chip and the pin it serves, with its distance

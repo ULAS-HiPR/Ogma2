@@ -6166,3 +6166,31 @@ What the sheets show, read from the step-16 netlist:
   clear of bodies and washers (J102's pin names sit inside its courtyard, as before). Not run here: KiCad's ERC and DRC.
 - Open: J102's pin names are 0.8 mm text, under the 1.0 mm the layout tools hold for JLC. The board-axes mark (MK1)
   and the fiducials are still parked off the board.
+
+## 3 December 2026, night: test points renumbered TP1–TP33
+
+- Seán, on the open calls: two GND loops stay ("keep it at 2"); renumber ("renumber go"); J102's 0.8 mm pin names
+  are accepted ("i accept that"), with 1.0 mm as the rule elsewhere and no shortened names. They can't reach 1.0 mm
+  as they are: the pins are 1.25 mm apart and 1.0 mm lines need 1.4 mm to keep 0.15 mm between them.
+- Renumbered fore to aft (rows of 6 mm, left to right, by courtyard centre) in the sheets, the board and
+  `full-expected-pins.json`; `hardware/croi2/test-points.md` gives each one's number in de08e1a. The GND loops are
+  now TP12 and TP22. TP30's number moved to fit its wider digits.
+- Seán, 3 Dec: "please rename the files also", the files and the folder. `hardware/croi2` is now `hardware/burrito`,
+  `Croi2.kicad_*` are `Burrito.kicad_*`, the sheets' project name is Burrito, and every path, file name and code name
+  that pointed at them follows (docs, tools, Foinse2's shared layout tools). This log, `docs/archive` and the board's
+  `history` folder keep the old names as written.
+
+## 3 December 2026, late: every group packed tighter; routing tried off the board
+
+- Seán, 3 Dec: "go through each little subsystem and make sure that they're like grouped tighter", courtyards nearly
+  touching, no passives jutting out of their group, the three pyro channels laid out the same.
+- `compact.py` (session scratch, not in the repo) moved 252 resistors and capacitors within their groups, each
+  searched over ±4 mm at four turns: courtyards clear of every other courtyard, the washer circles, visible silk and
+  the edge; their own copper clear of other nets by the DRU. The pyro channels' parts moved as one with their twins.
+  Tracks between parts that moved were re-routed on L1; none had to be put back.
+- Checks by script against the 3 Dec night board: no courtyard overlaps; every net's pads joined by copper exactly as
+  before (898 tracks and vias, was 899). Not run here: KiCad's ERC and DRC.
+- Routing (Seán: "tentatively route each of these bands", "dont make traces that look like that"): tried band by band
+  on copies in the cloud session, not on this board. 53 of the board's 244 nets still need copper, among them U201's
+  fire logic (PYRO1/2/3_FIRE, PYRO1_LS_SELECT), the USB and CAN pairs, the logic feeds and several flight MCU lines;
+  five track pieces sit under 0.2 mm from J4201's and J103's holes. None of it is on the board.

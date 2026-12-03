@@ -18,7 +18,7 @@ import pcbnew as K                               # noqa: E402
 
 
 def main():
-    spec = build.load_spec('croi2')
+    spec = build.load_spec('burrito')
     b = K.LoadBoard(sys.argv[1])
     bd = M.BoardData(b, spec.ORIGIN, (spec.W, spec.H))
     planes = {n: l for n, l in M.plane_nets(bd, set(spec.RAILS)).items() if M.short(n) in ('GND', 'FLIGHT_3V3')}

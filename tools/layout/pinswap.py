@@ -54,7 +54,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 ROOT = HERE.parents[1]
-INPUTS = ROOT / 'hardware' / 'croi2' / 'libraries' / 'inputs'
+INPUTS = ROOT / 'hardware' / 'burrito' / 'libraries' / 'inputs'
 PIN_XML = {'U201': INPUTS / 'st-open-pin-data' / 'STM32H563VITx.xml', 'U401': INPUTS / 'st-open-pin-data' / 'STM32H563RITx.xml'}
 PIN_CSV = {'U201': INPUTS / 'flight-pinout.csv', 'U401': INPUTS / 'comms-pinout.csv'}
 
@@ -228,7 +228,7 @@ def main():
     ap.add_argument('netlist')
     ap.add_argument('--out', required=True)
     ap.add_argument('--ref', action='append')
-    ap.add_argument('--spec', default='croi2')
+    ap.add_argument('--spec', default='burrito')
     ap.add_argument('--force', action='append', default=[],
                     help='a trial: REF:NET=PAD puts NET on PAD first and keeps it there; what it displaces must find a legal pin')
     a = ap.parse_args()

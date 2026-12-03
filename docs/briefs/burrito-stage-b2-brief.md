@@ -78,7 +78,7 @@ Every kept step leaves the board building twice to the same bytes, with DRC at 0
 
 ### 0. Records
 
-- `hardware/croi2/AGENTS.md`: J101 has its footprint (`Ogma2:105311-1102`, capture step 15).
+- `hardware/burrito/AGENTS.md`: J101 has its footprint (`Ogma2:105311-1102`, capture step 15).
 - A new decision row: J102 keeps MPT-08-01-01-L-RA-SD, closing D-22Nov.14. Update jlc-stock,
   current-system and the stop 1 addendum.
 - Add stage B2 to the execution brief's table, with a link here.
@@ -223,7 +223,7 @@ Copper, rule areas, pours and outputs. The meter's tracks are thrown away.
   error has the same cause.
 - A whole-board route takes about 3 GB and both cores. Run nothing beside it.
 - A capture step regenerates the expected pins, the manifest and the PDF in the same commit.
-- The pin maps change only through a decision row (hardware/croi2/AGENTS.md). Nothing is sent to Anav.
+- The pin maps change only through a decision row (hardware/burrito/AGENTS.md). Nothing is sent to Anav.
 
 ## Calls for Seán
 

@@ -1,6 +1,6 @@
 """Build a board from its netlist and spec, from nothing (layout plan section 5).
 
-    python3 tools/layout/build.py croi2 --to place
+    python3 tools/layout/build.py burrito --to place
 
 Runs inside the KiCad 9.0.8 chroot with the repository at /work (tools/layout/phase1/README.md).
 Stages: setup (outline, holes, fiducials, rules, stackup), parts (every footprint with its nets),
@@ -28,7 +28,7 @@ STAGES = ('setup', 'parts', 'place', 'copper')          # copper: stage C's scri
 # Boards whose .kicad_pcb in the repository is edited by hand: Seán took Burrito's routed board over on 25 Nov 2026
 # (HANDOFF.md; the last scripted board is tag burrito-scripted-final). A build writes them only to --out, or with
 # --overwrite-hand-edits.
-HAND_EDITED = {'croi2'}
+HAND_EDITED = {'burrito'}
 FIDUCIAL_R = 1.25      # Fiducial_1mm_Mask2mm's courtyard radius: no other courtyard inside
 
 

@@ -1,7 +1,7 @@
 """Trial turns of a part whose pin must face a connector (D-23Nov.3: U4606's RF pin toward J4601), as edits to
 placement.json (D-22Nov.30).
 
-    python3 tools/layout/turn_part.py croi2 U4606 --pin 10 --toward J4601.1 --esd D4601 [--rots 0 90 270]
+    python3 tools/layout/turn_part.py burrito U4606 --pin 10 --toward J4601.1 --esd D4601 [--rots 0 90 270]
         [--reach 5] [--others 4] [--plan FILE] [--write ROT]
 
 For each rotation, the part's centre is tried on a 0.25 mm grid within --reach mm of where it stands, nearest the

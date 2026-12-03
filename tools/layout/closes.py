@@ -2,7 +2,7 @@
 (D-24Nov.15, rule 1: before a router's route is frozen, count what it closes: plane-pad vias, neighbours' in-pad via
 sites, and nets open beside it in its source trial).
 
-    python3 /work/tools/layout/closes.py /cap/x.json --trial /root/layers/d25-e532c976 --pcb /cap/b0/Croi2.kicad_pcb
+    python3 /work/tools/layout/closes.py /cap/x.json --trial /root/layers/d25-e532c976 --pcb /cap/b0/Burrito.kicad_pcb
 
 Run in the KiCad chroot. ITEMS are spec items (dict(net, via, d, drill) and dict(net, layer, w, path), board mm), as
 route_scoped.py and freeze_fanout.py write them; PCB the board they're to be frozen on (default the repo's). Counts:
@@ -187,8 +187,8 @@ def main():
     ap.add_argument('--pcb', help="the board they're to be frozen on (default the repo's)")
     ap.add_argument('--out')
     a = ap.parse_args()
-    spec = build.load_spec('croi2')
-    pcb = a.pcb or build.ROOT / 'hardware' / 'croi2' / f'{spec.NAME}.kicad_pcb'
+    spec = build.load_spec('burrito')
+    pcb = a.pcb or build.ROOT / 'hardware' / 'burrito' / f'{spec.NAME}.kicad_pcb'
     c = count(spec, pcb, json.load(open(a.items)), a.trial)
     if a.out:
         Path(a.out).write_text(json.dumps(c, indent=1) + '\n')

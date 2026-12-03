@@ -4,14 +4,14 @@ The native KiCad projects live in this repository:
 
 | Board | Project | Checked draft, 8 September |
 | --- | --- | --- |
-| Croí2 (Burrito) | `croi2/Croi2.kicad_pro` | 44 schematic pages, 643 physical symbols, 642 PCB footprints |
+| Croí2 (Burrito) | `burrito/Burrito.kicad_pro` | 44 schematic pages, 643 physical symbols, 642 PCB footprints |
 | Foinse2 (Churro) | `foinse2/Foinse2.kicad_pro` | 12 pages, 113 symbols, 112 footprints |
 
 A normal clone has both projects with their local symbols, footprints, available
 3D models and check reports. No submodules, no second repository. Generated
 scratch, backups and editor caches are left out.
 
-- [Croí reading PDF](croi2/output/pdf/Croi2-readable.pdf)
+- [Croí reading PDF](burrito/output/pdf/Burrito-readable.pdf)
 - [Foinse reading PDF](foinse2/output/Foinse2-readable.pdf)
 - [Architecture](../docs/architecture/README.md)
 - Changes waiting for capture: [decisions](../decisions.md) and the

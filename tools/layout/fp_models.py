@@ -3,7 +3,7 @@ to each footprint below if it has none; copper untouched. The models are KiCad 9
 kicad-packages3d 9.0.7-1) or drawn by tools/layout/models3d.py; see libraries/3d/GENERATED.md."""
 from pathlib import Path
 
-LIB = Path(__file__).resolve().parents[2] / 'hardware' / 'croi2' / 'libraries'
+LIB = Path(__file__).resolve().parents[2] / 'hardware' / 'burrito' / 'libraries'
 MODELS = {
     'Ogma2.pretty/ABS07-32.768KHZ-7-T.kicad_mod': 'Crystal.3dshapes/Crystal_SMD_3215-2Pin_3.2x1.5mm.step',
     'Ogma2.pretty/ECS-160-10-36Q-ES-TR.kicad_mod': 'Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step',

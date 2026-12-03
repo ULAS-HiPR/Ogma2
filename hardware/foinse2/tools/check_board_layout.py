@@ -66,12 +66,12 @@ def check(project,name,netlist):
         drilled=any(p.GetDrillSize().x for p in a.Pads()) or any(p.GetDrillSize().x for p in b.Pads())
         if (a.IsFlipped()==b.IsFlipped() or drilled) and intersect(bounds[ra],bounds[rb]):collisions.append([ra,rb])
     assert not collisions,('courtyard/drill reservation collision',collisions)
-    mate='J102' if name=='Croi2' else 'J301'
+    mate='J102' if name=='Burrito' else 'J301'
     for ref,r in report['positions'].items():
         if r['staged'] or ref==mate:continue
         x,y,w,h=bounds[ref];x-=100;y-=50
         assert x>=-.001 and y>=-.001 and x+w<=60.001 and y+h<=report['outline_mm'][1]+.001,(ref,'outside outline')
-        if name=='Croi2' and r['block']!='GNSS':assert y>=35-.001,(ref,'quiet GNSS end invaded')
+        if name=='Burrito' and r['block']!='GNSS':assert y>=35-.001,(ref,'quiet GNSS end invaded')
     fp=actual[mate]; counts=Counter(p.GetNumber() for p in fp.Pads() if p.GetNumber())
     assert counts=={str(i):6 for i in range(1,9)},'Samtec six tails per contact lost'
     manifest=json.loads((project/'libraries/board-library-manifest.json').read_text())

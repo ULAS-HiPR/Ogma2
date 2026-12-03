@@ -17,7 +17,7 @@ Differential pairs (KiCad pairs nets whose names end in + and -):
 Board names: CROI -> BURRITO and FOINSE -> CHURRO inside identifiers (VBAT_CROI_INPUT,
 FOINSE_AUX_3V3, ...), the two sheet names (07-foinse-aux, f03-croi-interface), and, in the
 two boards' files (schematics, PCBs, netlists, checks; not the .md notes), the words Croi and Foinse in titles and notes.
-"Croi2" and "Foinse2" (project and file names) are left alone.
+"Burrito" and "Foinse2" (project and file names) are left alone.
 
 Never touched: history/, archive/, libraries/ (vendor and library names such as the STM32
 USB_DP alternate function), project-log.md, decisions.md, HANDOFF.md (append-only records).
@@ -36,7 +36,7 @@ DIFF = {
     'USB_DP_CONN': 'USB_CONN_D+', 'USB_DM_CONN': 'USB_CONN_D-',
 }
 SHEETS = {'07-foinse-aux': '07-churro-aux', 'f03-croi-interface': 'f03-burrito-interface'}
-SHEET_FILES = [('hardware/croi2/07-foinse-aux.kicad_sch', 'hardware/croi2/07-churro-aux.kicad_sch'),
+SHEET_FILES = [('hardware/burrito/07-foinse-aux.kicad_sch', 'hardware/burrito/07-churro-aux.kicad_sch'),
                ('hardware/foinse2/f03-croi-interface.kicad_sch', 'hardware/foinse2/f03-burrito-interface.kicad_sch')]
 
 STRICT = r'(?<![A-Za-z0-9_]){}(?![A-Za-z0-9_])'
@@ -104,7 +104,7 @@ def strip_lib_symbols(s):
 
 def transform(path, s):
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-    board = rel.startswith(('hardware/croi2/', 'hardware/foinse2/'))
+    board = rel.startswith(('hardware/burrito/', 'hardware/foinse2/'))
     prose = board and not path.endswith('.md')
     if path.endswith('.kicad_sch'):
         parts = strip_lib_symbols(s)
@@ -115,7 +115,7 @@ def transform(path, s):
 
 
 def files():
-    for top in ('hardware/croi2', 'hardware/foinse2', 'tools', 'docs', 'interfaces'):
+    for top in ('hardware/burrito', 'hardware/foinse2', 'tools', 'docs', 'interfaces'):
         base = os.path.join(ROOT, top)
         for dp, dn, fn in os.walk(base):
             dn[:] = [d for d in dn if d not in SKIP_DIRS]

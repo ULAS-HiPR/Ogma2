@@ -71,7 +71,7 @@ def audit(netlist):
             actual[key] = net.get('name').rsplit('/', 1)[-1]
     result = {}
     for role, ref in [('flight', 'U201'), ('comms', 'U401')]:
-        with (ROOT / f'hardware/croi2/libraries/inputs/{role}-pinout.csv').open() as f:
+        with (ROOT / f'hardware/burrito/libraries/inputs/{role}-pinout.csv').open() as f:
             rows = list(csv.DictReader(f))
         assert len(rows) == 100
         assert {r['pad'] for r in rows} == {str(i) for i in range(1, 101)}

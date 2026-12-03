@@ -6,8 +6,8 @@ import netlist, board as B
 from place import Placer
 
 T0 = time.time()
-NET = '/work/hardware/croi2/output/full-netlist.xml'
-LIB = '/work/hardware/croi2/libraries'
+NET = '/work/hardware/burrito/output/full-netlist.xml'
+LIB = '/work/hardware/burrito/libraries'
 OUT = '/lab/tb2/tb2.kicad_pcb'
 OX, OY, W, H = 100.0, 50.0, 80.0, 230.0
 GROUPS = [  # forward (y = 0) to aft (y = 230)

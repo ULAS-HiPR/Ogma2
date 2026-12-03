@@ -95,7 +95,7 @@ Anav's firmware depends on them. The crossings count will show whether it's wort
 
 In order; stop after step 5 and report.
 
-0. Fix `hardware/croi2/AGENTS.md`: J101 has its footprint (`Ogma2:105311-1102`, step 15). Record
+0. Fix `hardware/burrito/AGENTS.md`: J101 has its footprint (`Ogma2:105311-1102`, step 15). Record
    Seán's answers: D-22Nov.14 closed (J102 keeps -SD, Mouser), jlc-stock, stop 1, project log.
 1. Ledger: Seán's bet "160 doesn't route without a re-place" with the confidence he gives; the two
    [model] bets in section 3.
