@@ -30,8 +30,8 @@
 (rule "Fire copper keeps 0.5 mm from other nets, except between pads of one part"
   (condition "(A.NetClass == 'FIRE' || A.NetClass == 'FIRE_LOGIC' || A.NetClass == 'PYRO_RAIL') && A.Net != B.Net && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent.Reference == B.Parent.Reference)")
   (constraint clearance (min 0.5mm)))
-(rule "Fire logic keeps 0.2 mm where it touches a fine-pitch part's courtyard: U201, the TPS1H100s, the CSD17318s (D-23Nov.8; step 0, 2 Dec)"
-  (condition "((A.NetClass == 'FIRE_LOGIC' && (A.intersectsCourtyard('U201') || A.intersectsCourtyard('U6304') || A.intersectsCourtyard('U6404') || A.intersectsCourtyard('U6504') || A.intersectsCourtyard('Q6301') || A.intersectsCourtyard('Q6401') || A.intersectsCourtyard('Q6501'))) || (B.NetClass == 'FIRE_LOGIC' && (B.intersectsCourtyard('U201') || B.intersectsCourtyard('U6304') || B.intersectsCourtyard('U6404') || B.intersectsCourtyard('U6504') || B.intersectsCourtyard('Q6301') || B.intersectsCourtyard('Q6401') || B.intersectsCourtyard('Q6501')))) && A.Net != B.Net")
+(rule "Fire copper and fire logic keep 0.2 mm where they touch a fine-pitch part's courtyard: U201, the TPS1H100s, the CSD17318s (D-23Nov.8; step 0, 2 Dec; FIRE added 3 Dec with Seán's OK: the TPS1H100's OUT and VS pins sit 0.65 mm from NC, GND and IN pins)"
+  (condition "(((A.NetClass == 'FIRE_LOGIC' || A.NetClass == 'FIRE') && (A.intersectsCourtyard('U201') || A.intersectsCourtyard('U6304') || A.intersectsCourtyard('U6404') || A.intersectsCourtyard('U6504') || A.intersectsCourtyard('Q6301') || A.intersectsCourtyard('Q6401') || A.intersectsCourtyard('Q6501'))) || ((B.NetClass == 'FIRE_LOGIC' || B.NetClass == 'FIRE') && (B.intersectsCourtyard('U201') || B.intersectsCourtyard('U6304') || B.intersectsCourtyard('U6404') || B.intersectsCourtyard('U6504') || B.intersectsCourtyard('Q6301') || B.intersectsCourtyard('Q6401') || B.intersectsCourtyard('Q6501')))) && A.Net != B.Net")
   (constraint clearance (min 0.2mm)))
 (rule "RF lines keep 1 mm from other nets' copper, ground apart (Seeed Wio-LR2021 PCB guide; layout brief 2; D-24Nov.8)"
   (condition "A.NetClass == 'RF50' && B.NetClass != 'GND' && A.Net != B.Net")

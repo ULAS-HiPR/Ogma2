@@ -6094,3 +6094,25 @@ What the sheets show, read from the step-16 netlist:
 - Measured and dropped: turning zone 2 by 180° shortens the total ratsnest 2.5% and lengthens the fire nets 4%.
 - Next, Fable's plan (`docs/briefs/burrito-placement-plan.md`): each island solved on its own from the schematic,
   with its own local copper, then the islands tessellated band by band. Seán's call on the final length: 130 mm, 2/5.
+
+## 3 December 2026: pyro and power bands solved island by island; main's board put right
+
+- d784faa's board file was still the 150 mm one: the shorten step's write never reached the working copy, so that
+  commit did not match its message, the entry above or D-2Dec.3. This commit's board is 60 × 138.4 mm (Edge.Cuts
+  y 50 → 188.4, H7 and H8 forward 11.6 mm). Board writes are now checked by checksum against the file written.
+- Fable's plan (`docs/briefs/burrito-placement-plan.md`) with Seán's answers: each island solved on its own, with
+  its own copper and vias placed by script ("opus may place the copper traces for individual subcircuits ... but
+  nothing global. i will attack that"); band borders may interlock; tessellated band by band.
+- Pyro band (forward): J6601, the three channel cells and the arm block, each a KiCad group. Depth 16.3 mm at most,
+  11.7 mm on average; no ratsnest crossings inside a cell. The continuity mux (U6901 and its parts, TP1–TP3) waits
+  under the board for the flight band (Seán: "put this in the flight band yes"). Seán: "pyro band looks lovely".
+- Fire rule: inside the U201, TPS1H100 and CSD17318 courtyards, FIRE copper now keeps 0.2 mm, as FIRE_LOGIC already
+  did; the TPS1H100's OUT and VS pins sit 0.65 mm from NC, GND and IN pins, so 0.5 mm could not be met there.
+  Seán: "fire rule ok".
+- Power band (aft): 11 islands, each a KiCad group (source path, shunt and INA228, buck, held core, flight and comms
+  LDOs, comms limiter, arm connector and fuse, arm sense, J103 enable, power hold). Depth 36.2 mm at most, 31.0 mm on
+  average, against 37.5 mm before; the big parts set it (C1403, C1007, the two 2010 resistors, J101, J103, J6101).
+  35 island nets routed on L1 with 81 vias, exposed-pad via arrays included. Left for Seán: BURRITO_MON_3V3,
+  BAT_SOURCE_PG, BAT_OV_DIV, BAT_BLOCK_GATE, and six ratsnest crossings in the source path. Fire, 6 A and 4 V feed
+  copper waits for the safety pass. Seán: "it looks lovely".
+- Test-point numbers in the two bands are out of order; they get renumbered after the last band. Next: comms band.
