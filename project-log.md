@@ -6074,3 +6074,23 @@ What the sheets show, read from the step-16 netlist:
   in a row under the board. No courtyard overlap was added.
 - On staging, Seán, 2 Dec: "cats will do staging"; "this fc is so big, we aint using it for no ... 2 stage launches.
   it is for our core competitions, question every requirement."
+
+## 2 December 2026, night: every connector on an edge, a tighter pack, 60 × 138.4 mm
+
+- Seán: "please hide the silkscreen text for this D504and any resistors visible ... tentatively redo the numbering of
+  the test points ... indicate where each of the connectors ought to go, and what sort of spacing is needed between
+  each of them. i dislike having any connector not at the edge of the board"; "pack them tighter. there is a lot of
+  unused space"; "just make the board less long please".
+- Re-pack by script: islands moved rigidly, packed band by band on a 0.1 mm raster at their courtyards with 0.3 mm
+  between islands, each band as short as it would go. Every harness connector on an edge: J6601 forward; J4601 and
+  the Wio, J502 over J501 (turned to lie across the edge, 3 mm apart) on the left; J4501, the MAX-M10S, J4401 (its
+  PCB-edge line on the edge), J102 (turned, pins inboard, pin 1 fore) and J6101 on the right; J101 and J103 aft. Peer
+  LEDs at their connectors, R1205 / R1211 at U1501, U1501 by U1801, the VBUS divider at the USB-C, F6101 under J6101.
+  The 14 sheet-10 test points placed beside their nets. No courtyard overlap added; 13 inside islands remain.
+- The pack fitted in 138.4 mm; the aft edge, H7 and H8 came forward 11.6 mm (D-2Dec.3).
+- Top silk: test-point numbers and the connector and LED labels only. Test points renumbered TP1–TP35, fore to aft,
+  in the sheets and the board (D-1Dec.12, tentative); `test-points.md` maps the old numbers. The sheets' netlist is
+  unchanged apart from the TP names (1,385 pins).
+- Measured and dropped: turning zone 2 by 180° shortens the total ratsnest 2.5% and lengthens the fire nets 4%.
+- Next, Fable's plan (`docs/briefs/burrito-placement-plan.md`): each island solved on its own from the schematic,
+  with its own local copper, then the islands tessellated band by band. Seán's call on the final length: 130 mm, 2/5.

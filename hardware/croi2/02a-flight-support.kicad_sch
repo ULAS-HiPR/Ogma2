@@ -1064,7 +1064,7 @@
 		)
 		(uuid "1500cef1-51d9-5ddb-a3c0-3daef8b3c3d6")
 	)
-	(text "PB0 strobe to TP19 through R203; R205 holds it low at reset. PC6, PC7 and PD10 are spare pads:\ninputs with pull-downs in firmware. PC7 never drives: it neighbours PC8, channel 2's low side (D-19Nov.3)."
+	(text "PB0 strobe to TP9 through R203; R205 holds it low at reset. PC6, PC7 and PD10 are spare pads:\ninputs with pull-downs in firmware. PC7 never drives: it neighbours PC8, channel 2's low side (D-19Nov.3)."
 		(exclude_from_sim no)
 		(at 149.86 279.4 0)
 		(effects
@@ -3409,7 +3409,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "165eeabb-d459-5e1e-91a9-f68a7da005ca")
-		(property "Reference" "TP13"
+		(property "Reference" "TP12"
 			(at 168.91 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3493,7 +3493,7 @@
 		(instances
 			(project "Croi2"
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/9036b035-7b90-5f59-9618-fda81bb1858e"
-					(reference "TP13")
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -4106,7 +4106,7 @@
 				)
 			)
 		)
-		(property "Implementation_Note" "Strobe series resistor: a probe or short at TP19 cannot load PB0 (D-19Nov.3)"
+		(property "Implementation_Note" "Strobe series resistor: a probe or short at TP9 cannot load PB0 (D-19Nov.3)"
 			(at 166.37 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -5275,7 +5275,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bba431c-473f-5ae4-af45-ce59f5b65913")
-		(property "Reference" "TP18"
+		(property "Reference" "TP8"
 			(at 227.33 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5359,7 +5359,7 @@
 		(instances
 			(project "Croi2"
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/9036b035-7b90-5f59-9618-fda81bb1858e"
-					(reference "TP18")
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -5376,7 +5376,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bc40af9-f725-5797-84f3-1adb74ade4d2")
-		(property "Reference" "TP12"
+		(property "Reference" "TP11"
 			(at 199.39 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5460,7 +5460,7 @@
 		(instances
 			(project "Croi2"
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/9036b035-7b90-5f59-9618-fda81bb1858e"
-					(reference "TP12")
+					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -5937,7 +5937,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c8638f27-194f-579c-a091-488f697f1bf0")
-		(property "Reference" "TP19"
+		(property "Reference" "TP9"
 			(at 204.47 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6065,7 +6065,7 @@
 		(instances
 			(project "Croi2"
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/9036b035-7b90-5f59-9618-fda81bb1858e"
-					(reference "TP19")
+					(reference "TP9")
 					(unit 1)
 				)
 			)
@@ -7184,7 +7184,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f08b6741-8602-5ac7-bd5b-dbe9419b5c54")
-		(property "Reference" "TP14"
+		(property "Reference" "TP10"
 			(at 229.87 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7268,7 +7268,7 @@
 		(instances
 			(project "Croi2"
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/9036b035-7b90-5f59-9618-fda81bb1858e"
-					(reference "TP14")
+					(reference "TP10")
 					(unit 1)
 				)
 			)
