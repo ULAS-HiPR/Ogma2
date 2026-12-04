@@ -6313,3 +6313,22 @@ What the sheets show, read from the step-16 netlist:
   `ST_MOSI`, `ST_MOSI_DAMP`, `ST_NCS`, `ST_SCK`, `ST_SCK_DAMP`, `TE_SCL`.
 - Not run: KiCad 10 DRC and ERC.
 
+## 4 December 2026, evening: DRC leftovers cleared but the pairs
+
+- Seán, 4 Dec: "Fix the leftover DRC items above (I'd start here). Start here"; on the copper below the bottom edge:
+  "Your call?"
+- Deleted, my call: the 28 tracks and vias below the bottom edge (y 132 to 141 mm), left from the 138.4 mm board.
+  None reached the board; git keeps them. FID1 to FID3 and MK1 are still parked down there: the silk pass places them.
+- Drills: one of each pair of stacked GND vias at (52.62, 53.11) and (52.62, 46.71) out; both board vias on U101's
+  exposed pad at (27.33, 119.58) out, where the footprint's own thermal via sits; one of the close GND pairs at
+  (34.91, 95.07) and (42.83, 22.80) out; the U3304 GND via at (20.53, 22.95) 0.07 mm right, with its track.
+- The `GNSS_RF` clearance: the GND via by D4501 pin 1 0.02 mm down, 0.22 mm clear. The 0.05 mm `RECOVERY_ARM_VALID`
+  stub out.
+- Starved thermal reliefs (19): D-4Dec.14.
+- KiCad DRC (kicad-cli 9, pours filled, the project's rules): 0 unconnected, 0 clearance, no drill or dangling items.
+  Left: 4 diff-pair gaps (USB and CAN; the pairs aren't routed as coupled pairs, so the check catches the few places
+  their legs run parallel) and the silk warnings. 199 "library footprint" warnings are kicad-cli here not finding the
+  project's libraries.
+- Silk, started: FID1 to FID3 onto the board at (3.85, 7.6), (47.1, 3.85) and (3.85, 117.6), clear of courtyards,
+  silk and copper (the pads keep 0.6 mm), 3.85 mm or more from the edges. `SWD FLIGHT` 1.0 mm, 0.19 mm further out.
+

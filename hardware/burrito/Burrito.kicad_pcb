@@ -2122,6 +2122,7 @@
 			(net "GND")
 			(pinfunction "GND_[2,3,6,7]_2")
 			(pintype "bidirectional")
+			(zone_connect 0)
 			(uuid "48dfdcf4-f037-576f-8528-47f242b9e0d0")
 		)
 		(pad "3" smd roundrect
@@ -2131,6 +2132,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "bidirectional")
+			(zone_connect 0)
 			(uuid "e38cb0ed-f541-590c-abf5-9924fa2d678a")
 		)
 		(pad "4" smd roundrect
@@ -2160,6 +2162,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "5129a3e3-3aa7-5d6e-8752-f7d5d7c38e50")
 		)
 		(pad "7" smd roundrect
@@ -2169,6 +2172,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "957c2126-3b88-5b15-84e0-c958256fd232")
 		)
 		(pad "8" smd roundrect
@@ -7646,7 +7650,7 @@
 	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
 		(layer "F.Cu")
 		(uuid "0fccf89a-55b5-51ea-a59c-0f7a90377a76")
-		(at 105 207.25)
+		(at 107.6000 57.6000)
 		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
 		(tags "fiducial")
 		(property "Reference" "FID1"
@@ -15420,7 +15424,7 @@
 	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
 		(layer "F.Cu")
 		(uuid "1d8dbd13-c414-58e5-b887-5ef40a22b5f8")
-		(at 112 207.25)
+		(at 107.6000 167.6000)
 		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
 		(tags "fiducial")
 		(property "Reference" "FID3"
@@ -18452,7 +18456,7 @@
 	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
 		(layer "F.Cu")
 		(uuid "24e56942-5285-5b44-8107-d8beb3ff5c8d")
-		(at 108.5 207.25)
+		(at 150.8500 53.8500)
 		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
 		(tags "fiducial")
 		(property "Reference" "FID2"
@@ -47466,6 +47470,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "ca140926-e1a6-50c2-812b-e636ddb06af3")
 		)
 		(pad "25" thru_hole circle
@@ -47478,6 +47483,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "c59f4c32-d01a-579a-9b5e-7e5a12fed6f4")
 		)
 		(pad "25" thru_hole circle
@@ -47490,6 +47496,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "ae64b56e-9043-5474-b616-e362e64bde06")
 		)
 		(pad "25" thru_hole circle
@@ -47502,6 +47509,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "ca31d499-d682-5902-ae2c-e612d3b98086")
 		)
 		(pad "25" thru_hole circle
@@ -47514,6 +47522,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "0c582b1c-74cd-5812-b768-edf693e569aa")
 		)
 		(pad "25" smd rect
@@ -47548,6 +47557,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "50b3fb8d-d200-5443-84ab-2c582addb4dd")
 		)
 		(pad "25" thru_hole circle
@@ -47560,6 +47570,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "9e409e9d-3af9-5f63-9c75-4d63585f6a3f")
 		)
 		(pad "25" thru_hole circle
@@ -47572,6 +47583,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "5a2bbc64-b032-54e0-9c5f-3489e20b4be4")
 		)
 		(pad "25" thru_hole circle
@@ -47584,6 +47596,7 @@
 			(net "GND")
 			(pinfunction "GND_[25,8]_25")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "7a85c492-bec8-5c6e-a5ff-d8983a560c57")
 		)
 		(embedded_fonts no)
@@ -66288,6 +66301,7 @@
 			(net "GND")
 			(pinfunction "GND_[3,5,8,9]_3")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "806ae747-b35c-5b0b-85e9-20bef5064b5c")
 		)
 		(pad "4" smd rect
@@ -66305,6 +66319,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pintype "bidirectional")
+			(zone_connect 0)
 			(uuid "c9a86677-c829-5f4b-8fc9-6754a7a9999f")
 		)
 		(pad "6" smd rect
@@ -66330,6 +66345,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "2c5c6ecc-858c-5e20-832b-fc536b120e87")
 		)
 		(pad "9" smd rect
@@ -66338,6 +66354,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "c0dade69-a79c-57b2-846a-c3fa7977f635")
 		)
 		(pad "10" smd rect
@@ -80600,12 +80617,12 @@
 			(uuid "f9d111df-c500-55cf-aedf-d55bb4d0042d")
 		)
 		(fp_text user "SWD FLIGHT"
-			(at -0.0091 -5.7113 0)
+			(at -0.0091 -5.9 0)
 			(layer "F.SilkS")
 			(uuid "3afb53a4-f383-5d6f-b378-1b4b4133b019")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -89587,6 +89604,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "163ecc4b-0eb4-5198-98e8-4523c1db7020")
 		)
 		(pad "4" smd rect
@@ -89596,6 +89614,7 @@
 			(net "GND")
 			(pinfunction "GND_[4,5,3]_4")
 			(pintype "input")
+			(zone_connect 0)
 			(uuid "4f982102-fe5f-527b-863b-326cdf52da91")
 		)
 		(pad "5" smd rect
@@ -89604,6 +89623,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pintype "input")
+			(zone_connect 0)
 			(uuid "f855e176-35b4-5a1c-8b19-509e09828749")
 		)
 		(pad "6" smd rect
@@ -92314,6 +92334,7 @@
 			(net "GND")
 			(pinfunction "1_1")
 			(pintype "passive")
+			(zone_connect 2)
 			(uuid "c64f8074-ce9c-55ed-b55d-de9f66bc2069")
 		)
 		(embedded_fonts no)
@@ -98272,6 +98293,7 @@
 			(net "GND")
 			(pinfunction "GND_[6,7]_6")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "46fe37b3-4a95-5c14-9606-87857742ba99")
 		)
 		(pad "7" smd roundrect
@@ -98281,6 +98303,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "18f4cc34-85cb-5bdf-9c0e-d95af82361fc")
 		)
 		(pad "8" smd roundrect
@@ -100381,6 +100404,7 @@
 			(net "GND")
 			(pinfunction "GND_9")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "a1149e71-c956-4392-bb0b-07a5c20546e2")
 		)
 		(pad "10" smd rect
@@ -100399,6 +100423,7 @@
 			(net "GND")
 			(pinfunction "GND_11")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "f31325c4-14ea-470c-9413-31ffcbfd44a4")
 		)
 		(pad "12" smd rect
@@ -103093,6 +103118,7 @@
 			(net "GND")
 			(pinfunction "GND_[2,4,5]_2")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "61a7bfcc-ae69-5989-9f1a-3112988508cd")
 		)
 		(pad "3" smd roundrect
@@ -103111,6 +103137,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "041b13c0-b2e1-532a-81df-83eaef50a626")
 		)
 		(pad "5" smd roundrect
@@ -103120,6 +103147,7 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(pintype "power_in")
+			(zone_connect 0)
 			(uuid "058641b0-553c-58d1-afe6-e02fe9b05591")
 		)
 		(pad "6" smd roundrect
@@ -183383,46 +183411,6 @@
 		(uuid "f6327e3f-95d6-5429-8f73-216f50b97efb")
 	)
 	(segment
-		(start 143.25 182)
-		(end 141.85 182)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO1_CONT_SCALED")
-		(uuid "9ae670a6-c732-5d31-aab4-13dec1bcd514")
-	)
-	(segment
-		(start 143.35 184.25)
-		(end 143.1 184)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO1_CONT_SCALED")
-		(uuid "485e8090-ee50-5aa7-9fae-693de22dfd73")
-	)
-	(segment
-		(start 143.1 184)
-		(end 142.5 184)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO1_CONT_SCALED")
-		(uuid "36e4aa0f-f20d-59b8-a5fd-da7ff67cef45")
-	)
-	(segment
-		(start 142.5 184)
-		(end 142.35 183.85)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO1_CONT_SCALED")
-		(uuid "6c1928c9-1172-55a0-9d10-b0c2cd6b7833")
-	)
-	(segment
-		(start 142.35 183.85)
-		(end 142.35 182)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO1_CONT_SCALED")
-		(uuid "7cb112c9-c299-531d-9806-82ef80b6a954")
-	)
-	(segment
 		(start 112 56.35)
 		(end 112 58.15)
 		(width 0.15)
@@ -183439,30 +183427,6 @@
 		(uuid "1c176671-953e-5481-88d6-735536c59875")
 	)
 	(segment
-		(start 141.2 186.95)
-		(end 141.95 186.2)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO2_CONT_SCALED")
-		(uuid "97ae5945-c7ca-56a0-a141-6da645fb78e3")
-	)
-	(segment
-		(start 141.95 186.2)
-		(end 143.35 186.2)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO2_CONT_SCALED")
-		(uuid "9df74c20-dce6-560e-9498-70692caafc5c")
-	)
-	(segment
-		(start 141.2 185.55)
-		(end 141.9 186.25)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO2_CONT_SCALED")
-		(uuid "c7f07337-e421-5fa0-9e70-56a60c604bcc")
-	)
-	(segment
 		(start 150.5 56.35)
 		(end 150.5 58.15)
 		(width 0.15)
@@ -183477,54 +183441,6 @@
 		(layer "F.Cu")
 		(net "PYRO3_CL")
 		(uuid "a715906e-37b7-548e-9122-02efdabdcda2")
-	)
-	(segment
-		(start 149.05 186.85)
-		(end 149.25 187.05)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "dec9a69d-540e-5840-8230-52ecae24a717")
-	)
-	(segment
-		(start 149.25 187.05)
-		(end 149.85 187.05)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "b18a5823-c619-5515-bd39-8b2018eaeec3")
-	)
-	(segment
-		(start 149.85 187.05)
-		(end 150 187.2)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "74f64a80-8a25-59ed-b762-3ad6c74e187e")
-	)
-	(segment
-		(start 150 187.2)
-		(end 150 188.15)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "cd518ada-497e-5f6a-93c1-1a8048f39f44")
-	)
-	(segment
-		(start 150 188.15)
-		(end 149.05 189.1)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "eb1d4a63-aa71-5e0e-bf5f-c6523856cc4e")
-	)
-	(segment
-		(start 149.05 189.1)
-		(end 149.05 190.65)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "PYRO3_CONT_SCALED")
-		(uuid "db98df08-0955-5f89-92cf-67f426680dc6")
 	)
 	(segment
 		(start 123.55 64)
@@ -183589,22 +183505,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "86e16b49-4c64-564f-9997-04d9b375845e")
-	)
-	(via
-		(at 147.15 182.025)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "FLIGHT_3V3")
-		(uuid "f976113a-c394-5788-bc53-35861d24fdbc")
-	)
-	(via
-		(at 148.7 182.025)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "05474c2d-136e-5cb6-b6f9-8e907182a6eb")
 	)
 	(via
 		(at 129.4 56.3531)
@@ -183701,54 +183601,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "f1939969-523d-59b9-a921-e7bbf33e48d4")
-	)
-	(via
-		(at 139.125 185.9)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "2e5a8f20-4505-5cae-a187-3e17fea9ef86")
-	)
-	(via
-		(at 142.925 189)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "e0d6c487-d910-5f8a-8a7c-c825d88a0759")
-	)
-	(via
-		(at 150.525 190.5)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "6f332b5b-b63e-51b8-adc0-f723a9b72d2d")
-	)
-	(via
-		(at 140.2 182.025)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "35c7b072-dd6d-5387-81b5-56aa5b2c2934")
-	)
-	(via
-		(at 141.175 183.9)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "cc8d38c7-21df-5bbf-9cd4-2d007566fc32")
-	)
-	(via
-		(at 147.4 190.675)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "dce3b2b1-432e-5196-a443-6dc20a396ac2")
 	)
 	(via
 		(at 123.2 62.1)
@@ -184037,54 +183889,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "06fae120-cf30-5957-ad41-7dfae1bfed82")
-	)
-	(via
-		(at 143.3375 183.6)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "FLIGHT_3V3")
-		(uuid "df9d77ed-fea7-5091-925e-b70a41a86920")
-	)
-	(via
-		(at 143.3375 185.55)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "FLIGHT_3V3")
-		(uuid "75b9e58c-0d3f-5fe7-b237-c37f6c6da70e")
-	)
-	(via
-		(at 143.4082 187.5707)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "28585f72-82eb-50e2-b505-db2fa8e281e8")
-	)
-	(via
-		(at 149.0625 186.2)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "FLIGHT_3V3")
-		(uuid "854db514-94db-5f2d-ab11-23d377402337")
-	)
-	(via
-		(at 150.0625 184.25)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "442dd85e-1ebc-5929-90a4-8be78967fbae")
-	)
-	(via
-		(at 149.0625 183.6)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "FLIGHT_3V3")
-		(uuid "22624d2a-9d39-54d6-8b2b-5e7b8859d94b")
 	)
 	(group "Pyro CH2"
 		(uuid "5eedfdbd-3c48-51cd-9394-4dc3fcfa4c3b")
@@ -184571,22 +184375,6 @@
 		(uuid "13183e57-97b8-5775-a7b3-0e1a04ec7966")
 	)
 	(via
-		(at 131.075 169.575)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "0939ed04-f613-570e-ac75-a1ff2c92089f")
-	)
-	(via
-		(at 131.075 169.575)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "5c8c1ae6-9a2a-5dce-b74a-915d37419982")
-	)
-	(via
 		(at 123.07 149.65)
 		(size 0.6)
 		(drill 0.3)
@@ -184697,14 +184485,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "FLIGHT_3V3")
 		(uuid "9a52b729-28ce-5dc4-8660-bdc8b9d79c26")
-	)
-	(via
-		(at 138.655 145.07)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "811712c4-cfaa-5d03-9358-e9d12184c395")
 	)
 	(via
 		(at 138.655 144.72)
@@ -185135,7 +184915,7 @@
 		(uuid "71c48d92-8658-57ec-bc70-56c5c2c42246")
 	)
 	(via
-		(at 152.95 117.7)
+		(at 152.9500 117.7200)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -185165,22 +184945,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "a0d063d1-b95d-5871-b712-683c02208dd5")
-	)
-	(via
-		(at 156.37 96.705)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "799e5691-6071-5695-85b7-27d1df74e1d8")
-	)
-	(via
-		(at 156.37 103.105)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "72c74e65-49b9-5733-884c-982e13e424ce")
 	)
 	(via
 		(at 151.525 103.555)
@@ -185668,7 +185432,7 @@
 	)
 	(segment
 		(start 124.59 74.105)
-		(end 124.2794 72.9459)
+		(end 124.3500 72.9500)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "GND")
@@ -185939,14 +185703,6 @@
 		(uuid "6ea1004a-1fb4-5c0f-b7a1-47a8c825be65")
 	)
 	(via
-		(at 146.58 72.7968)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "de903026-7b03-5f73-b469-e20311e73cf2")
-	)
-	(via
 		(at 146.68 72.62)
 		(size 0.6)
 		(drill 0.3)
@@ -186059,7 +185815,7 @@
 		(uuid "394aacd8-b695-5077-82c2-5a2b778f6f10")
 	)
 	(via
-		(at 124.2794 72.9459)
+		(at 124.3500 72.9500)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -187014,14 +186770,6 @@
 		(layer "F.Cu")
 		(net "RECOVERY_ARM_VALID")
 		(uuid "6a41cfb9-0ec9-5a5b-8cea-21f203a0bab2")
-	)
-	(segment
-		(start 123.9875 159.355)
-		(end 124.0375 159.355)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "RECOVERY_ARM_VALID")
-		(uuid "179cb12c-1520-5f7d-8071-b652392f6f50")
 	)
 	(segment
 		(start 132.53 144.62)

@@ -419,3 +419,35 @@ in Claude's words:
     resistor's body (R3108's `ST_MOSI` in the same re-place; filled and capped vias, D-22Nov.29).
 13. Two vias of one net whose drills sit closer than 0.25 mm edge to edge lose one (`dupfix.py`, `dupvia.py`).
 14. A hand edit is checked against the router's clearances before routing goes on (`chk.py`).
+
+## D-4Dec.13 (4 Dec 2026): fifteen rules from the solver and checks, approved
+
+The candidates listed above on 4 Dec, approved by Seán and logged in Claude's words.
+
+> "14 candidate solver rules, plus your width step-down candidate (D-24Nov.3). Add them."
+
+1. **No odd width steps or branches.** No trace width step-downs, and no branches to several pads, that look strange.
+   Where a wide track meets a smaller pad, the step sits at the pad (`necks.py`); a width change or branch away from a
+   pad or via is listed (`junctions.py`). His candidate, 3 Dec 22:00.
+2. **No via within 0.2 mm of an LGA sensor's courtyard, or within 0.32 mm of a Tag-Connect's via keep-out.** A hand via
+   may break the first on purpose, outside the package body (U3104's GND via, 4 Dec).
+3. **A 4 mm washer circle round each mounting hole's centre** keeps out outer-layer signal copper, courtyards and silk.
+4. **Copper stays 0.3 mm from the board edge, silk 0.3 mm**; the silk placer keeps a 0.4 mm band.
+5. **A route longer than 1.6 × its pad clusters' spanning tree + 2.5 mm is refused**, raised to 3 or 4 × for a single
+   hard net, never as a default.
+6. **Rip-up, tidy and cleanup change only trial copper** (not in the placement-stage BASE, commit `e8ee75b`); fire-class
+   nets lose only islands and copper their own net fully covers.
+7. **No pass may lose a net.** A net joined before a pass and open after it gets its old copper back.
+8. **Routed copper is pulled taut between anchors:** straight, or one 45° bend and a straight (D-4Dec.9).
+9. **Passives pack by cost:** distance from each pad to its net's partner, a pull toward the group's fixed parts and
+   credit for courtyard contact; courtyards may touch, never overlap; the pyro channels move as one.
+10. **Silk text clears pads and other text by 0.15 mm and vias by 0.1 mm; LED labels are 1.0 mm text with a 0.15 mm
+    line.**
+11. **An LGA keep-out covers the rectangle between the pad rows; GND leaves each LGA pad outward by a stub the same as
+    its neighbour's.**
+12. **TN0018's 2 mm from a screw hole is counted from the hole's 6.4 mm pad, not the drill.**
+13. **A pin boxed in by its neighbours may escape through a via between a 0402's two pads, partly in one pad, under the
+    resistor's body** (filled and capped vias, D-22Nov.29).
+14. **Two vias of one net whose drills sit closer than 0.25 mm edge to edge lose one.**
+15. **A hand edit is checked against the router's clearances before routing goes on** (`chk.py`).
+

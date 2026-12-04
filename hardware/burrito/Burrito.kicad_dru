@@ -53,3 +53,7 @@
 (rule "Pads of one part keep the maker's land-pattern spacing, down to JLC's 0.15 mm (last: it overrides the rules above)"
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent.Reference == B.Parent.Reference && A.Net != B.Net")
   (constraint clearance (min 0.15mm)))
+
+(rule "GND pads may join a pour by one thermal spoke (D-4Dec.14): the small GND pads that also have their own via or track"
+  (condition "A.Type == 'Pad' && A.NetName == 'GND'")
+  (constraint min_resolved_spokes 1))
