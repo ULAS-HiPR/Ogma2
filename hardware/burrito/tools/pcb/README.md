@@ -1,0 +1,52 @@
+# Burrito PCB scripts, 2–4 December 2026
+
+The scripts that placed and routed Burrito's board from 2 to 4 December: island placement band by band,
+tessellation, closing the bands up, packing the passives, routing subcircuit by subcircuit, rip-up and reroute, the
+taut-trace tidy, and the LGA work. They ran from a session's scratch folder until 4 December; they live here so the
+board's lineage reruns from a clean clone. The board itself is `../../Burrito.kicad_pcb`.
+
+## Setting up
+
+`./setup.sh` makes the two boards everything here reads, and the KiCad work folders:
+
+- `pk_all2.kicad_pcb`, the BASE: the placement-stage copper, which is the board at commit `e8ee75b` (its 898 tracks
+  and vias match the scratch BASE exactly). Copper not in BASE is "trial" copper: the only copper rip-up, tidy and
+  cleanup touch, and what `fcheck.py` checks.
+- `start.kicad_pcb`: the committed board, with the five nets that `finalize.sh` renames (`POWER_HOLD_RC`,
+  `TP_STROBE_PAD`, `CAN_REF`, `CAN2_REF`, `RECOVERY_ARM_FEED`) back under their short names, the form every script
+  here reads and writes. `finalize.sh` (and `drc.sh`, which calls it) gives them their sheet paths again.
+
+Needs Python 3 with shapely, numpy and matplotlib, and for anything KiCad-checked (`drc.sh`, `kadj.sh`, `tidy.sh`):
+kicad-cli and pcbnew 9.0.8 in a minimal Ubuntu 26.04 root at `$KROOT` (as in `../capture/README.md`), with `$RENDER`
+bound at `$KROOT/rend`. The board is KiCad 10; `kicad/conv9.py` writes a copy pcbnew 9 loads. Defaults:
+`KROOT=/home/claude/kroot`, `RENDER=/home/claude/render`.
+
+Coordinates are board-local mm: KiCad x − 103.75, y − 50, y down. Run every script from this folder.
+
+## What does what
+
+| Stage | Scripts |
+| --- | --- |
+| Islands (2–3 Dec): each IC or connector with its own parts, solved alone | `isl.py` (solver core, rules from the project), `solve.py`, `pyro_islands.py`, `power_islands.py`, `flight_islands.py`, `comms_islands.py`, `can_islands.py`, `labels.py` (LED labels as pseudo-parts), `card.py` |
+| Bands (2–3 Dec): islands tessellated band by band, then the bands closed up | `tess.py`, `band1*.py` (pyro), `band2g.py`, `band2s.py`, `mkband2.py`, `repair2.py` (flight), `band3*.py`, `mkband3.py` (comms), `band4s.py`, `eval4.py` (CAN·port), `band5.py` (power), `final.py` (poses and island copper to the board), `writer.py`, `copper.py`, `router.py` (island-local L1 copper), `close.py`, `fixlen.py`, `repack*.py`, `leftovers.py`, `tpmove.py`, `relabel.py`, `upmark.py`, `silk*.py`, `rename_burrito.py` |
+| Packing (3 Dec): "grouped tighter", nothing jutting | `compact.py`, `gapstat.py`, `groups.py` |
+| Fire and armed-rail copper (3 Dec) | `safety_fire.py`, `srouter.py`, `fire2.py`, `fire_width.py`, `rail*.py`, `trunk.py`, `runall.sh` |
+| Routing by subcircuit (3–4 Dec) | `groute.py` (the router: A* over L1, L3, L6 and L4 with through vias, the DRU's clearances), `route_band.py`, `rr.py` (rip-up and reroute), `routeone.py`, `fixnets.py`, `liberate*.py`, `restore.py`, `merge.py`, `strip_new.py`, `swaptrial.py`, `batfix.sh`, `tdkfix.sh`, `mcurot.py` |
+| Tidy (3–4 Dec): no jerky, wrapping traces | `tidy.py` (each chain pulled taut, octilinear), `simplify.py`, `cleanup2.py`, `nearfix.py`, `trimfix.py`, `netrevert.py`, `dupfix.py`, `prune.py`, `fixloss.py`, `necks.py`, `tidy.sh`, `final.sh`, `finalize.sh` |
+| LGA work (4 Dec) | `lgazones.py`, `gndtrace.py`, `rot180.py`, `planefix.py`, `place.py`, `nudge.py`, `handedit.py` with the `he*.json` specs, `chk.py` |
+| Checks | `fcheck.py`, `openlist.py`, `openmap.py`, `rats.py`, `reach.py`, `probe.py`, `near.py`, `padclr.py`, `padxy.py`, `kocheck.py`, `kochk2.py`, `lgacheck.py`, `parity.py`, `dupvia.py`, `junctions.py`, `funky.py`, `conn.py`, `conncmp.py`, `conncheck.py`, `dangling.py`, `overlaps.py`, `drc_lite.py`, `splits.py`, `netinv.py`, `check2.py`, `precheck.py`, `silkcheck.py`, `silkaudit.py`, `zfill.py`, `kpart.py`, `kadj.sh`, `drc.sh` |
+| Views | `zoom.py`, `zoomL.py`, `rview.py`, `hl*.py`, `regprev*.py`, `fireview.py`, `silkview.py`, `bands_render.sh`, `b*prev.py`, `prev*.py` |
+| KiCad 9 helpers (`kicad/`) | `conv9.py`, `to9.py` (KiCad 10 board to 9), `fill.py` (pours), `kadj.py` (KiCad's own connections), `drcsum.py` |
+
+The JSON files are the stages' inputs and results: island and band solutions, plans, test-point maps, the hand-edit
+specs.
+
+## Limits
+
+- The command lines from 2 December to 4 December 12:49 UTC weren't kept. The project log records each stage and
+  what it produced; `runlog-2026-12-04.md` holds the commands since then. Several placement searches sample at
+  random, so a rerun gives an equivalent board, not necessarily the same one.
+- Untouched since they ran; some take paths to boards that only existed in the scratch folder. Each script's
+  docstring gives its arguments.
+- Rules the solver and checks apply that aren't written elsewhere are listed as candidates in `standing-rules.md`
+  (4 Dec), waiting for Seán's approval.

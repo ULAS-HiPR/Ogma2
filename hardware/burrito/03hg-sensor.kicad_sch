@@ -1723,7 +1723,7 @@
 				(pin power_in line
 					(at 0 -30.48 90)
 					(length 5.08)
-					(name "GND_[2,4,5,11]"
+					(name "GND_[2,4,5]"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -1882,10 +1882,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -30.48 90)
+				(pin no_connect line
+					(at 27.94 -22.86 180)
 					(length 5.08)
-					(name ""
+					(name "RESERVED"
 						(effects
 							(font
 								(size 0.9 0.9)

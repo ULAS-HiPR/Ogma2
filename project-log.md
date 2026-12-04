@@ -6268,3 +6268,26 @@ What the sheets show, read from the step-16 netlist:
   via move.
 - Still from the morning: 3 hole-to-hole and 7 co-located drills (placement-stage GND vias), the `GNSS_RF` 0.200 mm
   clearance, 4 diff-pair gaps. Not run: KiCad 10 DRC, ERC.
+
+## 4 December 2026, afternoon: checkpoint; rules logged, the PCB scripts in the repo, U3304 pin 11 open
+
+- Seán, 4 Dec: "Pause before the next step and save everything that only lives in this session."
+- His standing rules from 2 to 4 Dec, in his words: D-4Dec.4 to D-4Dec.11. D-4Dec.7 (Opus places vias and each
+  subcircuit's copper, nothing global; on 4 Dec the open nets too) supersedes D-25Nov.1 in part.
+- Fourteen rules the solver and checks apply that were written nowhere, and his own candidate on width step-downs,
+  listed in standing-rules.md as candidates under D-24Nov.3. None is a rule until he approves it.
+- `hardware/burrito/tools/pcb/`: the placement, routing, tidy and check scripts that ran from session scratch from 2
+  to 4 Dec (156 scripts, 165 data files: island and band results, plans, hand-edit specs), with `setup.sh`
+  (BASE is the board at `e8ee75b`), a README, and the commands run since 12:49 UTC today. Earlier command lines
+  weren't kept.
+- D-4Dec.3, capture step 24: U3304 (ADXL375) pin 11, RESERVED, left open in the symbol, in the library and in sheet
+  03hg's copy. netcheck's netlist: only U3304.11 changes. The board still has the pad on GND; that change goes in with
+  the U3104 re-place.
+- In hand, not committed: U3104 0.55 mm right (2.1 mm clear of H3's pad), R3105, R3107 and R3108 in a row under its
+  bottom pins, GND by trace from pins 2/3 to a via in the gap to U3204, keep-outs under U3104 and U3304. All nets
+  joined, but the rerouted `PYRO2_FIRE` runs 67 mm round the north edge and breaks fire clearance at U201 pin 25
+  (DRC: 2 clearance errors). Being reworked.
+- May be relevant, not touched: on sheets 02a and 04a the wire from crystal pin 2 to pin 4 (both GND) runs through
+  pin 3, `FLIGHT_HSE_OUT` on Y201 and `COMMS_HSE_OUT` on Y401, so netcheck reads both HSE outputs as joined to GND.
+  The board has them as separate nets, from KiCad's last export. KiCad 10's ERC and netlist would settle it.
+

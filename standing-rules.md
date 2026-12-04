@@ -68,6 +68,8 @@ approved them, with his go-ahead quoted.
 
 > "receptacles and plugs ... go at edge of board facing out"
 
+*Restated for every connector by D-4Dec.5 (2 Dec).*
+
 ## D-23Nov.21 (22 Nov 2026): no test point is deleted
 
 > "We are not deleting any test points so don’t worry about renumbering…."
@@ -141,7 +143,7 @@ D-1Dec.9 and D-1Dec.10 take test points out with their circuits.*
 
 Earlier forms of the same idea, in his words: "I'm happy that we're going to go into subsystem by subsystem next."
 (19 Nov); "One sheet at a time, ERC clean, I review each before the next." (schematics, 21 Nov); "one board at a
-time, Burrito first" (layout, 21 Nov). The method as it runs now is
+time, Burrito first" (layout, 21 Nov). *Extended to placement by D-4Dec.4 (2 Dec).* The method as it runs now is
 [the midpoint review](docs/briefs/burrito-midpoint-review.md), which he accepted on 23 Nov: "I agree to all above.
 Read them."
 
@@ -315,6 +317,9 @@ Proposed by Claude (Fable) after the trial first counted plane pads; approved by
 
 *Supersedes D-21Nov.21 for Burrito's board.*
 
+*Superseded in part by D-4Dec.7 (3 Dec): Opus places vias and each subcircuit's copper again, nothing global; on
+4 Dec Seán handed over the open nets too.*
+
 ## D-1Dec.12 (1 Dec 2026): test points are renumbered once the islands are placed
 
 > "Renumber the test points once the islands are placed." (1 Dec, in his brief for Fable's review)
@@ -322,3 +327,95 @@ Proposed by Claude (Fable) after the trial first counted plane pads; approved by
 > "I’ve read through all of fables architecture calls here and I agree with each. I have no notes." (1 Dec)
 
 *Supersedes D-23Nov.21.*
+
+## D-4Dec.4 (2 Dec 2026): placement subsystem by subsystem, then tessellate
+
+> "i want you to solve the placement of each electrical subsystem. in each band. one at a time. and then tesselate
+> them. no routing… lets attack this properly"
+
+*Extends D-23Nov.23 to placement.*
+
+## D-4Dec.5 (2 Dec 2026): every connector at the edge
+
+> "i dislike having any connector not at the edge of the board"
+
+*Restates D-21Nov.24 for every connector.*
+
+## D-4Dec.6 (2 Dec 2026): no free space
+
+> "pack them tighter. there is a lot of unused space"
+>
+> "why do we have that free space. just make the board less long please"
+
+## D-4Dec.7 (3 and 4 Dec 2026): Opus places vias and subcircuit copper, nothing global
+
+> "it may place the vias" (3 Dec)
+>
+> "opus may place the copper traces for individual subcircuits / use an autorouter to solve each individual one. but
+> nothing global. i will attack that" (3 Dec 00:04)
+>
+> "Do one subcircuit at a time, and I want you to visibly look at each subcircuit as you're solving them" (3 Dec
+> 14:51)
+>
+> "I want you to solve the 7 open." (4 Dec)
+
+*Supersedes D-25Nov.1 in part.*
+
+## D-4Dec.8 (3 Dec 2026): packing like a human board
+
+> Parts "literally edge to edge" beside others at 0.5–2 mm "just feels kind of incoherent"; human boards are
+> "tessellated the shit together tightly… the courtyards are basically like super close"; no passives jutting out of
+> their group; "I liked how you like duplicated the setup across each of them"; check each subsystem for parts
+> "weirdly out of whack with all of the others" before I open it
+
+## D-4Dec.9 (3 Dec 2026): no jerky traces
+
+> "you see how those intense blue and green traces are jerky and wrapping, please dont make traces that look like
+> that"
+
+## D-4Dec.10 (3 Dec 2026): silk text
+
+> "1mm text min is good rule to have. but dont want silly names"
+
+## D-4Dec.11 (3 Dec 2026): LED labels by their LEDs
+
+> "the silkscreen for the indicating led was by the corresponding led"
+
+## Candidates waiting for Seán's approval (D-24Nov.3), 4 Dec 2026
+
+Not rules yet. Each goes in with a D- number once he approves it, or out if he doesn't.
+
+From Seán, 3 Dec 22:00:
+
+- Trace width step-downs, and branches to several pads, that "look strange". Today `necks.py` steps a wide track
+  down to the pad's width on its last stretch into a smaller pad, so the step sits at the pad, and `junctions.py`
+  lists any width change or branch away from a pad or via. Whether that is the rule he means is his call.
+
+Built into the solver and checks since 1 December and written nowhere else (scripts in `hardware/burrito/tools/pcb/`),
+in Claude's words:
+
+1. No via within 0.2 mm of an LGA sensor's courtyard, or within 0.32 mm of a Tag-Connect's via keep-out
+   (`groute.py`). A hand-placed via breaks the first on purpose: in the U3104 re-place in hand on 4 Dec, the GND via for pins 2/3
+   sits 0.03 mm outside the package body, inside the 0.2 mm.
+2. Outer-layer signal copper, courtyards and silk keep out of a 4 mm circle round each mounting hole's centre, the
+   washer (`groute.py`, `compact.py`, `silkplace.py`, `fuse_spot.py`).
+3. Copper stays 0.3 mm from the board edge; silk 0.3 mm (`silkcheck.py`), and the silk placer keeps a 0.4 mm band.
+4. A route longer than 1.6 × its pad clusters' spanning tree + 2.5 mm is refused (`rr.py`); single hard nets have run
+   with 3 or 4 × on 4 Dec.
+5. Rip-up, tidy and cleanup change only trial copper (not in the placement-stage BASE, commit `e8ee75b`); fire-class
+   nets lose only islands and copper their own net fully covers.
+6. No pass may lose a net: a net joined before a pass and open after it gets its old copper back (`fixloss.py`,
+   `rr.py --keepfail`, `netrevert.py`).
+7. Routed copper is pulled taut between anchors: straight, or one 45° bend and a straight (`tidy.py`, for D-4Dec.9).
+8. Passives pack by cost: distance from each pad to its net's partner, a pull toward the group's fixed parts, and
+   credit for courtyard contact; courtyards may touch, never overlap; the pyro channels move as one (`compact.py`).
+9. Silk text clears pads and other text by 0.15 mm and vias by 0.1 mm; LED labels are 1.0 mm text with a 0.15 mm line
+   (`silkcheck.py`, `labels.py`).
+10. An LGA keep-out covers the rectangle between the pad rows, not the whole body (`lgazones.py`); GND leaves each LGA
+    pad outward by a stub the same as its neighbour's (`gndtrace.py`, by hand on U3104 pins 2/3).
+11. TN0018's 2 mm from a screw hole is counted from the hole's 6.4 mm pad, not the drill. D-3Dec.3 counted from the
+    drill (≥ 2.9 mm); the U3104 re-place in hand on 4 Dec moves it 0.55 mm right, 2.1 mm clear of H3's pad.
+12. A pin boxed in by its neighbours may escape through a via between a 0402's two pads, partly in one pad, under the
+    resistor's body (R3108's `ST_MOSI` in the same re-place; filled and capped vias, D-22Nov.29).
+13. Two vias of one net whose drills sit closer than 0.25 mm edge to edge lose one (`dupfix.py`, `dupvia.py`).
+14. A hand edit is checked against the router's clearances before routing goes on (`chk.py`).

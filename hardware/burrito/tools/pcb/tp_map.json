@@ -1,0 +1,356 @@
+{
+ "map": {
+  "TP4": "TP1",
+  "TP9": "TP2",
+  "TP10": "TP3",
+  "TP11": "TP4",
+  "TP12": "TP5",
+  "TP8": "TP6",
+  "TP1": "TP7",
+  "TP3": "TP8",
+  "TP6": "TP9",
+  "TP5": "TP10",
+  "TP2": "TP11",
+  "TP7": "TP12",
+  "TP15": "TP13",
+  "TP13": "TP14",
+  "TP16": "TP15",
+  "TP14": "TP16",
+  "TP17": "TP17",
+  "TP18": "TP18",
+  "TP24": "TP19",
+  "TP25": "TP20",
+  "TP27": "TP21",
+  "TP29": "TP22",
+  "TP31": "TP23",
+  "TP30": "TP24",
+  "TP19": "TP25",
+  "TP26": "TP26",
+  "TP21": "TP27",
+  "TP20": "TP28",
+  "TP33": "TP29",
+  "TP23": "TP30",
+  "TP32": "TP31",
+  "TP22": "TP32",
+  "TP34": "TP33",
+  "TP28": "TP34",
+  "TP35": "TP35"
+ },
+ "info": [
+  {
+   "new": "TP1",
+   "old": "TP4",
+   "net": "GND",
+   "fp": "TestPoint_Keystone_5010-5014_Multipurpose",
+   "x": 2.4,
+   "y": 2.4,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP2",
+   "old": "TP9",
+   "net": "TP_STROBE_PAD",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 3.7,
+   "y": 12.8,
+   "sheet": "02a-flight-support"
+  },
+  {
+   "new": "TP3",
+   "old": "TP10",
+   "net": "TP_PA11",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 43.7,
+   "y": 16.1,
+   "sheet": "02a-flight-support"
+  },
+  {
+   "new": "TP4",
+   "old": "TP11",
+   "net": "TP_PA9",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 45.7,
+   "y": 16.1,
+   "sheet": "02a-flight-support"
+  },
+  {
+   "new": "TP5",
+   "old": "TP12",
+   "net": "TP_PA12",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 47.8,
+   "y": 16.1,
+   "sheet": "02a-flight-support"
+  },
+  {
+   "new": "TP6",
+   "old": "TP8",
+   "net": "RESET_MEMORY",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 2.3,
+   "y": 26.7,
+   "sheet": "02a-flight-support"
+  },
+  {
+   "new": "TP7",
+   "old": "TP1",
+   "net": "ADC_PYRO2_CONTINUITY",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 53.3,
+   "y": 28.8,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP8",
+   "old": "TP3",
+   "net": "ADC_PYRO1_CONTINUITY",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 55.3,
+   "y": 28.8,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP9",
+   "old": "TP6",
+   "net": "GND",
+   "fp": "TestPoint_Keystone_5010-5014_Multipurpose",
+   "x": 34.5,
+   "y": 39.8,
+   "sheet": "02flight-reset-debug"
+  },
+  {
+   "new": "TP10",
+   "old": "TP5",
+   "net": "FLIGHT_BOOT0",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 36.7,
+   "y": 42.0,
+   "sheet": "02flight-reset-debug"
+  },
+  {
+   "new": "TP11",
+   "old": "TP2",
+   "net": "ADC_PYRO3_CONTINUITY",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 52.7,
+   "y": 38.6,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP12",
+   "old": "TP7",
+   "net": "SUPERVISOR_WDI",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 40.2,
+   "y": 42.9,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP13",
+   "old": "TP15",
+   "net": "COMMS_BOOT0",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 35.0,
+   "y": 53.2,
+   "sheet": "02comms-reset-debug"
+  },
+  {
+   "new": "TP14",
+   "old": "TP13",
+   "net": "GND",
+   "fp": "TestPoint_Keystone_5010-5014_Multipurpose",
+   "x": 42.3,
+   "y": 50.4,
+   "sheet": "02comms-reset-debug"
+  },
+  {
+   "new": "TP15",
+   "old": "TP16",
+   "net": "USB_VBUS",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 50.1,
+   "y": 53.0,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP16",
+   "old": "TP14",
+   "net": "GNSS_PPS",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 37.6,
+   "y": 58.8,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP17",
+   "old": "TP17",
+   "net": "EXT_3V3",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 52.2,
+   "y": 70.2,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP18",
+   "old": "TP18",
+   "net": "CAN_3V3",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 28.5,
+   "y": 85.2,
+   "sheet": "05-can"
+  },
+  {
+   "new": "TP19",
+   "old": "TP24",
+   "net": "VBAT_PROTECTED",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 26.9,
+   "y": 92.3,
+   "sheet": "01-power"
+  },
+  {
+   "new": "TP20",
+   "old": "TP25",
+   "net": "FLIGHT_LDO_PG",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 37.0,
+   "y": 95.0,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP21",
+   "old": "TP27",
+   "net": "COMMS_3V3",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 5.8,
+   "y": 96.1,
+   "sheet": "01comms-ldo"
+  },
+  {
+   "new": "TP22",
+   "old": "TP29",
+   "net": "FLIGHT_3V3",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 36.3,
+   "y": 98.7,
+   "sheet": "01flight-ldo"
+  },
+  {
+   "new": "TP23",
+   "old": "TP31",
+   "net": "GND",
+   "fp": "TestPoint_Keystone_5010-5014_Multipurpose",
+   "x": 57.6,
+   "y": 98.0,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP24",
+   "old": "TP30",
+   "net": "COMMS_LDO_PG",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 5.0,
+   "y": 104.3,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP25",
+   "old": "TP19",
+   "net": "4V_PRE",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 11.9,
+   "y": 102.1,
+   "sheet": "01c-preregulator"
+  },
+  {
+   "new": "TP26",
+   "old": "TP26",
+   "net": "CORE_HELD_4V",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 31.2,
+   "y": 102.9,
+   "sheet": "01d-held-core"
+  },
+  {
+   "new": "TP27",
+   "old": "TP21",
+   "net": "FC_POWER_HOLD",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 52.6,
+   "y": 103.3,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP28",
+   "old": "TP20",
+   "net": "BRANCH_FAULT_N",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 2.2,
+   "y": 110.2,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP29",
+   "old": "TP33",
+   "net": "VBAT_BURRITO_INPUT",
+   "fp": "TestPoint_Keystone_5190TR_ColorKeyed",
+   "x": 10.8,
+   "y": 113.1,
+   "sheet": "01-power"
+  },
+  {
+   "new": "TP30",
+   "old": "TP23",
+   "net": "BUCK_PG",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 11.4,
+   "y": 109.2,
+   "sheet": "01c-preregulator"
+  },
+  {
+   "new": "TP31",
+   "old": "TP32",
+   "net": "BAT_BLOCK_GATE",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 26.6,
+   "y": 112.4,
+   "sheet": "01-power"
+  },
+  {
+   "new": "TP32",
+   "old": "TP22",
+   "net": "RECOVERY_ARM_SENSE",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 6.7,
+   "y": 115.3,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP33",
+   "old": "TP34",
+   "net": "BAT_SOURCE_FAULT_N",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 32.6,
+   "y": 118.7,
+   "sheet": "10-test-points"
+  },
+  {
+   "new": "TP34",
+   "old": "TP28",
+   "net": "BAT_SOURCE_PG",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 18.9,
+   "y": 124.9,
+   "sheet": "01-power"
+  },
+  {
+   "new": "TP35",
+   "old": "TP35",
+   "net": "BAT_SHDN_N",
+   "fp": "TestPoint_Pad_D1.0mm",
+   "x": 28.8,
+   "y": 124.7,
+   "sheet": "10-test-points"
+  }
+ ]
+}
