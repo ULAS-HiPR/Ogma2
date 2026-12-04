@@ -6332,3 +6332,44 @@ What the sheets show, read from the step-16 netlist:
 - Silk, started: FID1 to FID3 onto the board at (3.85, 7.6), (47.1, 3.85) and (3.85, 117.6), clear of courtyards,
   silk and copper (the pads keep 0.6 mm), 3.85 mm or more from the edges. `SWD FLIGHT` 1.0 mm, 0.19 mm further out.
 
+
+## 4 December 2026, late: the four pairs coupled, the back redrawn, the front silk cleared
+
+- Seán, 4 Dec: "Route the 4 diff pairs as coupled pairs please. Put the board axes mark on the back and flip it
+  appropriately. 4:Make them 0.8mm. 5:fix it. I agree with your calls go."
+- CAN and CAN2: each pair runs coupled on L1 from its ESD diode (D501, D502) to its Gecko (J501, J502), 0.2 mm wide with
+  a 0.205 mm gap, between the connector's pin row and the next connector's. The two blocks are the same copper 7.4 mm
+  apart. The diode's pins (+ above -) and the connector's (+ left of -) cross over, so the + leg hops to L4 at the
+  diode end, to the via between R51x.1 and D50x.1 that was already there. CAN2+ leaves U505 pin 7 by one 45° leg to a
+  via 0.07 mm from the old one; its old stub ran 0.55 mm beside CAN2-'s, one of the four DRC flags.
+- USB_D: coupled on L4 from under U401 to the series resistors, 0.154 mm wide with a 0.203 mm gap (19.6 mm), and on L1
+  for 2.6 mm at the resistor end. At U401 both legs neck in from inside pins 44 and 45 to the pair's pitch at the pad
+  edge, so no legs run parallel at the pins' 0.5 mm pitch; the via pairs sit under U401's body and between the
+  resistors and TP12. D- runs 4 mm alone from R4406, which sits above R4405: D+ 23.6 mm, D- 27.6 mm.
+- USB_CONN: not coupled. The Type-C pins alternate D+, D-, D+, D- and the ESD part's flow-through pins are 1.9 mm
+  apart, so between the connector and the resistors there's no room for a pair. The D+ tie behind the connector is two
+  45° legs instead of a vertical one, and D-'s L3 hop one 45° leg, so no two legs of the pair run parallel there.
+- Checked with `tools/pcb/dpcheck.py`, KiCad's diff-pair gap test done offline: legs of a pair that run parallel on one
+  layer, with overlapping projections and no pad or via between their ends, must sit at the pair's gap. KiCad's own
+  test, run on the 4 Dec board, matched it flag for flag.
+- MK1 on the back (D-4Dec.15) at (19, 12), beside the sensor band: X to the nose and Y to the board's left as on top
+  (from below Y points right), Z as a cross in a circle, the labels mirrored to read from below.
+- Back art: the 22 Nov art (7,675 items, drawn for 80 x 160 mm) out; `tools/pcb/kicad/art60.py` lays the same blocks
+  out again for 60 x 126.95 mm, each at the first place top to bottom clear of the back's exposed copper and the blocks
+  before it: the Ogham line (44.7 mm, was 66), BURRITO, "OGMA 2 FLIGHT COMPUTER   R1.0   2026-12", IF FOUND on two
+  lines, HOUSTON, the burrito rocket at 0.375 scale over the logo, the logo 48 mm wide (was 58), the parts list, and
+  TP1-TP33 in two columns. Parts list as agreed: 2x TPS7A91, no TPS2121 or TPS70933, and "6 LAYERS, 1.54 mm, 60 x
+  126.95 mm" on one row. Its rows are 1.5 mm apart because a comma's tail comes within the 0.15 mm silk clearance of the
+  next row at 1.4; the legend keeps 1.42.
+- Front silk: 16 silk items on another part's pad, and 66 overlaps.
+  - 19 pin-1 marks moved up to 1.25 mm (12 clipped by a neighbour's pad, 7 touching other silk), each still nearest
+    pin 1 and no more than 0.6 mm from it; U1701's mark is 0.75 of its size.
+  - ARM and +1-3 -4-6 moved clear of R6101's and R6504's pads. SWD COMMS keeps its place and 1.0 mm height, with 0.8 mm
+    wide letters, to fit between TP8's number and C410.
+  - 40 outline lines trimmed back 0.17 mm from other parts' silk and pads, the smaller part's line giving way; 30 of
+    them went whole, one side of a passive's outline each, and two sides of D9001's.
+  - PYRO 1 2 3, CAN1 and CAN2 nudged 0.1 to 0.15 mm; ENABLE stays and the lines under it are trimmed.
+  - These parts' silk now differs from the library, so KiCad 10's library check will list them.
+- KiCad DRC (kicad-cli 9, pours filled, the project's rules): 0 unconnected, 0 clearance, 0 diff-pair gaps, no silk
+  warnings but J102's 0.8 mm names (D-4Dec.15). Keep-outs, pin maps and LGA checks as before.
+- Not run: KiCad 10 DRC and ERC.
