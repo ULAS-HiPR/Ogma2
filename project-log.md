@@ -6217,3 +6217,34 @@ What the sheets show, read from the step-16 netlist:
 - Open: `RECOVERY_ARM_SENSE` (PE13), `FLIGHT_COMMS_EN` (PC6), `TDK_NCS` (PC8), `TP_PA9` (PA9), `FLIGHT_VBAT` (VBAT,
   pad 6), `FLIGHT_LSE_OUT` (PC15) and U101's `BAT_SOURCE_PG`: each pin's escape, by hand. Y201 about 1 mm right would
   give the LSE pair room. Odd joins left: 48, mostly on pyro nets the session didn't touch.
+
+## 4 December 2026, morning: every signal net joined; the first KiCad DRC
+
+- Seán, 4 Dec: "I want you to solve the 7 open. Even if that means just looking at shit."
+- `beb9f6a`'s board carried two trial pad moves Seán never approved: U201 pads 87 and 97 had `FLIGHT_COMMS_EN` and
+  `RECOVERY_ARM_SENSE`, which belong on 63 and 44. Put back: U201's 100 pads and U401's 64 match the pin maps.
+- The seven joined, each by its pin's escape:
+  - `TP_PA9`, `TDK_NCS`: their neighbours rerouted round a via at the pin.
+  - `FLIGHT_VBAT` (pad 6), `FLIGHT_LSE_OUT` (PC15): Y201 and C215 0.55 mm right (Y201 also 0.03 mm up, off R6927's
+    courtyard), one `PYRO2_CONT_MID` track 0.1 mm right. `FLIGHT_HSE_IN` no longer loops 12 mm round the inside of
+    U201's pin row: about 5 mm on L3 with two vias.
+  - `FLIGHT_COMMS_EN` (PC6): a via inside the pin row; `COMMS_TO_FLIGHT` and `NOR_NCS` rerouted.
+  - `RECOVERY_ARM_SENSE` (PE13): a via at pin 44's tip; `NOR_NCS` to a via on pin 42's tip; `ST_MISO` re-joined.
+  - `BAT_SOURCE_PG`: a via 2 mm out from U101.16; `BAT_PG_DIV` (placement-stage copper) rerouted round it.
+- The first real DRC: kicad-cli 9.0.8 on a KiCad 9 copy of the board, pours filled, with the project's rules (the L4
+  rule left out). On `beb9f6a` it found what the session's own checker had missed: 41 unconnected items, 25
+  hole-to-hole and 15 co-located drills (duplicate vias from the router), 22 dangling vias, 16 dangling tracks, 8 vias
+  inside the two TC2030 keep-outs, three of them in Tag-Connect pads.
+- Fixed: duplicate copies of routes and vias taken out using KiCad's own connectivity; near misses joined (J103's oval
+  pad, C406, U4504, R6107); plane pads given vias (U201 GND and 3V3 pins, Y201, U401, U4301); the TC2030 keep-outs
+  now known to the router, and the vias moved out of them.
+- DRC now, same rules: 20 unconnected, 17 of them the copper below the board's bottom edge (also in `e8ee75b`);
+  3 hole-to-hole and 7 co-located drills, all placement-stage GND vias; 14 dangling vias and 8 dangling tracks, all
+  off the board but a 0.05 mm `RECOVERY_ARM_VALID` stub (placement stage); 1 clearance, the `GNSS_RF` pad 0.200 mm
+  from a GND via where RF50 asks 0.203 mm (placement stage); 4 diff-pair gaps at the USB and CAN pins. Silkscreen
+  not looked at.
+- Still open: GND on U3104 pin 7, U3204 pin 7 and U3701 pin 11, each hemmed in by its sensor's 3V3 copper. The layout
+  brief wants no L1 copper under an LGA package and GND by trace, so a link under the package is out; under U3104 and
+  U3204 it also cut the pour off. The pour still runs under the LGA packages, and `TE_SCL` crosses under U3503.
+- DRU: the L4 no-track rule goes (D-4Dec.1).
+- Not run: KiCad 10's own DRC, ERC.

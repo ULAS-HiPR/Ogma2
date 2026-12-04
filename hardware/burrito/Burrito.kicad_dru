@@ -4,10 +4,7 @@
   (layer In1.Cu)
   (condition "A.Type == 'Track' || A.Type == 'Arc'")
   (constraint disallow track))
-(rule "L4 is an unbroken GND plane: no track (D-22Nov.29)"
-  (layer In3.Cu)
-  (condition "A.Type == 'Track' || A.Type == 'Arc'")
-  (constraint disallow track))
+# L4 (In3.Cu) carries signals inside its GND pour since D-4Dec.1, so it has no no-track rule.
 # JLC's minimums first: KiCad lets a later rule override an earlier one, so the fire rules below win where both apply
 (rule "JLC: SMD pad to pad 0.15 mm, different nets (D-23Nov.17)"
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net")
