@@ -6248,3 +6248,23 @@ What the sheets show, read from the step-16 netlist:
   U3204 it also cut the pour off. The pour still runs under the LGA packages, and `TE_SCL` crosses under U3503.
 - DRU: the L4 no-track rule goes (D-4Dec.1).
 - Not run: KiCad 10's own DRC, ERC.
+
+## 4 December 2026, later: the LGA GND pins joined; keep-outs under four sensors
+
+- Seán, 4 Dec: "complete your recommendation. Let's finish this thing."
+- KiCad DRC (kicad-cli 9, pours filled, same rules) now has nothing unconnected on the board. The 17 left are the
+  copper below the bottom edge.
+- GND by trace (layout brief 3a):
+  - U3104 pins 6/7 and U3204 pins 6/7: C3108 and C3209 turned 180 degrees in place, so each decoupling cap's GND pad
+    sits over its sensor's GND pins, with a via in that pad. ST_3V3, TDK_3V3 and ST_MISO rerouted round it.
+  - U3701 pin 11: R3701 and C3701 0.25 mm left; GND runs out between R3701 and the package to a via. The MAG_3V3
+    loop was redrawn by hand, and pin 9's GND via moved 0.2 mm (placement-stage copper).
+- Rule areas on F.Cu between the pad rows of U3204, U3403, U3503 and U3701: no track, via or pour (ST TN0018, brief
+  3a). TE_SCL no longer crosses under U3503: it takes a via at R3505 (MAG_SDA, TE_SDA and MAG_SCL rerouted for it).
+  BMP_3V3 no longer cuts the U3403 corner.
+- Not done: U3104 and U3304 have no keep-out yet. U3104 pins 2/3 and U3304 pin 11 still reach GND through the pour
+  under the package, against the brief. Each is boxed in by its sensor's own signals (U3104: ST_DRDY, ST_MOSI into
+  R3108, ST_MISO; U3304: HG_INT1's via, HG_MISO, MAG_SCL). A keep-out there disconnects them until R3108 and HG_INT1's
+  via move.
+- Still from the morning: 3 hole-to-hole and 7 co-located drills (placement-stage GND vias), the `GNSS_RF` 0.200 mm
+  clearance, 4 diff-pair gaps. Not run: KiCad 10 DRC, ERC.
