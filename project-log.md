@@ -6194,3 +6194,26 @@ What the sheets show, read from the step-16 netlist:
   on copies in the cloud session, not on this board. 53 of the board's 244 nets still need copper, among them U201's
   fire logic (PYRO1/2/3_FIRE, PYRO1_LS_SELECT), the USB and CAN pairs, the logic feeds and several flight MCU lines;
   five track pieces sit under 0.2 mm from J4201's and J103's holes. None of it is on the board.
+
+## 4 December 2026, early: routed to 7 open; L4 carries signals; three U201 pins moved
+
+- Seán, 3 Dec: "You can move whatever you need to get it working, brother. You are okay to move the sensor passives."
+  Then, on hand escapes and a fourth routing layer: "Go 3 now. Plus 1. Allez". On the drafted pin moves: "I approve
+  the 3 but I wish to keep TP A9".
+- The routed board, from 37 open nets (3 Dec, late) to 7, each one boxed pin; 0 clearance problems by the session's
+  checker (the DRU's rules, item by item); no courtyard overlaps. Routed in the cloud session by its own scripts, then
+  written over the working tree's Burrito.kicad_pcb (uncommitted); the pours are unfilled.
+- Parts nudged: C1301 −0.1 mm in x; C1804 0.3 mm up; C3102, C3108 and R3101 0.25 mm up; R3205 −0.35 mm and R3208
+  +0.35 mm in x.
+- A router bug found and fixed: beside a fire pad inside U201's courtyard it kept 0.5 mm, where the DRU's fine-pitch
+  rule gives 0.2 mm; that alone boxed in every U201 pin next to a fire pin.
+- L4 carries signals (D-4Dec.1): 194 mm on 17 nets, priced at 2.5× L3 so the router uses it only where it must.
+- Three U201 pins moved (D-4Dec.2, capture step 23): `ADC_VEHICLE_VBAT` PC5 → PC2, `CAN2_PEER_LED` PE8 → PC1,
+  `COMMS_RESET_REQUEST` PB2 → PD7; sheet 02, the flight pin map, the firmware interface. netcheck's netlist: exactly
+  those six pins change. KiCad's export, ERC and DRC not run here: the sheets are KiCad 10 and the cloud runner is
+  kicad-cli 9.0.8.
+- The board's copper had five nets under short names where their pads carry sheet paths (`CAN_REF`, `CAN2_REF`,
+  `POWER_HOLD_RC`, `TP_STROBE_PAD`, `RECOVERY_ARM_FEED`); renamed to the pads' names, as KiCad does on save.
+- Open: `RECOVERY_ARM_SENSE` (PE13), `FLIGHT_COMMS_EN` (PC6), `TDK_NCS` (PC8), `TP_PA9` (PA9), `FLIGHT_VBAT` (VBAT,
+  pad 6), `FLIGHT_LSE_OUT` (PC15) and U101's `BAT_SOURCE_PG`: each pin's escape, by hand. Y201 about 1 mm right would
+  give the LSE pair room. Odd joins left: 48, mostly on pyro nets the session didn't touch.

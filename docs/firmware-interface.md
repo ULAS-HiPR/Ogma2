@@ -10,7 +10,7 @@ circuit detail. No target firmware exists yet. Anav owns the firmware.
 
 **Decided 1 December 2026, in the sheets on branch `apply-1dec` since 2 December:** channel 3 is a plain third channel on the recovery arm, so
 the staging latch, its gate and their pins go: `NEW_FLIGHT_CLEAR_REQUEST` (PD7), `STAGE_INHIBIT_LATCHED` (PE0)
-and `STAGING_ARM_SENSE` (PD6) (D-1Dec.10). Two CAN "peer heard" LEDs on PE3 (pad 2) and PE8 (pad 39)
+and `STAGING_ARM_SENSE` (PD6) (D-1Dec.10). Two CAN "peer heard" LEDs on PE3 (pad 2) and PC1 (pad 16; PE8 until D-4Dec.2)
 (D-1Dec.6). The external port's fault input `EXT_IO2` is on its own flight pin, PC0 (pad 15), and I²C4 (PB8 / PB9) is `EXT_SCL` / `EXT_SDA` (D-1Dec.3). Comms PC2 (`CC_BAT_VALID`) is freed; comms reads only the VBUS divider on PA1 (D-1Dec.3, D-1Dec.9).
 `FLIGHT_COMMS_EN` is pulled up, so comms stays on through a flight reset: drive it open-drain, low to shed
 or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carries data only (D-1Dec.9).
@@ -121,6 +121,19 @@ does. Six nets on the flight MCU; the comms MCU doesn't change.
 | `ADC_FLIGHT_3V3` | PC4 (33) | PB0 (35) | ADC1_INP9 (was ADC1_INP4) | a low side takes PC4 |
 | `FLIGHT_COMMS_EN` | PB0 (35) | PC6 (63) | GPIO | a low side takes PD4 |
 
+## Pin changes (D-4Dec.2)
+
+Routing, 4 Dec: three U201 pins on the top row sit between fire pins and had no way out past `OUTPUT1_LOW`, so their
+nets move to free pins. Checked against ST's pin data, DS14258 and AN2606; routed on a copy of the board.
+
+| Net | Was | Now | Function | Firmware |
+| --- | --- | --- | --- | --- |
+| `ADC_VEHICLE_VBAT` | PC5 (34) | PC2 (17) | ADC1_INP12 (was ADC1_INP8) | channel 8 → 12 |
+| `CAN2_PEER_LED` | PE8 (39) | PC1 (16) | GPIO | the ROM bootloader reads PC1 (SPI2 MOSI): the LED is off while it runs |
+| `COMMS_RESET_REQUEST` | PB2 (37) | PD7 (88) | GPIO, open drain | PD7 is FT_sh, supplied by VDDIO2 (DS14258 table 13): set PWR IO2SV before driving it (inferred from STM32U5/L5; check RM0481) |
+
+PC5, PB2 and PE8 are now no-connect, set to analog.
+
 ## Build target
 
 Both MCUs are STM32H563: Cortex-M33, single-precision FPU, 2 MiB flash,
@@ -179,7 +192,7 @@ listed are supplies, ground, VCAP or unused.
 
 **Removed by D-27Nov.2 (decided 1 Dec):** `SERVICE_POWER_EN` (PE8), `NOR_EN` (PE3), `GNSS_EN` and `LORA_EN` (comms PC5, PB1) and the three `ADC_PYROn_CURRENT` inputs (PC0–PC2) no longer exist; the pins are no-connect. NOR, CAN and AUX sit on `FLIGHT_3V3` behind their own limiters, and GNSS and radio sit on `COMMS_3V3` with no gate, so a restart is a comms MCU reset.
 | `FLIGHT_COMMS_EN` | PC6 (63) | Out | Comms branch, on battery |
-| `COMMS_RESET_REQUEST` | PB2 (37) | Out, open drain | Resets the comms MCU only |
+| `COMMS_RESET_REQUEST` | PD7 (88) | Out, open drain | Resets the comms MCU only; VDDIO2 pin: set PWR IO2SV first (D-4Dec.2) |
 | `NOR_RESET_REQUEST` | PE6 (5) | Out, open drain | NOR reset |
 | `BRANCH_FAULT_N` | PE5 (4) | In, EXTI5 | Wired-OR fault from the local limiters: says something tripped, not which |
 
@@ -216,7 +229,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 
 | Signal | Pin | Channel |
 | --- | --- | --- |
-| Battery after the eFuse and shunt (÷5.42) | PC5 (34) | ADC1_INP8 |
+| Battery after the eFuse and shunt (÷5.42) | PC2 (17) | ADC1_INP12 (D-4Dec.2) |
 | `FLIGHT_3V3` | PB0 (35) | ADC1_INP9 |
 | Recovery armed rail (`RECOVERY_ARMED_VBAT`, ÷5.42; staging has no ADC, only its arm sense) / reset memory `RESET_MEMORY` | PA2 (25) / PA4 (29) | ADC1_INP14 / digital input, read at boot (D-19Nov.3) |
 | Pyro current, channels 1–3 | PC0 / PC1 / PC2 (15–17) | ADC2_INP10–12 |
@@ -272,12 +285,12 @@ switches open (expect the mid-level reading), close the low side alone (expect
 closed, the other channels' readings must not move; if one drops too, its low
 side is bridged or shorted to the one under test. A bridge from a neighbouring
 pad shows only while that neighbour is high, so run the check with every
-neighbour live (D-22Nov.25, D-23Nov.25): channel 1's low side (PC4) sits between
-the LSM6DSV32X's SPI data out (PA7) and the battery reading (PC5, analog),
-channel 2's (PB1) between the 3.3 V reading (PB0, analog) and the comms reset
-request (PB2), channel 3's (PD4) between the magnetometer's data-ready (PD3) and
-the sounder (PD5). So: sensors streaming, sounder on, both analog readings
-taken, and the comms reset request held both ways.
+neighbour live (D-22Nov.25, D-23Nov.25, D-4Dec.2): channel 1's low side (PC4) sits between
+the LSM6DSV32X's SPI data out (PA7) and PC5 (unused since D-4Dec.2),
+channel 2's (PB1) between the 3.3 V reading (PB0, analog) and PB2 (unused since
+D-4Dec.2), channel 3's (PD4) between the magnetometer's data-ready (PD3) and
+the sounder (PD5). So: sensors streaming, sounder on, and the 3.3 V reading
+taken.
 An igniter that reads open makes that channel's check inconclusive; report it.
 
 **After arming:** a return node above its disarmed reading, anywhere up to the
