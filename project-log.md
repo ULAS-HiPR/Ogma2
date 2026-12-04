@@ -6291,3 +6291,25 @@ What the sheets show, read from the step-16 netlist:
   pin 3, `FLIGHT_HSE_OUT` on Y201 and `COMMS_HSE_OUT` on Y401, so netcheck reads both HSE outputs as joined to GND.
   The board has them as separate nets, from KiCad's last export. KiCad 10's ERC and netlist would settle it.
 
+## 4 December 2026, evening: keep-outs under all six LGA sensors
+
+- Seán, 4 Dec: "Execute on both step 1 and 2b"; on H3: "Fix this also".
+- U3304 (D-4Dec.3): pad 11 unconnected on the board too; its keep-out goes in.
+- U3104 (D-4Dec.12): 0.55 mm right with C3102, C3107, C3108 and R3101, so its body is 2.1 mm from H3's 6.4 mm pad. R3105,
+  R3107 and R3108 in a row under pins 12 to 14; R3108 leaves the gap to U3204. Pins 2 and 3 each take an identical
+  0.2 mm stub east to a 0.2 mm joiner and a GND via in the gap; pins 6 and 7 to C3108's GND via as before. `ST_3V3`
+  drawn by hand: pads 8 and 10 out west, the two halves joined on L3. `ST_NCS` straight down from pin 12 through R3105.2
+  (R3105 0.06 mm left to open the lane) instead of round R3105.
+- `PYRO2_FIRE` lost its L6 diagonal through the gap. The router's first answer went 70 mm round the north edge and broke
+  fire clearance at U201 pin 25; the route kept runs north on L6 and L4 to a via inside U201's courtyard: 37.3 mm, 3
+  vias (was 37.6 mm, 2). `ST_MOSI` escapes R3108.1 by a via between its pads and U201.32 by the via it had; `TE_SCL`
+  rerouted round the new `PYRO2_FIRE`.
+- Six keep-outs now (TN0018, brief 3a). GND pour under U3104's body: 1.32 mm² before; now 0.01 mm² beyond its GND pads
+  and traces, slivers at the body's edge.
+- Checks: KiCad DRC (kicad-cli 9, pours filled, the project's rules) as before: nothing unconnected on the board (the 17
+  are the copper below the bottom edge), one clearance (the `GNSS_RF` pad, placement stage), 3 hole-to-hole and 7
+  co-located drills (placement-stage GND vias). No copper in the keep-outs, no via in the Tag-Connect keep-outs; U201 and
+  U401 pads match the pin maps. Changed nets: `FLIGHT_3V3`, `GND`, `PYRO2_FIRE`, `ST_3V3`, `ST_DRDY`, `ST_MISO`,
+  `ST_MOSI`, `ST_MOSI_DAMP`, `ST_NCS`, `ST_SCK`, `ST_SCK_DAMP`, `TE_SCL`.
+- Not run: KiCad 10 DRC and ERC.
+
