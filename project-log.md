@@ -6413,3 +6413,20 @@ the 02a and 04a crystal-wire fix among them; copper identical to b41f1fd) with 9
   `kicad-packages3d`, unchanged) is vendored now; it was the one model missing.
 - Not run: KiCad 10 DRC and ERC (no KiCad 10 in the cloud).
 - Found on the way: D-7Dec.3 (e) as written also catches 79 ordinary T joins on signal nets (99 before); not fixed.
+
+## 7 December 2026, evening: KiCad 10 DRC and ERC
+
+Run by Seán on the Mac, KiCad 10.0.7, on 2c3de94.
+
+- ERC: 0 errors, 25 warnings: 22 for the symbol library `Ogma2_Readable_Core` not found at its library-table path, and
+  3 PWR_FLAG pin conflicts (U3104 pins 2/3, U3403 pin 5). Nothing on 02a or 04a: the crystal-wire fix holds.
+- DRC as committed: 201 items, 0 unconnected. 110 of them were the GND pour 0.20 mm from fire copper where the zone
+  asks 0.30: the fills in 2c3de94 were KiCad 9's, copied in by `fillback.py`.
+- Seán refilled in KiCad 10 (B) and saved: 92 items, 0 unconnected, no fill errors. This commit is that file; its
+  copper is unchanged.
+- Against Friday's board in KiCad 10 (333 items): the 38 errors left were all there on Friday. 25 clearances between
+  pads of one part (U101's thermal pad 25, U3104, U3204, U4301) and a GND stub at U1401 pin 7 (netclass 0.2 mm), 4
+  hole clearances inside J4401's footprint, and 9 starved thermals (8 on Friday; the ninth, Y201 pad 2, has no
+  copper changed within 3 mm). KiCad 9 passed all of them under the DRU's pads-of-one-part 0.15 mm rule and D-4Dec.14's
+  one spoke. 37 isolated-copper warnings on Friday are gone with Remove islands = Always.
+- `kicad/fillback.py` should not be used again: KiCad 10 fills differently. The board is refilled in KiCad 10.
