@@ -451,3 +451,38 @@ The candidates listed above on 4 Dec, approved by Seán and logged in Claude's w
 14. **Two vias of one net whose drills sit closer than 0.25 mm edge to edge lose one.**
 15. **A hand edit is checked against the router's clearances before routing goes on** (`chk.py`).
 
+
+## D-7Dec.1 to D-7Dec.5 (7 Dec 2026): five layout rules from what Seán caught by eye, approved
+
+Proposed by Claude on 7 Dec after the weird-trace pass, approved by Seán and logged in Claude's words as he approved
+them (D-24Nov.3). His catches, in his words:
+
+> "sometimes when you try and step down a trace to like a different thickness or… branch it to a couple of different
+> pads, it… looks strange" (Thu 3 Dec, 21:15)
+>
+> "I spy… a 90 degree bend on the can trace connector side" (Fri 4 Dec, 23:14)
+>
+> "we also need to make sure that those things i caught become operating rules, can lines are routed as pair etc"
+> (Mon 7 Dec, 16:48)
+>
+> "I approve the rules" (Mon 7 Dec)
+
+They add to D-4Dec.13's rules 1 (no odd width steps or branches), 8 (taut traces), 11 (the LGA keep-out) and 12
+(TN0018's 2 mm from the hole's pad), which already covered the flight IMU's keep-out and the screw-hole distance.
+
+1. **D-7Dec.1 Pairs coupled.** Every +/− pair (CAN, CAN2, USB_D, USB_CONN_D) runs coupled at its .dru width and gap
+   from pad to pad. It uncouples only in the pad fan-out, with both legs mirrored. `dpcheck.py` passes before a commit.
+2. **D-7Dec.2 No 90°.** Every corner is 45° (an arc is allowed on RF), with no V dips or peaks, and a trace enters a pad
+   straight. `weird.py` (tools/pcb) runs after every copper pass, with no new hits allowed.
+3. **D-7Dec.3 How widths step and branch.**
+   - (a) One width ladder: 0.15, 0.2, 0.25, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5 and 2.0 mm, plus the impedance widths
+     (0.151 mm RF, 0.154 mm USB).
+   - (b) One width between two anchors (pads or vias); a step happens only at a pad or via.
+   - (c) A neck is one straight segment, no wider than the pad and no longer than 1 mm.
+   - (d) No stacked segments of different widths.
+   - (e) A branch is a T at a pad or via, or a pour; never mid-run.
+   - (f) Repeated channels (pyro 1–3, CAN 1–2) get identical copper.
+4. **D-7Dec.4 Pad rows join straight.** Same-net pads in a row are joined by one bar along the row, or a pour. Never
+   crossing diagonals.
+5. **D-7Dec.5 No off-angle stubs or tiny jogs.** Segments run at 0/45/90° only (except into a rotated part's pad); no jog
+   under 0.25 mm.

@@ -21,6 +21,7 @@ the package hash). The files are copied unchanged: each SHA-256 matches the file
 | `Package_SON.3dshapes/WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm.step` | `Ogma2:TPS7A9101DSKR` | U1701, U1801, U1901 | TI's DSK package |
 | `Package_LGA.3dshapes/ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y.step` | `Ogma2:BMP390` | U3403 | **Stand-in.** Same 2 × 2 mm, 10-pad outline. Bosch gives 0.75 mm height; the model's height isn't checked against it |
 | `Connector_Coaxial.3dshapes/SMA_Amphenol_132291_Vertical.step` | `Ogma2:SMA_Amphenol_132134_Vertical` | J4501, J4601 | **Stand-in.** The footprint copies KiCad's 132291 pad for pad (footprint audit). KiCad has 132134-10 and -11 models but no plain 132134 |
+| `Connector_JST.3dshapes/JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical.step` | `Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical` | J102 | KiCad's own pair; added 7 Dec 2026 (D-27Nov.3's 6-pin GH had no vendored model) |
 
 ## Drawn here
 

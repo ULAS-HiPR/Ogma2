@@ -1,1141 +1,1648 @@
 (kicad_sch
-  (version 20260306)
-  (generator "eeschema")
-  (generator_version "10.0")
-  (uuid "73a79835-ae3f-5f11-b468-3ed852855ced")
-  (paper "User" 460 430.32)
-  (title_block
-    (title "Output ADC boundary")
-    (date "2026-09-08")
-    (rev "A-DRAFT")
-    (company "HiPR")
-    (comment 1 "ENGINEERING DRAFT - review open; not for fabrication or flight."))
-  (lib_symbols
-    (symbol "Device:C"
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0.254))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (in_pos_files yes)
-      (duplicate_pin_numbers_are_jumpers no)
-      (property "Reference" "C"
-        (at 0.635 2.54 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "C"
-        (at 0.635 -2.54 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Footprint" ""
-        (at 0.9652 -3.81 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Description" "Unpolarized capacitor"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "ki_keywords" "cap capacitor"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "ki_fp_filters" "C_*"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (symbol "C_0_1"
-        (polyline
-          (pts
-            (xy -2.032 0.762)
-            (xy 2.032 0.762))
-          (stroke
-            (width 0.508)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -2.032 -0.762)
-            (xy 2.032 -0.762))
-          (stroke
-            (width 0.508)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "C_1_1"
-        (pin passive line
-          (at 0 3.81 270)
-          (length 2.794)
-          (name ""
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 0 -3.81 90)
-          (length 2.794)
-          (name ""
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no))
-    (symbol "Device:R"
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (in_pos_files yes)
-      (duplicate_pin_numbers_are_jumpers no)
-      (property "Reference" "R"
-        (at 2.032 0 90)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Value" "R"
-        (at 0 0 90)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at -1.778 0 90)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Description" "Resistor"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "ki_keywords" "R res resistor"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "ki_fp_filters" "R_*"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (symbol "R_0_1"
-        (rectangle
-          (start -1.016 -2.54)
-          (end 1.016 2.54)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "R_1_1"
-        (pin passive line
-          (at 0 3.81 270)
-          (length 1.27)
-          (name ""
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 0 -3.81 90)
-          (length 1.27)
-          (name ""
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no))
-    (symbol "Ogma2:TMUX1511PWR"
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (in_pos_files yes)
-      (duplicate_pin_numbers_are_jumpers no)
-      (property "Reference" "U"
-        (at -10.16 21.59 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "TMUX1511PWR"
-        (at -10.16 20.32 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Footprint" "Ogma2:TMUX1511PWR"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmux1511.pdf"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Description" "Pressure and NOR bidirectional isolation"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "MPN" "TMUX1511PWR"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Manufacturer" "Texas Instruments"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Library_Check" "transcribed and checked: TMUX1511 p3 TSSOP14 column; not UQFN16; pending dimensional audit"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (symbol "TMUX1511PWR_0_1"
-        (rectangle
-          (start -10.16 -19.05)
-          (end 10.16 19.05)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background))))
-      (symbol "TMUX1511PWR_1_1"
-        (pin input line
-          (at -15.24 16.51 0)
-          (length 5.08)
-          (name "SEL1"
-            (effects
-              (font
-                (size 1 1))))
-          (number "1"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 13.97 0)
-          (length 5.08)
-          (name "S1"
-            (effects
-              (font
-                (size 1 1))))
-          (number "2"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 11.43 0)
-          (length 5.08)
-          (name "D1"
-            (effects
-              (font
-                (size 1 1))))
-          (number "3"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin input line
-          (at -15.24 8.89 0)
-          (length 5.08)
-          (name "SEL2"
-            (effects
-              (font
-                (size 1 1))))
-          (number "4"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 6.35 0)
-          (length 5.08)
-          (name "S2"
-            (effects
-              (font
-                (size 1 1))))
-          (number "5"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 3.81 0)
-          (length 5.08)
-          (name "D2"
-            (effects
-              (font
-                (size 1 1))))
-          (number "6"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin power_in line
-          (at -15.24 1.27 0)
-          (length 5.08)
-          (name "GND"
-            (effects
-              (font
-                (size 1 1))))
-          (number "7"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 -1.27 0)
-          (length 5.08)
-          (name "D3"
-            (effects
-              (font
-                (size 1 1))))
-          (number "8"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 -3.81 0)
-          (length 5.08)
-          (name "S3"
-            (effects
-              (font
-                (size 1 1))))
-          (number "9"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin input line
-          (at -15.24 -6.35 0)
-          (length 5.08)
-          (name "SEL3"
-            (effects
-              (font
-                (size 1 1))))
-          (number "10"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 -8.89 0)
-          (length 5.08)
-          (name "D4"
-            (effects
-              (font
-                (size 1 1))))
-          (number "11"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin passive line
-          (at -15.24 -11.43 0)
-          (length 5.08)
-          (name "S4"
-            (effects
-              (font
-                (size 1 1))))
-          (number "12"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin input line
-          (at -15.24 -13.97 0)
-          (length 5.08)
-          (name "SEL4"
-            (effects
-              (font
-                (size 1 1))))
-          (number "13"
-            (effects
-              (font
-                (size 1 1)))))
-        (pin power_in line
-          (at -15.24 -16.51 0)
-          (length 5.08)
-          (name "VDD"
-            (effects
-              (font
-                (size 1 1))))
-          (number "14"
-            (effects
-              (font
-                (size 1 1))))))
-      (embedded_fonts no))
-    (symbol "Ogma2_Readable_Output:Readable_U6701"
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (in_pos_files yes)
-      (duplicate_pin_numbers_are_jumpers no)
-      (property "Reference" "U"
-        (at -10.16 21.59 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "TMUX1511PWR"
-        (at -10.16 20.32 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Footprint" "Ogma2:TMUX1511PWR"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmux1511.pdf"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Description" "Pressure and NOR bidirectional isolation"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "MPN" "TMUX1511PWR"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Manufacturer" "Texas Instruments"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Library_Check" "transcribed and checked: TMUX1511 p3 TSSOP14 column; not UQFN16; pending dimensional audit"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (symbol "Readable_U6701_0_1"
-        (rectangle
-          (start -20.32 81.28)
-          (end 20.32 -81.28)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background))))
-      (symbol "Readable_U6701_1_1"
-        (pin input line
-          (at 0 86.36 270)
-          (length 5.08)
-          (name "SUPPLY_[1,4,10,14]"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "1"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at -25.4 60.96 0)
-          (length 5.08)
-          (name "S1"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "2"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at 25.4 60.96 180)
-          (length 5.08)
-          (name "D1"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "3"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin input line
-          (at 0 86.36 270)
-          (length 5.08)
-          (name ""
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "4"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at -25.4 0 0)
-          (length 5.08)
-          (name "S2"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "5"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at 25.4 0 180)
-          (length 5.08)
-          (name "D2"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "6"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin power_in line
-          (at 0 -86.36 90)
-          (length 5.08)
-          (name "GND_[7,13]"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "7"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at 25.4 -60.96 180)
-          (length 5.08)
-          (name "D3"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "8"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at -25.4 -60.96 0)
-          (length 5.08)
-          (name "S3"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "9"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin input line
-          (at 0 86.36 270)
-          (length 5.08)
-          (name ""
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "10"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at 25.4 -76.2 180)
-          (length 5.08)
-          (name "D4"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "11"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin passive line
-          (at 25.4 -73.66 180)
-          (length 5.08)
-          (name "S4"
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "12"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin input line
-          (at 0 -86.36 90)
-          (length 5.08)
-          (name ""
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "13"
-            (effects
-              (font
-                (size 0.9 0.9)))))
-        (pin power_in line
-          (at 0 86.36 270)
-          (length 5.08)
-          (name ""
-            (effects
-              (font
-                (size 0.9 0.9))))
-          (number "14"
-            (effects
-              (font
-                (size 0.9 0.9))))))
-      (embedded_fonts no)))
-  (text "CS: K=2000 nominal, 750R burden; divider 47/94.4."
-    (exclude_from_sim no)
-    (at 15.24 378.46 0)
-    (effects
-      (font
-        (size 1.05 1.05))
-      (justify left))
-    (uuid "01ece13f-2fcc-59eb-beb8-dc42bbc3e2c6"))
-  (text "CHANNEL 3"
-    (exclude_from_sim no)
-    (at 15.24 223.52 0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left))
-    (uuid "0370a324-4c9a-5871-aa98-533424c68b38"))
-  (text "OUTPUT ADC BOUNDARY"
-    (exclude_from_sim no)
-    (at 15.24 15.24 0)
-    (effects
-      (font
-        (size 2.54 2.54))
-      (justify left))
-    (uuid "3007f01f-7642-5c33-9a2f-545d40808e75"))
-  (text "Divider loading/ADC behavior require calibration."
-    (exclude_from_sim no)
-    (at 15.24 388.62 0)
-    (effects
-      (font
-        (size 1.05 1.05))
-      (justify left))
-    (uuid "65ee02c2-307a-5c5e-b665-3027e8dba11f"))
-  (text "CHANNEL 1"
-    (exclude_from_sim no)
-    (at 15.24 101.6 0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left))
-    (uuid "835773d3-bd0b-5a92-a88e-976929482f45"))
-  (text "What this does: Reduces and filters each channel's current-report signal before the flight MCU measures it.\nConnects to: Three high-side switches -> resistor/filter networks -> flight ADC. The separate continuity inputs only have default pulls here; their test circuit is on 06e/06f."
-    (exclude_from_sim no)
-    (at 15.24 27.94 0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "a4a62968-f108-5218-a33b-9903817caaba"))
-  (text "CHANNEL 2"
-    (exclude_from_sim no)
-    (at 15.24 162.56 0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left))
-    (uuid "a7f66b44-ad77-5682-a23a-1ab5c4f69d2c"))
-  (text "Continuity injection fitted (06e, 3.9k); zero is not safe-arm proof."
-    (exclude_from_sim no)
-    (at 15.24 393.7 0)
-    (effects
-      (font
-        (size 1.05 1.05))
-      (justify left))
-    (uuid "b9f2f05d-07b6-50da-86c2-ddc9b91044ac"))
-  (text "4.9 V -> 2.44 V; one top resistor short -> 3.26 V."
-    (exclude_from_sim no)
-    (at 15.24 383.54 0)
-    (effects
-      (font
-        (size 1.05 1.05))
-      (justify left))
-    (uuid "f032a6f7-a5f6-5c89-91d6-914783aa7ccc"))
-  (text "CONTINUITY ADC DEFAULTS / NOT CURRENT BURDENS"
-    (exclude_from_sim no)
-    (at 15.24 314.96 0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left))
-    (uuid "f5e20816-f97d-59a6-add1-18dbc40b0491"))
-  (wire
-    (pts
-      (xy 83.82 334.01)
-      (xy 83.82 341.63))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "2a35398e-6318-578e-8264-8251394e7613"))
-  (wire
-    (pts
-      (xy 342.9 349.25)
-      (xy 342.9 356.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "45e2c473-ae75-575d-a593-81c9c4aa38e1"))
-  (wire
-    (pts
-      (xy 342.9 334.01)
-      (xy 342.9 341.63))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "505e146b-5e22-5885-95e9-20027395c6dc"))
-  (wire
-    (pts
-      (xy 213.36 349.25)
-      (xy 213.36 356.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "8002a828-af61-5c28-a249-6d341e373455"))
-  (wire
-    (pts
-      (xy 213.36 334.01)
-      (xy 213.36 341.63))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "f0696dde-cb74-5808-ab52-5262e91d1323"))
-  (wire
-    (pts
-      (xy 83.82 349.25)
-      (xy 83.82 356.87))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "fcf4b306-16cf-5807-bb43-89e39bfbe083"))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 83.82 356.87 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "4271dab7-0f2e-5789-8b7f-c92c30f8f73a")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 83.82 356.87 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 342.9 356.87 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "6227e0d7-f415-5de4-860a-b179d3ade20f")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 342.9 356.87 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "ADC_PYRO2_CONTINUITY"
-    (shape bidirectional)
-    (at 213.36 334.01 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "7159b052-0c00-5b04-a299-0c6c8f34ebde")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 213.36 334.01 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "ADC_PYRO3_CONTINUITY"
-    (shape bidirectional)
-    (at 342.9 334.01 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "76b0220f-1ffb-5a25-ac2b-2938cb79feff")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 342.9 334.01 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "ADC_PYRO1_CONTINUITY"
-    (shape bidirectional)
-    (at 83.82 334.01 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "c3c924f2-d931-516e-807d-743eda5c617f")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 83.82 334.01 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 213.36 356.87 180)
-    (effects
-      (font
-        (size 0.9 0.9))
-      (justify right))
-    (uuid "ec2a3fa6-c12d-5c6c-8147-b31fe13e3298")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 213.36 356.87 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 213.36 345.44 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "66e4925a-1921-5e1d-b259-17bb3cfddc08")
-    (property "Reference" "R6724"
-      (at 217.17 344.17 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "100k"
-      (at 217.17 346.71 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 213.36 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 213.36 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 213.36 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 213.36 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 213.36 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "2734ac26-1183-5f01-ab7a-e0bfb6ea018f"))
-    (pin "2"
-      (uuid "4d98bf5a-1e0e-52e5-bbe2-0be7ce8d330e"))
-    (instances
-      (project "Burrito"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
-          (reference "R6724")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 342.9 345.44 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "ca60f1ec-df2e-514f-8e19-57bf5a354773")
-    (property "Reference" "R6734"
-      (at 346.71 344.17 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "100k"
-      (at 346.71 346.71 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 342.9 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 342.9 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 342.9 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 342.9 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 342.9 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "4d414eb4-6909-50a0-a534-4a23db32af5d"))
-    (pin "2"
-      (uuid "8b59c4aa-8e91-5efa-b903-24130545491c"))
-    (instances
-      (project "Burrito"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
-          (reference "R6734")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 83.82 345.44 0)
-    (unit 1)
-    (body_style 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
-    (dnp no)
-    (uuid "f7607dab-e87e-5004-be1c-13d261d454b3")
-    (property "Reference" "R6714"
-      (at 87.63 344.17 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Value" "100k"
-      (at 87.63 346.71 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.016 1.016))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 83.82 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Datasheet" ""
-      (at 83.82 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Description" "Resistor"
-      (at 83.82 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_keywords" "R res resistor"
-      (at 83.82 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "ki_fp_filters" "R_*"
-      (at 83.82 345.44 0)
-      (hide yes)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (pin "1"
-      (uuid "723c8a95-c9de-5d46-90b6-71d3b321e249"))
-    (pin "2"
-      (uuid "58a5cf1a-0955-5358-8405-87fdca1f75dc"))
-    (instances
-      (project "Burrito"
-        (path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
-          (reference "R6714")
-          (unit 1))))))
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "73a79835-ae3f-5f11-b468-3ed852855ced")
+	(paper "User" 460 430.32)
+	(title_block
+		(title "Output ADC boundary")
+		(date "2026-09-08")
+		(rev "A-DRAFT")
+		(company "HiPR")
+		(comment 1 "ENGINEERING DRAFT - review open; not for fabrication or flight.")
+	)
+	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Ogma2:TMUX1511PWR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TMUX1511PWR"
+				(at -10.16 20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Ogma2:TMUX1511PWR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmux1511.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Pressure and NOR bidirectional isolation"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TMUX1511PWR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Library_Check" "transcribed and checked: TMUX1511 p3 TSSOP14 column; not UQFN16; pending dimensional audit"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TMUX1511PWR_0_1"
+				(rectangle
+					(start -10.16 -19.05)
+					(end 10.16 19.05)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TMUX1511PWR_1_1"
+				(pin input line
+					(at -15.24 16.51 0)
+					(length 5.08)
+					(name "SEL1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 13.97 0)
+					(length 5.08)
+					(name "S1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 11.43 0)
+					(length 5.08)
+					(name "D1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 8.89 0)
+					(length 5.08)
+					(name "SEL2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 6.35 0)
+					(length 5.08)
+					(name "S2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 3.81 0)
+					(length 5.08)
+					(name "D2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 1.27 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -1.27 0)
+					(length 5.08)
+					(name "D3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -3.81 0)
+					(length 5.08)
+					(name "S3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -6.35 0)
+					(length 5.08)
+					(name "SEL3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -8.89 0)
+					(length 5.08)
+					(name "D4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -11.43 0)
+					(length 5.08)
+					(name "S4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -13.97 0)
+					(length 5.08)
+					(name "SEL4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -16.51 0)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Ogma2_Readable_Output:Readable_U6701"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TMUX1511PWR"
+				(at -10.16 20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Ogma2:TMUX1511PWR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmux1511.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Pressure and NOR bidirectional isolation"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TMUX1511PWR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Library_Check" "transcribed and checked: TMUX1511 p3 TSSOP14 column; not UQFN16; pending dimensional audit"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Readable_U6701_0_1"
+				(rectangle
+					(start -20.32 81.28)
+					(end 20.32 -81.28)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Readable_U6701_1_1"
+				(pin input line
+					(at 0 86.36 270)
+					(length 5.08)
+					(name "SUPPLY_[1,4,10,14]"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 60.96 0)
+					(length 5.08)
+					(name "S1"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 60.96 180)
+					(length 5.08)
+					(name "D1"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 86.36 270)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 0 0)
+					(length 5.08)
+					(name "S2"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 0 180)
+					(length 5.08)
+					(name "D2"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -86.36 90)
+					(length 5.08)
+					(name "GND_[7,13]"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -60.96 180)
+					(length 5.08)
+					(name "D3"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -60.96 0)
+					(length 5.08)
+					(name "S3"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 86.36 270)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -76.2 180)
+					(length 5.08)
+					(name "D4"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -73.66 180)
+					(length 5.08)
+					(name "S4"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 -86.36 90)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 86.36 270)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 0.9 0.9)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "CS: K=2000 nominal, 750R burden; divider 47/94.4."
+		(exclude_from_sim no)
+		(at 15.24 378.46 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "01ece13f-2fcc-59eb-beb8-dc42bbc3e2c6")
+	)
+	(text "CHANNEL 3"
+		(exclude_from_sim no)
+		(at 15.24 223.52 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "0370a324-4c9a-5871-aa98-533424c68b38")
+	)
+	(text "OUTPUT ADC BOUNDARY"
+		(exclude_from_sim no)
+		(at 15.24 15.24 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left)
+		)
+		(uuid "3007f01f-7642-5c33-9a2f-545d40808e75")
+	)
+	(text "Divider loading/ADC behavior require calibration."
+		(exclude_from_sim no)
+		(at 15.24 388.62 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "65ee02c2-307a-5c5e-b665-3027e8dba11f")
+	)
+	(text "CHANNEL 1"
+		(exclude_from_sim no)
+		(at 15.24 101.6 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "835773d3-bd0b-5a92-a88e-976929482f45")
+	)
+	(text "What this does: Reduces and filters each channel's current-report signal before the flight MCU measures it.\nConnects to: Three high-side switches -> resistor/filter networks -> flight ADC. The separate continuity inputs only have default pulls here; their test circuit is on 06e/06f."
+		(exclude_from_sim no)
+		(at 15.24 27.94 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left top)
+		)
+		(uuid "a4a62968-f108-5218-a33b-9903817caaba")
+	)
+	(text "CHANNEL 2"
+		(exclude_from_sim no)
+		(at 15.24 162.56 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "a7f66b44-ad77-5682-a23a-1ab5c4f69d2c")
+	)
+	(text "Continuity injection fitted (06e, 3.9k); zero is not safe-arm proof."
+		(exclude_from_sim no)
+		(at 15.24 393.7 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "b9f2f05d-07b6-50da-86c2-ddc9b91044ac")
+	)
+	(text "4.9 V -> 2.44 V; one top resistor short -> 3.26 V."
+		(exclude_from_sim no)
+		(at 15.24 383.54 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "f032a6f7-a5f6-5c89-91d6-914783aa7ccc")
+	)
+	(text "CONTINUITY ADC DEFAULTS / NOT CURRENT BURDENS"
+		(exclude_from_sim no)
+		(at 15.24 314.96 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "f5e20816-f97d-59a6-add1-18dbc40b0491")
+	)
+	(wire
+		(pts
+			(xy 83.82 334.01) (xy 83.82 341.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a35398e-6318-578e-8264-8251394e7613")
+	)
+	(wire
+		(pts
+			(xy 342.9 349.25) (xy 342.9 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45e2c473-ae75-575d-a593-81c9c4aa38e1")
+	)
+	(wire
+		(pts
+			(xy 342.9 334.01) (xy 342.9 341.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "505e146b-5e22-5885-95e9-20027395c6dc")
+	)
+	(wire
+		(pts
+			(xy 213.36 349.25) (xy 213.36 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8002a828-af61-5c28-a249-6d341e373455")
+	)
+	(wire
+		(pts
+			(xy 213.36 334.01) (xy 213.36 341.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0696dde-cb74-5808-ab52-5262e91d1323")
+	)
+	(wire
+		(pts
+			(xy 83.82 349.25) (xy 83.82 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcf4b306-16cf-5807-bb43-89e39bfbe083")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 83.82 356.87 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "4271dab7-0f2e-5789-8b7f-c92c30f8f73a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 83.82 356.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 342.9 356.87 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "6227e0d7-f415-5de4-860a-b179d3ade20f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 342.9 356.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "ADC_PYRO2_CONTINUITY"
+		(shape bidirectional)
+		(at 213.36 334.01 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "7159b052-0c00-5b04-a299-0c6c8f34ebde")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 213.36 334.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "ADC_PYRO3_CONTINUITY"
+		(shape bidirectional)
+		(at 342.9 334.01 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "76b0220f-1ffb-5a25-ac2b-2938cb79feff")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 342.9 334.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "ADC_PYRO1_CONTINUITY"
+		(shape bidirectional)
+		(at 83.82 334.01 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "c3c924f2-d931-516e-807d-743eda5c617f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 83.82 334.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 213.36 356.87 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "ec2a3fa6-c12d-5c6c-8147-b31fe13e3298")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 213.36 356.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 213.36 345.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66e4925a-1921-5e1d-b259-17bb3cfddc08")
+		(property "Reference" "R6724"
+			(at 217.17 344.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 217.17 346.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 213.36 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 213.36 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 213.36 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 213.36 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2734ac26-1183-5f01-ab7a-e0bfb6ea018f")
+		)
+		(pin "2"
+			(uuid "4d98bf5a-1e0e-52e5-bbe2-0be7ce8d330e")
+		)
+		(instances
+			(project "Burrito"
+				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
+					(reference "R6724")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 342.9 345.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ca60f1ec-df2e-514f-8e19-57bf5a354773")
+		(property "Reference" "R6734"
+			(at 346.71 344.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 346.71 346.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 342.9 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 342.9 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 342.9 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 342.9 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 342.9 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d414eb4-6909-50a0-a534-4a23db32af5d")
+		)
+		(pin "2"
+			(uuid "8b59c4aa-8e91-5efa-b903-24130545491c")
+		)
+		(instances
+			(project "Burrito"
+				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
+					(reference "R6734")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 83.82 345.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f7607dab-e87e-5004-be1c-13d261d454b3")
+		(property "Reference" "R6714"
+			(at 87.63 344.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 87.63 346.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 83.82 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 83.82 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 83.82 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 83.82 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "723c8a95-c9de-5d46-90b6-71d3b321e249")
+		)
+		(pin "2"
+			(uuid "58a5cf1a-0955-5358-8405-87fdca1f75dc")
+		)
+		(instances
+			(project "Burrito"
+				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/dc2c631c-09a5-538b-a3b7-e495109f3f23"
+					(reference "R6714")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

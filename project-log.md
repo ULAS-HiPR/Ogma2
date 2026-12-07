@@ -6373,3 +6373,43 @@ What the sheets show, read from the step-16 netlist:
 - KiCad DRC (kicad-cli 9, pours filled, the project's rules): 0 unconnected, 0 clearance, 0 diff-pair gaps, no silk
   warnings but J102's 0.8 mm names (D-4Dec.15). Keep-outs, pin maps and LGA checks as before.
 - Not run: KiCad 10 DRC and ERC.
+
+## 7 December 2026: the weird-trace pass, five rules from Seán's catches, L4 stitched, a STEP for Alex
+
+Branch `burrito-island-pack`. The base is the Mac's KiCad 10 resave of b41f1fd (30 files, saved Fri 4 Dec by KiCad 10,
+the 02a and 04a crystal-wire fix among them; copper identical to b41f1fd) with 990b995's zone setting.
+
+- Weird-trace pass, read-only first. `tools/pcb/weird.py` lists 90° bends and V dips, acute bends, width steps and
+  branches off a pad or via, segments off 0/45/90° and jogs under 0.25 mm. 128 hits in 94 clusters on Friday's board,
+  shown to Seán as W1–W16 with crops. Most of the power-trace oddities (W4–W9, W12) sat under their own net's F.Cu pour,
+  so the fills hid them on the copper; the tracks still showed them in the editor.
+- HSE: FLIGHT_HSE_OUT and COMMS_HSE_OUT don't touch GND in the Mac's 02a and 04a (checked by geometry; KiCad 10's
+  ERC still to run).
+- Rules: Seán approved five (D-7Dec.1–.5, standing-rules.md): pairs coupled, no 90°, how widths step and branch, pad
+  rows joined straight, no off-angle stubs or tiny jogs. The flight IMU keep-out and TN0018's 2 mm were already rules
+  (D-4Dec.12, D-4Dec.13 rules 11 and 12; U3104's pads sit 2.21 mm from H3's pad).
+- Fixes (D-7Dec.6, `tools/pcb/wtrace/`: `fix1.py` W1–W3, `fix2.py` W4–W12, `tidy.py` the automatic chamfers, jog folds
+  and off-angle splits, `fix3.py` the rest, each new track checked against other nets by the DRU's clearances):
+  - W1: CAN+ and CAN2+ enter J501/J502 pin 1 by a 45° chamfer.
+  - W2: each low-side FET's drain pads joined by two straight 0.3 mm bars, no X; ch1 and ch3 reach their 1.0 mm runs
+    through a 0.3 mm neck; ch2's L3 run now ends at a via beside the FET.
+  - W3: the three high-side switches alike: one 0.4 mm bar per pad row (the input bar runs on to C6x04.1), C6x04.1 to
+    R6x10.2 one straight 0.8 mm run at the pads' width, the divider tap from pin 7 at 0.3 mm; 0.41, 0.43 and 0.45 mm
+    gone. The outputs still leave by three different routes, as their harnesses do.
+  - W4–W12: VBAT_PROTECTED's beads, ENERGY_TAP's blob (and its L3 rail now continuous past R7104), CORE_HELD_4V's
+    snake, 4V_PRE's pin stitching on U1301, VBAT_BURRITO_INPUT's via stubs, COMMS_LDO_IN and COMMS_3V3_PRELINK pad
+    to pad, RECOVERY_ARMED_VBAT's hook: each one straight run at one width.
+  - By the final checker, before → after: 90° bends 23 → 2, acute bends 1 → 0, T joints off a pad 7 → 2 (the two
+    neck roots), off-angle segments 34 → 0, jogs 42 → 18, mid-run width steps 3 → 0; 110 → 22 in all. What's kept
+    and why is in D-7Dec.6.
+- Zones: L4 GND and L5 FLIGHT_3V3 Remove islands = Always (990b995, now in the KiCad 10 file).
+- L4 stitching (D-7Dec.7): 117 GND vias, 4.5 mm pitch; 85% of L4 within 3.2 mm of a GND via (61% before). L4's 15
+  islands (11 mm²) took no via and are removed by the fill.
+- Checks: KiCad 9.0.8 DRC (pours refilled, the project's rules): 0 unconnected, 0 clearance, 0 diff-pair gap. Same 199
+  library-mismatch notes and J102's 0.8 mm text as before. `dpcheck.py` 0. `conncmp.py`: no net's pad joins changed.
+  The committed board carries KiCad 9's refill (`tools/pcb/kicad/fillback.py`); KiCad 10 refills the same way.
+- `kicad/conv9.py` now drops zone fills: pcbnew 9 wouldn't load the KiCad 10 resave with them.
+- STEP (D-7Dec.8): `hardware/burrito/cad/Burrito.step`, 414 models. J102's GH model (KiCad 9.0.7's
+  `kicad-packages3d`, unchanged) is vendored now; it was the one model missing.
+- Not run: KiCad 10 DRC and ERC (no KiCad 10 in the cloud).
+- Found on the way: D-7Dec.3 (e) as written also catches 79 ordinary T joins on signal nets (99 before); not fixed.

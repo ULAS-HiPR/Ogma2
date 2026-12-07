@@ -1,5 +1,6 @@
 """KiCad 10 board -> KiCad 9 board that pcbnew 9 loads: numbered nets, setup and footprint tokens 9 lacks stripped,
-property names quoted.  python3 conv9.py IN10 OUT9"""
+property names quoted, zone fills dropped (pcbnew 9 won't load KiCad 10's saved fills; fill.py refills).
+python3 conv9.py IN10 OUT9"""
 import re, sys, subprocess
 src, dst = sys.argv[1], sys.argv[2]
 subprocess.run(['python3', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'to9.py'), src, dst + '.tmp'], check=True, capture_output=True)
@@ -42,6 +43,7 @@ for x in items:
     if k == 'footprint':
         for t in ('duplicate_pad_numbers_are_jumpers', 'tenting', 'units'): x = strip(x, t)
         x = re.sub(r'\(property ([a-z_]+) "', r'(property "\1" "', x)
+    if k == 'zone': x = re.sub(r'\n(\t+)\(filled_polygon\n.*?\n\1\)', '', x, flags=re.S)
     out.append(x)
 open(dst, 'w').write('(kicad_pcb\n\t' + '\n\t'.join(out) + '\n)\n')
 import os; os.remove(dst + '.tmp')
