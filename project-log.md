@@ -6451,3 +6451,21 @@ wider, or a same-net pad is within 1 mm; other signal Ts stay.
   odd joins in all. KiCad 9.0.8 DRC with the pours refilled and the project's rules: 0 errors, 0 unconnected, the same
   199 library-mismatch notes and J102's text height.
 - The committed board has no zone fills: KiCad 10 refills it (B) and saves. Not yet run: KiCad 10 DRC on this copper.
+
+## 7 December 2026, night: rules for KiCad 10 (D-7Dec.10)
+
+Seán ran three rule sets on the Mac in KiCad 10.0.7 (`hardware/burrito/drc-trial/`, the bed12f0 board with U1401's
+stub at 0.25 mm):
+
+- v0, the rules as committed: 37 errors (38 before the stub). 24 pad clearances inside U101, U3104, U3204 and U4301,
+  4 hole clearances inside J4401, 9 starved thermals.
+- v1, the custom rules rewritten (footprint names in the pads-of-one-part rule, a J4401 hole rule, the spoke rule on
+  the zone-to-pad pair): the same 37. So the custom rules weren't the problem.
+- v2, v1 plus the GND, SRC_6A and LOGIC_FEED netclass clearances at 0.1 mm and the board's hole minimum at 0.19 mm,
+  their old values restored as the first custom rules: 9, the starved thermals, each reported against "zone min
+  spoke count 2", the board's own minimum.
+- Inferred: KiCad 10 holds netclass clearances and board minimums as a floor under every custom rule; KiCad 9 let a
+  later custom rule go below them.
+- Committed: v2 plus the board's thermal-spoke minimum at 1, with two spokes restored as a first custom rule, so
+  D-4Dec.14's one-spoke rule for GND pads, later in the file, overrides it. KiCad 9.0.8 on 55bb1bd with these rules:
+  0 errors, 0 unconnected. KiCad 10 still to run after the refill.

@@ -4,6 +4,18 @@
   (layer In1.Cu)
   (condition "A.Type == 'Track' || A.Type == 'Arc'")
   (constraint disallow track))
+# KiCad 10 keeps a netclass's clearance, and the board minimum, as a floor under every custom rule (7 Dec 2026: its
+# DRC reported pads of one part at "netclass 'GND' clearance 0.2" despite the rule below that allows 0.15). So the
+# three netclasses that need it sit at 0.1 mm in the project, and their 0.2 mm comes back here, first, where later
+# rules can override it as they did in KiCad 9. Same for the board's 0.2 mm hole clearance (board minimum now 0.19)
+# and its two thermal spokes per pad (board minimum now 1; D-4Dec.14's one-spoke rule below overrides for GND pads).
+(rule "GND, SRC_6A and LOGIC_FEED keep 0.2 mm (their netclass clearance until 7 Dec)"
+  (condition "A.hasNetclass('GND') || B.hasNetclass('GND') || A.hasNetclass('SRC_6A') || B.hasNetclass('SRC_6A') || A.hasNetclass('LOGIC_FEED') || B.hasNetclass('LOGIC_FEED')")
+  (constraint clearance (min 0.2mm)))
+(rule "Holes keep 0.2 mm from other copper (the board minimum until 7 Dec)"
+  (constraint hole_clearance (min 0.2mm)))
+(rule "Pads join a pour by two thermal spokes (the board minimum until 7 Dec)"
+  (constraint min_resolved_spokes 2))
 # L4 (In3.Cu) carries signals inside its GND pour since D-4Dec.1, so it has no no-track rule.
 # JLC's minimums first: KiCad lets a later rule override an earlier one, so the fire rules below win where both apply
 (rule "JLC: SMD pad to pad 0.15 mm, different nets (D-23Nov.17)"
@@ -51,9 +63,12 @@
   (condition "A.NetClass == 'CAN_DIFF' && A.inDiffPair('*')")
   (constraint diff_pair_gap (min 0.2mm) (opt 0.2mm) (max 0.3mm)))
 (rule "Pads of one part keep the maker's land-pattern spacing, down to JLC's 0.15 mm (last: it overrides the rules above)"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent.Reference == B.Parent.Reference && A.Net != B.Net")
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net && (A.Parent.Reference == B.Parent.Reference || (A.memberOfFootprint('U101') && B.memberOfFootprint('U101')) || (A.memberOfFootprint('U3104') && B.memberOfFootprint('U3104')) || (A.memberOfFootprint('U3204') && B.memberOfFootprint('U3204')) || (A.memberOfFootprint('U4301') && B.memberOfFootprint('U4301')))")
   (constraint clearance (min 0.15mm)))
+(rule "J4401's pads keep the maker's spacing to its own locating holes (0.194 mm)"
+  (condition "A.memberOfFootprint('J4401') && B.memberOfFootprint('J4401')")
+  (constraint hole_clearance (min 0.19mm)))
 
 (rule "GND pads may join a pour by one thermal spoke (D-4Dec.14): the small GND pads that also have their own via or track"
-  (condition "A.Type == 'Pad' && A.NetName == 'GND'")
+  (condition "A.NetName == 'GND' && (A.Type == 'Pad' || B.Type == 'Pad')")
   (constraint min_resolved_spokes 1))
