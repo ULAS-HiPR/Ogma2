@@ -486,3 +486,17 @@ They add to D-4Dec.13's rules 1 (no odd width steps or branches), 8 (taut traces
    crossing diagonals.
 5. **D-7Dec.5 No off-angle stubs or tiny jogs.** Segments run at 0/45/90° only (except into a rotated part's pad); no jog
    under 0.25 mm.
+
+
+## D-7Dec.9 (7 Dec 2026): what D-7Dec.3 (e) covers
+
+D-7Dec.3 (e) as written ("A branch is a T at a pad or via, or a pour; never mid-run") caught 79 ordinary T joins on
+signal nets as well. Asked what it should cover, Seán picked option (c) of three, in Claude's words as he approved it
+(D-24Nov.3):
+
+> "3c" (Mon 7 Dec)
+
+1. **D-7Dec.9 (e)'s scope.** A T join off a pad or via is moved onto the pad (or a via) when either leg is 0.4 mm or
+   wider, or when a same-net pad lies within 1 mm of the join. Other T joins on thin signal traces stay where the
+   router put them. `tools/pcb/wtrace/tees.py` lists the joins in scope; none are added after a copper pass, and any
+   one kept is written down with what holds it.

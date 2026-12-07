@@ -6430,3 +6430,24 @@ Run by Seán on the Mac, KiCad 10.0.7, on 2c3de94.
   copper changed within 3 mm). KiCad 9 passed all of them under the DRU's pads-of-one-part 0.15 mm rule and D-4Dec.14's
   one spoke. 37 isolated-copper warnings on Friday are gone with Remove islands = Always.
 - `kicad/fillback.py` should not be used again: KiCad 10 fills differently. The board is refilled in KiCad 10.
+
+## 7 December 2026, night: D-7Dec.3 (e) scoped (D-7Dec.9), its T joins moved
+
+Seán, on what (e) should cover: "3c". So a T join off a pad or via is moved onto the pad when either leg is 0.4 mm or
+wider, or a same-net pad is within 1 mm; other signal Ts stay.
+
+- `tools/pcb/wtrace/run3c.sh` from bed12f0's board: `gstub.py` (U1401 pin 7's GND stub at 0.25 mm, not 0.3, for KiCad
+  10's netclass clearance), `tees.py` (the joins in scope: 29 at 21 places on bed12f0), `tfix.py` (moves a thin T onto
+  its pad where a clean 0/45/90° path exists), `tfix2.py` (the rest by hand: COMMS_3V3 at U4301 and R4303, CORE_INPUT_EN,
+  COMMS_HSE_OUT, FLIGHT_VDDA, MAG_3V3, EXT_IO2, RECOVERY_ARM_VALID, TE_3V3, VBAT_BURRITO_INPUT and
+  RECOVERY_ARMED_VBAT's overlapping ends), `nofill.py` (drops the zone fills).
+- Kept: BMP_3V3's T at U3403 pin 10 (moving it crosses the LGA's via keep-out, D-4Dec.13 rule 11).
+- Two of RECOVERY_ARMED_VBAT's overlap joins are drawn as real nodes now, so `weird.py` sees them (22 → 24 hits): the
+  R8007 divider tap leaves the 0.8 mm rail at (56.2, 13.6), 1.2 mm from its via, and the 2.0 mm corridor rail steps
+  to 0.8 mm at (50.0, 19.4), with no pad or via at either. Same copper as before. Open: Seán's call (D-7Dec.9).
+- MAG_3V3's new run passes U3701's NC pin 3 at 0.12 mm (the router's 0.2 mm NC margin; KiCad's NC clearance is 0.1 mm),
+  as the old one did.
+- Checks: `conncmp.py` no net's pad joins changed; `dpcheck.py` 0; `tees.py` 1 (the kept one); `junctions.py` 81 → 64
+  odd joins in all. KiCad 9.0.8 DRC with the pours refilled and the project's rules: 0 errors, 0 unconnected, the same
+  199 library-mismatch notes and J102's text height.
+- The committed board has no zone fills: KiCad 10 refills it (B) and saves. Not yet run: KiCad 10 DRC on this copper.
