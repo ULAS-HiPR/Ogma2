@@ -6469,3 +6469,15 @@ stub at 0.25 mm):
 - Committed: v2 plus the board's thermal-spoke minimum at 1, with two spokes restored as a first custom rule, so
   D-4Dec.14's one-spoke rule for GND pads, later in the file, overrides it. KiCad 9.0.8 on 55bb1bd with these rules:
   0 errors, 0 unconnected. KiCad 10 still to run after the refill.
+
+## 7 December 2026, night: the two armed-rail joins kept, R8007's dead via dropped (D-7Dec.11)
+
+- Seán approved Claude's calls: the R8007 tap and the 2.0 to 0.8 mm step on RECOVERY_ARMED_VBAT stay as written
+  exceptions to D-7Dec.3 (reasons in D-7Dec.11). Checked first with `wf.py`: a via on the rail at the tap, or an F.Cu
+  tap, lands on R8007's PYRO_RAIL_MID pad (0.0 mm against 0.5).
+- Found on the way and dropped: a via at (55.0, 12.65), joined to R8007's via-in-pad by stubs on F.Cu and B.Cu and to
+  nothing else. One fewer armed-rail via through the planes.
+- KiCad 10 on 735ed74 before any refill (Seán, the Mac): 0 violations, 499 unconnected, all GND and FLIGHT_3V3 pads:
+  the committed board has no fills since 55bb1bd. The refill is still to do.
+- Checks on this board: `conncmp.py` 0 nets changed; `dpcheck.py` 0; `weird.py` 24 (the two exceptions among them);
+  `tees.py` 1 (BMP_3V3, kept). KiCad 9.0.8, pours refilled: 0 errors, 0 unconnected.
