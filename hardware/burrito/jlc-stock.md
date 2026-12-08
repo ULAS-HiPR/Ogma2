@@ -1,4 +1,44 @@
-# Croi2 (Burrito): JLC stock
+# Burrito (Croí2): JLC stock
+
+## 8 December 2026: every fitted line checked again, LCSC numbers written in
+
+Fresh [jlcparts](https://github.com/yaqwsx/jlcparts) scrape, deployed 8 Dec 2026 15:06 UTC (989k parts), built into
+SQLite by `tools/jlc/build_jlc_db.py`; `tools/jlc/match_lcsc.py` matches each fitted BOM line of the board (by MPN,
+or for generic resistors and capacitors by value, package, tolerance, voltage and dielectric, Basic first), and
+`tools/jlc/apply_lcsc.py` writes the LCSC number into the schematic symbols and the PCB footprints. Third-party
+data: confirm each number on jlcpcb.com before ordering.
+
+- **393 of 411 fitted parts (124 of 139 lines) now carry an LCSC number** (35 Basic, 2 Preferred, 87 Extended
+  lines). The rest are below.
+- **LEDs chosen** (they were "MPN open"): red D9101 KT-0603R (C2286, Basic); green D503, D504, D9001, D9301
+  XL-1608UGC-04 (C965804); amber D9201 XL-1608UOC-06 (C965800, 605 nm). JLC's Basic 0603 LEDs are red and white
+  only, so green and amber are Extended.
+- **The 20 bare test pads (TestPoint_Pad_D1.0mm) and the two Tag-Connect footprints (J2301, J4201)** are out of the
+  BOM and the position files (schematic `in_bom no`, `in_pos_files no`; footprint `exclude_from_bom`,
+  `exclude_from_pos_files`). The 13 Keystone test points stay: they are parts.
+- **Low stock for five boards:** J102 BM06B-GHS-TBT(LF)(SN) (C189892): 1 in stock. The MCUs: U201 43, U401 12.
+
+### Not in JLC's library today (18 parts, 15 lines)
+
+| Refs | Part | Option |
+| --- | --- | --- |
+| U1301 | TPSM63603RDHR | None stocked: Global Sourcing or consign |
+| U2302 | TPS3430WDRCR | None stocked (TPS3435 has a different pinout): Global Sourcing or consign |
+| U3403 | BMP390 | Global Sourcing (D-21Nov.16 kept it); BMP388 is the stocked part, same LGA-10 |
+| U3604 | MX66L2G45GMI00 | Global Sourcing (D-21Nov.16: the Kármán window needs 256 MiB) |
+| U7101 | INA228AIDGSR | Global Sourcing (D-21Nov.16); INA237AIDGSR is the stocked part |
+| U4606 | Wio-LR2021 | Not listed: Global Sourcing or consign |
+| U4302 | TXU0101DCKR | TXU0101DBVR (C7136368, 2,820) is SOT-23-6: a new footprint |
+| U4301 | TXU0202DCUR | TXU0202QDCURQ1 (C7372013, 1,028): automotive grade, same VSSOP-8, drop-in |
+| D501, D502 | ESD2CAN24DBZRQ1 | ESD2CANFD24DBZRQ1 (C20345392, 12,484): TI, SOT-23, drop-in |
+| U1002 | LM4040CEM3-3.0/NOPB | LM4040CIM3-3.0/NOPB (C132056, 2,880): same grade, rated to 85 °C instead of 125 °C; LM4040BIM3-3.0/NOPB (C139380, 8,252) is tighter (0.2 %) |
+| R1012, R1013 | CRCW20104K70FKEF | RC2010FK-074K7L (C513572, 4,716): 4.7 kΩ 1 % 0.75 W 2010, drop-in |
+| J101 | Molex 1053111102 | Not stocked (other 105311 variants are): Global Sourcing |
+| J501, J502 | Harwin G125-MS10605M2P | Not stocked (G125-MS10605L3P: 2): Global Sourcing or consign |
+| C1403 | Nichicon PCW0J102MCO1GS | Not listed: Global Sourcing or consign |
+| BZ9001 | PUI SMT-1028-T-2-R | Not listed: Global Sourcing or consign |
+
+## 21 November 2026, at capture (history)
 
 21 November 2026, during capture (B-38: assembled by JLC from its parts library).
 Parts with an MPN were checked during capture; every generic resistor and capacitor was
@@ -10,7 +50,7 @@ not in JLC's library today. It does not cover JLC Global Sourcing (parts JLC buy
 distributors for an order, with lead time) or consigned parts. Third-party data: confirm
 each LCSC number on jlcpcb.com before ordering. Quantities are per board, after capture.
 
-## Not in JLC stock
+### Not in JLC stock
 
 | Part | Refs | Stocked alternative (LCSC, stock) | Fit |
 | --- | --- | --- | --- |
@@ -36,7 +76,7 @@ each LCSC number on jlcpcb.com before ordering. Quantities are per board, after 
 | PUI Audio SMT-1028-T-2-R (magnetic sounder, step 9) | BZ9001 | None | Global Sourcing (D-21Nov.20) |
 | Nichicon PCW0J102MCO1GS (1000 µF polymer, step 3) | C1403 | None in SMD; JLC's stocked 1000 µF polymers are through-hole | Global Sourcing or consign |
 
-## Stocked, but thin
+### Stocked, but thin
 
 | Part | Refs | In stock |
 | --- | --- | --- |
@@ -55,7 +95,7 @@ D-21Nov.19: buy three STM32H563VIT6 and three STM32H563RIT6 into the private lib
 
 The LTC6993 one-shots (U6301, U6401, U6501) were short too (1 stocked); step 6 removed all three.
 
-## Parts added by capture
+### Parts added by capture
 
 | Part | Step | LCSC, stock |
 | --- | --- | --- |
@@ -77,18 +117,18 @@ The LTC6993 one-shots (U6301, U6401, U6501) were short too (1 stocked); step 6 r
 | Nexperia PESD5V0F1BL,315 (D4601, D-22Nov.20) | 17 | C45961, as D4501 |
 | 1 nF 50 V C0G 0603 ×6 (C6601–C6606, D-22Nov.20) | 17 | The matcher's pick: C106246 (CC0603JRNPO9BN102, Extended), 1,344,064 |
 
-## Stocked with margin
+### Stocked with margin
 
 STM32 aside, every other part with an MPN is stocked well beyond one board's need:
 SN74LVC1G04/74/97, TMUX1511, TPS2121, TPS22918, TPS2553-1, TPS3700, TPS3808G33,
 TPS70933, TPS7A9101, USB4105-GF-A, USBLC6-2SC6, BAS116, ICM-42688-P, MS5607,
 ABS07-32.768KHZ-7-T, JST GH BM02B, Molex 430450600 / 430451000, Keystone 5001.
 
-## The 0402 swap (capture step 16, 22 Nov)
+### The 0402 swap (capture step 16, 22 Nov)
 
 200 parts moved to 0402 carry a pinned JLC part (MPN and LCSC fields), so `jlc_passives.py` skips them: 22 part types, 15 Basic (187 parts) and 7 Extended (13 parts: C137973 RC0402FR-0747RL ×5, C526972 CC0402BRNPO9BN9R1 ×2, C2909332 FRC0402F2701TS ×2, C880605 TCC0402X7R473K500AT ×1, C163478 RC0402FR-0722K1L ×1, C3013155 FRC0402F1652TS ×1, C2906871 FRC0402F4703TS ×1). Each Extended type adds JLC's per-type loading fee. Every part, with its reason, is in [passives-0402.md](passives-0402.md). The generic table below predates the swap; rerun on the step-16 netlist, every remaining value line still matches.
 
-## Generic passives (full pass, step 8; rerun at step 9)
+### Generic passives (full pass, step 8; rerun at step 9)
 
 70 value lines, 396 parts, from the as-captured netlist, matched by
 [tools/capture/jlc_passives.py](tools/capture/jlc_passives.py): value, package, tolerance (1% where

@@ -2384,9 +2384,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "8a61daf8-5b04-52b2-b3c3-32ad5b679649")
 		(property "Reference" "TP11"
@@ -2485,9 +2485,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "997024ed-2d0b-55b4-8770-23cd6021ef5c")
 		(property "Reference" "J4201"
@@ -2971,6 +2971,17 @@
 			)
 		)
 		(property "Library_Check" "pending primary pin audit; pending dimensional audit"
+			(at 257.81 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C43698"
 			(at 257.81 149.86 0)
 			(hide yes)
 			(show_name no)

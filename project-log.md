@@ -6527,3 +6527,18 @@ main later used D-24Nov.15–17 for other rows. Seán, 8 Dec, on Claude's calls 
   `archive/docs-reliability-review-execution`, `archive/review-ogma2-2026-11-03` and
   `archive/docs-stale-connectors-and-euroc-24nov`, and `burrito-scripted-final` pushed; every branch but `main`
   deleted; his local branches and both stashes gone.
+
+## 8 December 2026, evening: Burrito's BOM ready for JLC, apart from 15 lines
+
+Seán: "please redo those 3 steps, all are important." Bet before the quote, in the ledger: five assembled, €900, 4/5.
+
+- STEP for the av-bay team: `hardware/burrito/cad/Burrito.step` copied to Seán's Downloads as
+  `Burrito-R1.0-2026-12-08.step`. Still current: no footprint or outline has moved since its export (2c3de94).
+- LCSC numbers: a fresh jlcparts scrape (8 Dec, 15:06 UTC) matched 124 of the 139 fitted BOM lines; 393 of 411
+  fitted parts now carry an LCSC number in the schematic and on the board (`tools/jlc/`). The 15 unmatched lines are
+  listed in [jlc-stock.md](hardware/burrito/jlc-stock.md) with their options.
+- LEDs: D-8Dec.1.
+- The 20 bare test pads and the two Tag-Connect footprints are out of the BOM and the position files; KiCad 9's
+  position export now lists 414 parts and no bare pad. Copper unchanged (`conncmp.py`: 0 nets).
+- Stock: J102's BM06B-GHS-TBT has 1 at JLC against 5 needed; the MCUs have 43 (H563VIT6) and 12 (H563RIT6).
+- Not checked here: the KiCad 10 BOM and position export (Seán's Mac), JLC's part rotations in the position file.
