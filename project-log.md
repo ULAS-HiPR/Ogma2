@@ -6574,3 +6574,6 @@ silk minimum). The KiCad 10 position file gives the same JLC BOM and CPL as the 
 set JLC gets is committed in `hardware/burrito/output/fab-2026-12-08/`: `Burrito-R1.0-gerbers.zip` (Gerbers, drill,
 job file; flat, without an empty bottom-paste layer left from an earlier export), `jlc/` (BOM 128 lines, CPL 400
 parts, hand-fit list), the position export and the DRC report.
+- Seán, on U1301 (TPSM63603) after Claude suggested JLC Global Sourcing for it alone: "no jlc global sourcing
+  please. i can hand fit with hot plate no problem. trust me." U1301 stays hand-fit, as D-8Dec.3 has it; the JLC
+  files don't change.
