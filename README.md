@@ -9,6 +9,25 @@ Seán's go-ahead after the 3 November review, and native CAD holds the
 **Start here:** [system tour](docs/architecture/system-tour.md) →
 [decisions](decisions.md) → the chapter for your block.
 
+## Burrito, laid out
+
+<table>
+<tr>
+<td align="center"><img src="docs/assets/burrito-top.png" width="260" alt="Burrito, front, 3D render"></td>
+<td align="center"><img src="docs/assets/burrito-bottom.png" width="260" alt="Burrito, back, 3D render"></td>
+<td align="center"><img src="docs/assets/burrito-kicad.jpg" width="260" alt="Burrito in KiCad's PCB editor, all six copper layers"></td>
+</tr>
+<tr>
+<td align="center">Front</td>
+<td align="center">Back</td>
+<td align="center">Copper, all six layers</td>
+</tr>
+</table>
+
+60 × 126.95 mm, six layers, 1539 pads, 1076 vias, 362 nets, none unrouted; KiCad 10 DRC 0 errors
+(8 December 2026, branch `burrito-island-pack`). Renders by `kicad-cli pcb render`; the copper view is a KiCad 10
+screenshot.
+
 ## Read in this order
 
 1. [System tour](docs/architecture/system-tour.md): boards, power, data, connectors with photos.
