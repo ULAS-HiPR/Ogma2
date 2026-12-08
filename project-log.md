@@ -6522,3 +6522,8 @@ main later used D-24Nov.15–17 for other rows. Seán, 8 Dec, on Claude's calls 
   D-27Nov.3; J6102 gone with D-1Dec.10) and aren't carried.
 - Amendment notes on D-21Nov.4, .5, .6, .8, D-2Nov.10 and D-2Nov.16 (replaced); current-system, requirements B-12,
   B-32, B-37, the behaviour map, the rules sweep, 10 Recovery logic and the firmware interface follow.
+- Branches retired, from Seán's Mac (this session's proxy refused tag pushes and branch deletes): the five old
+  histories tagged `archive/design-2026-10-06-flight-loss-fixes`, `archive/docs-provisional-workhorse-envelope`,
+  `archive/docs-reliability-review-execution`, `archive/review-ogma2-2026-11-03` and
+  `archive/docs-stale-connectors-and-euroc-24nov`, and `burrito-scripted-final` pushed; every branch but `main`
+  deleted; his local branches and both stashes gone.
