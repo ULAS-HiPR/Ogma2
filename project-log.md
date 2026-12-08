@@ -6542,3 +6542,7 @@ Seán: "please redo those 3 steps, all are important." Bet before the quote, in 
   position export now lists 414 parts and no bare pad. Copper unchanged (`conncmp.py`: 0 nets).
 - Stock: J102's BM06B-GHS-TBT has 1 at JLC against 5 needed; the MCUs have 43 (H563VIT6) and 12 (H563RIT6).
 - Not checked here: the KiCad 10 BOM and position export (Seán's Mac), JLC's part rotations in the position file.
+- Seán's order rule (D-8Dec.2): no redesign; JLC places what it stocks; same-footprint, same-function swaps only;
+  the rest bought from DigiKey or Mouser and fitted by hand. The swap list goes to Fable:
+  [docs/briefs/burrito-bom-swaps-fable.md](docs/briefs/burrito-bom-swaps-fable.md). The BMP580's pin functions
+  match the BMP390's pads (datasheet table 28, third-party mirror); its land pattern isn't checked.
