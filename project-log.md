@@ -6505,3 +6505,5 @@ Seán: "Fix all out of date readme content and docs." Two commits (dfda9db, 6a90
   specification's deltas, the justifications, the dated briefs, `docs/archive/`, the boards' `history/` folders and
   the 8 September baseline in schematic status. Requirement B-06 still says "latch"; a frozen requirement changes
   only through a decision row.
+- B-06 no longer lists the latch, citing D-1Dec.10, the same way B-11 was retired. The decision row already
+  existed; the 8 Dec entry above was wrong to say a new one was needed.
