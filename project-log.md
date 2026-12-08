@@ -6481,3 +6481,11 @@ stub at 0.25 mm):
   the committed board has no fills since 55bb1bd. The refill is still to do.
 - Checks on this board: `conncmp.py` 0 nets changed; `dpcheck.py` 0; `weird.py` 24 (the two exceptions among them);
   `tees.py` 1 (BMP_3V3, kept). KiCad 9.0.8, pours refilled: 0 errors, 0 unconnected.
+
+## 8 December 2026: refilled in KiCad 10, DRC clean
+
+- Seán refilled 9d2bc65's board in KiCad 10.0.7 (B) and saved it. Compared with 9d2bc65 after dropping the fills
+  again: the same tracks, vias, footprints, zones and graphics (KiCad rewrote a few numbers, `157.0` as `157`);
+  `conncmp.py` 0 nets changed.
+- KiCad 10.0.7 DRC on it, errors only: 0 violations, 0 unconnected. So D-7Dec.10's rules, the one-spoke thermals
+  included, pass in KiCad 10. The ERC of 7 December (0 errors) still stands: no schematic change since.
