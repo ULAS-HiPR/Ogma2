@@ -6489,3 +6489,19 @@ stub at 0.25 mm):
   `conncmp.py` 0 nets changed.
 - KiCad 10.0.7 DRC on it, errors only: 0 violations, 0 unconnected. So D-7Dec.10's rules, the one-spoke thermals
   included, pass in KiCad 10. The ERC of 7 December (0 errors) still stands: no schematic change since.
+
+## 8 December 2026: docs brought up to date
+
+Seán: "Fix all out of date readme content and docs." Two commits (dfda9db, 6a90cd3):
+
+- Status everywhere it's stated: README, current-system (header, state table, Next), the decisions header, the
+  hardware READMEs and Burrito's AGENTS, schematic status, the system tour, the docs index, the capture spec and the
+  firmware interface. Burrito is 60 × 126.95 mm, placed and routed, KiCad 10 DRC 0 errors and ERC 0 errors;
+  `apply-1dec` is merged; Churro is still the 8 September draft.
+- Chapter bodies: D-27Nov.2, D-1Dec.2, .3, .5, .9, .10, D-2Dec.1 and D-4Dec.2 written into 01, 02, 03, 05–11, the
+  behaviour map, the firmware interface and the flight-fault and reset contracts, in place of the "not yet in the
+  sheets" banners. The behaviour map's E5 is tagged replaced, not deleted.
+- Left as history, on purpose: HANDOFF.md and the September layout guide (each with a banner saying so), the capture
+  specification's deltas, the justifications, the dated briefs, `docs/archive/`, the boards' `history/` folders and
+  the 8 September baseline in schematic status. Requirement B-06 still says "latch"; a frozen requirement changes
+  only through a decision row.
