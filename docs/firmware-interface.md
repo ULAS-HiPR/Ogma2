@@ -26,7 +26,7 @@ or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carr
 | Power hold | D-6.3, D-2Nov.4, D-2Nov.18 | Assert at launch detect; re-assert within 50 ms of a reset in flight; release at LANDED or the time cap |
 | Magnetometer on I²C3 | D-2Nov.11 | 100 Hz, logged, non-essential |
 | Recording from launch detect | D-6.9 | Low-rate pad log, RAM pre-trigger, full rate from launch detect |
-| Pad datum, ground-test mode, pad telemetry | D-2Nov.10, D-2Nov.16 | See [Recovery logic](architecture/10-recovery-logic.md); any reset ends ground-test mode |
+| Pad datum, ground-test mode, pad telemetry | D-2Nov.10, D-24Nov.18 | See [Recovery logic](architecture/10-recovery-logic.md); ground-test mode is stored and stays until the configurator ends it, shown by G1 |
 | No deployment below 100 m | D-2Nov.13 | Gate the drogue and main, primary and backup, on 100 m above the pad datum |
 | What CAN carries | D-2Nov.9 | Permissions, mode, slow state, health and stale-safe commands only |
 | Rail power from the umbilical | D-2Nov.7 | Report which source is live |
@@ -364,11 +364,16 @@ channel at a time (D-2Dec.2), and no channel ignites a motor.
   frame goes to USB.
 - At arming, the sounder beeps continuity and state, ground only and silent in
   flight, so the crew at the panel hears go or no-go (D-19Nov.4).
-- Ground-test mode: a configuration flag loaded over USB, shown in readback and
-  held in RAM only; launch declared over USB; barometric logic alone; recovery
-  channels only; no power hold; cleared at power-off and at any reset, and a
-  checkpoint written in ground-test mode never reads as in flight (D-2Nov.16);
-  every use logged.
+- Ground-test mode: a flag in the stored configuration, set and ended only by
+  the configurator over USB, shown in readback; it survives resets and power
+  cycles (D-24Nov.18). Launch declared over USB; barometric logic alone;
+  recovery channels only; no power hold; a checkpoint written in ground-test
+  mode never reads as in flight; every use logged. G1: the readiness lamp never
+  goes green, the sounder plays a test pattern at arming, and every pad frame
+  and readback carries MODE: TEST.
+- The running firmware's USB writes settings and reads logs only: no
+  firmware-write or bootloader-jump command (D-24Nov.18). Flashing needs the
+  av-bay open: SWD, or the comms ROM bootloader with BOOT0 held high at TP11.
 - USB service: bounded 4 KiB chunks with credits; never blocks acquisition; a
   timed-out flight reply is unknown, never the last value.
 

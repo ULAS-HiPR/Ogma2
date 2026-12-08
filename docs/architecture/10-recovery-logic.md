@@ -102,7 +102,7 @@ Packed, with a sequence number, time and CRC, it's about 28 bytes (estimate), so
 it fits inside the 64-byte, 1 Hz packet the [radio chapter](06-gnss-radio.md)
 already budgets, with room left for a GNSS fix.
 
-## Ground-test mode (D-2Nov.10)
+## Ground-test mode (D-2Nov.10, D-24Nov.18)
 
 For EuRoC's recovery ground test (LV-0520), which simulates the triggers and
 needs a signed annex. A vacuum chamber drives both barometers through a flight
@@ -110,13 +110,14 @@ profile while the board sits still.
 
 | Item | Rule |
 | --- | --- |
-| Enable | A flag in the per-flight configuration, loaded over USB and shown in the readback before arming. Never from the radio or CAN |
+| Enable | A flag in the stored configuration, set by the configurator over USB (at the access panel, D-24Nov.18) and shown in the readback before arming. Never from the radio or CAN |
 | Launch | The operator declares it over USB; the IMUs can't see a launch on a bench |
 | Events | Apogee and main come from the barometric logic alone. The inertial confirmations are bypassed, and the record says so |
 | Who fires | The flight MCU's own event logic, as in flight |
 | Outputs | Recovery channels 1 and 2 only; channel 3 unused (no staging channel since D-1Dec.10) |
 | Power hold | Not asserted: J103 must still switch the board off |
-| Exit | Held in RAM, never stored with the configuration: clears at power-off and at any reset; never carried into a flight. A checkpoint written in ground-test mode never reads as in flight, so a reset mid-test comes back on the pad with nothing firing (D-2Nov.16) |
+| Exit | Stored with the configuration: it stays through resets and power cycles until the configurator ends it (D-24Nov.18, replacing D-2Nov.16). A checkpoint written in ground-test mode never reads as in flight, so a reset mid-test comes back on the pad with nothing firing |
+| Guard (G1) | The readiness lamp never goes green; the sounder plays a test pattern at arming in place of the go tones; pad telemetry and USB readback carry MODE: TEST in every frame; MODE: TEST is a no-go on the pad checklist. Flown by mistake, Burrito never sees launch (launch comes only from USB), so it fires nothing and holds no power; the CATS Vega recovers alone |
 | Record | Every use logged with its configuration, for the annex |
 
 ## Per-flight configuration
@@ -135,7 +136,9 @@ configuration are recorded at launch detect.
 2. Hardware-in-the-loop with simulated trajectories, including transonic pressure spikes.
 3. Reset injection in every phase on the bench, outputs on inert loads,
    including a reset in the first second after launch detect and one during a
-   ground-test run (D-2Nov.16).
+   ground-test run: the mode survives, nothing fires (D-24Nov.18).
+   G1 on inert loads: test mode set, power cycled, armed; the lamp stays red,
+   the test tones play, every frame says MODE: TEST.
 4. A six-hour pad hold with a pressure drift profile: the datum follows the
    weather and freezes at launch detect.
 5. The LV-0520 ground test in ground-test mode, inert loads first.

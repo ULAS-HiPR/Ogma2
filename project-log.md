@@ -6507,3 +6507,18 @@ Seán: "Fix all out of date readme content and docs." Two commits (dfda9db, 6a90
   only through a decision row.
 - B-06 no longer lists the latch, citing D-1Dec.10, the same way B-11 was retired. The decision row already
   existed; the 8 Dec entry above was wrong to say a new one was needed.
+
+## 8 December 2026: PR #3's four calls on main, branches retired
+
+PR #3 (`docs/stale-connectors-and-euroc-24nov`) had held four of Seán's 24 Nov evening calls since 24 Nov, unmerged;
+main later used D-24Nov.15–17 for other rows. Seán, 8 Dec, on Claude's calls that all four stand: "go".
+
+- Recorded by hand against today's text, not merged (the branch's other edits were two weeks stale): D-24Nov.18
+  (test mode stored until the configurator ends it, guard G1; USB extension to the panel; nothing flashed on the
+  rail by protocol), D-24Nov.19 (Ériú's sled two-sided, the stack fits the 321 mm bay; was .15), D-24Nov.20 (at IREC
+  the CATS Vega is primary, Burrito the redundant chain; was .16), D-24Nov.21 (Ériú's panel on the av-bay, EuRoC's
+  low; was .17). Carried over with two fixes: BOOT0's pad is TP11 since the renumber, and the row's "a laptop at the
+  panel powers Burrito's logic" went with D-1Dec.9. The PR's two open rows were overtaken (J102 a lead since
+  D-27Nov.3; J6102 gone with D-1Dec.10) and aren't carried.
+- Amendment notes on D-21Nov.4, .5, .6, .8, D-2Nov.10 and D-2Nov.16 (replaced); current-system, requirements B-12,
+  B-32, B-37, the behaviour map, the rules sweep, 10 Recovery logic and the firmware interface follow.

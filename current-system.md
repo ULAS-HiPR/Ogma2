@@ -152,7 +152,7 @@ held off above 45 °C (D-22Nov.5).
 | CAN bus 2 | Harwin Gecko, same pinout, to the active board; reference set at capture (D-5Nov.3) |
 | Umbilical J801 (Churro) | AV and actuator power pairs plus charge contacts (D-21Nov.2); AV 8.4 V at Churro; part, contact count and mechanism with the vehicle owner |
 | Inter-MCU | Framed UART, 2 Mbaud |
-| Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9), at the av-bay: nothing is flashed on the rail (D-21Nov.4); a plug left in for flight is clamped to the sled (D-1Dec.13); TC2030 debug pads for both MCUs |
+| Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |
 
 Full contracts: [power](interfaces/power-contract.md), [flight fault](interfaces/flight-fault-contract.md),
 [reset and retained state](interfaces/reset-recovery-contract.md),
@@ -173,7 +173,8 @@ Firmware: [firmware interface](docs/firmware-interface.md).
   Micro-Fit instead, since no 2-contact Gecko exists (D-22Nov.18). Batteries and
   connectors get particular attention: they are where student vehicles fail.
 - One USB-C per programmable board; no firmware over CAN (D-19Nov.9). The ports
-  stay at the av-bay (D-21Nov.4).
+  stay at the av-bay (D-21Nov.4); Burrito's reaches the access panel by an
+  extension (D-24Nov.18).
 - Firmware writes the in-flight checkpoint first at launch detect, and PAD
   catches a missed launch (D-19Nov.1).
 
@@ -220,14 +221,18 @@ Target vehicles, as said at the 14 October requirements meeting:
   between lug faces today (Notion, Ériú av-bay requirements, Rev 1.3, measured
   from the CAD). Flies Burrito, Churro and Salsa without Fajita, as the flight
   test of our core before EuRoC (D-20Nov.3); Salsa drives the nose canards
-  (D-21Nov.7). IREC 2027 DTEG REV P1 (15 Oct 2026) applies. Cornstar, the
+  (D-21Nov.7). The CATS Vega is primary and the official altitude logger, and
+  Burrito fires the redundant chain (D-24Nov.20). The access panel sits on the
+  av-bay itself, reached from ESRA's stepladders (D-24Nov.21). IREC 2027 DTEG
+  REV P1 (15 Oct 2026) applies. Cornstar, the
   heated payload in the nose, is independent: its own pack, launch detect,
   switch and logging, and no wires to Ogma. The canard servos and their leads
   keep clear of its hot module.
 
 Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5); Churro, Salsa and Fajita are
-80 mm wide (D-21Nov.6). Ériú's av-bay must grow to hold the stack: about
-400–420 mm between lug faces, or a two-sided sled. Burrito's six mounting holes
+80 mm wide (D-21Nov.6). In Ériú the sled is two-sided or more, with Churro
+directly behind Burrito, so the stack fits the 321 mm bay (D-24Nov.19); the fit
+check is still to do. Burrito's six mounting holes
 have GND rings; the sled mounts it on insulating standoffs or washers
 (D-22Nov.11, D-1Dec.1).
 
@@ -244,8 +249,11 @@ have GND rings; the sled mounts it on insulating standoffs or washers
   creates one. Nothing deploys before the barometric altitude has passed 100 m
   above it, or inertial evidence shows flight if both barometers are invalid
   (D-2Nov.13). Pad telemetry at 1 Hz shows arm, continuity, latch and power
-  state. A ground-test mode serves EuRoC's recovery ground test (D-2Nov.10); it
-  lives in RAM and any reset ends it (D-2Nov.16). The in-flight checkpoint is
+  state. A test mode serves the recovery ground tests (D-2Nov.10): set by the
+  configurator, it stays through resets and power cycles until the configurator
+  ends it; the lamp never goes green, the sounder plays a test pattern at
+  arming, and every frame says MODE: TEST, a no-go on the pad checklist
+  (D-24Nov.18). The in-flight checkpoint is
   written first at launch detect, and PAD catches a missed launch (D-19Nov.1).
 - Initial budgets: 128 MHz, 1 kHz essential loop, 200 Hz estimation/policy,
   30% timing reserve. These are allocations, not measurements.
@@ -269,7 +277,8 @@ have GND rings; the sled mounts it on insulating standoffs or washers
    and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,
    and the barometer above 9 km (Open).
-4. Jay and James: Ériú av-bay Rev 2 length; the sled, with six insulated mounts
+4. Jay and James: the sled's fit in Ériú's 321 mm bay (D-24Nov.19) and the panel
+   on the av-bay (D-24Nov.21); the sled, with six insulated mounts
    for a 60 mm Burrito (D-1Dec.1), the leads to Churro (J101, J102) and a clamp
    for a USB plug (D-1Dec.13); Jay's OK to reimburse the order (D-1Dec.8); the e-reg's
    readings and PTs (D-21Nov.10); actuator and valve specs, and each
