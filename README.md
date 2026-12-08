@@ -2,9 +2,9 @@
 
 HiPR's workhorse flight computer: **Burrito** (Croí2), the flight board, and
 **Churro** (Foinse2), an MCU-less power board. **Fajita** is the separate
-propulsion controller. The capture specification is ready; capture waits for
-Seán's go-ahead after the 3 November review, and native CAD holds the
-8 September draft. Nothing is built or flown yet.
+propulsion controller. Burrito is captured (21 November) and laid out: 60 × 126.95 mm,
+six layers, routed, with KiCad 10 DRC and ERC at 0 errors (8 December). Churro's CAD
+still holds the 8 September draft. Nothing is built or flown yet.
 
 **Start here:** [system tour](docs/architecture/system-tour.md) →
 [decisions](decisions.md) → the chapter for your block.

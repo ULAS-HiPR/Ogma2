@@ -8,9 +8,9 @@ rows wait for acceptance. **Open** rows need an answer and an owner.
 IDs: `D-<day>.<n>` for October, `D-<day><month>.<n>` from November (D-2Nov.1 is
 the first decision of 2 November). D1–D5 are the 22 September proposals.
 
-Burrito's schematic is captured (21–22 Nov) and its PCB has been Seán's, by hand,
-since 25 Nov (D-25Nov.1); Churro's CAD still holds the 8 September draft. Until a
-board is captured, decided rows change the
+Burrito's schematic is captured (21–22 Nov) and its board is placed (D-3Dec.5) and routed
+(D-4Dec.7), KiCad 10 DRC 0 errors on 8 Dec; Churro's CAD still holds the 8 September draft.
+Until a board is captured, decided rows change the
 [capture specification](docs/architecture/schematic-capture-spec.md), not its CAD.
 
 ## Decided

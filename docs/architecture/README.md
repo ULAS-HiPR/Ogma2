@@ -1,6 +1,6 @@
 # Ogma 2 block chapters
 
-2 November 2026. Each chapter states the decided or proposed design for one
+2 November 2026, updated 8 December. Each chapter states the decided or proposed design for one
 block. [Decisions](../../decisions.md) say which is which.
 
 | Chapter | Contents |
@@ -9,7 +9,7 @@ block. [Decisions](../../decisions.md) say which is which.
 | [Behaviour map](behaviour-map.md) | The whole system as mechanisms and behaviours, each tagged decided, proposed or open: the page to verify against |
 | [01 Processors](01-mcus.md) | Flight and comms MCUs, pin maps |
 | [02 Power](02-power.md) | Source path, domains, enable hold, USB, hold-up |
-| [03 Outputs](03-energetic-outputs.md) | Recovery and staging outputs: two switches per channel, fuses, arms, continuity, pad checks |
+| [03 Outputs](03-energetic-outputs.md) | Three pyro channels on one recovery arm: two switches per channel, one fuse, continuity, pad checks |
 | [04 Servos](04-servos.md) | Burrito's servos removed (D-19Nov.2); rules for closed-loop actuator nodes |
 | [05 Service](05-service-status-time.md) | Indication, USB readback, time |
 | [06 GNSS and radio](06-gnss-radio.md) | Receiver limits, radio, reference assembly |

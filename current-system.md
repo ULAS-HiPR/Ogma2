@@ -1,12 +1,13 @@
 # Ogma 2 current system
 
-Updated 2 December 2026. Decisions live in [decisions.md](decisions.md); this
+Updated 8 December 2026. Decisions live in [decisions.md](decisions.md); this
 file states what is true now. Burrito's schematic is captured from the
 [capture specification](docs/architecture/schematic-capture-spec.md) (21 November;
-[status](hardware/burrito/schematic-status.md)), and its PCB has been Seán's, by hand,
-since 25 November (D-25Nov.1). D-1Dec.2, .3, .5, .6, .9, .10 and D-2Dec.1 are in the
-sheets on branch `apply-1dec`. Churro's CAD is still the 8 September draft. No fabrication,
-firmware or flight release exists.
+[status](hardware/burrito/schematic-status.md)), with the 1–4 December decisions in its sheets.
+Its board is placed island by island at 60 × 126.95 mm (D-3Dec.5) and routed one subcircuit
+at a time (D-4Dec.7): KiCad 10 DRC 0 errors and 0 unconnected on 8 December, ERC 0 errors
+on 7 December, on branch `burrito-island-pack`. Churro's CAD is still the 8 September draft.
+No fabrication, firmware or flight release exists.
 
 ## The system
 
@@ -224,7 +225,7 @@ Target vehicles, as said at the 14 October requirements meeting:
   switch and logging, and no wires to Ogma. The canard servos and their leads
   keep clear of its hot module.
 
-Burrito is 60 × 150 mm, single-sided (D-1Dec.1); Churro, Salsa and Fajita are
+Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5); Churro, Salsa and Fajita are
 80 mm wide (D-21Nov.6). Ériú's av-bay must grow to hold the stack: about
 400–420 mm between lug faces, or a two-sided sled. Burrito's six mounting holes
 have GND rings; the sled mounts it on insulating standoffs or washers
@@ -253,18 +254,17 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 
 | Item | State |
 | --- | --- |
-| Croí CAD | Schematic on branch `apply-1dec`: 40 pages, 438 parts after D-1Dec.2, .3, .5, .6, .9, .10 (66 out, 4 in) and D-2Dec.1 (+1); ERC 0 and 378 checks on Seán's KiCad export of 2 Dec (437 parts, before D-2Dec.1's R1211, which is checked on a rebuilt netlist only). PCB: Seán's, by hand, since 25 Nov (D-25Nov.1, [HANDOFF.md](HANDOFF.md)); six layers on JLC06161H-3313 (D-22Nov.29); on main (fbcf81c, 28 Nov) a 60 × 160 outline with six plated M3 holes, to be updated from the schematic and re-placed to 60 × 150 in D-1Dec.4's zones. The scripted layout's history is in the [project log](project-log.md). |
+| Croí CAD | Schematic: 40 sheets, the 1 December decisions in (branch `apply-1dec`, merged) and D-4Dec.2–3 (capture steps 23–24); KiCad 10 ERC 0 errors, 25 warnings (22 the `Ogma2_Readable_Core` library-table path, 3 PWR_FLAG conflicts), 7 Dec. PCB: 446 footprints, 60 × 126.95 mm on six plated M3 holes, six layers on JLC06161H-3313 (D-22Nov.29), placed island by island (D-3Dec.5) and routed one subcircuit at a time (D-4Dec.7) under the layout rules in [standing-rules.md](standing-rules.md) (D-4Dec.13, D-7Dec.1–.5, .9); KiCad 10.0.7 DRC 0 errors, 0 unconnected (8 Dec, c1313dc), with the rules written for KiCad 10 (D-7Dec.10). 3D model: [`hardware/burrito/cad/Burrito.step`](hardware/burrito/cad/README.md) (D-7Dec.8). On branch `burrito-island-pack`; `main` holds the 2 December board. Layout history: [project log](project-log.md). |
 | Foinse CAD | 12 pages, 113 parts, unrouted, 60 × 80 mm; ERC clean; DRC 24 + unrouted. The 8 September draft: none of D-21Nov.1, D-21Nov.2, D-22Nov.4–7 or D-27Nov.3 is drawn (Open: Churro Rev A) |
-| Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)); Burrito's re-placement and routing, by hand; Churro's capture |
+| Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)); Churro's capture |
 | Firmware | [Firmware interface](docs/firmware-interface.md); build-pipeline brief v0.1.0 (Anav); no target code yet |
 | Tests | Host checkpoint model only (12 tests); no hardware tests. Gates and campaigns in [11 Verification](docs/architecture/11-verification.md) |
 
 ## Next
 
-1. Burrito: ERC and the export on Seán's Mac for D-2Dec.1; merge `apply-1dec`; Update PCB
-   from Schematic; the KiCad files renamed and D-1Dec.7's net classes (D-1Dec.12); re-placed
-   in D-1Dec.4's zones at 60 × 150 (`layout/spec.py` and `placement.json` still name the removed
-   parts), and Seán routes. Burrito limits each CAN reference (B-39, D-21Nov.11).
+1. Burrito: Seán's review and merge of `burrito-island-pack` into `main`; then the footprint,
+   rating and assembly review before order (G1, item 6). Burrito limits each CAN reference
+   (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
    and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,

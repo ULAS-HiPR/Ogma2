@@ -9,6 +9,9 @@ connectors), and 21 November with D-21Nov.12–D-21Nov.20 (drawn at capture step
 D-18Nov.3 (no I²C port) needs no capture change. D-18Nov.1's "no third Churro
 branch" is replaced: Churro gains the ACT branch (D-21Nov.1).
 
+**Status, 8 December:** Burrito is captured (21 November to 4 December,
+[status](../../hardware/burrito/schematic-status.md)) and laid out; Churro's capture still waits (Open: Churro Rev A).
+
 **Status, 21 November: Burrito's capture baseline.** Burrito's capture starts
 once its requirements and the Burrito–Churro interface are frozen (D-21Nov.9).
 Churro's capture waits for its power review: charging (D-21Nov.2), the ACT

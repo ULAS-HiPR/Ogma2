@@ -1,6 +1,11 @@
 # Burrito: hand-off to Seán (25 November 2026)
 
-> **1 Dec 2026:** overtaken in part. PYRO3_CS_HALF, R6733, R6735 and C1601 went with D-27Nov.2; U6001's cluster goes with D-1Dec.10 and the CAN boundaries with D-1Dec.3. The board is being re-placed to 60 × 150 mm in D-1Dec.4's zones. The eight `HOLE*_WASHER` keep-outs still sit at the 80 mm hole positions (x 104 and 176) and no longer match the six holes.
+> **8 Dec 2026: history, not the board now.** This is the 25 November hand-off of the last scripted board. Since then:
+> PYRO3_CS_HALF, R6733, R6735 and C1601 went with D-27Nov.2, U6001's cluster with D-1Dec.10 and the CAN boundaries with
+> D-1Dec.3; the board was re-placed island by island at 60 × 126.95 mm (D-3Dec.5) and routed one subcircuit at a time
+> (D-4Dec.7); KiCad 10 DRC 0 errors, 0 unconnected (8 Dec). The weak spots and datasheet asks below were not re-checked
+> one by one against the routed board. For the board now: [current-system.md](current-system.md) and
+> [hardware/burrito/README.md](hardware/burrito/README.md).
 
 From here the board is edited by hand in KiCad (D-25Nov.1). Open `hardware/burrito/Burrito.kicad_pro` (saved by KiCad 9.0.8).
 Coordinates below are KiCad's, as the DRC report gives them (the build's board millimetres plus 100, 50).

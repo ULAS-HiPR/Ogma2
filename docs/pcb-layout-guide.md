@@ -1,5 +1,9 @@
 # Ogma 2 layout guide for Seán
 
+> **8 December 2026: history for Burrito.** Burrito was re-placed island by island at 60 × 126.95 mm (D-3Dec.5) and
+> routed under the [standing rules](../standing-rules.md) (D-4Dec.13, D-7Dec.1–.5, .9); its board numbers below are
+> the September ones. Read this guide for Churro where nothing newer says otherwise.
+
 7 September 2026. Working instructions for the current Croí2 and Foinse2 CAD.
 This supersedes the 6 September layout chapter where this guide is more specific.
 These are provisional engineering layouts, not files to order unchanged.

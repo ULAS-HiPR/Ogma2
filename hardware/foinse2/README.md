@@ -1,6 +1,7 @@
 # Foinse2
 
 8 September 2026. Readable, connected engineering draft. Not ready for manufacture or flight.
+Churro's decided design (D-21Nov.1, D-21Nov.2, D-22Nov.4–7, D-27Nov.3) is not drawn here yet (Open: Churro Rev A).
 
 Open [Foinse2.kicad_pro](Foinse2.kicad_pro), then its schematic and PCB from that project.
 Reopen old editors without saving stale in-memory drawings over these files.
