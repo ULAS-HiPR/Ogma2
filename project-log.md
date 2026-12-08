@@ -6565,3 +6565,12 @@ stock today.
 - STEP re-exported (C1403 now 11.5 mm). The copy in Seán's Downloads is out of date by C1403's height.
 - Not done here: the KiCad 10 export of Gerbers, drill and positions (Seán's Mac), JLC's rotation preview, the quote.
 - For Anav: the BMP580 is a new driver at 0x46, and with INT unconnected Bosch asks for int_en = 1, int_od = 0.
+
+## 8 December 2026, night: the fab set for JLC
+
+Seán ran the KiCad 10.0.7 export on his Mac. DRC: 0 errors, 0 unconnected, 0 parity; 54 warnings (53 footprints
+that differ from their library copies, expected since capture edited them; J102's 0.8 mm pin legend under the 1 mm
+silk minimum). The KiCad 10 position file gives the same JLC BOM and CPL as the KiCad 9 test, part for part. The
+set JLC gets is committed in `hardware/burrito/output/fab-2026-12-08/`: `Burrito-R1.0-gerbers.zip` (Gerbers, drill,
+job file; flat, without an empty bottom-paste layer left from an earlier export), `jlc/` (BOM 128 lines, CPL 400
+parts, hand-fit list), the position export and the DRC report.
