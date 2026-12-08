@@ -59,8 +59,8 @@ First PCBA, inert loads, current-limited supplies.
 
 | Block | Tests | Detail |
 | --- | --- | --- |
-| Outputs | Arms open means no output; low-side self-test; a high side on alone stays below no-fire; all-fire at minimum battery with one body-diode drop; shorts during a pulse; a staging short leaves recovery working; the latch after a reset | [03 Outputs](03-energetic-outputs.md#bench-tests-inert-loads-only) |
-| Power | Cold start with Churro's return absent; branch faults; break the enable loop during a simulated flight and reset the flight MCU: the board stays up; the hold releases at LANDED and at the time cap; servo back-drive at 8.4 V, standalone and Churro-fed at the lowest logic load, against the TPS2121 trip and U101's over-voltage | [02 Power](02-power.md), [power contract](../../interfaces/power-contract.md#first-test-and-closure) |
+| Outputs | Arms open means no output; low-side self-test; a high side on alone stays below no-fire; all-fire at minimum battery with one body-diode drop; shorts during a pulse | [03 Outputs](03-energetic-outputs.md#bench-tests-inert-loads-only) |
+| Power | Cold start with Churro's return absent; branch faults; break the enable loop during a simulated flight and reset the flight MCU: the board stays up; the hold releases at LANDED and at the time cap (the servo back-drive test went with the servos, D-19Nov.2) | [02 Power](02-power.md), [power contract](../../interfaces/power-contract.md#first-test-and-closure) |
 | Sensors | Short one sensor's supply: the flight rail stays in regulation and the other sensors keep running; the link's drop at each sensor's peak; dead-sensor pin parking | [07 Sensors](07-sensors-logging.md) |
 | Magnetometer | Noise and heading error in the assembled bay, with servos moving and current in the pyro and battery leads | [Layout guide C09a](../pcb-layout-guide.md#c09a-magnetometer) |
 | Churro | Umbilical pulled under load on every branch; no current into a pack except through its charger; 50 plug/pull cycles at full voltage with the real cable (D-21Nov.3); each charger charges, stops when hot and stops at Go (D-21Nov.2); the source report; startup with AUX absent | [08 Churro](08-foinse-can.md) |
@@ -98,33 +98,31 @@ population variant.
 2. Each channel's fire pin and low-side select sit on different GPIO ports.
 3. Each `OUTPUTn_LOW` connects only to its low-side drain, its continuity
    network and J6601; never straight to GND.
-4. `ENERGY_TAP` (`BAT_EFUSE_IN`) connects only to Q101's drain, U101's IN pins,
-   F6101, F6102, its sense tap and local decoupling.
-5. F6101 feeds only J6101; F6102 only J6102.
-6. `RECOVERY_ARMED_VBAT` reaches only channels 1 and 2 (through R6310 / R6410),
-   the recovery arm sense (R6101) and its rail-ADC divider (R8007, to PA2);
-   `STAGING_ARMED_VBAT` only channel 3 (through R6510) and the staging sense
-   (R6103).
-7. U6504's IN comes only from U6502, whose inputs are `PYRO3_FIRE` and
-   `STAGE_ELIGIBLE`.
-8. U6001's CLR̄ is `FLIGHT_NRST`, its D is `STAGE_ARM_INVALID`, and its CLK is
-   PD7 with a pull-down (PD15 until D-22Nov.25).
+4. `ENERGY_TAP` connects only to Q101's drain, U101's IN pins, F6101, its sense
+   tap and local decoupling.
+5. F6101 feeds only J6101.
+6. `RECOVERY_ARMED_VBAT` reaches only channels 1–3 (through R6310 / R6410 /
+   R6510), the arm sense (R6101) and its rail-ADC divider (R8007, to PA2)
+   (D-1Dec.10).
+7. `PYRO3_FIRE` drives U6504's IN directly, like channels 1 and 2 (D-1Dec.10).
+8. No staging arm, fuse, latch or gate; U6103's staging input is tied off
+   (D-1Dec.10).
 9. No logic-rail net connects to an armed rail. The only
    logic-rail paths to J6601 are the continuity resistors R69x1 / R69x2.
 10. R6310, R6410 and R6510 are DNP until the igniter values close.
 11. The comms MCU has no path to any pyro, servo or arm net.
 12. CAN, radio and USB nets have no path to an output enable.
-13. J6101, J6102 and Churro's J701 can't mate one another: different families or keying.
-14. `FC_POWER_HOLD` reaches `BAT_SHDN_N` and J102.8 only through diodes, with
-    the D-2Nov.4 RC values.
+13. J6101 (Mini-Fit Jr.) and Churro's J701 can't mate one another, nor the
+    enable loops: different families (J6102 went with D-1Dec.10).
+14. `FC_POWER_HOLD` reaches `BAT_SHDN_N` and J102.6 (`EXT_IO1`) only through
+    diodes, with the D-2Nov.4 RC values.
 15. Each of the five flight sensors is fed through its 47 Ω link and the
     magnetometer through 22 Ω; their I²C pull-ups sit on `FLIGHT_3V3`.
 16. The magnetometer's nets land on PA8, PC9 and PD3 and nowhere else.
-17. J101 and J102 sit in mutually exclusive BOM variants.
-18. USB VBUS reaches only its connector's ESD diode (D4401) and decoupling, the
-    logic mux through U4401, the USB-present divider R1208 / R1209 into the
-    source logic, and the protected VBUS sense on the comms MCU: never an armed
-    rail, the servo feed or a pack.
+17. Retired by D-27Nov.3: one assembly; J101 takes the pack or Churro, and J102
+    carries no battery.
+18. USB VBUS reaches only its connector's ESD diode (D4401), decoupling and the
+    R1208 divider (D-1Dec.9): never a logic rail, an armed rail or a pack.
 19. Each TPS7A91 divider is 31.9 kΩ over 10 kΩ; U101 and U1001 MODE are tied to GND.
 20. Churro: every source has its own ideal-diode stage, and the only path from
     the umbilical connector to a pack connector is through that pack's charger
@@ -137,11 +135,11 @@ population variant.
 24. Burrito: no pulled-down net (an output off by default) sits on a debug pin
     pulled up from reset (PA13, PA15, PB4) or on a pin the ROM bootloader drives
     (D-22Nov.25).
-25. Burrito: no fire, low-side, arm-sense or staging-latch net sits on a pin the
+25. Burrito: no fire, low-side or arm-sense net sits on a pin the
     ROM bootloader drives or reads (AN2606, table 137; D-22Nov.25).
 26. Burrito: fire pins on port E, the low-side selects on three other ports; no
-    fire pin or low-side select beside another, an arm sense, the staging latch,
-    the new-flight request or a supply pad; none of the fire chain or arm senses
+    fire pin or low-side select beside another, the arm sense or a supply pad;
+    none of the fire chain or arm sense
     on a pin with a trace, debug-trigger, tamper, RTC_OUT or LSCO output (D-22Nov.25).
 
 ## Records

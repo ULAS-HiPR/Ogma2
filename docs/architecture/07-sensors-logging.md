@@ -53,7 +53,7 @@ In normal running the link drops ≤66 mV (MS5607 converting). Firmware recovers
 hung I²C bus by clocking SCL and resets a sensor with its soft-reset command. A
 sensor it gives up on gets its bus pins parked (driven low or set as inputs), so
 the MCU doesn't feed it through the 22 Ω damping. The magnetometer's link is
-22 Ω because its minimum supply is 2.8 V. The NOR no longer has its own limiter or isolation (U3601 and its isolators removed by D-27Nov.2, proposed);
+22 Ω because its minimum supply is 2.8 V. The NOR no longer has its own limiter or isolation (U3601 and its isolators removed by D-27Nov.2, decided 1 Dec);
 it sits on `FLIGHT_3V3`.
 
 **Pins** (since D-22Nov.25)**:** ST PA5/PA6/PA7, select PD14; TDK PB13/PB14/PB15, select PC8; ADXL
@@ -107,8 +107,8 @@ the 47 Ω links and the magnetometer, per the
 [capture delta](schematic-capture-spec.md#sensors-memory-and-can). Place the
 magnetometer at the top end of the board, away from current and steel
 ([layout guide](../pcb-layout-guide.md#c09a-magnetometer)). The comms
-regulator split keeps NOR powered through a comms-LDO fault; a services fault
-still drops it. Hold-up protects flight execution, not a last flash commit.
+regulator split keeps NOR powered through a comms-LDO fault; a flight-rail fault
+still drops it (the services rail folded into `FLIGHT_3V3`, D-27Nov.2). Hold-up protects flight execution, not a last flash commit.
 
 Mounting, axis transforms, venting and thermal placement:
 [placement notes](justifications/interfaces-and-installation.md#placement-handoff).

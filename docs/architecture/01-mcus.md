@@ -2,7 +2,7 @@
 
 Two STM32H563s: **H563VIT6 (LQFP100) for flight**, **H563RIT6 (LQFP64) for
 comms**. Two processors ([D-6.12](../../decisions.md)) and the comms package
-(D1, accepted 2 November) are decided. The CAD still has two H563VIT6.
+(D1, accepted 2 November) are decided, and both are in the CAD (capture step 7).
 
 Both are Arm Cortex-M33 with a single-precision FPU, 2 MiB flash and 640 KiB
 RAM. Firmware builds with `-mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard`
@@ -97,15 +97,18 @@ in the [firmware interface](../firmware-interface.md#flight-mcu-pins)):
 | Pad | Port | Now | Decision |
 | --- | --- | --- | --- |
 | 45 | PE14 | `FC_POWER_HOLD` | D-6.3, D-2Nov.4, D-22Nov.25 |
-| 38 / 40 / 46 | PE7 / PE9 / PE15 | `PYRO1_FIRE` / `PYRO2_FIRE` straight to the TPS1H100s; `PYRO3_FIRE` through the staging latch AND gate | D-7.1, D-7.2, D-22Nov.25, D-23Nov.25 |
+| 38 / 40 / 46 | PE7 / PE9 / PE15 | `PYRO1_FIRE` / `PYRO2_FIRE` / `PYRO3_FIRE`, each straight to its TPS1H100 | D-7.1, D-22Nov.25, D-23Nov.25, D-1Dec.10 |
 | 33 / 36 / 85 | PC4 / PB1 / PD4 | `PYRO1_LS_SELECT` / `PYRO2_LS_SELECT` / `PYRO3_LS_SELECT`, on ports C, B and D, away from the port-E fire pins | D-2Nov.1, D-5Nov.3, D-22Nov.25, D-23Nov.25 |
 | 91 / 69 | PB5 / PA10 | FDCAN2 RX / TX, CAN bus 2 to the active board | D-5Nov.3 |
 | 67 / 66 | PA8 / PC9 | Magnetometer I²C3 SCL / SDA, AF4 | D-2Nov.11 |
 | 84 | PD3 | Magnetometer INT (optional data-ready) | D-2Nov.11, D-22Nov.25 |
-| 97 / 87 | PE0 / PD6 | Staging latch readback (through 1 kΩ) / staging arm sense | D-7.2, D-22Nov.25 |
-| 88 | PD7 | New-flight latch set | D-7.2, D-22Nov.25 |
-| 44 | PE13 | Recovery arm sense (moved from PC8) | D-7.2, D-5Nov.3 |
-| 39 | PE8 | no-connect (was `SERVICE_POWER_EN`, removed by D-27Nov.2) | D-7.1, D-27Nov.2 |
+| 97 / 87 | PE0 / PD6 | no-connect (were the staging latch readback and staging arm sense, removed by D-1Dec.10) | D-7.2, D-1Dec.10 |
+| 88 | PD7 | `COMMS_RESET_REQUEST`, open drain; PD7 is on VDDIO2, so firmware sets PWR IO2SV first (was the new-flight latch set, removed by D-1Dec.10) | D-1Dec.10, D-4Dec.2 |
+| 44 | PE13 | Arm sense (moved from PC8) | D-7.2, D-5Nov.3 |
+| 39 / 37 / 34 | PE8 / PB2 / PC5 | no-connect: PE8 was `SERVICE_POWER_EN` (D-27Nov.2), then `CAN2_PEER_LED` until D-4Dec.2; PB2 and PC5 moved to PD7 and PC2 so their escapes route | D-27Nov.2, D-4Dec.2 |
+| 17 | PC2 | `ADC_VEHICLE_VBAT`, ADC1_INP12 (from PC5) | D-4Dec.2 |
+| 2 / 16 | PE3 / PC1 | CAN "peer heard" LEDs, buses 1 and 2 (PC1 from PE8; the ROM bootloader reads PC1, so its LED is off while it runs) | D-1Dec.6, D-4Dec.2 |
+| 63 | PC6 | `FLIGHT_COMMS_EN`: pulls the comms branch low; a divider on `4V_PRE` holds it on by default | D-23Nov.25, D-1Dec.2, D-2Dec.1 |
 | 68 / 70 / 71 | PA9 / PA11 / PA12 | Spare test pads `TP_PA9` / `TP_PA11` / `TP_PA12`, inputs with pull-downs; the bootloader drives these pins, so a pad and nothing else | D-19Nov.3, D-22Nov.25 |
 | 41 / 29 | PE10 / PA4 | `TP_STROBE` timing strobe / `RESET_MEMORY` read at boot | D-19Nov.3, D-22Nov.25 |
 | 62 | PD15 | `CAN_STB` for both transceivers | D-5Nov.3, D-22Nov.25 |
@@ -120,10 +123,10 @@ IMU's SPI clock and data. Set it first thing at boot.
 | Pins | Job | Without it |
 | --- | --- | --- |
 | Sensor DRDY/INT | Timestamp when a sample is ready | Polling jitter |
-| NOR enable / reset | Clear a supply fault / reset the device | Reset can't clear a tripped supply |
+| NOR reset request | Reset the device; its supply has no switch since D-27Nov.2 | A hung NOR waits for a power cycle |
 | Comms enable / reset | Restart the whole branch / just the processor | Power cycle also restarts GNSS and radio |
 | CAN enable / standby | Recover the supply / keep the transceiver quiet | Startup and fault behaviour change |
-| Monitor AUX enable | Powers Croí INA228 and Churro monitoring | Lose battery-current readings |
+| External-port enable (`CHURRO_RETURN_EN`, U7001) | Powers J102's `EXT_3V3`: Churro's monitoring or an I²C sensor | Lose Churro's readings |
 | Battery and rail ADC | Watch supplies against VREFINT | Same-supply reference is only ratiometric |
 | Watchdog feed | Proof the essential loop ran | A timer toggle hides a stalled loop |
 | GNSS PPS / reset / enable | Time edge / receiver reset / supply restart | UART timing can't replace PPS |

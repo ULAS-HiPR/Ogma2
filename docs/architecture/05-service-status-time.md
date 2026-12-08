@@ -40,7 +40,7 @@ red / green readiness"]
 | Right board, build, profile? | USB readback from both MCUs | A missing flight reply shows unknown, never last session's values |
 | Acquisition and recording moving? | USB sample age, errors, committed sequence, drops | Show stalled ages explicitly |
 | CAN peer healthy? | USB peer identity, heartbeat age, sequence loss, error counters | Bus activity alone isn't health |
-| Armed? | USB and the 1 Hz pad telemetry: arm sense (U6103), continuity class per channel, staging latch (D-2Nov.10) | Lamps don't show arm state |
+| Armed? | USB and the 1 Hz pad telemetry: arm sense (U6103) and continuity class per channel (D-2Nov.10) | Lamps don't show arm state |
 | Running on the umbilical or the pack? | USB and pad telemetry: AV pack voltage, bus voltage, live source (D-2Nov.7) | Close voltages make the source ambiguous; it's reported as such |
 | Output diagnostics valid? | Separate USB fields with age | Unavailable stays unknown |
 
@@ -57,7 +57,7 @@ reboot and read back again; an acknowledged transfer isn't enough.
 | Recorder | Prepared capacity, committed sequence, drops and gaps, reset epoch |
 | Vehicle link | Peer identity, age, sequence loss, bus-off and error counters |
 | GNSS and radio | Solution time and validity, packet direction and sequence, receiver RSSI/SNR, mode |
-| Outputs | Arm sense, continuity (raw and class), staging latch, current, each with validity |
+| Outputs | Arm sense and continuity (raw and class), each with validity |
 
 A timed-out flight reply is **unknown**, even with comms healthy. Service
 queues stay bounded; log download never blocks acquisition. A two-MCU update

@@ -9,6 +9,7 @@ Tags:
 | **D** | Decided on main |
 | **P** | Proposed |
 | **?** | Open |
+| **R** | Replaced by a later decision (named); kept so references resolve |
 
 ---
 
@@ -73,8 +74,7 @@ AV-BAY
 
 ```
  AV pack ─► energy tap (ahead of logic protection)
-              ├─► fuse ─► RECOVERY ARM (panel) ─► armed rail ─► [high side ─ e-match ─ low side] ch 1, ch 2
-              └─► fuse ─► STAGING ARM (panel) ──► armed rail ─► [reset latch AND fire] ─► [high ─ e-match ─ low] ch 3
+              └─► fuse ─► ARM (panel) ─► armed rail ─► [high side ─ e-match ─ low side] ch 1, ch 2, ch 3   (D-1Dec.10)
  fire pins and low-side selects: flight MCU only, on different ports
 ```
 
@@ -84,12 +84,12 @@ AV-BAY
 | E2 | A fire needs both switches of a channel, driven from different ports, so one bad write can't fire | D |
 | E3 | Continuity is checked before arming, with test current under a tenth of no-fire; a leaking high side is never fired | D |
 | E4 | One channel at a time, current-limited to ≈2 A | D |
-| E5 | Staging is inhibited after any reset or power-up until cleared on the ground with staging disarmed | D |
+| E5 | Staging is inhibited after any reset or power-up until cleared on the ground with staging disarmed | R (D-1Dec.10: no staging channel on Rev A; ch 3 is a plain channel on the one arm) |
 | E6 | Nothing deploys below 100 m above the pad datum | D |
 | E7 | The drogue fires at or near apogee, never on the transonic spike (Mach lockout) | ? (lockouts proposed) |
 | E8 | Main at or below 450 m AGL at EuRoC | D |
 | E9 | The CATS Vega fires its own e-matches from its own cell; nothing of ours sits in its firing path | D |
-| E10 | Arming beeps at the panel; arm, continuity and latch state go out in the pad telemetry | D |
+| E10 | Arming beeps at the panel; arm and continuity state go out in the pad telemetry (no latch since D-1Dec.10) | D |
 | E11 | All-fire is met at minimum battery through the real panel harness (the arm switch is in the firing loop) | D (D-21Nov.5); test open |
 | E12 | Ground-test mode drives recovery from simulated pressure, and any reset ends it | D |
 
@@ -98,7 +98,7 @@ AV-BAY
 ## 3. Authority
 
 ```
- FLIGHT MCU ── only it ───────────────────────────► pyro channels, staging
+ FLIGHT MCU ── only it ───────────────────────────► pyro channels
  FLIGHT MCU ── CAN 2: Safe / Active / Abort, 10–20 Hz ─► SALSA ─► actuators (neutral unless fresh Active)
  FLIGHT MCU ── CAN 1: requests, permissions ────────► FAJITA (governs itself; may refuse)
  FAJITA ── own CAN link ──► E-REG (pressure loop; Fajita can always vent)
@@ -108,7 +108,7 @@ AV-BAY
 
 | # | Behaviour | Tag |
 | --- | --- | --- |
-| A1 | Only the flight MCU commands pyro and staging; radio, USB and CAN can't | D |
+| A1 | Only the flight MCU commands pyro; radio, USB and CAN can't | D |
 | A2 | Salsa moves only on a fresh Active. Stale or missing means Safe (neutral); Abort means neutral until power-cycled on the ground | D |
 | A3 | Burrito sends Active only after the field-adjustable dormancy (EuRoC: ≥1500 m AGL with no flight history) | D |
 | A4 | The phases in which Burrito grants Active: ascent after dormancy (RCS), under drogue (grid fins steering back) | ? no table yet |
@@ -133,7 +133,7 @@ AV-BAY
 | --- | --- | --- |
 | S1 | Pad datum tracked on the pad and frozen at launch detect; a reset never creates one | D |
 | S2 | Launch detect writes the in-flight checkpoint first; PAD catches a missed launch | D |
-| S3 | After an in-flight reset, recovery resumes from the checkpoint and staging stays inhibited | D |
+| S3 | After an in-flight reset, recovery resumes from the checkpoint (no staging channel since D-1Dec.10) | D |
 | S4 | The watchdog is fed only by real progress | D |
 | S5 | A failed sensor is given up and its pins parked; invalid data never becomes valid | D |
 | S6 | The flight completes with the comms MCU held in reset | D |
@@ -149,7 +149,7 @@ AV-BAY
 | --- | --- | --- |
 | R1 | Full rate from launch detect to LANDED plus a tail, with pre-trigger; append-only; a recording failure never takes control | D |
 | R2 | Telemetry is never the only record | D |
-| R3 | 1 Hz pad telemetry: arm, continuity, latch, live source, pack voltage | D |
+| R3 | 1 Hz pad telemetry: arm, continuity, live source, pack voltage | D |
 | R4 | The radio stays silent in the pit until authorised, changes channel quickly, and stays out of COTS tracker bands at IREC | ? (B-27; mechanism P) |
 | R5 | Flight data comes out over USB after landing, without site power | D |
 | R6 | The official altitude comes from the CATS Vega (EuRoC; IREC's COTS altimeter) | D |
@@ -178,7 +178,7 @@ AV-BAY
 ```
  INTEGRATION   flash over USB · balance packs off the vehicle · bay mockup checks
  ON THE RAIL   umbilical powers all · chargers top up · Burrito in PAD mode · datum tracked · 1 Hz telemetry
- ARM           at the panel: recovery arm · staging arm (if used) · Salsa arm key · CATS switch · enables · beeps confirm
+ ARM           at the panel: pyro arm · Salsa arm key · CATS switch · enables · beeps confirm
  FILL          Fajita runs the valves · Burrito relays requests and monitors · still charging
  GO            umbilical pulls · each feed hands to its pack · charging stops
  BOOST         launch detect → checkpoint → full-rate log · power hold on · Salsa Safe (dormant)

@@ -63,8 +63,8 @@ the firmware encoding still have to be proved.
    every attempted recovery action is good enough. EX-07 settles each mechanism's
    evidence and allowed response. No re-fire policy is chosen here.
 
-The EX-01 staging inhibit stands: an in-flight flight-MCU reset stops any
-further sustainer ignition that flight. Recovery still needs a validated
+Rev A has no staging channel (D-1Dec.10), so no reset can relight a motor; the
+EX-01 staging inhibit returns with a staged vehicle's new revision. Recovery still needs a validated
 phase-specific path. No reset, checkpoint or error flag alone grants authority
 to actuate.
 

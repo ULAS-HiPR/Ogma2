@@ -15,7 +15,7 @@ Ogma 2 is HiPR's workhorse flight computer. It owns two boards:
 
 | Board | Name | Job |
 | --- | --- | --- |
-| Croí2 | Burrito | Flight computer: sensing, estimation, mission state, recording, recovery and staging outputs, CAN; separate comms processor for GNSS, radio and USB |
+| Croí2 | Burrito | Flight computer: sensing, estimation, mission state, recording, three pyro outputs on one arm, CAN; separate comms processor for GNSS, radio and USB |
 | Foinse2 | Churro | MCU-less power board: a protected 2S avionics feed and two protected 6S actuator feeds (PROP to Fajita, ACT to Salsa), from the packs or the rail umbilical; charges every pack on the rail; current, voltage and temperature monitoring (D-21Nov.1, D-21Nov.2) |
 
 Fajita, the propulsion controller, is ours too since 20 November, as its own

@@ -1,29 +1,26 @@
-# 03 Recovery and staging outputs
+# 03 Pyro outputs
 
-> **1 Dec 2026, decided, not yet in the sheets:** channel 3 is a plain third channel on the recovery arm; J6102, F6102, the latch U6001 and the gate U6502 go (D-1Dec.10). A stuck high side shows on the continuity reading after arming, and J6601 gets no TVS on Rev A (D-1Dec.11). Pyro sits alone at the forward end (D-1Dec.4).
+**Updated 8 December 2026 · three channels ([D-7.1](../../decisions.md)), each with a
+high-side and a low-side switch (D-6.2 amended by D-2Nov.1), all behind one fuse
+and one arm (D-1Dec.10). Values wait for the igniters.**
 
-**2 November · three channels ([D-7.1](../../decisions.md)), each with a
-high-side and a low-side switch (D-6.2 amended by D-2Nov.1). Recovery and staging
-have separate fuses and arm switches (D-6.1, D-2Nov.2, D-7.2). Values wait for
-the igniters.**
-
-Three pyro channels. Channels 1 and 2 are recovery, behind the recovery arm.
-Channel 3 is staging / air-start, behind its own arm and a hardware latch that
-any flight-MCU reset clears. Each igniter sits between two switches: a
-current-limited TPS1H100 on the battery side and a CSD17318 FET on the return.
-It fires only when the arm is closed and both switches are on.
+Three pyro channels, all behind the recovery arm. Channels 1 and 2 are recovery;
+channel 3 is a plain third channel on the same arm, with no latch (D-1Dec.10).
+No channel ignites a motor: a staged vehicle brings a staging arm and latch back
+in a new revision. Each igniter sits between two switches: a current-limited
+TPS1H100 on the battery side and a CSD17318 FET on the return. It fires only
+when the arm is closed and both switches are on. A stuck high side shows on the
+continuity reading after arming, and J6601 has no TVS on Rev A (D-1Dec.11). Pyro
+sits alone at the forward end of the board (D-1Dec.4).
 
 ```mermaid
 flowchart TB
-  TAP["ENERGY_TAP · BAT_EFUSE_IN
-after Q101, before U101"] --> F1["F6101 recovery fuse"]
-  TAP --> F2["F6102 staging fuse"]
-  F1 --> J1["J6101 · recovery arm switch"]
-  F2 --> J2["J6102 · staging arm switch"]
+  TAP["ENERGY_TAP
+after Q101, before U101"] --> F1["F6101 pyro fuse"]
+  F1 --> J1["J6101 · arm switch"]
   J1 --> H1["U6304 high side · PE7"]
   J1 --> H2["U6404 high side · PE9"]
-  J2 --> H3["U6504 high side
-PE15 AND latch U6001"]
+  J1 --> H3["U6504 high side · PE15"]
   H1 --> I1["igniter 1"] --> L1["Q6301 low side · PC4"]
   H2 --> I2["igniter 2"] --> L2["Q6401 low side · PB1"]
   H3 --> I3["igniter 3"] --> L3["Q6501 low side · PD4"]
@@ -32,11 +29,13 @@ PE15 AND latch U6001"]
   L3 --> G
 ```
 
-Logic power never feeds these outputs. A fault on an output can blow its fuse
-or trip its switch; it can't pull down U101 or the flight rail. A staging short
-blows F6102, not the fuse recovery needs.
+Logic power never feeds these outputs. A fault on an output can blow F6101 or
+trip its switch; it can't pull down U101 or the flight rail. All three share
+F6101, so one channel is energised at a time (D-2Dec.2).
 
-> **D-27Nov.2 (decided 1 Dec):** 06c output diagnostics (U6701, per-channel current sense to the ADC) is removed; the TPS1H100 sense pins (pin 14) are no-connect. The continuity test (06e / 06f) stays, fed from `FLIGHT_3V3`. Check TI's TPS1H100-Q1 datasheet for an unused sense pin before layout.
+06c's output diagnostics (U6701, per-channel current sense to the ADC) went with
+D-27Nov.2; the TPS1H100 sense pins (pin 14) are no-connect. The continuity test
+(06e / 06f) stays, fed from `FLIGHT_3V3`.
 
 ## One channel, with its continuity sense
 
@@ -47,8 +46,7 @@ DNP until values close"] --> HS["U6304 TPS1H100 high side
 ≈2.0 A · PE7"]
   HS --> HI(("OUTPUT1_HIGH
 J6601.1"))
-  SVC["FLIGHT_3V3
-(was 3V3_OPTIONAL)"] -->|"R6911 + R6912
+  SVC["FLIGHT_3V3"] -->|"R6911 + R6912
 test current"| HI
   HI --> IGN["igniter"] --> LO(("OUTPUT1_LOW
 J6601.4"))
@@ -57,7 +55,7 @@ J6601.4"))
   LO -->|"÷ 5.86 · U6901"| ADC["PC3 continuity ADC"]
 ```
 
-The services rail pushes a small test current through R6911 and R6912 into the
+`FLIGHT_3V3` pushes a small test current through R6911 and R6912 into the
 igniter. It comes back through R6913 and R6914 to ground, and the return node is
 divided down to the ADC: 22.1 kΩ + 22.1 kΩ over 10 kΩ, with R6714's 100 kΩ
 pull-down on the ADC side in parallel while U6901 is on, so ÷5.86, not the ÷5.42
@@ -75,12 +73,11 @@ have read 0 V, which is why the low side came back.
 
 | Part | Job | Failure it covers |
 | --- | --- | --- |
-| External arm switches via J6101 / J6102 | Physically disconnect recovery and staging energy, separately | Software, switch or wiring fault on the pad; the barrier that protects people. The crew can arm recovery without arming ignition |
-| F6101 / F6102 | Clear a shorted switch or harness, recovery and staging separately | TPS1H100 failed short; short to structure; a staging fault can't take recovery's fuse |
+| External arm switch via J6101 | Physically disconnects energy from all three channels | Software, switch or wiring fault on the pad; the barrier that protects people |
+| F6101 | Clears a shorted switch or harness | TPS1H100 failed short; short to structure |
 | TPS1H100 high side, R6314 / R6414 / R6514 = 1.24 kΩ | Switches the battery side; limits to ≈2.0 A (1.233 V × 2000 / 1240 Ω); thermal shutdown | Shorted igniter after firing; harness short during a pulse |
 | CSD17318 low side, gate from its own GPIO through 100 Ω, 100 kΩ pull-downs | Switches the return. Off at reset and power-off | One stuck GPIO or one shorted high side can't fire alone. Brings back continuity sensing |
-| U6001 latch + U6502 AND (SN74LVC1G08) | Channel 3's high side works only while the latch is set. Any flight reset or power-up clears it; only PD7 can set it again, and only while staging is disarmed | A reset mid-flight re-lighting a motor ([FF-03](../../interfaces/flight-fault-contract.md)) |
-| U6103 arm sense | Reports recovery (PE13) and staging (PD6) energy present | Firmware sees disarmed vs armed, not a guess |
+| U6103 arm sense | Reports armed energy present on PE13 (its staging input is tied to GND since D-1Dec.10) | Firmware sees disarmed vs armed, not a guess |
 | 06e / 06f continuity | Small test current through the igniter, read at the return node | Open igniter or harness; a dead low side; a leaking high side |
 
 One fault, armed, and what happens:
@@ -90,13 +87,14 @@ One fault, armed, and what happens:
 | High-side fire pin stuck high, or a TPS1H100 shorted | No fire: the low side is open and R6913 / R6914 limit the current. The return node reads near the rail, so firmware sees it |
 | Low-side GPIO stuck high, or a CSD17318 shorted | No fire: the high side is off. Continuity reads zero, so firmware sees it |
 | Low side fails open | That channel can't fire. The pre-arm self-test catches it |
-| One bad write to GPIO port E | No fire: the low sides sit on ports D, B and C. Port E's outputs change: the three high sides, the power hold (rewritten every loop), the service, comms, NOR and Foinse enables, the NOR reset request and the watchdog line (one edge can't keep a hung loop alive). Since D-22Nov.25 the CAN standby is on PD15 |
-| A solder bridge between neighbouring pads | No fire pin or low-side select sits beside another, an arm sense, the staging latch, the new-flight request or a supply pad (D-22Nov.25; the checker's A26, which holds the whole rule since D-23Nov.25). A bridge to a fire pin turns that high side on alone, which the armed check sees: PE7 sits between the comms reset request (PB2, idle high) and the service enable (PE8), PE9 between PE8 and the timing strobe (PE10), PE15 between the power hold (PE14) and the MS5607's I²C clock (PB10). A bridge to a low side shows only while its neighbour is high, so the pre-arm self-test runs with every neighbour live and checks that no channel's reading moves: PC4 (channel 1) sits between the LSM6DSV32X's SPI data out (PA7) and the battery reading (PC5, analog), PB1 (channel 2) between the 3.3 V reading (PB0, analog) and the comms reset request (PB2), PD4 (channel 3) between the magnetometer's data-ready (PD3) and the sounder (PD5) (D-23Nov.25). Sensors streaming, sounder on, both readings taken, the comms reset request held both ways |
+| One bad write to GPIO port E | No fire: the low sides sit on ports C, B and D. Port E's outputs change: the three high sides, the power hold (rewritten every loop), Churro's return enable, the NOR chip select, IO2 and reset request, a CAN peer LED and the watchdog line (one edge can't keep a hung loop alive). The CAN standby is on PD15 (D-22Nov.25) |
+| A solder bridge between neighbouring pads | No fire pin or low-side select sits beside another, an arm sense or a supply pad (D-22Nov.25; the checker's A26, which holds the whole rule since D-23Nov.25). A bridge to a fire pin turns that high side on alone, which the armed check sees: PE7 sits between PB2 and PE8, both no-connect since D-4Dec.2, PE9 between PE8 and the timing strobe (PE10), PE15 between the power hold (PE14) and the MS5607's I²C clock (PB10). A bridge to a low side shows only while its neighbour is high, so the pre-arm self-test runs with every neighbour live and checks that no channel's reading moves: PC4 (channel 1) sits between the LSM6DSV32X's SPI data out (PA7) and PC5 (no-connect since D-4Dec.2), PB1 (channel 2) between the 3.3 V reading (PB0, analog) and PB2 (no-connect), PD4 (channel 3) between the magnetometer's data-ready (PD3) and the sounder (PD5) (D-23Nov.25). Sensors streaming, sounder on, the 3.3 V reading taken |
 
 ## Firing and checks
 
 **Fire:** low side on, high side on for the configured pulse, high side off,
-low side off. One channel at a time. Channel 3's high side also needs the latch.
+low side off. One channel at a time: one fire slot in firmware, the next channel
+after the previous one's step 4 and a gap (D-2Dec.2).
 If current still flows after the high side is switched off, opening the low
 side stops it; report the channel and don't use it again.
 
@@ -121,7 +119,8 @@ shorted, closing the low side would fire it.
 | Removed | Reason |
 | --- | --- |
 | LTC6993 one-shots and timing parts | Only shorten a firing already under way; the switch limit and thermal shutdown already bound a stuck channel |
-| Recovery and staging permit gates (SN74LVC1G97s; U6502 becomes a 1G08) | The arm switches remove energy. Only channel 3 keeps one gate, for the reset latch |
+| Recovery and staging permit gates (SN74LVC1G97s), and later U6502 | The arm switch removes energy. U6502 kept channel 3's reset latch until D-1Dec.10 |
+| Staging arm J6102, fuse F6102, reset latch U6001 and gate U6502 | Channel 3 became a plain third channel on the recovery arm (D-1Dec.10) |
 | Low-side select gates U6303 / U6403 / U6503 | The GPIO drives each low side directly; the gate added a permit input that no longer exists |
 | Anav's shared low-side switch | Considered. One open part would stop every deployment; one low side per channel instead |
 
@@ -131,23 +130,19 @@ reasons above. They were never deleted from the CAD.
 ## Firmware rules
 
 - The flight MCU alone commands outputs. Radio, USB and CAN cannot.
-- Fire one channel at a time. With Churro feeding the board, its ≈6.0 A AV
+- Fire one channel at a time (D-2Dec.2). With Churro feeding the board, its ≈6.0 A AV
   eFuse also carries logic (≈0.6 A); there are no servos (D-19Nov.2).
 - Bound each firing pulse in the per-flight configuration.
-- Channels 1 and 2 are recovery hardware, channel 3 staging hardware. A flight
-  profile can't put ignition on 1 or 2 to dodge the reset inhibit.
-- Set a new flight (PD7 edge) only on the pad, with staging disarmed. Read the
-  latch on PE0 and report it.
-- After an in-flight reset: channel 3 stays inhibited in hardware; recovery
-  resumes only through the phase-specific path in the
-  [recovery logic](10-recovery-logic.md).
-- Report arm sense, latch state, continuity and current at 1 Hz on the pad
+- No channel ignites a motor (D-1Dec.10).
+- After an in-flight reset, pyro resumes only through the phase-specific path
+  in the [recovery logic](10-recovery-logic.md).
+- Report arm sense and continuity at 1 Hz on the pad
   (D-2Nov.10), as evidence, never as proof of deployment.
 - Pin map and sequences: [firmware interface](../firmware-interface.md#pyro-outputs).
 
 ## Still open
 
-1. Igniters for recovery and air-start: all-fire current well under the limit's
+1. Igniters: all-fire current well under the limit's
    low corner (≈1.7 A: TI gives ±14% above 1.6 A, plus the resistor) at minimum
    battery, harness resistance, the low side's on-resistance (≤30 mΩ at a 2.5 V
    gate) and one Q101 body-diode drop (D-2Nov.5), and a no-fire current of 25 mA
@@ -159,8 +154,8 @@ reasons above. They were never deleted from the CAD.
    that against the rail's lightest load. "Present" reads about a quarter of a
    volt at the ADC. An igniter rated below 25 mA changes the values, not the
    layout.
-2. Fuse and arm-switch parts. Each switch must be maintained, rated above the
-   fuse at 8.4 V DC, operable from outside the airframe and reachable from the
+2. The arm switch, on J6101 (Mini-Fit Jr. 39281023, D-21Nov.12). It must be maintained, rated above
+   F6101 at 8.4 V DC, operable from outside the airframe and reachable from the
    ground with the rocket on the rail (EuRoC LV-0270, 0280, 0540–0550).
 
 ## Bench tests, inert loads only
@@ -172,9 +167,6 @@ reasons above. They were never deleted from the CAD.
 - Fire into a resistor at minimum battery, and again with U101 shut down (one
   body-diode drop): current reaches the igniter all-fire with margin.
 - Short an output during a timed pulse: FLIGHT_3V3 and U101 stay up; the switch limits.
-- Short the staging side: F6102 clears; recovery channels still fire.
-- Reset the flight MCU with staging armed and channel 3 commanded: no current at J6601.3.
-- Try to set the latch with staging armed: it stays cleared.
 - Measure the continuity current with each low side closed against the igniter's no-fire figure.
 
 The full test list and release gates: [11 Verification](11-verification.md).

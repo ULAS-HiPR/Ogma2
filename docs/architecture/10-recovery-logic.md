@@ -68,7 +68,7 @@ then read the checkpoint ([reset contract](../../interfaces/reset-recovery-contr
 | Checkpoint state | Action |
 | --- | --- |
 | Valid, phase PAD | Normal boot |
-| Valid, in flight | Re-assert `FC_POWER_HOLD` within 50 ms of reset. Restore phase, launch time and datum; continue that phase's events. Staging stays inhibited |
+| Valid, in flight | Re-assert `FC_POWER_HOLD` within 50 ms of reset. Restore phase, launch time and datum; continue that phase's events |
 | Invalid or absent, arm sense reads armed | Assume possibly in flight. No calibration, no new datum. Fire drogue on barometric descent plus near free-fall acceleration; main on absolute pressure from the last stored datum, or not at all |
 | Invalid or absent, disarmed | Normal boot |
 
@@ -91,10 +91,9 @@ row must be unable to fire the main from a pad pressure transient. Owner: Anav.
 Once armed, nobody is within 600 m of the rocket, so the radio is the only view
 of it. At 1 Hz, from arming to launch detect:
 
-- recovery and staging arm sense;
+- arm sense;
 - continuity per channel, as the raw reading and its class (present, open, low
   side closed, high side leaking);
-- the staging latch;
 - AV pack voltage, bus voltage and which source is live (umbilical or pack);
 - phase, fault flags and the configuration identity.
 
@@ -115,7 +114,7 @@ profile while the board sits still.
 | Launch | The operator declares it over USB; the IMUs can't see a launch on a bench |
 | Events | Apogee and main come from the barometric logic alone. The inertial confirmations are bypassed, and the record says so |
 | Who fires | The flight MCU's own event logic, as in flight |
-| Outputs | Recovery channels 1 and 2 only. Staging stays disarmed and its latch cleared |
+| Outputs | Recovery channels 1 and 2 only; channel 3 unused (no staging channel since D-1Dec.10) |
 | Power hold | Not asserted: J103 must still switch the board off |
 | Exit | Held in RAM, never stored with the configuration: clears at power-off and at any reset; never carried into a flight. A checkpoint written in ground-test mode never reads as in flight, so a reset mid-test comes back on the pad with nothing firing (D-2Nov.16) |
 | Record | Every use logged with its configuration, for the annex |

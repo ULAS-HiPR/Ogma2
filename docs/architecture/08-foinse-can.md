@@ -1,6 +1,6 @@
 # 08 Churro and the vehicle CAN link
 
-> **Decided 27 Nov–1 Dec:** the Samtec pair is gone. Churro feeds Burrito through J101 (Nano-Fit, VBAT / GND), and J102 is a 6-pin JST GH: 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold) (D-27Nov.3, D-1Dec.5). The TXU0304 boundaries in front of the CAN transceivers go (D-1Dec.3), and each CAN connector gets a "peer heard" LED (D-1Dec.6). The drawings below still show the Samtec and the boundaries.
+> **Decided 27 Nov–1 Dec:** the Samtec pair is gone. Churro feeds Burrito through J101 (Nano-Fit, VBAT / GND), and J102 is a 6-pin JST GH: 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold) (D-27Nov.3, D-1Dec.5). The TXU0304 boundaries in front of the CAN transceivers went (D-1Dec.3), and each CAN connector has a "peer heard" LED (D-1Dec.6); all of it is on Burrito's board (8 Dec). The drawings below show the J101 and J102 leads; Churro's own circuits are still the pre-review ones.
 
 **21 November:** Churro gains an ACT branch for Salsa beside PROP, both from one
 6S actuator pack (D-21Nov.1); a charger per pack (D-21Nov.2); and damping on
@@ -24,17 +24,18 @@ AV 8.4 V · PROP set at review"] --> DA2["ideal diode"]
   DA1 --> AP["U1001 TPS26630 + CSD18540
 ≈6 A · auto-retry (D-6.3)"]
   DA2 --> AP
-  AP --> J["J301 Samtec MPS-08
-to Burrito J102"]
+  AP --> J["AV lead
+to Burrito J101"]
   PR["6S propulsion pack · J201"] --> DP1["ideal diode"]
   DP1 --> PP["U2001 TPS26630 + CSD18540
 ≈2.98 A · latch-off"]
   DP2 --> PP
   PP --> P["J701 · paired PROP power
 Fajita converts locally"]
-  J -->|"AUX 3.3 V from Burrito"| M["INA228 0x41 · ADS1115 0x48"]
-  M <-->|"I²C via TCA4307"| J
-  J -.->|"pin 8 BURRITO_POWER_HOLD"| AP
+  X["J102 lead from Burrito
+6-pin GH"] -->|"EXT_3V3"| M["INA228 0x41 · ADS1115 0x48"]
+  M <-->|"I²C via TCA4307"| X
+  X -.->|"pin 6 EXT_IO1 power hold"| AP
   EAV["J103 AV enable loop"] -.-> AP
   EPR["J104 PROP enable loop"] -.-> PP
 ```
@@ -58,21 +59,24 @@ Fajita converts locally"]
   flat pack. PROP's divider (R6111) moves to the pack side at the Churro review
   (C-22), so a missing or flat actuator pack shows while the umbilical carries
   the load.
-- Each protection circuit starts from its own pack. AUX and I²C only feed
-  monitoring, so if Burrito or AUX is gone, protection still works and the
+- Each protection circuit starts from its own pack. J102's `EXT_3V3` and I²C only
+  feed monitoring, so if Burrito or J102 is gone, protection still works and the
   readings go unknown.
-- In flight Burrito holds the AV enable on over Samtec pin 8 (D-6.3). PROP is
+- In flight Burrito holds the AV enable on over J102 pin 6, `EXT_IO1` (D-6.3,
+  D-27Nov.3). PROP is
   not held: that's the propulsion owner's call, as is U2001's latch-off.
-- Burrito's INA228 (0x40) measures logic current; pyro current comes
-  from the TPS1H100 sense lines. Addresses 0x40, 0x41 and 0x48 don't clash.
-  Monitoring is on flight I²C4 (PB8/PB9) at 100 kHz.
+- Burrito's INA228 (0x40) measures logic current; pyro current isn't measured
+  since 06c went (D-27Nov.2). Addresses 0x40, 0x41 and 0x48 don't clash.
+  Monitoring is on flight I²C4 (PB8/PB9, `EXT_SCL` / `EXT_SDA`) at 100 kHz.
 - No MCU, CAN endpoint or actuator-voltage converter: Fajita and Salsa convert
   at the load (D-21Nov.1). Charging is on board: one standalone charger per pack
   voltage (D-21Nov.2). Churro keeps the interface rules in its requirements, so
   no Churro change reaches Burrito (B-36).
 
-Samtec J301/J102: 1 battery, 2 GND, 3 AUX 3.3 V, 4 GND, 5 SCL, 6 SDA, 7 fault,
-8 `BURRITO_POWER_HOLD`. Each ground contact must carry the full fault return, and
+Burrito J101 (Nano-Fit): VBAT, GND, the same lead as a pack. Burrito J102 (6-pin
+JST GH): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault from Churro), 6
+`EXT_IO1` (power hold to Churro) (D-27Nov.3, D-1Dec.5); an I²C sensor can plug in
+instead of Churro. Each ground contact must carry the full fault return, and
 the CAN reference must never become the propulsion power return: Burrito puts a
 series part in each reference (D-21Nov.11, B-39).
 
@@ -87,7 +91,7 @@ series part in each reference (D-21Nov.11, B-39).
 | Enables | J103 AV, J104 PROP, Harwin Gecko 2-contact (D-19Nov.5; was JST GH), each biased from its own pack | External switch, retention, labelling |
 | PROP current | R2011 5 mΩ WSLP2512; INA228 U5001 | Kelvin routing; error over temperature |
 | PROP bus voltage | INA228 VBUS after the reverse blocker, before the eFuse | Doesn't prove the output is on |
-| Monitor bus | Burrito AUX → local rails; TCA4307 U3001 | Monitoring can vanish while both feeds stay live |
+| Monitor bus | Burrito `EXT_3V3` on J102 → local rails; TCA4307 U3001 | Monitoring can vanish while both feeds stay live |
 | Voltages | ADS1115; TMUX1511 U6101 isolates dividers when off; AV 22.1k + 22.1k / 10k on the AV pack (moved from the protected output, D-2Nov.7), PROP 110k + 110k / 10k on the protected output (to the pack side, C-22) | Keep scaled readings separate from INA voltage |
 | Temperatures | J601 Gecko 4-contact (D-19Nov.5; was GH): AV probe, GND, PROP probe, GND | Dedicated probes, not charger-biased sensors |
 | PROP output | J701 Micro-Fit 430450200 | Harness current; conversion at Fajita |
@@ -129,7 +133,7 @@ downstream fault may never clear the source fuse.
 
 | Situation | What's true |
 | --- | --- |
-| Burrito or AUX absent, packs connected | Protection and enables work; no monitoring |
+| Burrito or J102 absent, packs connected | Protection and enables work; no monitoring |
 | I²C stuck or sensor reset | Readings unknown or stale; protection unaffected |
 | Fault line high, monitor domain off | Not proof the sources are healthy |
 | PROP disabled | Source-side VBUS can still read present |
@@ -137,7 +141,7 @@ downstream fault may never clear the source fuse.
 
 ## Vehicle CAN
 
-Two buses, each a TCAN3413 behind a TXU0304 boundary (D-5Nov.3). Bus 1 to
+Two buses, each a TCAN3413 wired straight to the flight MCU (D-5Nov.3; the TXU0304 boundaries went with D-1Dec.3). Bus 1 to
 Fajita on FDCAN1 (PD1 TX, PD0 RX); bus 2 to the active board on FDCAN2 (PA10
 TX, PB5 RX). One standby line, PD15, and the PD10 CAN limiter serve both
 transceivers, so one fault there quiets both buses; each receiver goes safe
@@ -146,19 +150,15 @@ when messages stop.
 ```mermaid
 flowchart TB
   F["Flight MCU
-FDCAN1 · FDCAN2"] <-->|"bus 1 TX / RX"| X["U502 TXU0304
-off-state boundary"]
-  X <--> T["U503 TCAN3413"]
-  T <--> J["J501 Harwin Gecko
+FDCAN1 · FDCAN2"] <-->|"bus 1 TX / RX"| T["U503 TCAN3413"]
+  T <--> J["J501 Harwin Gecko-SL
 1 H · 2 L · 3 reference"]
   J <--> H["Linear twisted pair
 120 Ω at each end"]
   H <--> P["Fajita
 own local control"]
-  F <-->|"bus 2 TX / RX"| X2["Second TXU0304
-off-state boundary"]
-  X2 <--> T2["Second TCAN3413"]
-  T2 <--> J2["Bus 2 Harwin Gecko
+  F <-->|"bus 2 TX / RX"| T2["U505 TCAN3413"]
+  T2 <--> J2["J502 Harwin Gecko-SL
 same pinout"]
   J2 <--> H2["Linear twisted pair
 120 Ω at each end"]
@@ -192,7 +192,7 @@ no bulk traffic: 13.3% load, ≈0.77 ms worst wait before software. Not a
 deadline proof; under D-2Nov.9 no node streams commands at that rate anyway.
 
 Next: Fajita's FD support, the message and command-age contract, bus 2's frame
-layout and stale timeout, the longest real harness; Churro startup with AUX
+layout and stale timeout, the longest real harness; Churro startup with J102
 absent and return-path checks.
 
 ## Capture

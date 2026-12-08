@@ -1,6 +1,6 @@
 # 06 GNSS and radio
 
-> **1 Dec 2026, decided:** both RF modules and their SMAs move mid-board, on opposite long edges, away from the pyro at the forward end (D-1Dec.4, replacing D-21Nov.25). Not yet in the sheets: R4614–R4620 go (D-1Dec.3), and the comms branch stays on through a flight reset (D-1Dec.2).
+> **Since 1 Dec, now on the board:** both RF modules and their SMAs sit mid-board, on opposite long edges, away from the pyro at the forward end (D-1Dec.4, replacing D-21Nov.25); R4614–R4620 are gone (D-1Dec.3), and the comms branch stays on through a flight reset (D-1Dec.2).
 
 Keep the MAX-M10S GNSS receiver with an external passive antenna, and the
 Wio-LR2021 sub-GHz radio. Both hang off the comms MCU, so neither can stall
@@ -8,14 +8,13 @@ flight. The radio link to the ground station is unproven: test it before orderin
 
 ```mermaid
 flowchart TB
-  P["COMMS_3V3"] --> SW["2 × TPS22918
-GNSS / radio switches"]
+  P["COMMS_3V3"]
   GA["External passive GNSS antenna
 TFX125.B for bench tests"] --> GS["J4501 SMA 132134
 TPD1E0B04 ESD shunt"]
   GS --> G["U4504 MAX-M10S"]
-  SW --> G
-  SW --> R
+  P --> G
+  P --> R
   G <-->|"USART1 PA9/PB15
 PPS PA0 · reset PA3"| C["Comms MCU"]
   C <-->|"SPI1 PA5–PA7 · NSS PB12
@@ -39,7 +38,7 @@ TIMEPULSE free of a startup pull-down: it shares the SAFEBOOT function.
 The old net `LORA_DIO1` reaches module DIO5. The RXEN/TXEN nets are E22
 leftovers and unused. The LR2021 needs a new driver, not a renamed SX1262 one.
 
-> **D-27Nov.2 (decided 1 Dec):** the two TPS22918 load gates, the SN74LVC1G97 logic and the TMUX1511 isolators on GNSS and radio are removed. GNSS and radio sit directly on `COMMS_3V3` (the 351–449 mA comms limiter still bounds a fault); a restart is a comms MCU reset. Diagram below is the pre-squash drawing.
+> **D-27Nov.2 (decided 1 Dec):** the two TPS22918 load gates, the SN74LVC1G97 logic and the TMUX1511 isolators on GNSS and radio are removed. GNSS and radio sit directly on `COMMS_3V3` (the 351–449 mA comms limiter still bounds a fault); a restart is a comms MCU reset. The diagram above shows it.
 
 ## Who measures the link
 

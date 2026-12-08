@@ -42,7 +42,7 @@ Comms and bulk recording gain no authority over recovery just because they're
 useful evidence.
 
 **Who decides.** The flight MCU owns these responses. Neither comms nor any
-external system directly commands Ogma's recovery or staging outputs. The
+external system directly commands Ogma's pyro outputs. The
 [Ogma / Foinse / propulsion boundary](ogma-foinse-propulsion-boundary.md) is
 unchanged. This contract doesn't choose a liquid-engine ignition policy.
 
@@ -85,30 +85,25 @@ coordination with external supervision are EX-03/04 work.
   not permission to fire; the gap needs independent recovery coverage.
 - Still in force: the physical arm in the pyro feed, outputs off by default at
   reset, a high side and a low side per channel (D-2Nov.1), firmware-bounded
-  pulses with a per-channel current limit, and the staging inhibit (D-6.1,
-  D-6.2, D-7.2).
+  pulses with a per-channel current limit (D-6.1, D-6.2). The staging inhibit
+  (D-7.2) went with the staging channel (D-1Dec.10); it comes back with a
+  staged vehicle's new revision.
 - The power hold is re-asserted within 50 ms of a reset in flight (D-2Nov.4), so
   a restart doesn't also lose the battery enable.
 
-Accepted cost: a recoverable processor reset can end the staging objective.
+Rev A has no staging channel (D-1Dec.10): no channel ignites a motor.
 Reconstruction logic, interruption budgets, actuator-event evidence and how
 inhibits persist across power-loss classes still need design and test. No firing
 threshold or circuit is chosen here.
 
 ## Output hardware this relies on
 
-- Channels 1 and 2 are wired to the recovery domain; channel 3 to staging.
-  Profiles can't put sustainer ignition on a recovery channel to dodge the
-  post-reset veto.
-- Rev A fits all three channels and the stage latch (D-7.1). Channel 3 has its
-  own fuse and staging arm (D-7.2, D-2Nov.2).
+- Rev A fits three channels (D-7.1), all behind one fuse and one arm, with no
+  latch (D-1Dec.10). No channel ignites a motor; a staged vehicle brings a
+  staging arm and latch back in a new revision.
 - Each igniter sits between a high side and a low side on different GPIO ports
   (D-2Nov.1): one stuck pin or one shorted switch can't fire it once armed, and
   the pad checks can see both failures.
-- The stage latch: any flight reset clears it asynchronously; its data input is
-  the hardware staging-disarmed signal; a deliberate new-flight request (PD7, PD15 until D-22Nov.25)
-  clocks it. Channel 3 fires only while it is set. Reset propagation and inert
-  traces still need proof.
 - Firmware and a valid checkpoint can't silently defeat physical inhibits.
 
 **Kármán population.** Its energetic and servo sections are unpowered or DNP, so

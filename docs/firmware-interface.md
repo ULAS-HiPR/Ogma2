@@ -22,7 +22,7 @@ or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carr
 | Two images: flight and comms; comms is an H563RIT6 (LQFP64) | D-6.12, D1 | Same core and build flags; comms pins from the 64-pad map |
 | Sensors have no power enables; each has a 47 Ω supply link | D-6.6, D-2Nov.3 | Recover by clocking SCL and soft reset; park a dead sensor's pins |
 | No one-shots or permit gates; a low side per channel again | D-6.2, D-2Nov.1 | Firmware bounds every pulse; fires in a four-step sequence; runs the pad self-tests |
-| Staging latch and its own arm | D-7.1, D-7.2 | Set a new flight with PD7 (PD15 until D-22Nov.25) only while staging is disarmed |
+| Staging latch and its own arm | D-7.1, D-7.2; removed by D-1Dec.10 | Nothing: channel 3 is a plain third channel on the one arm |
 | Power hold | D-6.3, D-2Nov.4, D-2Nov.18 | Assert at launch detect; re-assert within 50 ms of a reset in flight; release at LANDED or the time cap |
 | Magnetometer on I²C3 | D-2Nov.11 | 100 Hz, logged, non-essential |
 | Recording from launch detect | D-6.9 | Low-rate pad log, RAM pre-trigger, full rate from launch detect |
@@ -151,14 +151,15 @@ the kernel mux sources, VOS and flash wait states.
 2. Set `PWR_UCPDR.UCPD_DBDIS`. PA9 and PC9 are the UCPD dead-battery pins: until
    this bit is set, a high level on them switches pull-downs onto PB13 / PB14,
    the TDK IMU's SPI clock and data.
-3. Keep every output in its safe state: fire and low-side pins low, services off.
+3. Keep every output in its safe state: fire and low-side pins low, limited branches off.
    They are pulled down externally, so they're already safe at reset.
 4. Read the checkpoint. If it's valid and says in flight, drive `FC_POWER_HOLD`
    high within 50 ms of reset, then restore phase, launch time and the frozen
    datum.
 5. Start essential acquisition and the earned watchdog heartbeat. Nothing waits
    for a NOR scan, GNSS, CAN or USB.
-6. Bring up services with PE8, then NOR, CAN and monitoring one at a time.
+6. Bring up CAN (PD10) and the external port (PE12) one at a time; NOR is on
+   `FLIGHT_3V3` and the comms branch is on by default.
 
 ## Flight MCU pins
 
@@ -172,29 +173,29 @@ listed are supplies, ground, VCAP or unused.
 | --- | --- | --- | --- |
 | `PYRO1_FIRE` | PE7 (38) | Out | Channel 1 high side, straight to U6304 IN |
 | `PYRO2_FIRE` | PE9 (40) | Out | Channel 2 high side, U6404 IN |
-| `PYRO3_FIRE` | PE15 (46) | Out | Channel 3 high side, through the AND with the staging latch |
+| `PYRO3_FIRE` | PE15 (46) | Out | Channel 3 high side, straight to U6504 IN (D-1Dec.10) |
 | `PYRO1_LS_SELECT` | PC4 (33) | Out | Channel 1 low side Q6301 |
 | `PYRO2_LS_SELECT` | PB1 (36) | Out | Channel 2 low side Q6401 |
 | `PYRO3_LS_SELECT` | PD4 (85) | Out | Channel 3 low side Q6501 |
-| `RECOVERY_ARM_SENSE` | PE13 (44) | In | High = recovery energy present (armed) |
-| `STAGING_ARM_SENSE` | PD6 (87) | In | `STAGE_ARM_INVALID`: high = staging disarmed, low = armed |
-| `STAGE_INHIBIT_LATCHED` | PE0 (97) | In | Latch Q̄ through 1 kΩ: high = channel 3 inhibited |
-| `NEW_FLIGHT_CLEAR_REQUEST` | PD7 (88) | Out | Rising edge sets the latch, only if staging is disarmed |
+| `RECOVERY_ARM_SENSE` | PE13 (44) | In | High = armed energy present, all three channels |
 
-**Power and services**
+PD6 (87) and PE0 (97) are no-connect since D-1Dec.10; PD7 (88) is `COMMS_RESET_REQUEST` since D-4Dec.2.
+
+**Power and branches**
 
 | Signal | Pin | Direction | Notes |
 | --- | --- | --- | --- |
 | `FC_POWER_HOLD` | PE14 (45) | Out | Holds Burrito's and Churro's battery enables on in flight |
 | `CAN_POWER_EN` | PD10 (57) | Out | CAN local limiter |
-| `CHURRO_RETURN_EN` | PE12 (43) | Out | Monitoring domain (Croí INA228 and Churro); enable standalone too |
+| `CHURRO_RETURN_EN` | PE12 (43) | Out | U7001, the external port's `EXT_3V3` on J102 (Churro's monitoring or an I²C sensor) |
 | `TP_STROBE` | PE10 (41) | Out | Timing strobe: toggle at loop start, at reset recovery and at each firing step (D-19Nov.3) |
 
-**Removed by D-27Nov.2 (decided 1 Dec):** `SERVICE_POWER_EN` (PE8), `NOR_EN` (PE3), `GNSS_EN` and `LORA_EN` (comms PC5, PB1) and the three `ADC_PYROn_CURRENT` inputs (PC0–PC2) no longer exist; the pins are no-connect. NOR, CAN and AUX sit on `FLIGHT_3V3` behind their own limiters, and GNSS and radio sit on `COMMS_3V3` with no gate, so a restart is a comms MCU reset.
-| `FLIGHT_COMMS_EN` | PC6 (63) | Out | Comms branch, on battery |
+| `FLIGHT_COMMS_EN` | PC6 (63) | Out | Pull low to shed or retry the comms branch; a divider on `4V_PRE` holds it on by default (D-1Dec.2, D-2Dec.1) |
 | `COMMS_RESET_REQUEST` | PD7 (88) | Out, open drain | Resets the comms MCU only; VDDIO2 pin: set PWR IO2SV first (D-4Dec.2) |
 | `NOR_RESET_REQUEST` | PE6 (5) | Out, open drain | NOR reset |
 | `BRANCH_FAULT_N` | PE5 (4) | In, EXTI5 | Wired-OR fault from the local limiters: says something tripped, not which |
+
+**Removed by D-27Nov.2 (decided 1 Dec):** `SERVICE_POWER_EN` (PE8), `NOR_EN` (PE3), `GNSS_EN` and `LORA_EN` (comms PC5, PB1) and the three `ADC_PYROn_CURRENT` inputs (PC0–PC2) no longer exist. NOR sits straight on `FLIGHT_3V3`; CAN and the external port sit behind their own limiters; GNSS and radio sit on `COMMS_3V3` with no gate, so a restart is a comms MCU reset. Several of those pins carry other nets since D-1Dec and D-4Dec.2 (the map has each).
 
 **Sensors and storage**
 
@@ -231,8 +232,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 | --- | --- | --- |
 | Battery after the eFuse and shunt (÷5.42) | PC2 (17) | ADC1_INP12 (D-4Dec.2) |
 | `FLIGHT_3V3` | PB0 (35) | ADC1_INP9 |
-| Recovery armed rail (`RECOVERY_ARMED_VBAT`, ÷5.42; staging has no ADC, only its arm sense) / reset memory `RESET_MEMORY` | PA2 (25) / PA4 (29) | ADC1_INP14 / digital input, read at boot (D-19Nov.3) |
-| Pyro current, channels 1–3 | PC0 / PC1 / PC2 (15–17) | ADC2_INP10–12 |
+| Armed rail (`RECOVERY_ARMED_VBAT`, ÷5.42) / reset memory `RESET_MEMORY` | PA2 (25) / PA4 (29) | ADC1_INP14 / digital input, read at boot (D-19Nov.3) |
 | Continuity, channels 1–3 | PC3 / PA1 / PA0 (18, 24, 23) | ADC1_INP13 / INP1 / INP0 |
 
 Use calibrated VREFINT for absolute voltages; the ADC reference is the flight
@@ -319,10 +319,8 @@ side when it's commanded closed; zero with the low side open on a channel that
 read present before can also mean a shorted low side. The test current comes
 from `FLIGHT_3V3` (the services rail merged into it, D-27Nov.2), which is on whenever the flight MCU is.
 
-*(Goes with D-1Dec.10.)* **Staging latch:** pulse PD7 only on the pad, with staging disarmed (PD6
-high). Then PE0 reads low (eligible). Any reset or power-up sets PE0 high
-(inhibited), and only a new PD7 edge while disarmed clears it. A profile can't
-move ignition onto channels 1 or 2.
+No staging latch since D-1Dec.10: channel 3 fires like channels 1 and 2, one
+channel at a time (D-2Dec.2), and no channel ignites a motor.
 
 ## Power hold
 
@@ -360,8 +358,8 @@ move ignition onto channels 1 or 2.
   plus a tail. Erase ahead only before launch detect (D-6.9).
 - One commit = 15 data pages plus a footer per 4 KiB sector; accept only a valid
   CRC, length, epoch and sequence; drop torn tails.
-- Pad telemetry at 1 Hz from arming to launch detect: both arm senses,
-  continuity per channel (class and raw), the staging latch, AV pack voltage,
+- Pad telemetry at 1 Hz from arming to launch detect: the arm sense,
+  continuity per channel (class and raw), AV pack voltage,
   bus voltage, live source, phase, faults and configuration identity. The same
   frame goes to USB.
 - At arming, the sounder beeps continuity and state, ground only and silent in
@@ -416,7 +414,7 @@ Event rules: [Recovery logic](architecture/10-recovery-logic.md). Format:
   channel now reads the AV pack (D-2Nov.7). The source is the umbilical when the
   Croí bus voltage sits clearly above the AV pack; set the threshold on the
   bench and report "unclear" when the two are close.
-- Monitoring can vanish (AUX off, bus stuck): it degrades evidence, never
+- Monitoring can vanish (external port off, bus stuck): it degrades evidence, never
   flight. No retry loop may stall the essential loop. Probe and conversion
   details: [Churro monitoring](architecture/justifications/churro-monitoring.md).
 
