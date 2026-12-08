@@ -18,7 +18,7 @@ flowchart TB
 1 kHz · low-g + gyro"] -->|"SPI2 + DRDY"| F
   HG["ADXL375
 800 Hz · high-g"] -->|"SPI3 + INT1"| F
-  BP["BMP390
+  BP["BMP580
 50 Hz"] -->|"I²C1"| F
   TE["MS5607
 50 Hz"] -->|"I²C2"| F
@@ -37,7 +37,7 @@ axis transform, validity and clipping flag.
 | LSM6DSV16XTR / SPI1 | Low-g and high-range gyro | ±16 g; up to ±4000°/s configured |
 | ICM-42688-P / SPI2 | A second, different implementation | ±16 g, ±2000°/s; above that only the ST stays valid |
 | ADXL375BCCZ / SPI3 | Acceleration when both IMUs clip | ±200 g nominal, ±180 g minimum |
-| BMP390 / I²C1 | Compact pressure for lower flight | 300–1250 hPa; at 9 km (≈308 hPa) it's at its floor |
+| BMP580 / I²C1 (D-8Dec.3, was BMP390) | Compact pressure for lower flight | 300–1250 hPa; at 9 km (≈308 hPa) it's at its floor |
 | MS560702BA03-50 / I²C2 | Independent pressure conversion | Best accuracy 300–1100 mbar; extended range is less accurate |
 | MMC5983MA / I²C3 | Heading and roll reference for roll control and the grid fins; attitude after a flight (D-2Nov.11) | ±8 G, 0.6 mG RMS at 100 Hz. Needs calibration in the assembled bay; never gates the watchdog or the estimator |
 | MX66L2G45GMI00 / quad SPI | Capacity without a removable card | 256 MiB; program stalls need the RAM buffer |

@@ -41,7 +41,7 @@ GNSS never triggers an event; it is evidence and position only.
 | Measurement | Source | Limit that matters |
 | --- | --- | --- |
 | Axial acceleration | LSM6DSV16X and ICM-42688-P (±16 g); ADXL375 (±200 g) when they clip | Both low-g IMUs clip in boost on most motors |
-| Pressure altitude | BMP390 and MS5607 | At 9 km (≈308 hPa) the BMP390 is at its 300 hPa floor; above that rely on the MS5607 and inertial velocity |
+| Pressure altitude | BMP580 and MS5607 | At 9 km (≈308 hPa) the BMP580 is at its 300 hPa floor; above that rely on the MS5607 and inertial velocity |
 | Vertical velocity | IMU integration fused with barometric rate | Transonic pressure spikes; hence the Mach lockout |
 
 ## Pad datum (D-2Nov.10)

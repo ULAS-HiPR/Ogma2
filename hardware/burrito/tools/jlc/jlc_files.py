@@ -1,0 +1,68 @@
+"""jlc_files.py OUTDIR : JLC's BOM and placement (CPL) files for Burrito, plus the hand-fit list (D-8Dec.3).
+
+Reads Burrito.kicad_pcb for each fitted part's value, footprint, LCSC number and Assembly field, and
+OUTDIR/Burrito-pos.csv from `kicad-cli pcb export pos --side front --format csv --units mm`. Leaves out parts
+marked "Hand-fit" (Assembly field), DNP parts and parts excluded from the BOM or position files. Writes
+OUTDIR/jlc/Burrito-BOM-JLC.csv, Burrito-CPL-JLC.csv and Burrito-hand-fit.csv. Stops if a placed part has no
+LCSC number or no position. Run from hardware/burrito.
+"""
+import csv, os, re, sys
+from collections import OrderedDict
+
+out = sys.argv[1]
+s = open('Burrito.kicad_pcb').read()
+parts = {}
+for m in re.finditer(r'\n\t\(footprint "([^"]+)"\n.*?\n\t\)', s, re.S):
+    b = m.group(0)
+    prop = dict(re.findall(r'\n\t\t\(property "([^"]+)" "([^"]*)"', b))
+    a = re.search(r'\n\t\t\(attr ([^)]*)\)', b)
+    attr = a.group(1).split() if a else []
+    if 'exclude_from_bom' in attr or 'dnp' in attr:
+        continue
+    parts[prop['Reference']] = dict(fp=m.group(1).split(':')[-1], value=prop.get('Value', ''),
+                                    lcsc=prop.get('LCSC', ''), mpn=prop.get('MPN', ''),
+                                    mfr=prop.get('Manufacturer', ''), hand=prop.get('Assembly', ''),
+                                    nopos='exclude_from_pos_files' in attr)
+
+hand = sorted((r for r, p in parts.items() if p['hand']), key=lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r))))
+placed = {r: p for r, p in parts.items() if not p['hand']}
+bad = sorted(r for r, p in placed.items() if not p['lcsc'])
+if bad:
+    sys.exit('placed parts without an LCSC number: %s' % bad)
+
+pos = {}
+for row in csv.DictReader(open(os.path.join(out, 'Burrito-pos.csv'))):
+    pos[row['Ref']] = row
+missing = sorted(r for r, p in placed.items() if not p['nopos'] and r not in pos)
+if missing:
+    sys.exit('placed parts missing from the position file: %s' % missing)
+stray = sorted(r for r in pos if r not in placed)       # hand-fit or unknown refs in KiCad's file
+
+def key(r):
+    return (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r) or 0))
+
+os.makedirs(os.path.join(out, 'jlc'), exist_ok=True)
+lines = OrderedDict()
+for r in sorted(placed, key=key):
+    p = placed[r]
+    lines.setdefault((p['value'], p['fp'], p['lcsc']), []).append(r)
+with open(os.path.join(out, 'jlc', 'Burrito-BOM-JLC.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
+    for (v, fp, lc), refs in lines.items():
+        w.writerow([v, ','.join(refs), fp, lc])
+with open(os.path.join(out, 'jlc', 'Burrito-CPL-JLC.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
+    for r in sorted((r for r in placed if r in pos), key=key):
+        q = pos[r]
+        w.writerow([r, q['PosX'] + 'mm', q['PosY'] + 'mm', 'Top' if q['Side'].lower().startswith('t') else 'Bottom',
+                    q['Rot']])
+with open(os.path.join(out, 'jlc', 'Burrito-hand-fit.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Designator', 'Value', 'MPN', 'Manufacturer', 'Footprint'])
+    for r in hand:
+        p = parts[r]
+        w.writerow([r, p['value'], p['mpn'], p['mfr'], p['fp']])
+print('JLC places %d parts in %d lines; %d hand-fit; %d in the CPL; left out of the CPL: %s'
+      % (len(placed), len(lines), len(hand), sum(1 for r in placed if r in pos), ' '.join(stray) or 'none'))

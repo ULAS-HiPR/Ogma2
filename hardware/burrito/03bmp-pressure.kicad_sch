@@ -2570,7 +2570,7 @@
 				)
 			)
 		)
-		(property "Value" "BMP390"
+		(property "Value" "BMP580"
 			(at 294.64 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2613,7 +2613,7 @@
 				)
 			)
 		)
-		(property "MPN" "BMP390"
+		(property "MPN" "BMP580"
 			(at 294.64 265.43 0)
 			(hide yes)
 			(show_name no)
@@ -2635,7 +2635,18 @@
 				)
 			)
 		)
-		(property "Library_Check" "transcribed and checked: BST-BMP390-DS002 Table52; bottom-view outline mirrored into top-view footprint; drawing-derived: pad positions, dimensions and numbering checked; final assembly/release audit pending"
+		(property "Library_Check" "D-8Dec.3: BST-BMP580-DS004-02 rev 1.2, figures 18 and 25, section 8.2: land = outline, pads 0.25 x 0.275 mm, centres +-0.7625 mm, 0.5 mm pitch, pin 1 corner and pin order as Ogma2:BMP390 (drawn from BST-BMP390-DS002). Pin functions identical (table 28). I2C 0x46 (SDO to GND)."
+			(at 294.64 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22391138"
 			(at 294.64 265.43 0)
 			(hide yes)
 			(show_name no)

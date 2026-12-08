@@ -6546,3 +6546,22 @@ Seán: "please redo those 3 steps, all are important." Bet before the quote, in 
   the rest bought from DigiKey or Mouser and fitted by hand. The swap list goes to Fable:
   [docs/briefs/burrito-bom-swaps-fable.md](docs/briefs/burrito-bom-swaps-fable.md). The BMP580's pin functions
   match the BMP390's pads (datasheet table 28, third-party mirror); its land pattern isn't checked.
+
+## 8 December 2026, late: Fable's swap review applied (D-8Dec.3)
+
+Fable reviewed the swap brief. Its three corrections stood up: JLC's help page says unplaced parts get no stencil
+apertures (so the hand-fit pads arrive bare and need paste); the INA228 and the MX66L go on by iron, so neither
+function-losing swap is needed; and the TPSM63603 could have been pre-ordered through LCSC, but C5219327 is out of
+stock today.
+
+- Checked here: the BMP580 against Bosch's own datasheet (BST-BMP580-DS004-02 rev 1.2, a copy on GitHub whose PDF
+  metadata name Bosch Sensortec): figure 25's outline is the BMP390's land, figure 18's pin 1 corner and order match
+  `Ogma2:BMP390`, and EasyEDA's C22391138 footprint agrees (0.3 mm square pads at ±0.78 mm, same order). The AISHI
+  SVZ's φ8 terminals (AiSHi VZ datasheet, read in the browser pane) sit inside C1403's lands. The ESD2CANFD24-Q1
+  and TXU0202-Q1 pin tables match the pads.
+- Written in (fields only, `tools/jlc/apply_swaps.py`): six swapped lines, an `Assembly` field on the eleven
+  hand-fit parts. JLC places 400 of 411 fitted parts; KiCad 9's position export and `tools/jlc/jlc_files.py`
+  produce 128 BOM lines, 400 CPL rows and the hand-fit list with no part lacking an LCSC number.
+- STEP re-exported (C1403 now 11.5 mm). The copy in Seán's Downloads is out of date by C1403's height.
+- Not done here: the KiCad 10 export of Gerbers, drill and positions (Seán's Mac), JLC's rotation preview, the quote.
+- For Anav: the BMP580 is a new driver at 0x46, and with INT unconnected Bosch asks for int_en = 1, int_od = 0.

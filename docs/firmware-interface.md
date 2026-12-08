@@ -204,7 +204,7 @@ PD6 (87) and PE0 (97) are no-connect since D-1Dec.10; PD7 (88) is `COMMS_RESET_R
 | LSM6DSV32X (D-21Nov.16) | SPI1: PA5 SCK, PA6 MISO, PA7 MOSI (AF5); PD14 NCS | PC7 (EXTI7) | 4 MHz; 960 Hz, ±16 g, ±4000°/s |
 | ICM-42688-P | SPI2: PB13 SCK, PB14 MISO, PB15 MOSI (AF5); PC8 NCS | PA15 (EXTI15) | 4 MHz; 1 kHz, ±16 g, ±2000°/s |
 | ADXL375 | SPI3: PC10 SCK, PC11 MISO, PC12 MOSI (AF6); PD2 NCS | PB4 (EXTI4) | 2 MHz, mode 3; 800 Hz, ±200 g |
-| BMP390 | I²C1: PB6 SCL, PB7 SDA (AF4) | — | 400 kHz; 50 Hz |
+| BMP580 (D-8Dec.3) | I²C1: PB6 SCL, PB7 SDA (AF4) | — | 400 kHz; 50 Hz; address 0x46 (SDO to GND); INT unconnected, so INT_CONFIG int_en = 1, int_od = 0 |
 | MS5607 | I²C2: PB10 SCL, PB3 SDA (AF4) | — | 400 kHz; OSR4096, 50 Hz |
 | MMC5983MA | I²C3: PA8 SCL, PC9 SDA (AF4), address 0x30 | PD3 (EXTI3), optional | 400 kHz; BW = 01 (100 Hz, 0.6 mG) |
 | MX66L2G45G NOR | OCTOSPI1 quad: PA3 CLK (AF3), PE11 NCS (AF6), PD11 / PD12 / PE2 / PD13 IO0–3 (AF9) | — | 16 MHz to start |

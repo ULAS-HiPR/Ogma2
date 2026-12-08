@@ -2872,7 +2872,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1000u 6.3V polymer"
+		(property "Value" "1000u 10V polymer"
 			(at 344.17 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2938,7 +2938,7 @@
 				)
 			)
 		)
-		(property "Implementation_Note" "Flight hold-up only. Nichicon PCW, polymer, AEC-Q200, phi 8 x 10 mm (Nichicon PCW data, May 2024); >=800 uF effective at -20%. Land: KiCad CP_Elec_8x10, Nichicon 8 x 10 mm (capture step 11)"
+		(property "Implementation_Note" "Flight hold-up only. AISHI VZ series, polymer, 1000 uF 10 V, 15 mOhm, phi 8 x 11.5 mm (11.8 max); not AEC-Q200. Replaces Nichicon PCW0J102MCO1GS, which JLC does not stock (D-8Dec.3). Terminals (AiSHi VZ data, phi 8: A = B 8.3, C 9.0, P 3.1, W 0.7-1.1) sit inside the CP_Elec_8x10 lands (gap 3.0, span 10.0, width 2.5). 3D model scaled to 11.5 mm."
 			(at 340.36 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -2949,7 +2949,7 @@
 				)
 			)
 		)
-		(property "MPN" "PCW0J102MCO1GS"
+		(property "MPN" "SVZ1AM102FBRE00RAXXX"
 			(at 340.36 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -2960,7 +2960,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nichicon"
+		(property "Manufacturer" "AISHI"
+			(at 340.36 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2939794"
 			(at 340.36 120.65 0)
 			(hide yes)
 			(show_name no)

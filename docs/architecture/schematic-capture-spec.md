@@ -90,7 +90,7 @@ Also on the processors:
 | Comms input limiter | U1501 stays before U1801 on `COMMS_BRANCH_EN`. R1504 → 66.5 kΩ 1% | 351–449 mA calculated limit |
 | Service input limiter | U1601 stays before U1901. R1604 → 49.9 kΩ 1% | 470–588 mA calculated limit |
 | Service restart | Move U1601 EN (pin 3) and the top of R1602 100 kΩ from `FLIGHT_3V3` to `SERVICE_POWER_EN`, driven by PE8 | Low at reset and power-off; a bounded, sequenced restart separate from comms |
-| Hold-up capacitor | C1403 → Nichicon PCW0J102MCO1GS, 1000 µF / 6.3 V | Flight hold-up only. Check footprint and body against the maker's drawing |
+| Hold-up capacitor | C1403 → Nichicon PCW0J102MCO1GS, 1000 µF / 6.3 V (AISHI SVZ1AM102FBRE00RAXXX, 10 V, since D-8Dec.3) | Flight hold-up only. Check footprint and body against the maker's drawing |
 | Core enable | Remove U1203. Drive U1401 EN/UVLO from a divider on `4V_PRE` (R1204 becomes the lower leg), enabling above ≈3.6 V. Values from the LM73100 threshold | D-6.5 |
 | USB limiter | Remove U4402 (TS5A3167). U4401 ILIM fixed by R4403 60.4 kΩ: 387–491 mA from attach. Keep U1201 / U1202 / U1204 | D-6.5 |
 | U101 fault mode | MODE pad 11 to GND: auto-retry | D-6.3 |

@@ -17,7 +17,7 @@ KiCad 9.0.7's, vendored unchanged ([manifest](libraries/board-library-manifest.j
 | `Ogma2:430450600` | J6601 | KiCad `Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical`, pad for pad | Copper twin of KiCad's vertical 43045-0612 (same 3.0 mm grid); its body and courtyard (14.3 x 13.8 mm) are the right-angle part's |
 | `Ogma2:ABS07-32.768KHZ-7-T` | Y202 | Abracon ABS07 drawing (2022-08-10, p. 4) |  |
 | `Ogma2:ADXL375BCCZ` | U3304 | KiCad `Package_LGA:LGA-14_3x5mm_P0.8mm_LayoutBorder1x6y`, pad for pad |  |
-| `Ogma2:BMP390` | U3403 | Bosch BST-BMP390-DS002, p. 49 (land equals outline) |  |
+| `Ogma2:BMP390` | U3403 | Bosch BST-BMP390-DS002, p. 49 (land equals outline) | Fits the BMP580 (D-8Dec.3): BST-BMP580-DS004-02 figure 25 and section 8.2 give the same land |
 | `Ogma2:CSD17318Q2` | Q6301, Q6401, Q6501 | TI DQK0006C land pattern, p. 10 (also KiCad Texas_DQK, pad for pad) |  |
 | `Ogma2:CSD18540Q5B` | Q101 | KiCad `Package_TO_SOT_SMD:TDSON-8-1`, pad for pad |  |
 | `Ogma2:ECS-160-10-36Q-ES-TR` | Y201, Y401 | ECS ECX-2236Q suggested land (Rev 2020, p. 1) |  |
@@ -49,7 +49,7 @@ KiCad 9.0.7's, vendored unchanged ([manifest](libraries/board-library-manifest.j
 | `Ogma2:TPS7A9101DSKR` | U1701, U1801, U1901 | KiCad `Package_DFN_QFN:Texas_S-PDSO-N10_EP1.2x2mm`, pad for pad |  |
 | `Ogma2:TPSM63603RDHR` | U1301 | TI RDH0030A drawing 4226150/B, pp. 43-44 |  |
 | `Ogma2:TXU0101DCKR` | U4302 | TI DCK0006A land pattern 4214835/D (fixed 22 Nov, step 11a) |  |
-| `Ogma2:TXU0202DCUR` | U4301 | KiCad `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`, pad for pad |  |
+| `Ogma2:TXU0202DCUR` | U4301 | KiCad `Package_SO:VSSOP-8_2.3x2mm_P0.5mm`, pad for pad | Fits TXU0202QDCURQ1 (D-8Dec.3): same DCU package and pins |
 | `Ogma2:TXU0304PWR` | U4303, U502, U504 | KiCad `Package_SO:TSSOP-14_4.4x5mm_P0.65mm`, pad for pad |  |
 | `Ogma2:USB4105-GF-A` | J4401 | KiCad `Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal`, pad for pad | NPTH layers written `*.Cu` (step 11c, 22 Nov) |
 | `Ogma2:Wio-LR2021` | U4606 | Seeed's official KiCad library, corrected locally for KiCad 9 |  |

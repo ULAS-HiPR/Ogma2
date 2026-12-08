@@ -94,7 +94,7 @@ output after DC-bias derating. At 300 mA a 135 mΩ upstream switch drops about
 41 mV **at the regulator input**; check regulation against that input, and don't
 subtract it again from the output.
 
-Keep C1403 **PCW0J102MCO1GS**, 1000 µF / 6.3 V, on the held flight input after
+Keep C1403 **SVZ1AM102FBRE00RAXXX** (AISHI, D-8Dec.3; was Nichicon PCW0J102MCO1GS), 1000 µF / 10 V, on the held flight input after
 the LM73100. The old 0.98 ms figure is only an example (800 µF effective,
 0.25 V usable drop, 204 mA). Recalculate the usable drop with the new set point
 and measured regulator headroom. A final flash flush is not guaranteed.

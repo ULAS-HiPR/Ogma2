@@ -1,5 +1,39 @@
 # Burrito (Croí2): JLC stock
 
+## 8 December 2026, late: what JLC places and what is fitted by hand (D-8Dec.3)
+
+Seán's order rule (D-8Dec.2) applied after Fable's review. JLC places **400 of the 411 fitted parts** (128 BOM
+lines); **11 are fitted by hand** after delivery. `tools/jlc/apply_swaps.py` wrote the swaps and an `Assembly`
+field on the hand-fit parts; `tools/jlc/jlc_files.py OUTDIR` turns KiCad's position export into JLC's BOM and CPL
+without them, plus `Burrito-hand-fit.csv`.
+
+**Swapped to stocked parts on the same footprint** (same function):
+
+| Refs | Was | Now (LCSC, JLC stock 8 Dec) | Checked |
+| --- | --- | --- | --- |
+| U4301 | TXU0202DCUR | TXU0202QDCURQ1 (C7372013, 1,028) | -Q1 pin table, DCU |
+| D501, D502 | ESD2CAN24DBZRQ1 | ESD2CANFD24DBZRQ1 (C20345392, 12,484) | DBZ: IO 1/2, GND 3 |
+| U1002 | LM4040CEM3-3.0/NOPB | LM4040BIM3-3.0/NOPB (C139380, 8,252) | Same SOT-23 pinout; 85 °C, like the rest of the board |
+| R1012, R1013 | CRCW20104K70FKEF | RC2010FK-074K7L (C513572, 4,716) | 4.7 kΩ 1 % 0.75 W 2010 |
+| U3403 | BMP390 | BMP580 (C22391138, 17,798) | Bosch BST-BMP580-DS004-02: same land, pin 1 and pin order as `Ogma2:BMP390` |
+| C1403 | Nichicon PCW0J102MCO1GS | AISHI SVZ1AM102FBRE00RAXXX (C2939794, 934) | AiSHi VZ φ8 terminals inside the CP_Elec_8x10 lands; 11.5 mm tall |
+
+**Fitted by hand** (DigiKey or Mouser; the radio from Seeed). JLC cuts no stencil apertures for parts it doesn't
+place, so these pads arrive bare ENIG: paste for the leadless parts.
+
+| Refs | Part | Why not JLC | How |
+| --- | --- | --- | --- |
+| U1301 | TPSM63603RDHR | LCSC C5219327 out of stock (8 Dec) | Syringe paste, hot plate under the board; current-limited first power-up |
+| U2302 | TPS3430WDRCR | Not stocked; TPS3435 is another package | Paste, hot air |
+| U7101 | INA228AIDGSR | Not stocked; the INA237 loses function | Iron |
+| U3604 | MX66L2G45GMI00 | Not stocked; 1 Gbit fails D-6.8's 30 min | Iron |
+| U4302 | TXU0101DCKR | Not stocked in SC70-6 | Iron |
+| J102 | BM06B-GHS-TBT | One genuine part at JLC | Iron |
+| BZ9001 | PUI SMT-1028-T-2-R | Not stocked | Iron |
+| J501, J502 | Harwin G125-MS10605M2P | Not stocked (SMT Gecko) | Iron |
+| J101 | Molex 1053111102 | Not stocked | Iron |
+| U4606 | Seeed Wio-LR2021 | Not in JLC's library | Iron on the castellations |
+
 ## 8 December 2026: every fitted line checked again, LCSC numbers written in
 
 Fresh [jlcparts](https://github.com/yaqwsx/jlcparts) scrape, deployed 8 Dec 2026 15:06 UTC (989k parts), built into

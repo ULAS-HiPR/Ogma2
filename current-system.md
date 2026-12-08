@@ -127,7 +127,7 @@ held off above 45 °C (D-22Nov.5).
 | MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
 | Low-g IMUs | ST LSM6DSV32XTR (D-21Nov.16), TDK ICM-42688-P |
 | High-g | ADI ADXL375BCCZ, ±200 g nominal |
-| Pressure | Bosch BMP390 (300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |
+| Pressure | Bosch BMP580 (D-8Dec.3; 300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |
 | Magnetometer | MEMSIC MMC5983MA on I²C3, 100 Hz, non-essential (D-2Nov.11) |
 | Recording | MX66L2G45GMI00, 256 MiB NOR |
 | Radio | Wio-LR2021 (Seeed 100058045), vertical SMA |
