@@ -124,7 +124,7 @@ held off above 45 °C (D-22Nov.5).
 
 | Block | Selection |
 | --- | --- |
-| MCUs | STM32H563VIT6 flight (the Rev A boards carry the pin-identical STM32H573VIT6, D-9Dec.2); STM32H563RIT6 comms (D1; fitted at capture step 7). Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
+| MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). The Rev A boards carry the pin-identical STM32H563VGT6 and STM32H563RGT6, 1 MB of flash each (D-9Dec.4). Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
 | Low-g IMUs | ST LSM6DSV32XTR (D-21Nov.16), TDK ICM-42688-P |
 | High-g | ADI ADXL375BCCZ, ±200 g nominal |
 | Pressure | Bosch BMP580 (D-8Dec.3; 300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |

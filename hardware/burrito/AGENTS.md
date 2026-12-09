@@ -8,7 +8,7 @@ This is a tracked engineering draft in the Ogma2 monorepo, not manufacturing or 
   placement on 22 November (capture step 19, D-22Nov.25) and for the escapes on
   4 December (capture step 23, D-4Dec.2), with exact native net
   names: flight STM32H563VIT6 (LQFP100), comms STM32H563RIT6 (LQFP64); the Rev A boards carry the pin-identical
-  STM32H573VIT6 as flight (D-9Dec.2). The
+  STM32H563VGT6 and STM32H563RGT6, 1 MB of flash each (D-9Dec.4). The
   7 September versions are in history/baseline-2026-09-08/inputs. Pin functions
   may change once the check passes (D-23Nov.16, standing-rules.md): record the
   decision and check it against ST's pin data in

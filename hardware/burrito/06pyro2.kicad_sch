@@ -4777,7 +4777,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS1H100BQPWPRQ1"
+		(property "Value" "TPS1H100AQPWPRQ1"
 			(at 144.78 281.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4820,7 +4820,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS1H100BQPWPRQ1"
+		(property "MPN" "TPS1H100AQPWPRQ1"
 			(at 119.38 312.42 0)
 			(hide yes)
 			(show_name no)
@@ -4842,7 +4842,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "transcribed and checked: TPS1H100-Q1 RevD p3 Version B; CS14; EP15 ground or float; drawing-derived: PWP0014K 4229706/B, copper/mask/stencil dimensions; thermal/assembly review pending"
+		(property "Library_Check" "transcribed and checked: TPS1H100-Q1 RevD p3 Version B; CS14; EP15 ground or float; drawing-derived: PWP0014K 4229706/B, copper/mask/stencil dimensions; thermal/assembly review pending. D-9Dec.4: TI SLVSCM2D table 5-1: version A differs from B only at pin 14 (ST for CS); pin 14 is unconnected and DIAG_EN is grounded, so both are high impedance (table 2). Limit unchanged: 2000 x 1.233 V / 1.24 kOhm = 1.99 A."
 			(at 119.38 312.42 0)
 			(hide yes)
 			(show_name no)
@@ -4864,18 +4864,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C475505"
-			(at 119.38 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Assembly" "Hand-fit after delivery (D-8Dec.3)"
+		(property "LCSC" "C478465"
 			(at 119.38 312.42 0)
 			(hide yes)
 			(show_name no)

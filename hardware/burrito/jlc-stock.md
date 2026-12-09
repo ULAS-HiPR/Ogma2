@@ -1,5 +1,13 @@
 # Burrito (Croí2): JLC stock
 
+## 9 December 2026, late: stocked alternates go back on JLC (D-9Dec.4)
+
+Seán accepted the rows of [alternates.md](alternates.md). From JLC's own stock (9 Dec, 16:40–16:50 UTC), JLC now places
+U201 STM32H563VGT6 (C18221950, 2,100), U401 STM32H563RGT6 (C22470894, 23), U6304, U6404 and U6504 TPS1H100AQPWPRQ1
+(C478465, 1,766) and Q101 CSD18532Q5B (C882766, 1,858). U3604 moves to JLC's listing C5830874 (767; C2962013 had 13).
+U1301 is the TPSM63603EXTRDHR, still fitted by hand. **JLC places 400 of 411 (128 lines); 11 are fitted by hand.**
+Still open: U7101 and C1403.
+
 ## 9 December 2026: five more lines fitted by hand (D-9Dec.1)
 
 JLC's BOM check showed U201 and U401 (the two STM32H563s), the three TPS1H100BQPWPRQ1 pyro switches, Q101 (CSD18540Q5B) and one of the five C1403s short. They are now hand-fit too: JLC places **393 of 411** (123 lines), **18** are fitted by hand, all listed in `output/fab-2026-12-08/jlc/Burrito-hand-fit.csv`. Distributor stock on 9 Dec was thin: TPS1H100BQPWPRQ1 out at DigiKey until 27 May 2027, STM32H563RIT6 out (one due 10 Feb 2027).

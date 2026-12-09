@@ -1,7 +1,9 @@
 # Burrito Rev 1.0: alternates for the short parts
 
-9 December 2026, Claude (Opus), from the brief in `docs/briefs/burrito-shortfall-alternates-opus.md`. **A proposal:
-nothing here is decided and no CAD field has changed.** Seán accepts rows; then `tools/jlc/apply_swaps.py` writes them.
+9 December 2026, Claude (Opus), from the brief in `docs/briefs/burrito-shortfall-alternates-opus.md`. **Accepted the
+same evening as D-9Dec.4** ("i accept all"; 1 MB of flash: "1mb sholud be fine"), and written into the fields by
+`tools/jlc/apply_swaps.py`. Still open: U7101 and C1403. Five boards are wanted complete by the end of January 2027,
+which J501 and J502 (Mouser, 2 Mar) miss.
 
 Labels: **observed** (read today, source and time given), **inferred** (reasoned from observed facts), **unknown**.
 JLC figures are from JLC's own part search, read as text in the browser pane, 16:40–16:50 UTC on 9 Dec. Figures

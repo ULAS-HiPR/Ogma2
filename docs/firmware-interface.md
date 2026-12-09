@@ -163,7 +163,7 @@ the kernel mux sources, VOS and flash wait states.
 
 ## Flight MCU pins
 
-STM32H563VIT6, LQFP100; the Rev A boards carry the pin-identical STM32H573VIT6 (D-9Dec.2: build for the H573 target) (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
+STM32H563VIT6, LQFP100; the Rev A boards carry the pin-identical STM32H563VGT6 (D-9Dec.4: build for the H563xG target, 1 MB of flash; the comms STM32H563RGT6 likewise) (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
 and power-off: pulled down externally, or open drain and released. Pins not
 listed are supplies, ground, VCAP or unused.
 

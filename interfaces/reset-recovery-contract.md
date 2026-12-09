@@ -19,7 +19,7 @@ are drafted in the [recovery logic](../docs/architecture/10-recovery-logic.md)
 From the 7 September [batch acceptance](../docs/archive/architecture-acceptance-2026-09-07.md)
 and later decisions:
 
-- Flight is an STM32H563VIT6; the Rev A boards carry the pin-identical STM32H573VIT6 (D-9Dec.2) (comms is a separate H563, D-6.12; package in D1).
+- Flight is an STM32H563VIT6; the Rev A boards carry the pin-identical STM32H563VGT6, with 1 MB of flash, and the STM32H563RGT6 as comms (D-9Dec.4) (comms is a separate H563, D-6.12; package in D1).
 - Flight keeps two 1 KiB checkpoint slots in the H563 backup domain.
 - Flight VBAT is fed from `FLIGHT_3V3` through a Schottky, with its own 100 µF
   (D-6.4), so retention outlasts a short supply dip. There is still no backup

@@ -17,7 +17,7 @@ also the [current system](../current-system.md), the
 Accepted 7 September ([batch acceptance](../docs/archive/architecture-acceptance-2026-09-07.md)),
 amended 6 October:
 
-- 2S source → TPSM63603RDHR buck (the spread-spectrum TPSM63603SRDHR on the Rev A boards, D-9Dec.2) at 4.0 V → two TPS7A9101DSKR regulators
+- 2S source → TPSM63603RDHR buck (the −55 °C TPSM63603EXTRDHR on the Rev A boards, D-9Dec.4) at 4.0 V → two TPS7A9101DSKR regulators
   (flight, comms) at 3.352 V (services folded into flight by D-27Nov.2). No USB
   selection and no bootstrap supply since D-1Dec.9. No logic boost and no VIOC loop.
 - The LM73100 sits in front of the held flight-core regulator input. A short

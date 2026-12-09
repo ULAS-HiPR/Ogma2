@@ -6612,3 +6612,9 @@ Nichicon by hand. Of D-9Dec.2's four swaps, two would be overturned (the H573 by
 in-stock TPSM63603EXTRDHR) and two stand (INA228-Q1, still backordered to 8 Mar; W25Q01JV, whose BOM listing at JLC
 fell to 13, with 767 under C5830874). `tools/jlc/pin_check.py` checks each alternate pin by pin; all pass. Nothing is
 decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB of flash is enough.
+- Seán accepted every row the same evening (D-9Dec.4): "i accept all", and on the MCUs' flash, "1mb sholud be fine".
+  The fields are written and JLC's files regenerated: JLC places 400 parts in 128 lines, 11 are fitted by hand. He wants
+  five boards complete by the end of January; the Gecko CAN connectors (Mouser, 2 Mar) miss that, and he chose to buy
+  them rather than ask Harwin for samples. Still his: U7101 (INA228-Q1 in March or the INA237 at JLC now) and C1403
+  (the Nichicon by hand or the Lelon at JLC). `check_schematic_full.py` now expects the Rev A MCUs and NOR; the
+  netlist, ERC, DRC and `full-checks.json` need re-running in KiCad 10.

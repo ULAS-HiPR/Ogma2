@@ -149,7 +149,7 @@ def check(project, netlist, erc):
                 require(got.startswith('unconnected-'), f"{ref}.{row['pad']} intentionally unused")
             else:
                 require(got == row['net'], f"{ref}.{row['pad']}: as-captured allocation {row['net']}")
-    for ref, mpn in [('U201', 'STM32H563VIT6'), ('U401', 'STM32H563RIT6'), ('U3604', 'MX66L2G45GMI00'),
+    for ref, mpn in [('U201', 'STM32H563VGT6'), ('U401', 'STM32H563RGT6'), ('U3604', 'W25Q01JVSFIQ'),   # Rev A parts, D-9Dec.2, D-9Dec.4
                      ('U4504', 'MAX-M10S-00B'), ('U4606', 'Wio-LR2021'), ('U3701', 'MMC5983MA'),
                      ('U3104', 'LSM6DSV32XTR'), ('BZ9001', 'SMT-1028-T-2-R'), ('Q9001', 'AO3400A')]:
         require(value(ref) == mpn, f'{ref}: accepted exact device')

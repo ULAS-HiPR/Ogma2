@@ -1,4 +1,4 @@
-"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2. Write the same-footprint swaps into Burrito's schematic symbols and PCB
+"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4. Write the same-footprint swaps into Burrito's schematic symbols and PCB
 footprints, and mark the parts fitted by hand after delivery (Assembly field), so jlc_files.py leaves them
 out of JLC's BOM and position file while our own BOM keeps them. No footprint, pad or net changes.
 Run from hardware/burrito; the board and sheets stay in KiCad 10 format. Idempotent.
@@ -12,6 +12,13 @@ ESD = {'Value': 'ESD2CANFD24DBZRQ1', 'MPN': 'ESD2CANFD24DBZRQ1', 'LCSC': 'C20345
        'Library_Check': 'D-8Dec.3: ESD2CANFD24-Q1 DBZ: IO 1/2, GND 3, as ESD2CAN24 (checked 8 Dec). '
                         'Stock DBZ land-pattern final audit open.'}
 R47 = {'MPN': 'RC2010FK-074K7L', 'Manufacturer': 'YAGEO', 'LCSC': 'C513572'}
+TPS1H100A = {'Value': 'TPS1H100AQPWPRQ1', 'MPN': 'TPS1H100AQPWPRQ1', 'Manufacturer': 'Texas Instruments',
+             'LCSC': 'C478465',
+             'Library_Check': 'transcribed and checked: TPS1H100-Q1 RevD p3 Version B; CS14; EP15 ground or float; '
+                              'drawing-derived: PWP0014K 4229706/B, copper/mask/stencil dimensions; thermal/assembly '
+                              'review pending. D-9Dec.4: TI SLVSCM2D table 5-1: version A differs from B only at pin 14 (ST for CS); '
+                              'pin 14 is unconnected and DIAG_EN is grounded, so both are high impedance (table 2). '
+                              'Limit unchanged: 2000 x 1.233 V / 1.24 kOhm = 1.99 A.'}
 SWAPS = {
     'U4301': TXU, 'D501': ESD, 'D502': ESD, 'R1012': R47, 'R1013': R47,
     'U1002': {'Value': 'LM4040BIM3-3.0/NOPB', 'MPN': 'LM4040BIM3-3.0/NOPB', 'Manufacturer': 'Texas Instruments',
@@ -27,26 +34,35 @@ SWAPS = {
                                      'AEC-Q200. Fitted by hand (D-9Dec.1, D-9Dec.2). Its land was checked against '
                                      'Nichicon\'s data on 22 Nov (schematic-status, step 11).'},
     # D-9Dec.2: parts bought for hand-fitting, chosen on stock (9 Dec 2026)
-    'U3604': {'Value': 'W25Q01JVSFIQ', 'MPN': 'W25Q01JVSFIQ', 'Manufacturer': 'Winbond', 'LCSC': 'C2962013',
+    'U3604': {'Value': 'W25Q01JVSFIQ', 'MPN': 'W25Q01JVSFIQ', 'Manufacturer': 'Winbond', 'LCSC': 'C5830874',
               'Library_Check': 'D-9Dec.2: 1 Gbit for Rev A; no 2 Gbit part in SOIC-16 300 mil was buyable. Winbond '
                                'W25Q01JV datasheet rev B, SOIC-16 300 mil (SF): 1 IO3, 2 VCC, 3 /RESET, 4-6 NC, '
                                '7 /CS, 8 DO/IO1, 9 IO2, 10 GND, 11-14 NC, 15 DI/IO0, 16 CLK, as the pads. Two '
                                '512 Mbit dies (die select C2h); IQ = QE fixed 1; powers up in 3-byte addressing.'},
-    'U201': {'Value': 'STM32H573VIT6', 'MPN': 'STM32H573VIT6',
-             'Library_Check': 'D-9Dec.2: ST open pin data, STM32H573VITx against STM32H563VITx: all 100 pins, '
-                              'names, types and alternate functions identical; the H573 adds AES, SAES and OTFDEC.'},
-    'U1301': {'Value': 'TPSM63603SRDHR', 'MPN': 'TPSM63603SRDHR',
-              'Library_Check': 'D-9Dec.2: TI TPSM63603 product page: the S suffix adds spread-spectrum '
-                               'modulation; same RDH 30-pin package and orderable family.'},
+    # D-9Dec.4: the alternates of hardware/burrito/alternates.md, accepted by Seán on 9 Dec; pin_check.py passes
+    'U201': {'Value': 'STM32H563VGT6', 'MPN': 'STM32H563VGT6', 'Manufacturer': 'STMicroelectronics', 'LCSC': 'C18221950',
+             'Library_Check': 'D-9Dec.4: ST open pin data, STM32H563VGTx against STM32H563VITx: same die (DIE484), all '
+                              '100 pins, names, types and signals identical; 1 MB flash instead of 2 MB.'},
+    'U401': {'Value': 'STM32H563RGT6', 'MPN': 'STM32H563RGT6', 'Manufacturer': 'STMicroelectronics', 'LCSC': 'C22470894',
+             'Library_Check': 'D-9Dec.4: ST open pin data, STM32H563RGTx against STM32H563RITx: same die (DIE484), all '
+                              '64 pins, names, types and signals identical; 1 MB flash instead of 2 MB.'},
+    'U6304': TPS1H100A, 'U6404': TPS1H100A, 'U6504': TPS1H100A,
+    'Q101': {'Value': 'CSD18532Q5B', 'MPN': 'CSD18532Q5B', 'Manufacturer': 'Texas Instruments', 'LCSC': 'C882766',
+             'Library_Check': 'D-9Dec.4: TI SLPS322E against SLPS488B (CSD18540Q5B): both DNK0008A, S 1-3, G 4, D 5-8. '
+                              '60 V, VGS +-20 V; RDS(on) 3.2 mOhm max at 10 V (was 2.2). Land: dimensional audit pending, as before.'},
+    'U1301': {'Value': 'TPSM63603EXTRDHR', 'MPN': 'TPSM63603EXTRDHR',
+              'Library_Check': 'D-9Dec.4: TI SLVSGL3 against SLVSFS5A: pin table identical (30 pins); FB 1.0 V; '
+                               'RT 16.5 kOhm = 800 kHz in both; TJ -55 to 125 C.'},
     'U7101': {'Value': 'INA228AQDGSRQ1', 'MPN': 'INA228AQDGSRQ1',
               'Library_Check': 'D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, '
                                '8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads.'},
 }
 HAND = ('U7101', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
-        # D-9Dec.1: short at JLC on 9 Dec, bought from DigiKey or Mouser and fitted by hand
-        'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101', 'C1403')
+        # D-9Dec.1: short at JLC on 9 Dec; D-9Dec.4 puts U201, U401, U6304-U6504 and Q101 back on JLC
+        'C1403')
 # D-9Dec.3: U3604 (W25Q01JVSFIQ, C2962013) is placed by JLC again, so it loses its Assembly field
-UNHAND = ('U3604',)
+# D-9Dec.4: so are U201, U401, U6304, U6404, U6504 and Q101, as stocked alternates
+UNHAND = ('U3604', 'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101')
 want = {r: dict(v) for r, v in SWAPS.items()}
 for r in HAND:
     want.setdefault(r, {})['Assembly'] = 'Hand-fit after delivery (D-8Dec.3)'
