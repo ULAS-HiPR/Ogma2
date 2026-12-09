@@ -25,7 +25,7 @@ still holds the 8 September draft. Nothing is built or flown yet.
 </table>
 
 60 × 126.95 mm, six layers, 1539 pads, 1076 vias, 362 nets, none unrouted; KiCad 10 DRC 0 errors
-(8 December 2026, branch `burrito-island-pack`). Renders by `kicad-cli pcb render`; the copper view is a KiCad 10
+(9 December 2026, `main`). Renders by `kicad-cli pcb render`; the copper view is a KiCad 10
 screenshot.
 
 ## Read in this order

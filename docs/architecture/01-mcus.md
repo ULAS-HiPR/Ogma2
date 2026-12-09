@@ -2,7 +2,8 @@
 
 Two STM32H563s: **H563VIT6 (LQFP100) for flight**, **H563RIT6 (LQFP64) for
 comms**. Two processors ([D-6.12](../../decisions.md)) and the comms package
-(D1, accepted 2 November) are decided, and both are in the CAD (capture step 7).
+(D1, accepted 2 November) are decided, and both are in the CAD (capture step 7). The Rev A
+boards carry the pin-identical H563VGT6 and H563RGT6, 1 MB of flash each (D-9Dec.4).
 
 Both are Arm Cortex-M33 with a single-precision FPU, 2 MiB flash and 640 KiB
 RAM. Firmware builds with `-mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard`

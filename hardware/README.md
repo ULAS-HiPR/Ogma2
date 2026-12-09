@@ -2,9 +2,9 @@
 
 The native KiCad projects live in this repository:
 
-| Board | Project | State, 8 December 2026 |
+| Board | Project | State, 9 December 2026 |
 | --- | --- | --- |
-| Croí2 (Burrito) | `burrito/Burrito.kicad_pro` | Captured (40 sheets) and laid out: 446 footprints, 60 × 126.95 mm, six layers, routed; KiCad 10 DRC 0 errors, 0 unconnected; ERC 0 errors |
+| Croí2 (Burrito) | `burrito/Burrito.kicad_pro` | Captured (40 sheets) and laid out: 446 footprints, 60 × 126.95 mm, six layers, routed; KiCad 10 DRC 0 errors, 0 unconnected; ERC 0 errors; Rev A order set up, not placed (D-9Dec.7) |
 | Foinse2 (Churro) | `foinse2/Foinse2.kicad_pro` | The 8 September draft: 12 pages, 113 symbols, 112 footprints, unrouted |
 
 A normal clone has both projects with their local symbols, footprints, available
@@ -46,7 +46,7 @@ scratch, backups and editor caches are left out.
 | 3D models | 414 in the [STEP](burrito/cad/README.md); drawn stand-ins and borrowed models listed in [GENERATED.md](burrito/libraries/3d/GENERATED.md) | 100 instances resolve |
 | Checks | `burrito/full-checks.json` (schematic, capture assertions) | 306 pin and 117 boundary checks |
 | ERC | KiCad 10: 0 errors, 25 warnings (7 Dec) | Clean |
-| DRC | KiCad 10.0.7: 0 errors, 0 unconnected (8 Dec) | 24 findings, plus unrouted |
+| DRC | KiCad 10.0.7: 0 errors, 0 unconnected (9 Dec) | 24 findings, plus unrouted |
 
 - Burrito's J101 is drawn from Molex's drawing (capture step 15). Churro's
   Nano-Fit footprint is still missing.

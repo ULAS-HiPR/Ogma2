@@ -25,7 +25,7 @@ J101: the pack or Churro's AV lead"] --> Q["Q101 reverse blocking"]
     direction TB
     U101["U101 TPS26630 eFuse
 ≈6.0 A · auto-retry"] --> SH["R7101 5 mΩ shunt
-INA228 0x40"]
+INA228 0x40 (Rev A: INA237)"]
     SH --> BUCK["U1301 TPSM63603
 4.0 V buck"]
     BUCK --> DOM["Two LDO domains

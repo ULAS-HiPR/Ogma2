@@ -1,5 +1,10 @@
 # Burrito footprint audit (before placement, S3)
 
+**9 December 2026:** 14 board footprints (U3701 and the diodes D201, D202, D503, D504, D1003, D1004, D4501, D4601,
+D9001, D9002, D9101, D9201, D9301) carry a front-silk pin-1 or cathode mark added on the board only (D-9Dec.7,
+`tools/pcb/add_pin1_marks.py`). KiCad lists them as differing from the library; updating them from the library would
+drop the marks.
+
 **22 November 2026.** Every board-local `Ogma2*` footprint that a Burrito part uses, with what its copper is
 checked against. KiCad's own footprints (from `Capacitor_SMD`, `Connector_*` and so on) aren't listed: they are
 KiCad 9.0.7's, vendored unchanged ([manifest](libraries/board-library-manifest.json)).

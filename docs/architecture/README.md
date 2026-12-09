@@ -1,6 +1,6 @@
 # Ogma 2 block chapters
 
-2 November 2026, updated 8 December. Each chapter states the decided or proposed design for one
+2 November 2026, updated 9 December. Each chapter states the decided or proposed design for one
 block. [Decisions](../../decisions.md) say which is which.
 
 | Chapter | Contents |

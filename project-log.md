@@ -6663,3 +6663,11 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   the COMMS and POWER labels move 0.25 mm away from their LEDs so 0.25 mm bars fit; D4601's bar is re-placed. The
   board is now his KiCad save (same content, KiCad's ordering) plus these changes. That export is superseded: the
   fab set has to be exported again.
+- Docs brought up to date for the Rev A order (9 Dec, evening): D-9Dec.7 records the order set-up (stencil openings
+  for unpopulated pads, ENIG, DHL DDP, placement confirmation) and the pin-1 marks; current-system.md, the READMEs,
+  the architecture index and tour, `01-mcus.md` and `02-power.md` (the Rev A parts), `jlc-stock.md` (the order as set
+  up, with how each hand-fit part goes on), `footprint-audit.md` and the tools README follow. The branch
+  `burrito-island-pack` no longer holds anything `main` lacks; the docs now say `main`. A KiCad 9 DRC of a converted
+  copy (`tools/pcb/kicad/conv9.py`) finds no silk issues on the board at 637cbfb and finds exactly the three
+  warnings on e592962, so it stands in for KiCad 10's silk checks. `output/fab-2026-12-08` still holds the export
+  from before the marks until Seán exports again.

@@ -1,11 +1,11 @@
 # System tour
 
-Updated 8 December 2026.
+Updated 9 December 2026.
 
 Start here. Ogma2 is HiPR's workhorse flight computer: two boards we own,
 **Burrito** (Croí2) and **Churro** (Foinse2), talking to **Fajita**, the
 engine controller, ours too but its own project (D-20Nov.2). Burrito is
-captured and laid out (60 × 126.95 mm, routed, DRC clean, 8 December); Churro's
+captured and laid out (60 × 126.95 mm, routed, DRC clean, 9 December; Rev A order set up); Churro's
 CAD is the 8 September draft. Nothing is built or flown. What's settled is in
 [decisions](../../decisions.md).
 

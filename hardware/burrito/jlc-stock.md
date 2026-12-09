@@ -1,5 +1,27 @@
 # Burrito (Croí2): JLC stock
 
+## 9 December 2026, evening: the order as set up (D-9Dec.7)
+
+JLC places **401 of the 411 fitted parts in 129 lines**; 10 are fitted by hand. On the order: six layers
+(JLC06161H-3313), ENIG, epoxy-filled and capped vias, Standard PCBA on the top side, parts placement confirmed by JLC,
+DHL Express DDP (duties and taxes paid at checkout). **Special stencil: openings for unpopulated pads**, so JLC prints
+and reflows paste on the hand-fit parts' SMD pads and they arrive tinned; the through-hole pads (J101, J501, J502) have
+no paste layer and arrive clean. The paste syringe leaves the hand-fit order: fit with flux and hot air or an iron.
+
+| Refs | Part | From | How |
+| --- | --- | --- | --- |
+| U1301 | TPSM63603EXTRDHR | Mouser | Flux; hot plate under the board or hot air on the tinned pads; current-limited first power-up |
+| U2302 | TPS3430WDRCR | Mouser | Flux, hot air |
+| C1403 | Nichicon PCW0J102MCO1GS | Mouser | Iron |
+| J101 | Molex 1053111102 | Mouser | Iron, through-hole |
+| BZ9001 | PUI SMT-1028-T-2-R | Mouser | Iron |
+| U4302 | TXU0101DCKR | DigiKey | Iron |
+| J102 | BM06B-GHS-TBT(LF)(SN) | DigiKey (due 14 Dec) | Iron |
+| J501, J502 | Harwin G125-MV10605M2P, with two G125-4500000B nuts each | DigiKey | Nuts on and tightened (16–18 N·cm, Harwin C125XX) before soldering; hold a part against a 1:1 print of the footprint first |
+| U4606 | Seeed Wio-LR2021 | Seeed | Flux, hot air |
+
+Quantities and prices: the order sheet ("Burrito R1.0 order, 9 Dec 2026"). About €1.9k for five complete boards.
+
 ## 9 December 2026, late: stocked alternates go back on JLC (D-9Dec.4)
 
 Seán accepted the rows of [alternates.md](alternates.md). From JLC's own stock (9 Dec, 16:40–16:50 UTC), JLC now places
