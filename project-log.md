@@ -6642,3 +6642,17 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán refilled the pours in KiCad 10 and exported the fab set again: KiCad 10.0.7 DRC, 0 unconnected, no clearance
   errors, the 53 footprint mismatches and one text-height note of 8 Dec. The drill file has the twelve 0.55 mm holes.
   This board, zip and DRC report are the ones for JLC.
+- Front silk pin-1 and cathode marks, from Seán's check of JLC's placement preview (9 Dec, evening): U3701's and
+  U3604's pin-1 triangles sat under the part ("hidden beneath"), and the diodes' open-bracket cathode marks were not
+  clear enough ("i just want silkscreen indicators so no ambiguity ... do it for all the diodes"). The JLC order also
+  switched on stencil openings for unpopulated pads, so the hand-fit SMD pads arrive tinned; the through-hole pads
+  have no paste layer. `tools/pcb/add_pin1_marks.py` adds a filled mark outside each body: a 0.25–0.3 mm bar beyond
+  the cathode pad of D202, D503, D504, D1003, D1004, D4601, D9001, D9201 and D9301; a triangle pointing at pad 1 for
+  D201, D4501, D9002 and D9101 (no room for a bar) and at U3701's pin-1 corner. Each keeps 0.2 mm from every pad, off
+  other parts' silk and text, and off their courtyards, except D1004 and D4601, whose bars sit in a neighbour's
+  courtyard but clear of its body. D501, D502, D1002 and D4401 already had a triangle outside the body and are
+  unchanged. U3604 got none: its pin-1 corner is boxed in by R3608 (0.46 mm below pad 1) and C3606 (0.46 mm to its
+  right), and the nearest legal spot reads as theirs. D4501 and D4601 are bidirectional, so either way round works.
+  Silk only: no copper, pours or placement change; the board copies of these footprints now differ from the library
+  (KiCad will list them as footprint mismatches, and updating them from the library would drop the marks). The fab
+  set must be exported again in KiCad 10 before the Gerbers go to JLC.
