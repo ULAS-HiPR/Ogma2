@@ -6656,3 +6656,10 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   Silk only: no copper, pours or placement change; the board copies of these footprints now differ from the library
   (KiCad will list them as footprint mismatches, and updating them from the library would drop the marks). The fab
   set must be exported again in KiCad 10 before the Gerbers go to JLC.
+- Seán's KiCad 10 export of the marked board (9 Dec, 19:41): 0 unconnected, 62 footprint mismatches, the old
+  text-height note, and three new silk-clearance warnings. D4601's bar sat 0.146 mm from J4601's outline (rule
+  0.15 mm); D9201's and D9301's bars touched their own COMMS and POWER labels, because `add_pin1_marks.py` skipped a
+  part's own text and kept only 0.05 mm from other silk. Fixed: 0.2 mm from all silk, a part's own text included;
+  the COMMS and POWER labels move 0.25 mm away from their LEDs so 0.25 mm bars fit; D4601's bar is re-placed. The
+  board is now his KiCad save (same content, KiCad's ordering) plus these changes. That export is superseded: the
+  fab set has to be exported again.

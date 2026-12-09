@@ -10,7 +10,8 @@ parts' silk, text and courtyards (or, failing that, their bodies), and stays 0.3
 must sit within about 0.9 mm of pad 1's edge (two-pad parts) or 1.25 mm of the pin-1 body corner (ICs), else the part is reported
 and left alone, as is one whose mark would have another part's pads between it and its target. Parts that already carry a filled mark outside their body are left as they are. Existing silk stays.
 
-Run from hardware/burrito. Without --apply it only reports (and renders); --board PATH reads another copy. Marks are written into the footprints in
+Run from hardware/burrito. Without --apply it only reports (and renders); --board PATH reads another copy;
+--redo REF,... removes those parts' marks first and plans them again. Marks are written into the footprints in
 local coordinates, with uuid5 ids, so a second run finds them and changes nothing."""
 import math, sys, uuid
 sys.path.insert(0, 'tools/capture')
@@ -20,12 +21,21 @@ from shapely.ops import unary_union
 from shapely import affinity
 
 B = sys.argv[sys.argv.index('--board') + 1] if '--board' in sys.argv else 'Burrito.kicad_pcb'
-PAD_CLR, SILK_CLR, EDGE_CLR, BODY_CLR = 0.2, 0.05, 0.3, 0.15
+PAD_CLR, SILK_CLR, EDGE_CLR, BODY_CLR = 0.2, 0.2, 0.3, 0.15   # silk: board rule 0.15 mm + 0.05 mm
 NS = uuid.UUID('6f1c2e1e-9d0b-4b55-9a51-0d1a5b1f9e01')
 APPLY = '--apply' in sys.argv
 OUT = sys.argv[sys.argv.index('--render') + 1] if '--render' in sys.argv else None
 
 s = open(B).read()
+REDO = sys.argv[sys.argv.index('--redo') + 1].split(',') if '--redo' in sys.argv else []
+for r in REDO:                                   # take the named parts' marks out, to plan them again
+    u = str(uuid.uuid5(uuid.UUID('6f1c2e1e-9d0b-4b55-9a51-0d1a5b1f9e01'), 'pin1mark:' + r))
+    k = s.find('(uuid "' + u + '")')
+    if k < 0:
+        continue
+    a = s.rfind('\n\t\t(fp_poly', 0, k)
+    b = s.find('\n\t\t)', k) + 4
+    s = s[:a] + s[b:]
 t = parse(s)
 
 
@@ -86,7 +96,7 @@ def text_geom(n, tf, frot):
     sz = first(font, 'size') or ['size', '1', '1']
     h, w = num(sz[1]), num(sz[2])
     txt = n[2] if n[0] == 'property' else n[2]
-    L = max(1, max(len(x) for x in str(txt).split('\n'))) * w * 0.8
+    L = max(1, max(len(x) for x in str(txt).split('\n'))) * w * 0.9
     cx, cy = tf(num(at[1]), num(at[2]))
     a = num(at[3]) if len(at) > 3 else 0
     just = [x for x in (first(eff, 'justify') or [])[1:]]
@@ -174,8 +184,8 @@ inside = box(min(xs), min(ys), max(xs), max(ys)).buffer(-EDGE_CLR)
 from shapely.strtree import STRtree
 pad_items = [(f, pp['geom']) for f in fps for pp in f['pads']]
 pad_tree = STRtree([g for _, g in pad_items])
-silk_items = [(f, g) for f in fps for g in f['silk'] + f['texts']] + [(None, g) for g in board_silk + board_text]
-silk_tree = STRtree([g for _, g in silk_items])
+silk_items = [(f, g, 0) for f in fps for g in f['silk']] + [(f, g, 1) for f in fps for g in f['texts']] + [(None, g, 1) for g in board_silk + board_text]
+silk_tree = STRtree([g for _, g, _ in silk_items])
 crt_items = [(f, f['crt']) for f in fps if f['crt'] is not None]
 crt_tree = STRtree([g for _, g in crt_items])
 fab_items = [(f, f['fab']) for f in fps if f['fab'] is not None]
@@ -209,8 +219,8 @@ def check(f, shape_abs, strict=True):
     for i in pad_tree.query(shape_abs, predicate='dwithin', distance=PAD_CLR):
         why.append('pad ' + pad_items[i][0]['ref'])
     for i in silk_tree.query(shape_abs, predicate='dwithin', distance=SILK_CLR):
-        o = silk_items[i][0]
-        if o is not f:
+        o, _, is_text = silk_items[i]
+        if o is not f or is_text:             # KiCad checks a part's own text against its silk too
             why.append('silk ' + (o['ref'] if o else 'board'))
     items, tree = (crt_items, crt_tree) if strict else (fab_items, fab_tree)
     for i in tree.query(shape_abs, predicate='intersects'):
