@@ -6633,3 +6633,9 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   `output/fab-2026-12-08` is stale until Seán re-exports it in KiCad 10. Not yet checked against a real part: the
   land is inferred from Harwin's text and KiCad's latched MV footprint. The order adds 20 board nuts (G125-4500000B),
   which no list had.
+- Correction, same evening: Seán's KiCad 10 export of D-9Dec.6's board reported 499 clearance errors, every one a
+  track or via against a GND pour (0.2005 mm against KiCad 10's 0.3 mm pour clearance). The pours written back from
+  KiCad 9 (`kicad/fillback.py`) were filled to KiCad 9's reading of the rules; KiCad 9's DRC passed them. That export
+  is not for JLC: the pours must be refilled in KiCad 10 (B, save) and the fab set exported again. Also fixed: the
+  library copy of `Ogma2:G125-MV10605M2P` kept two short silk lines the board copy had dropped, so KiCad 10 listed two
+  more footprint mismatches.

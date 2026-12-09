@@ -52,9 +52,8 @@ lib = lib.replace('(property "Value" "G125-MS10605M2P"', '(property "Value" "G12
 lib = lib.replace('(attr smd)', '(attr through_hole)')
 lib = re.sub(r'\(start -3\.16 2\.56\)(\s*)\(end -5\.15 2\.56\)', r'(start 5.15 2.56)\1(end -5.15 2.56)', lib)
 lib = re.sub(r'\(start -1\.86 -2\.56\)(\s*)\(end -5\.15 -2\.56\)', r'(start 5.15 -2.56)\1(end -5.15 -2.56)', lib)
-for a, b in (('1.86 -2.56', '5.15 -2.56'), ('1.86 2.56', '5.15 2.56')):
-    lib = re.sub(r'\n  \(fp_line\s*\(start %s\)\s*\(end %s\)[^)]*\)[^)]*\)\s*\(layer "F\.SilkS"\)\)'
-                 % (re.escape(a), re.escape(b)), '', lib)
+lib, n = re.subn(r'\n  \(fp_line\n    \(start 1\.86 -?2\.56\)\n.*?\(layer "F\.SilkS"\)\)', '', lib, flags=re.S)
+assert n == 2, 'library silk edit failed'
 for n, (x, y) in PINS.items():
     shape = 'rect' if n == '1' else 'circle'
     new = ('(pad "%s" thru_hole %s\n    (at %g %g)\n    (size %g %g)\n    (drill %g)\n    (layers "*.Cu" "*.Mask")\n'
