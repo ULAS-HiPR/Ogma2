@@ -6683,3 +6683,4 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   [the adversarial review prompts](docs/briefs/burrito-adversarial-review.md): power and protection; processors,
   clocks, resets and buses; pyro and arming safety; manufacture and assembly. Each S1 or S2 finding goes to a second
   model to confirm before anything changes.
+- The four review agents are each Opus 5.5 on extra (Seán, 9 Dec).
