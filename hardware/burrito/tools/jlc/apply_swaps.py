@@ -1,4 +1,4 @@
-"""apply_swaps.py : D-8Dec.3. Write the same-footprint swaps into Burrito's schematic symbols and PCB
+"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2. Write the same-footprint swaps into Burrito's schematic symbols and PCB
 footprints, and mark the parts fitted by hand after delivery (Assembly field), so jlc_files.py leaves them
 out of JLC's BOM and position file while our own BOM keeps them. No footprint, pad or net changes.
 Run from hardware/burrito; the board and sheets stay in KiCad 10 format. Idempotent.
@@ -21,14 +21,26 @@ SWAPS = {
                                'outline, pads 0.25 x 0.275 mm, centres +-0.7625 mm, 0.5 mm pitch, pin 1 corner '
                                'and pin order as Ogma2:BMP390 (drawn from BST-BMP390-DS002). Pin functions '
                                'identical (table 28). I2C 0x46 (SDO to GND).'},
-    'C1403': {'Value': '1000u 10V polymer', 'MPN': 'SVZ1AM102FBRE00RAXXX', 'Manufacturer': 'AISHI',
-              'LCSC': 'C2939794',
-              'Implementation_Note': 'Flight hold-up only. AISHI VZ series, polymer, 1000 uF 10 V, 15 mOhm, '
-                                     'phi 8 x 11.5 mm (11.8 max); not AEC-Q200. Replaces Nichicon '
-                                     'PCW0J102MCO1GS, which JLC does not stock (D-8Dec.3). Terminals (AiSHi VZ '
-                                     'data, phi 8: A = B 8.3, C 9.0, P 3.1, W 0.7-1.1) sit inside the '
-                                     'CP_Elec_8x10 lands (gap 3.0, span 10.0, width 2.5). 3D model scaled to '
-                                     '11.5 mm.'},
+    # D-9Dec.2: back to the original Nichicon (hand-fit; the AISHI was only for JLC, which had 4 of 5)
+    'C1403': {'Value': '1000u 6.3V polymer', 'MPN': 'PCW0J102MCO1GS', 'Manufacturer': 'Nichicon', 'LCSC': '',
+              'Implementation_Note': 'Flight hold-up only. Nichicon PCW, polymer, 1000 uF 6.3 V, phi 8 x 10 mm, '
+                                     'AEC-Q200. Fitted by hand (D-9Dec.1, D-9Dec.2). Its land was checked against '
+                                     'Nichicon\'s data on 22 Nov (schematic-status, step 11).'},
+    # D-9Dec.2: parts bought for hand-fitting, chosen on stock (9 Dec 2026)
+    'U3604': {'Value': 'W25Q01JVSFIQ', 'MPN': 'W25Q01JVSFIQ', 'Manufacturer': 'Winbond', 'LCSC': 'C2962013',
+              'Library_Check': 'D-9Dec.2: 1 Gbit for Rev A; no 2 Gbit part in SOIC-16 300 mil was buyable. Winbond '
+                               'W25Q01JV datasheet rev B, SOIC-16 300 mil (SF): 1 IO3, 2 VCC, 3 /RESET, 4-6 NC, '
+                               '7 /CS, 8 DO/IO1, 9 IO2, 10 GND, 11-14 NC, 15 DI/IO0, 16 CLK, as the pads. Two '
+                               '512 Mbit dies (die select C2h); IQ = QE fixed 1; powers up in 3-byte addressing.'},
+    'U201': {'Value': 'STM32H573VIT6', 'MPN': 'STM32H573VIT6',
+             'Library_Check': 'D-9Dec.2: ST open pin data, STM32H573VITx against STM32H563VITx: all 100 pins, '
+                              'names, types and alternate functions identical; the H573 adds AES, SAES and OTFDEC.'},
+    'U1301': {'Value': 'TPSM63603SRDHR', 'MPN': 'TPSM63603SRDHR',
+              'Library_Check': 'D-9Dec.2: TI TPSM63603 product page: the S suffix adds spread-spectrum '
+                               'modulation; same RDH 30-pin package and orderable family.'},
+    'U7101': {'Value': 'INA228AQDGSRQ1', 'MPN': 'INA228AQDGSRQ1',
+              'Library_Check': 'D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, '
+                               '8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads.'},
 }
 HAND = ('U7101', 'U3604', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
         # D-9Dec.1: short at JLC on 9 Dec, bought from DigiKey or Mouser and fitted by hand
@@ -100,9 +112,9 @@ for m in re.finditer(r'\n\t\(footprint "([^"]+)"\n.*?\n\t\)', s, re.S):
     nb = b
     for k, v in want[ref].items():
         nb = set_prop(nb, k, v, lambda k, v: PCB_PROP.format(k=k, v=v, u=uuid.uuid4()))
-    if ref == 'C1403':        # 11.5 mm can on the 8 x 10 model: scale height only
+    if ref == 'C1403':        # D-9Dec.2: the 8 x 10 mm Nichicon again, so the model's own height
         nb = re.sub(r'(CP_Elec_8x10\.step"\n\t\t\t\(offset\n\t\t\t\t\(xyz [^)]*\)\n\t\t\t\)\n\t\t\t\(scale\n\t\t\t\t\(xyz )'
-                    r'[^)]*\)', r'\g<1>1 1 1.15)', nb)
+                    r'[^)]*\)', r'\g<1>1 1 1)', nb)
     onboard.add(ref)
     if nb != b:
         out.append(s[last:m.start()] + nb); last = m.end()

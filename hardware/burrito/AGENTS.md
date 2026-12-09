@@ -7,7 +7,8 @@ This is a tracked engineering draft in the Ogma2 monorepo, not manufacturing or 
   21 November 2026 (capture specification, D-21Nov.9) and re-allocated for the
   placement on 22 November (capture step 19, D-22Nov.25) and for the escapes on
   4 December (capture step 23, D-4Dec.2), with exact native net
-  names: flight STM32H563VIT6 (LQFP100), comms STM32H563RIT6 (LQFP64). The
+  names: flight STM32H563VIT6 (LQFP100), comms STM32H563RIT6 (LQFP64); the Rev A boards carry the pin-identical
+  STM32H573VIT6 as flight (D-9Dec.2). The
   7 September versions are in history/baseline-2026-09-08/inputs. Pin functions
   may change once the check passes (D-23Nov.16, standing-rules.md): record the
   decision and check it against ST's pin data in
@@ -30,8 +31,7 @@ This is a tracked engineering draft in the Ogma2 monorepo, not manufacturing or 
   provenance, update intentional library hashes, and rerun native checks.
 - J101 (Molex Nano-Fit 105311-1102) uses `Ogma2:105311-1102`, drawn by script
   from Molex's drawing SD-105311-100 rev H (capture step 15, D-22Nov.13); no
-  105309 substitute. C1403 is AISHI SVZ1AM102FBRE00RAXXX since D-8Dec.3; its terminals sit
-  inside the CP_Elec_8x10 lands (AiSHi VZ data).
+  105309 substitute. C1403 is the Nichicon PCW0J102MCO1GS again (D-9Dec.2), fitted by hand.
 - Preserve symbol UUID paths, DNP flags, pad nets and schematic-sheet groups.
 - Use the parent Ogma2 review branch; do not initialise a nested repository.
   Publication is not purchase, hazardous-test or flight authority.

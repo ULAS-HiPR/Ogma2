@@ -88,11 +88,11 @@ flowchart LR
 
 | Block | Parts | Why |
 | --- | --- | --- |
-| Flight processor | STM32H563VIT6 | Owns deadlines and every vehicle action; runs with comms held in reset |
+| Flight processor | STM32H563VIT6 (STM32H573VIT6 on the Rev A boards, D-9Dec.2) | Owns deadlines and every vehicle action; runs with comms held in reset |
 | Comms processor | STM32H563RIT6 (D1) | Keeps GNSS, radio and USB off the flight schedule (two processors decided, D-6.12) |
 | Sensors | LSM6DSV32X + ICM-42688-P, ADXL375 (±200 g), BMP580 + MS5607 | Independent buses; 47 Ω supply links so one dead short can't pull down the flight rail |
 | Magnetometer | MMC5983MA on its own I²C bus, top end of the board | Heading and roll reference for roll control and the grid fins; never gates flight decisions (D-2Nov.11) |
-| Recording | 256 MiB NOR, flight-owned | Evidence survives losing the radio |
+| Recording | 256 MiB NOR, flight-owned (128 MiB on the Rev A boards, D-9Dec.2) | Evidence survives losing the radio |
 | GNSS | MAX-M10S, external passive antenna | Position and time when valid; 80 km / 4 g / 500 m/s limits |
 | Radio and service | Wio-LR2021 on SMA; USB-C on comms | Telemetry and ground service; ground link not yet tested |
 | Supervision | TPS3808 supervisors, TPS3430 watchdog, internal RTC | Reset evidence; not a redundant computer |

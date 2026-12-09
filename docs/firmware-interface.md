@@ -163,7 +163,7 @@ the kernel mux sources, VOS and flash wait states.
 
 ## Flight MCU pins
 
-STM32H563VIT6, LQFP100 (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
+STM32H563VIT6, LQFP100; the Rev A boards carry the pin-identical STM32H573VIT6 (D-9Dec.2: build for the H573 target) (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
 and power-off: pulled down externally, or open drain and released. Pins not
 listed are supplies, ground, VCAP or unused.
 
@@ -207,7 +207,7 @@ PD6 (87) and PE0 (97) are no-connect since D-1Dec.10; PD7 (88) is `COMMS_RESET_R
 | BMP580 (D-8Dec.3) | I²C1: PB6 SCL, PB7 SDA (AF4) | — | 400 kHz; 50 Hz; address 0x46 (SDO to GND); INT unconnected, so INT_CONFIG int_en = 1, int_od = 0 |
 | MS5607 | I²C2: PB10 SCL, PB3 SDA (AF4) | — | 400 kHz; OSR4096, 50 Hz |
 | MMC5983MA | I²C3: PA8 SCL, PC9 SDA (AF4), address 0x30 | PD3 (EXTI3), optional | 400 kHz; BW = 01 (100 Hz, 0.6 mG) |
-| MX66L2G45G NOR | OCTOSPI1 quad: PA3 CLK (AF3), PE11 NCS (AF6), PD11 / PD12 / PE2 / PD13 IO0–3 (AF9) | — | 16 MHz to start |
+| MX66L2G45G NOR (Rev A boards: W25Q01JVSFIQ, 1 Gbit as two 512 Mbit dies, die select C2h, D-9Dec.2) | OCTOSPI1 quad: PA3 CLK (AF3), PE11 NCS (AF6), PD11 / PD12 / PE2 / PD13 IO0–3 (AF9) | — | 16 MHz to start |
 
 Check every AF number against ST DS14258 when the clock tree is built.
 

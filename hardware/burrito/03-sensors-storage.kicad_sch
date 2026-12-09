@@ -3434,7 +3434,7 @@
 				)
 			)
 		)
-		(property "Value" "MX66L2G45GMI00"
+		(property "Value" "W25Q01JVSFIQ"
 			(at 449.58 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3477,7 +3477,7 @@
 				)
 			)
 		)
-		(property "MPN" "MX66L2G45GMI00"
+		(property "MPN" "W25Q01JVSFIQ"
 			(at 449.58 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -3488,7 +3488,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Macronix"
+		(property "Manufacturer" "Winbond"
 			(at 449.58 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -3499,7 +3499,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "transcribed and checked: Macronix PM2404 Rev1.1 p7 SOP16 pin list; visual source confirmation pending; pending dimensional audit"
+		(property "Library_Check" "D-9Dec.2: 1 Gbit for Rev A; no 2 Gbit part in SOIC-16 300 mil was buyable. Winbond W25Q01JV datasheet rev B, SOIC-16 300 mil (SF): 1 IO3, 2 VCC, 3 /RESET, 4-6 NC, 7 /CS, 8 DO/IO1, 9 IO2, 10 GND, 11-14 NC, 15 DI/IO0, 16 CLK, as the pads. Two 512 Mbit dies (die select C2h); IQ = QE fixed 1; powers up in 3-byte addressing."
 			(at 449.58 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -3511,6 +3511,17 @@
 			)
 		)
 		(property "Assembly" "Hand-fit after delivery (D-8Dec.3)"
+			(at 449.58 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2962013"
 			(at 449.58 320.04 0)
 			(hide yes)
 			(show_name no)

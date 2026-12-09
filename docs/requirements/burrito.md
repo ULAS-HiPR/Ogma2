@@ -60,7 +60,7 @@ Status:
 
 | ID | Requirement | Source | Mechanism | Verification | Status |
 | --- | --- | --- | --- | --- | --- |
-| B-23 | Full-rate recording from launch detect to LANDED plus a tail; a recording failure never takes control | D-6.9; EX-06 | 256 MiB NOR; RAM pre-trigger; append-only commits | EX-06 | Met |
+| B-23 | Full-rate recording from launch detect to LANDED plus a tail; a recording failure never takes control | D-6.9; EX-06 | 256 MiB NOR (128 MiB on the Rev A boards, D-9Dec.2); RAM pre-trigger; append-only commits | EX-06 | Met |
 | B-24 | Flight data read out after landing without site power | OG-15; IREC R&R-3.6.5 | USB-C on the comms MCU, data only; Burrito runs from its own pack (D-1Dec.9) | Readout from a laptop on battery | Met |
 | B-25 | Telemetry holds to [12] km slant range | OG-12 | LoRa module (868 / 915 MHz) on SMA; antenna behind an RF window or outside | Range test | Open: antenna and RF window, Jay and Arnav |
 | B-26 | Position for recovery; at IREC, an SRAD GPS test report | OG-12; IREC 4.4, R&R-4.4.10.8 | GNSS receiver, passive antenna on SMA | GNSS test; report | Open: report, Arnav |

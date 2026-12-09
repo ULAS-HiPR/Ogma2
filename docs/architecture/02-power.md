@@ -135,7 +135,7 @@ shed or retry the branch (D-1Dec.2, D-2Dec.1).
 | USB limit | U4402 removed at capture; U4401 and the mux U1101 went with D-1Dec.9 |
 | Comms branch enable | `FLIGHT_COMMS_EN` from the `4V_PRE` divider straight to U1501 (D-1Dec.2, D-2Dec.1); `COMMS_BRANCH_EN`'s selection logic is gone |
 | Buck input | U1301 on `VBAT_PROTECTED`, no mux (D-1Dec.9) |
-| Hold-up | C1403 = AISHI SVZ1AM102FBRE00RAXXX, 1000 µF / 10 V polymer (D-8Dec.3; was Nichicon PCW0J102MCO1GS) |
+| Hold-up | C1403 = Nichicon PCW0J102MCO1GS, 1000 µF / 6.3 V (the AISHI SVZ of D-8Dec.3 went with D-9Dec.2) |
 | U101, U1001 | MODE to GND (auto-retry) |
 | Enable bypass | C1006 4.7 µF (D-1Dec.5) |
 | Enable hold | 330 Ω + 470 µF ≥6.3 V, `FC_POWER_HOLD` (PE14) pull-down 1 MΩ: SHDN above 2 V for about 1 s (≥0.75 s worst case) with both 22.1 kΩ pull-downs (D-2Nov.4, D-2Nov.18) |

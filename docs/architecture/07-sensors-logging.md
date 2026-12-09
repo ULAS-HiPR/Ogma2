@@ -40,7 +40,7 @@ axis transform, validity and clipping flag.
 | BMP580 / I²C1 (D-8Dec.3, was BMP390) | Compact pressure for lower flight | 300–1250 hPa; at 9 km (≈308 hPa) it's at its floor |
 | MS560702BA03-50 / I²C2 | Independent pressure conversion | Best accuracy 300–1100 mbar; extended range is less accurate |
 | MMC5983MA / I²C3 | Heading and roll reference for roll control and the grid fins; attitude after a flight (D-2Nov.11) | ±8 G, 0.6 mG RMS at 100 Hz. Needs calibration in the assembled bay; never gates the watchdog or the estimator |
-| MX66L2G45GMI00 / quad SPI | Capacity without a removable card | 256 MiB; program stalls need the RAM buffer |
+| MX66L2G45GMI00 / quad SPI (Rev A boards: W25Q01JVSFIQ, D-9Dec.2) | Capacity without a removable card | 256 MiB (128 MiB on Rev A); program stalls need the RAM buffer |
 
 Two of each sensor type gives range and independent observations, not a vote
 that finds the truth. Shared mounting, power and a blocked vent stay common faults.

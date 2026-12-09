@@ -6586,3 +6586,14 @@ now and the JLC files are regenerated: JLC places 393 of 411 parts. Impedance co
 lines are under a tenth of a wavelength. JLC's 0.2 mm via option is the one the board needs (537 vias at 0.2 mm).
 Earlier the same day the DigiKey and Mouser check of the first hand-fit list found the TPSM63603, INA228, MX66L2G45,
 Gecko connectors and Wio-LR2021 without stock at either, most back between February and May 2027.
+
+## 9 December 2026, evening: the hand-fit order (D-9Dec.2)
+
+JLC quoted €900 for the five boards with 393 parts placed. Seán's cost bet of 8 December (€900 for five fully
+assembled) is graded a miss in his ledger: the JLC figure was exact, but the 18 hand-fit parts per board add about
+€600 ex VAT (MCUs left out, as the bet set them apart). Mouser and DigiKey were read line by line; no 2 Gbit NOR in the
+MX66's footprint could be bought from either. Seán accepted four changes on stock (D-9Dec.2): the 1 Gbit W25Q01JVSFIQ,
+the STM32H573VIT6 (pin data compared against the H563, identical), the spread-spectrum TPSM63603SRDHR and the
+INA228-Q1. C1403 is the Nichicon again. The earliest dates now: U1301 25 Jan, MCUs 22–25 Feb, CAN connectors 2 Mar,
+pyro switches 1 Apr 2027. Still open: whether JLC pastes the unplaced pads (its help page says no), the rotations in
+JLC's placement preview, and which sensor showed no pin-1 mark.

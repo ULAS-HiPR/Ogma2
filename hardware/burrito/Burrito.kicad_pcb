@@ -32685,7 +32685,7 @@
 				)
 			)
 		)
-		(property "Value" "STM32H563VIT6"
+		(property "Value" "STM32H573VIT6"
 			(at 0 9.43 0)
 			(layer "F.Fab")
 			(uuid "29ce2ca0-4354-40fd-a5a7-9a00eb391182")
@@ -32720,7 +32720,7 @@
 				)
 			)
 		)
-		(property "MPN" "STM32H563VIT6"
+		(property "MPN" "STM32H573VIT6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32757,7 +32757,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "pending primary pin audit; pending dimensional audit"
+		(property "Library_Check" "D-9Dec.2: ST open pin data, STM32H573VITx against STM32H563VITx: all 100 pins, names, types and alternate functions identical; the H573 adds AES, SAES and OTFDEC."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35395,7 +35395,7 @@
 				)
 			)
 		)
-		(property "Value" "TPSM63603RDHR"
+		(property "Value" "TPSM63603SRDHR"
 			(at 0 4.5 0)
 			(layer "F.Fab")
 			(uuid "b7213ad1-2fa9-4c76-b759-e63c0a6b564f")
@@ -35430,7 +35430,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM63603RDHR"
+		(property "MPN" "TPSM63603SRDHR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35454,7 +35454,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "transcribed and checked: TPSM63603 pin functions p4; exact RDH30, separate exposed27-30; drawing-derived: nonuniform pad map, stepped extents and EP paste checked; compound-corner fillets and final stencil/release audit pending"
+		(property "Library_Check" "D-9Dec.2: TI TPSM63603 product page: the S suffix adds spread-spectrum modulation; same RDH 30-pin package and orderable family."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -45212,7 +45212,7 @@
 				)
 			)
 		)
-		(property "Value" "MX66L2G45GMI00"
+		(property "Value" "W25Q01JVSFIQ"
 			(at 0 6.1 180)
 			(layer "F.Fab")
 			(uuid "94d96ccf-91a3-5a43-b052-d920cb9f98b7")
@@ -45247,7 +45247,7 @@
 				)
 			)
 		)
-		(property "MPN" "MX66L2G45GMI00"
+		(property "MPN" "W25Q01JVSFIQ"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45259,7 +45259,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Macronix"
+		(property "Manufacturer" "Winbond"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45271,7 +45271,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "transcribed and checked: Macronix PM2404 Rev1.1 p7 SOP16 pin list; visual source confirmation pending; pending dimensional audit"
+		(property "Library_Check" "D-9Dec.2: 1 Gbit for Rev A; no 2 Gbit part in SOIC-16 300 mil was buyable. Winbond W25Q01JV datasheet rev B, SOIC-16 300 mil (SF): 1 IO3, 2 VCC, 3 /RESET, 4-6 NC, 7 /CS, 8 DO/IO1, 9 IO2, 10 GND, 11-14 NC, 15 DI/IO0, 16 CLK, as the pads. Two 512 Mbit dies (die select C2h); IQ = QE fixed 1; powers up in 3-byte addressing."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -45289,6 +45289,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d60f5f5b-2e84-493e-afa9-82c2645d814c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2962013"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e194418-bfd8-410f-88d7-b6a1360b42ee")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -81807,7 +81819,7 @@
 				)
 			)
 		)
-		(property "Value" "1000u 10V polymer"
+		(property "Value" "1000u 6.3V polymer"
 			(at 0 5.2 180)
 			(layer "F.Fab")
 			(uuid "65e0c949-9555-4e4e-86f4-b8b3ef1602fc")
@@ -81842,7 +81854,7 @@
 				)
 			)
 		)
-		(property "MPN" "SVZ1AM102FBRE00RAXXX"
+		(property "MPN" "PCW0J102MCO1GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -81854,7 +81866,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "AISHI"
+		(property "Manufacturer" "Nichicon"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -81879,7 +81891,7 @@
 				)
 			)
 		)
-		(property "Implementation_Note" "Flight hold-up only. AISHI VZ series, polymer, 1000 uF 10 V, 15 mOhm, phi 8 x 11.5 mm (11.8 max); not AEC-Q200. Replaces Nichicon PCW0J102MCO1GS, which JLC does not stock (D-8Dec.3). Terminals (AiSHi VZ data, phi 8: A = B 8.3, C 9.0, P 3.1, W 0.7-1.1) sit inside the CP_Elec_8x10 lands (gap 3.0, span 10.0, width 2.5). 3D model scaled to 11.5 mm."
+		(property "Implementation_Note" "Flight hold-up only. Nichicon PCW, polymer, 1000 uF 6.3 V, phi 8 x 10 mm, AEC-Q200. Fitted by hand (D-9Dec.1, D-9Dec.2). Its land was checked against Nichicon's data on 22 Nov (schematic-status, step 11)."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -81902,7 +81914,7 @@
 				(pins "1" "2")
 			)
 		)
-		(property "LCSC" "C2939794"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -82284,7 +82296,7 @@
 				(xyz 0 0 0)
 			)
 			(scale
-				(xyz 1 1 1.15)
+				(xyz 1 1 1)
 			)
 			(rotate
 				(xyz 0 0 0)
@@ -87514,7 +87526,7 @@
 				)
 			)
 		)
-		(property "Value" "INA228AIDGSR"
+		(property "Value" "INA228AQDGSRQ1"
 			(at 0 2.45 0)
 			(layer "F.Fab")
 			(uuid "ded2bcc1-ef8d-48d7-8a96-a33c8f5c65dc")
@@ -87549,7 +87561,7 @@
 				)
 			)
 		)
-		(property "MPN" "INA228AIDGSR"
+		(property "MPN" "INA228AQDGSRQ1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87586,7 +87598,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "pending primary pin audit; pending dimensional audit"
+		(property "Library_Check" "D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
