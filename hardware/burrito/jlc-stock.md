@@ -10,7 +10,7 @@ no paste layer and arrive clean. The paste syringe leaves the hand-fit order: fi
 
 | Refs | Part | From | How |
 | --- | --- | --- | --- |
-| U1301 | TPSM63603EXTRDHR | Mouser | Flux; hot plate under the board or hot air on the tinned pads; current-limited first power-up |
+| U1301 | TPSM63603EXTRDHR | Mouser | Flux; hot air on the tinned pads, kept off J6101, J103 and J6601 (Molex nylon headers, wave-solder rated), not a hot plate (Rev A review D3); current-limited first power-up |
 | U2302 | TPS3430WDRCR | Mouser | Flux, hot air |
 | C1403 | Nichicon PCW0J102MCO1GS | Mouser | Iron |
 | J101 | Molex 1053111102 | Mouser | Iron, through-hole |

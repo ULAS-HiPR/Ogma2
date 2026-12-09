@@ -121,7 +121,7 @@ shed or retry the branch (D-1Dec.2, D-2Dec.1).
 | Comms MCU, branch or regulator fault | Flight, sensors, NOR, CAN, monitoring | GNSS, radio, USB |
 | CAN or external-port limiter trips | Flight, sensors, NOR, comms | That branch only; the flight MCU restarts it |
 | Flight MCU reset | Comms; committed records | Fresh flight state; flight-owned enables return to off |
-| Supply dip under ≈1 ms | Flight computation | NOR, CAN, GNSS continuity |
+| Supply dip under ≈1 ms | Flight computation, NOR and CAN (all on `FLIGHT_3V3`, held by C1403, D-27Nov.2) | GNSS continuity |
 | Source, buck or ground failure | Only independently powered systems | Everything on the board |
 
 ## What capture changed
@@ -130,7 +130,7 @@ shed or retry the branch (D-1Dec.2, D-2Dec.1).
 | --- | --- |
 | Comms limiter | U1501 before U1801; R1504 = 66.5 kΩ 1% |
 | Services limiter | Removed (D-27Nov.2); was U1601 / R1604 / `SERVICE_POWER_EN` (PE8) |
-| LDO set points | R1701/R1801 = 31.9 kΩ 0.1% over 10 kΩ 0.1%: 3.352 V on both (R1901 removed with U1901, D-27Nov.2) |
+| LDO set points | R1701/R1801 = 32 kΩ 0.1% over 10 kΩ 0.1%: 3.360 V on both (R1901 removed with U1901, D-27Nov.2) |
 | Core enable | Remove U1203; U1401 EN/UVLO from a divider on 4V_PRE (D-6.5) |
 | USB limit | U4402 removed at capture; U4401 and the mux U1101 went with D-1Dec.9 |
 | Comms branch enable | `FLIGHT_COMMS_EN` from the `4V_PRE` divider straight to U1501 (D-1Dec.2, D-2Dec.1); `COMMS_BRANCH_EN`'s selection logic is gone |

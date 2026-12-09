@@ -205,7 +205,7 @@ PD6 (87) and PE0 (97) are no-connect since D-1Dec.10; PD7 (88) is `COMMS_RESET_R
 | ICM-42688-P | SPI2: PB13 SCK, PB14 MISO, PB15 MOSI (AF5); PC8 NCS | PA15 (EXTI15) | 4 MHz; 1 kHz, ±16 g, ±2000°/s |
 | ADXL375 | SPI3: PC10 SCK, PC11 MISO, PC12 MOSI (AF6); PD2 NCS | PB4 (EXTI4) | 2 MHz, mode 3; 800 Hz, ±200 g |
 | BMP580 (D-8Dec.3) | I²C1: PB6 SCL, PB7 SDA (AF4) | — | 400 kHz; 50 Hz; address 0x46 (SDO to GND); INT unconnected, so INT_CONFIG int_en = 1, int_od = 0 |
-| MS5607 | I²C2: PB10 SCL, PB3 SDA (AF4) | — | 400 kHz; OSR4096, 50 Hz |
+| MS5607 | I²C2: PB10 SCL, PB3 SDA (AF4) | — | 400 kHz; OSR4096, 50 Hz; address 0x77 (PS high, CSB to GND) |
 | MMC5983MA | I²C3: PA8 SCL, PC9 SDA (AF4), address 0x30 | PD3 (EXTI3), optional | 400 kHz; BW = 01 (100 Hz, 0.6 mG) |
 | MX66L2G45G NOR (Rev A boards: W25Q01JVSFIQ, 1 Gbit as two 512 Mbit dies, die select C2h, D-9Dec.2) | OCTOSPI1 quad: PA3 CLK (AF3), PE11 NCS (AF6), PD11 / PD12 / PE2 / PD13 IO0–3 (AF9) | — | 16 MHz to start |
 
@@ -220,7 +220,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 | CAN bus 2, to the active board | FDCAN2: PA10 TX, PB5 RX (AF9, checked against ST's open pin data on 21 Nov); PD15 standby, shared | Classical CAN, 500 kbit/s; second TCAN3413 (D-5Nov.3) |
 | Spare test pads | PA9, PA11, PA12 (`TP_PA9`, `TP_PA11`, `TP_PA12`) | Inputs with pull-downs. The ROM bootloader drives these pins, so they carry a pad and nothing else (D-19Nov.3, D-22Nov.25) |
 | Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí; INA237 on the Rev A boards, D-9Dec.5), 0x41 (Churro PROP); INA237 0x44 (Churro ACT); ADS1115 0x48, 0x49; TCA9535 0x20 (Churro charger status) |
-| Watchdog | PE4 `SUPERVISOR_WDI` | Toggled only on earned essential progress |
+| Watchdog | PE4 `SUPERVISOR_WDI` | One falling edge per earned heartbeat, only on essential progress (the TPS3430 counts falling edges only) |
 | Readiness lamp | PB12 | Low or reset = red, high = green |
 | Sounder | PD5 through Q9001 | Magnetic transducer, PUI SMT-1028-T-2-R (D-21Nov.20): drive a 2.83 kHz square wave, its rated frequency; ground only, silent in flight |
 | Debug | PA13 SWDIO, PA14 SWCLK; BOOT0 pulled down | Service only |
@@ -248,10 +248,10 @@ STM32H563RIT6, LQFP64 ([64-pad map](architecture/proposed-comms-pinout.csv); as 
 | Function | Pins |
 | --- | --- |
 | Inter-MCU UART | USART3: PB10 TX, PC11 RX (AF7) |
-| GNSS (MAX-M10S) | USART1: PA9 TX (AF7), PB15 RX (AF4); PA0 PPS (TIM2_CH1); PA3 reset (open drain); PC5 enable |
-| Radio (Wio-LR2021) | SPI1: PA5 SCK, PA6 MISO, PA7 MOSI (AF5), PB12 NSS; PB2 reset, PA4 BUSY, PB0 IRQ (DIO5, EXTI0); PB1 enable. PC3 / PC4 unused, held low |
+| GNSS (MAX-M10S) | USART1: PA9 TX (AF7), PB15 RX (AF4); PA0 PPS (TIM2_CH1); PA3 reset (open drain). PC5 is no-connect (`GNSS_EN` removed, D-27Nov.2) |
+| Radio (Wio-LR2021) | SPI1: PA5 SCK, PA6 MISO, PA7 MOSI (AF5), PB12 NSS; PB2 reset, PA4 BUSY, PB0 IRQ (DIO5, EXTI0). PB1 is no-connect (`LORA_EN` removed, D-27Nov.2). PC3 / PC4 unused, held low |
 | USB | PA11 DM, PA12 DP; PA1 VBUS sense |
-| Source status | PC2 `CC_BAT_VALID` (in), PC1 `CC_BRANCH_FAULT_N` (in, EXTI1). PA2, PA10, PC10, PB4 and PB5 unused since D-22Nov.25 |
+| Source status | PC1 `CC_BRANCH_FAULT_N` has only R9004's pull-up since U4303 went (D-1Dec.3), so it always reads no fault (Rev A review B-5). PC2 is no-connect. PA2, PA10, PC10, PB4 and PB5 unused since D-22Nov.25 |
 | Status and debug | PC0 amber lamp; PA13 / PA14 SWD; PB3 SWO |
 
 Comms has no path to flight reset, the arms or any output, and never gets one.
@@ -303,10 +303,13 @@ Two things move that reading without any leak, so the margin has to cover
 them. With the arm open, part of the test current runs back through each
 TPS1H100's body diode into the unpowered armed rail (once R6310 / R6410 are
 fitted), so the disarmed reading sits about 5% low: ≈0.25 V at the ADC instead
-of ≈0.27 V with the 3.9 kΩ legs (D-2Nov.14). With the arm closed, DIAG_EN is
-tied high, so the TPS1H100 runs its off-state open-load check and its output
-leaks up to 50 µA at 125 °C into the test network: up to ≈+30 mV at the ADC hot,
-a few millivolts at room temperature. Compare the armed reading with the armed
+of ≈0.27 V with the 3.9 kΩ legs (D-2Nov.14). With the arm closed, the
+switch's off-state output leakage runs into the test network. DIAG_EN is on GND
+on all three TPS1H100s (D-1Dec.11), so the open-load check is off and TI gives
+0.5 µA at 25 °C and 5 µA at 125 °C: a few millivolts at the ADC at most. TI's
+−50 µA open-load figure at 125 °C (I_ol,off) doesn't say whether it applies with
+DIAG_EN low (Rev A review C5, `docs/reviews/2026-12-09-burrito-revA/`).
+Compare the armed reading with the armed
 level measured on the bench across temperature, not only with the disarmed one.
 
 **Continuity reading:** the return node reaches the ADC divided by 5.86 (the
@@ -434,7 +437,7 @@ Event rules: [Recovery logic](architecture/10-recovery-logic.md). Format:
 | Clock | 128 MHz to start |
 | Essential loop | 1 kHz; ≤700 µs of essential work per 1 ms, 30% reserve |
 | Estimation and phase policy | 200 Hz |
-| Watchdog | Earned 40 ms heartbeat; TPS3430 reset 170–230 ms |
+| Watchdog | Earned 40 ms heartbeat: one falling edge on WDI each time; the edges must fall 10.35–92.7 ms apart (TPS3430, CWD 10 kΩ to VDD, SET0 = SET1 = 0, TI SBVS366); not a toggle, which puts falling edges 80 ms apart; reset 170–230 ms |
 | Restart targets | Software reset 100 ms; 400 ms from watchdog assertion; 550 ms from the last earned heartbeat |
 | Protected RAM | SRAM2 64 KiB and ECC SRAM3 256 KiB for critical state; SRAM1 for disposable buffers |
 | Log staging | 128 KiB in RAM |

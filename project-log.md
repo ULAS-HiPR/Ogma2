@@ -6684,3 +6684,29 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   clocks, resets and buses; pyro and arming safety; manufacture and assembly. Each S1 or S2 finding goes to a second
   model to confirm before anything changes.
 - The four review agents are each Opus 5.5 on extra (Seán, 9 Dec).
+
+## 9 December 2026, night: the Rev A review reports, and the second check
+
+- The four lens reports and lens D's pin-1 checklist are in
+  [docs/reviews/2026-12-09-burrito-revA](docs/reviews/2026-12-09-burrito-revA/README.md), unedited, at Seán's
+  request: model output, an exception to AGENTS.md's rule. No lens found an S1. Lens A found one S2 and nine S3s,
+  B one and seven, C one and six, D three and five.
+- Second check of the six S2s, in Seán's working session (Claude Opus 5.5, not one of the four), on a KiCad 9 copy of
+  the board:
+  - A1, the 0.3 mm inner-layer feed from U101 to the shunt: confirmed as drawn. Its only load is the buck, and the
+    4 V loads are all limited, so about 1.8 A at most flows in an overload: S3. Widening it in place clashes with
+    In2.Cu neighbours at 0.6, 0.8 and 1.0 mm, so a fix is a hand re-route.
+  - B-1, the TPS3430 can't be disabled: confirmed against TI SBVS366. U2302 is hand-fit, so it goes on once the
+    heartbeat firmware runs; TP9 at 20–80 Hz for SWD after that; Rev B gets a SET0 jumper.
+  - C1, FLIGHT_3V3 0.60 mm from each OUTPUTn_HIGH at the 3.9 kΩ test resistors: confirmed. A meter check on every
+    board before first power and a firmware pre-arm rule; no layout change proposed.
+  - D1, every pour 0.20 mm from the edge against standing rule 4's 0.3 mm: confirmed. At 0.3 and 0.4 mm the KiCad 9
+    refill pulls the pours back to exactly that with no new DRC item and nothing unconnected.
+  - D2, the CPL's rotations are KiCad's: confirmed. The checklist matches the board (60 of 64 rows to the footprint
+    origin, the four connectors to their pad centre; every diode's pad 1 is its cathode).
+  - D3, a hot plate for U1301 reheats three wave-only Molex headers: accepted without re-reading Molex; `jlc-stock.md`
+    now says hot air.
+- Text fixed from the S3s: `02-power.md` (R1701/R1801 32 kΩ, 3.360 V; NOR and CAN ride a short dip),
+  `firmware-interface.md` (one falling edge per heartbeat; comms PC5, PB1, PC2 no-connect and PC1 undriven; DIAG_EN on
+  GND; MS5607 at 0x77). The bench, firmware and Rev B items are listed in the review's README.
+- The README renders link to full-resolution copies, about 64 px/mm (d50fe0a).
