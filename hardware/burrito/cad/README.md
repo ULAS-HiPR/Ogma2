@@ -14,5 +14,8 @@ footprints and the pin-1 marks) came from a KiCad 9 copy, zones refilled (`tools
 `kicad-cli pcb render --side top|bottom -w 1100 -h 2300 --zoom 0.92 --quality high`, every pixel that isn't fully
 opaque (the floor shadow) made transparent, cropped to the board and scaled to 700 px wide. The copper view
 (`docs/assets/burrito-kicad.jpg`) is `kicad-cli pcb export svg --mode-single` of B.Cu, In4–In1, F.Cu, F.Silkscreen
-and Edge.Cuts on the unfilled copy, page size the board, rasterised at 700 px on KiCad's background (#001023). From
-KiCad 10, the same lines on `Burrito.kicad_pcb`. `Burrito.step` above is still the 8 December export.
+and Edge.Cuts on the unfilled copy, page size the board, rasterised on KiCad's background (#001023) and cropped to
+the board, 700 × 1481 px like the renders. The full-resolution copies the README links to
+(`docs/assets/burrito-top-full.png`, `burrito-bottom-full.png`, `burrito-copper-full.png`, about 64 px/mm) are the
+same with `-w 4400 -h 9200` for the renders and the plot rasterised 4272 px wide, cropped to the board, not scaled.
+From KiCad 10, the same lines on `Burrito.kicad_pcb`. `Burrito.step` above is still the 8 December export.

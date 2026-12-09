@@ -13,9 +13,9 @@ still holds the 8 September draft. Nothing is built or flown yet.
 
 <table>
 <tr>
-<td align="center"><img src="docs/assets/burrito-top.png" width="260" alt="Burrito, front, 3D render"></td>
-<td align="center"><img src="docs/assets/burrito-bottom.png" width="260" alt="Burrito, back, 3D render"></td>
-<td align="center"><img src="docs/assets/burrito-kicad.jpg" width="260" alt="Burrito's six copper layers and front silk, plotted by KiCad"></td>
+<td align="center"><a href="docs/assets/burrito-top-full.png"><img src="docs/assets/burrito-top.png" width="260" alt="Burrito, front, 3D render"></a></td>
+<td align="center"><a href="docs/assets/burrito-bottom-full.png"><img src="docs/assets/burrito-bottom.png" width="260" alt="Burrito, back, 3D render"></a></td>
+<td align="center"><a href="docs/assets/burrito-copper-full.png"><img src="docs/assets/burrito-kicad.jpg" width="260" alt="Burrito's six copper layers and front silk, plotted by KiCad"></a></td>
 </tr>
 <tr>
 <td align="center">Front</td>
@@ -26,7 +26,8 @@ still holds the 8 September draft. Nothing is built or flown yet.
 
 60 × 126.95 mm, six layers, 1539 pads, 1076 vias, 362 nets, none unrouted; KiCad 10 DRC 0 errors
 (9 December 2026, `main`). Renders by `kicad-cli pcb render`; the copper view is a `kicad-cli pcb export svg` plot
-of all six copper layers and the front silk, pours hidden (9 December).
+of all six copper layers and the front silk, pours hidden (9 December). Click an image for the full-resolution copy, about
+64 pixels per millimetre, to zoom in.
 
 ## Read in this order
 
