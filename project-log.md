@@ -6577,3 +6577,12 @@ parts, hand-fit list), the position export and the DRC report.
 - Seán, on U1301 (TPSM63603) after Claude suggested JLC Global Sourcing for it alone: "no jlc global sourcing
   please. i can hand fit with hot plate no problem. trust me." U1301 stays hand-fit, as D-8Dec.3 has it; the JLC
   files don't change.
+
+## 9 December 2026: JLC's BOM check, and five more hand-fit lines (D-9Dec.1)
+
+Seán uploaded the fab set to JLC. Its BOM check showed five lines short: both MCUs, the three TPS1H100 pyro switches,
+Q101 and one C1403. He chose to buy them from DigiKey or Mouser and fit them himself. They carry the `Assembly` field
+now and the JLC files are regenerated: JLC places 393 of 411 parts. Impedance control stays off (D-22Nov.2): both RF
+lines are under a tenth of a wavelength. JLC's 0.2 mm via option is the one the board needs (537 vias at 0.2 mm).
+Earlier the same day the DigiKey and Mouser check of the first hand-fit list found the TPSM63603, INA228, MX66L2G45,
+Gecko connectors and Wio-LR2021 without stock at either, most back between February and May 2027.

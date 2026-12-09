@@ -1,5 +1,9 @@
 # Burrito (Croí2): JLC stock
 
+## 9 December 2026: five more lines fitted by hand (D-9Dec.1)
+
+JLC's BOM check showed U201 and U401 (the two STM32H563s), the three TPS1H100BQPWPRQ1 pyro switches, Q101 (CSD18540Q5B) and one of the five C1403s short. They are now hand-fit too: JLC places **393 of 411** (123 lines), **18** are fitted by hand, all listed in `output/fab-2026-12-08/jlc/Burrito-hand-fit.csv`. Distributor stock on 9 Dec was thin: TPS1H100BQPWPRQ1 out at DigiKey until 27 May 2027, STM32H563RIT6 out (one due 10 Feb 2027).
+
 ## 8 December 2026, late: what JLC places and what is fitted by hand (D-8Dec.3)
 
 Seán's order rule (D-8Dec.2) applied after Fable's review. JLC places **400 of the 411 fitted parts** (128 BOM

@@ -30,7 +30,9 @@ SWAPS = {
                                      'CP_Elec_8x10 lands (gap 3.0, span 10.0, width 2.5). 3D model scaled to '
                                      '11.5 mm.'},
 }
-HAND = ('U7101', 'U3604', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606')
+HAND = ('U7101', 'U3604', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
+        # D-9Dec.1: short at JLC on 9 Dec, bought from DigiKey or Mouser and fitted by hand
+        'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101', 'C1403')
 want = {r: dict(v) for r, v in SWAPS.items()}
 for r in HAND:
     want.setdefault(r, {})['Assembly'] = 'Hand-fit after delivery (D-8Dec.3)'
