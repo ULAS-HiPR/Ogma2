@@ -6677,3 +6677,9 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   `tools/pcb/kicad/art60.py`'s table follows so a re-run prints the same. KiCad 9 DRC on a converted copy: no silk
   findings. The README renders were made again (the copper view cropped to the board, as the renders are) with
   full-resolution copies linked from each image. The fab set needs one more KiCad 10 export for the new back silk.
+- Seán's re-export after the back-table fix (5a45ce0): KiCad 10.0.7 DRC, 62 footprint mismatches and the text-height
+  note, 0 unconnected; this zip is the one for the fresh JLC order (the 9 Dec cart was cancelled to wait for the
+  review). Four agents now review Burrito in parallel before the order, one per lens of
+  [the adversarial review prompts](docs/briefs/burrito-adversarial-review.md): power and protection; processors,
+  clocks, resets and buses; pyro and arming safety; manufacture and assembly. Each S1 or S2 finding goes to a second
+  model to confirm before anything changes.
