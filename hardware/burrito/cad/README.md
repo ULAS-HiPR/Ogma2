@@ -9,6 +9,10 @@ Exported 8 December 2026 after the D-8Dec.3 part swaps: same copper and placemen
 is the BMP580 (same stand-in model) and C1403 the 11.5 mm AISHI can (the 8 × 10 model scaled to 11.5 mm in z).
 The tallest parts are the vertical SMA jacks J4501 and J4601 (17.6 mm), then J101 (10.5 mm) and C1403.
 
-The README's renders (`docs/assets/burrito-top.png`, `burrito-bottom.png`, 8 December 2026) came from the same KiCad 9
-copy, zones refilled, with `kicad-cli pcb render --side top|bottom -w 1100 -h 2300 --zoom 0.92 --quality high`,
-the floor shadow masked out and scaled to 700 px wide. From KiCad 10, the same line on `Burrito.kicad_pcb`.
+The README's renders (`docs/assets/burrito-top.png`, `burrito-bottom.png`, 9 December 2026: the through-hole Gecko
+footprints and the pin-1 marks) came from a KiCad 9 copy, zones refilled (`tools/pcb/kicad/fill.py`), with
+`kicad-cli pcb render --side top|bottom -w 1100 -h 2300 --zoom 0.92 --quality high`, every pixel that isn't fully
+opaque (the floor shadow) made transparent, cropped to the board and scaled to 700 px wide. The copper view
+(`docs/assets/burrito-kicad.jpg`) is `kicad-cli pcb export svg --mode-single` of B.Cu, In4–In1, F.Cu, F.Silkscreen
+and Edge.Cuts on the unfilled copy, page size the board, rasterised at 700 px on KiCad's background (#001023). From
+KiCad 10, the same lines on `Burrito.kicad_pcb`. `Burrito.step` above is still the 8 December export.
