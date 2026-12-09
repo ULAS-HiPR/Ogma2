@@ -92,7 +92,7 @@ Check that both MCUs can boot, be programmed and talk to everything.
 
 Try to make a channel fire when it shouldn't, or fail to fire when it should.
 
-- The chain for each of the three channels: the arm connector J6101, the fuses F6101 and F6102, the high sides
+- The chain for each of the three channels: the arm connector J6101, the one fuse F6101 all three share, the high sides
   U6304, U6404 and U6504 (now TPS1H100AQPWPRQ1: pin 14 is a status output, not current sense; DIAG_EN to GND), the
   low sides Q6301, Q6401 and Q6501, the energy links, continuity sensing.
 - The inhibit count: three independent inhibits while disarmed and two while armed. Find any single fault (a shorted
