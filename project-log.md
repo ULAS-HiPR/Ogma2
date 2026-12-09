@@ -6622,3 +6622,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   JLC places 401 parts in 129 lines; 10 are fitted by hand. The Gecko CAN connectors were looked for beyond Mouser and
   DigiKey on 9 Dec: none in stock at Farnell (20 weeks), TME, Genalog or JLC; the reel version G125-MS10605M2R exists
   (Harwin) but no stock was found. RS, Arrow, Avnet and Octopart could not be read from here.
+- J501 and J502 change to the through-hole Harwin G125-MV10605M2P (D-9Dec.6), Seán's call against D-8Dec.2's
+  no-footprint rule: he didn't want SMT pads to carry a locking connector's abuse, and the SMT part had no stock before
+  March. Same Gecko-SL screw-lok interface and cable. `tools/pcb/swap_gecko_mv.py` draws `Ogma2:G125-MV10605M2P`
+  (Harwin DRG-02638 and C125XX, KiCad's 0.95 mm pads; the two 5 mm stud holes stay), swaps it in and re-routes: CAN±
+  coupled to the pins, the REF lines between the pins and the studs, FLIGHT_COMMS_EN (L3) round both pin fields;
+  `clip_backsilk.py` cuts the back art off the new pads (the first DRC found 29 overlaps). KiCad 9 DRC with pours
+  filled then matches the board before the change; connectivity and the weird-trace count are unchanged; the drill file
+  gains exactly twelve 0.55 mm holes. Pours written back with `kicad/fillback.py`. The fab set in
+  `output/fab-2026-12-08` is stale until Seán re-exports it in KiCad 10. Not yet checked against a real part: the
+  land is inferred from Harwin's text and KiCad's latched MV footprint. The order adds 20 board nuts (G125-4500000B),
+  which no list had.

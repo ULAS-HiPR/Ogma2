@@ -7,7 +7,8 @@ U201 STM32H563VGT6 (C18221950, 2,100), U401 STM32H563RGT6 (C22470894, 23), U6304
 (C478465, 1,766) and Q101 CSD18532Q5B (C882766, 1,858). U3604 moves to JLC's listing C5830874 (767; C2962013 had 13).
 U1301 is the TPSM63603EXTRDHR, still fitted by hand. **JLC places 400 of 411 (128 lines); 11 are fitted by hand.**
 Then D-9Dec.5: U7101 is the INA237AIDGSR (C2864837, 9,979) at JLC, and C1403 stays the Nichicon by hand: **401 placed,
-129 lines, 10 by hand.**
+129 lines, 10 by hand.** D-9Dec.6: J501 and J502 are the through-hole G125-MV10605M2P (DigiKey 1,237 on 9 Dec, €12.98), fitted by hand
+with two G125-4500000B nuts each (DigiKey 5,059, €0.46); the SMT G125-MS10605M2P had none before 2 Mar.
 
 ## 9 December 2026: five more lines fitted by hand (D-9Dec.1)
 

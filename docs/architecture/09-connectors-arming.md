@@ -66,8 +66,8 @@ continuity values close.
 | J6102 | Removed | Was the staging arm | D-1Dec.10 |
 | J6601 | Micro-Fit 430450600 | Pyro outputs | 1/2/3 high sides, 4/5/6 switched returns |
 | J6602 | Removed | Was three servos | D-19Nov.2 |
-| J501 | Harwin Gecko-SL G125-MS10605M2P, 2 × 3 (was JST GH) | CAN bus 1 H / L / reference, to Fajita | No power contact; pins 4–6 spare (capture step 5); Fajita's end has to match (D-18Nov.4) |
-| J502 | Harwin Gecko-SL G125-MS10605M2P | CAN bus 2 H / L / reference, to the active board | No power contact (D-5Nov.3, D-18Nov.4) |
+| J501 | Harwin Gecko-SL G125-MV10605M2P, 2 × 3, through-hole with 5 mm M2 board studs and nuts (was the SMT G125-MS10605M2P until D-9Dec.6; JST GH before that) | CAN bus 1 H / L / reference, to Fajita | No power contact; pins 4–6 spare (capture step 5); Fajita's end has to match (D-18Nov.4) |
+| J502 | Harwin Gecko-SL G125-MV10605M2P, as J501 (D-9Dec.6) | CAN bus 2 H / L / reference, to the active board | No power contact (D-5Nov.3, D-18Nov.4) |
 | J4401 | GCT USB4105-GF-A | USB-C service, data only (D-1Dec.9) | Library footprint is KiCad's GCT USB4105 pad for pad (capture steps 11, 11c); a plug left in for flight is held by a clamp on the sled (D-1Dec.13) |
 | J4501 / J4601 | Amphenol 132134 SMA | GNSS / radio | Identical; can be swapped |
 | J2301 / J4201 | TC2030-NL-FP | Flight / comms debug | Development only |

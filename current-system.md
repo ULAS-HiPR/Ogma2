@@ -148,8 +148,8 @@ held off above 45 °C (D-22Nov.5).
 | Pyro arm J6101 | The one arm for all three channels (D-1Dec.10), behind F6101: Molex Mini-Fit Jr. 39281023, 2-way, to an external maintained switch (D-21Nov.12). Must not mate Churro J701 (Micro-Fit 430450200, raw PROP) or the enable loops (D-19Nov.5) |
 | Outputs J6601 | Micro-Fit 430450600: 1/2/3 high sides, 4/5/6 returns through each channel's low side |
 | Servos J6602 | Removed (D-19Nov.2) |
-| CAN J501, bus 1 | Harwin Gecko (D-18Nov.4; was JST GH): 1 CAN H, 2 CAN L, 3 reference; no power. To Fajita, whose end has to match |
-| CAN bus 2 | Harwin Gecko, same pinout, to the active board; reference set at capture (D-5Nov.3) |
+| CAN J501, bus 1 | Harwin Gecko-SL G125-MV10605M2P, through-hole with 5 mm M2 board studs and nuts (D-18Nov.4, D-9Dec.6; was JST GH): 1 CAN H, 2 CAN L, 3 reference; no power. To Fajita, whose end has to match |
+| CAN bus 2 | Harwin Gecko-SL G125-MV10605M2P (J502), same pinout, to the active board; reference set at capture (D-5Nov.3) |
 | Umbilical J801 (Churro) | AV and actuator power pairs plus charge contacts (D-21Nov.2); AV 8.4 V at Churro; part, contact count and mechanism with the vehicle owner |
 | Inter-MCU | Framed UART, 2 Mbaud |
 | Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |

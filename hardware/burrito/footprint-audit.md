@@ -21,7 +21,7 @@ KiCad 9.0.7's, vendored unchanged ([manifest](libraries/board-library-manifest.j
 | `Ogma2:CSD17318Q2` | Q6301, Q6401, Q6501 | TI DQK0006C land pattern, p. 10 (also KiCad Texas_DQK, pad for pad) |  |
 | `Ogma2:CSD18540Q5B` | Q101 | KiCad `Package_TO_SOT_SMD:TDSON-8-1`, pad for pad |  |
 | `Ogma2:ECS-160-10-36Q-ES-TR` | Y201, Y401 | ECS ECX-2236Q suggested land (Rev 2020, p. 1) |  |
-| `Ogma2:G125-MS10605M2P` | J501, J502 | KiCad `Connector_Harwin:Harwin_Gecko_G125-MS10605M2P_2x03_P1.25mm_Vertical`, pad for pad |  |
+| `Ogma2:G125-MV10605M2P` | J501, J502 | Drawn 9 Dec (D-9Dec.6) from `Ogma2:G125-MS10605M2P` (KiCad `Connector_Harwin:Harwin_Gecko_G125-MS10605M2P_2x03_P1.25mm_Vertical`): six 0.55 mm plated holes from Harwin DRG-02638, 0.95 mm pads as KiCad's G125-MVX0605L0X, stud holes kept; numbering per Harwin C125XX. Check against a part before soldering |  |
 | `Ogma2:ICM-42688-P` | U3204 | KiCad `Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y`, pad for pad |  |
 | `Ogma2:INA228AIDGSR` | U7101 | KiCad `Package_SO:VSSOP-10_3x3mm_P0.5mm`, pad for pad |  |
 | `Ogma2:LM73100RPWR` | U1401 | TI RPW0010A land drawing 4225183/A |  |

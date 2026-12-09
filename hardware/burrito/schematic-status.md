@@ -86,7 +86,7 @@ Each step is one commit on main, and Seán reviews each one. The PCB was updated
 | Revised pin maps and [firmware interface](../../docs/firmware-interface.md) | 8 | Done: as-captured maps in libraries/inputs, linked from the firmware interface |
 | J102 position against Ériú's bay answer (Jay): the Samtec pair only mates end to end | Before layout | Overtaken: J102 is a 6-pin GH external port (D-27Nov.3), on the board edge |
 | B-39 series-part values (R516 / F501 bus 1, R517 / F502 bus 2; 0R until then) | Bench | Open |
-| CAN connector series (D-18Nov.4 left it open): drawn as Gecko-SL G125-MS10605M2P, 2×3 vertical SMT with screw-lok fixings; pins 1–3 H / L / reference, 4–6 spare. The latched through-hole G125-MV10605L1 is the alternative. Fajita's end of J501 has to match | Before layout | Decided D-21Nov.13: Gecko-SL stays |
+| CAN connector series (D-18Nov.4 left it open): drawn as Gecko-SL G125-MS10605M2P, 2×3 vertical SMT with screw-lok fixings; pins 1–3 H / L / reference, 4–6 spare. The latched through-hole G125-MV10605L1 is the alternative. Fajita's end of J501 has to match | Before layout | Decided D-21Nov.13: Gecko-SL stays; through-hole G125-MV10605M2P since D-9Dec.6 |
 | Footprint, rating and assembly review (G1) | After layout | Open |
 
 ## Baseline, 8 September 2026
