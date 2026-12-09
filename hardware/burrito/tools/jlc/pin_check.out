@@ -1,0 +1,19 @@
+PASS U6304: TPS1H100BQPWPRQ1 -> TPS1H100AQPWPRQ1: 15 pads compared
+     pad 14 CS->ST net unconnected-(U6304-CS-Pad14)
+     CL: PYRO1_CL; DIAG_EN: GND; EP: GND; GND: GND; IN: PYRO1_FIRE; NC: unconnected-(U6304-NC-Pad1)/unconnected-(U6304-NC-Pad11)/unconnected-(U6304-NC-Pad4); OUT: OUTPUT1_HIGH; ST: unconnected-(U6304-CS-Pad14); VS: PYRO1_ENERGY
+PASS U6404: TPS1H100BQPWPRQ1 -> TPS1H100AQPWPRQ1: 15 pads compared
+     pad 14 CS->ST net unconnected-(U6404-CS-Pad14)
+     CL: PYRO2_CL; DIAG_EN: GND; EP: GND; GND: GND; IN: PYRO2_FIRE; NC: unconnected-(U6404-NC-Pad1)/unconnected-(U6404-NC-Pad11)/unconnected-(U6404-NC-Pad4); OUT: OUTPUT2_HIGH; ST: unconnected-(U6404-CS-Pad14); VS: PYRO2_ENERGY
+PASS U6504: TPS1H100BQPWPRQ1 -> TPS1H100AQPWPRQ1: 15 pads compared
+     pad 14 CS->ST net unconnected-(U6504-CS-Pad14)
+     CL: PYRO3_CL; DIAG_EN: GND; EP: GND; GND: GND; IN: PYRO3_FIRE; NC: unconnected-(U6504-NC-Pad1)/unconnected-(U6504-NC-Pad11)/unconnected-(U6504-NC-Pad4); OUT: OUTPUT3_HIGH; ST: unconnected-(U6504-CS-Pad14); VS: PYRO3_ENERGY
+PASS Q101: CSD18540Q5B -> CSD18532Q5B: 5 pads compared
+     pins 6, 7, 8 share a pad with the same function (footprint merges them)
+     D: ENERGY_TAP; G: BAT_BLOCK_GATE; S: VBAT_BURRITO_INPUT
+PASS U1301: TPSM63603(S)RDHR -> TPSM63603EXTRDHR: 30 pads compared
+     AGND: GND; CBOOT: unconnected-(U1301-CBOOT-Pad20); EN/SYNC: VBAT_PROTECTED; FB: BUCK_FB; PG: BUCK_PG; PGND: GND; RBOOT: unconnected-(U1301-RBOOT-Pad21)/unconnected-(U1301-RBOOT-Pad21)_1/unconnected-(U1301-RBOOT-Pad21)_2; RT: BUCK_RT; SW: unconnected-(U1301-SW-Pad11); VCC: BUCK_VCC; VIN: VBAT_PROTECTED; VLDOIN: 4V_PRE; VOUT: 4V_PRE
+PASS U7101: INA228AQDGSRQ1 -> INA237AIDGSR (pins only: loses ENERGY/CHARGE): 10 pads compared
+     A0: GND; A1: GND; ALERT: unconnected-(U7101-~{Alert}-Pad3); GND: GND; IN+: BURRITO_IN_PLUS; IN-: BURRITO_IN_MINUS; SCL: EXT_SCL; SDA: EXT_SDA; VBUS: BURRITO_VBUS_FILTER; VS: BURRITO_MON_3V3
+PASS U201: STM32H563VITx -> STM32H563VGTx: 100 pins, name/type/signals identical
+PASS U201: STM32H563VITx -> STM32H573VITx: 100 pins, name/type/signals identical
+PASS U401: STM32H563RITx -> STM32H563RGTx: 64 pins, name/type/signals identical

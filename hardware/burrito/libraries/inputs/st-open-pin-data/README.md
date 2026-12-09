@@ -7,5 +7,9 @@
 From [STM32_open_pin_data](https://github.com/STMicroelectronics/STM32_open_pin_data), commit 45c0459 ("Subset of
 official release STM32CubeMX 6.19.0"), fetched 22 November 2026. BSD 3-Clause licence, kept in `LICENSE`. Unchanged.
 
+Added 9 December 2026 from the same repository's `master` branch, unchanged, for the stock alternates
+(`hardware/burrito/alternates.md`, `tools/jlc/pin_check.py`): `STM32H563VGTx.xml` and `STM32H563RGTx.xml` (1 MB
+flash; against the VITx and RITx files only the part name and flash size differ) and `STM32H573VITx.xml`.
+
 `tools/layout/pinswap.py` checks every pin move against them, and capture step 19 takes each moved net's ADC channel
 and AF number from them (stage B2, D-22Nov.25).

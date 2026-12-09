@@ -6600,3 +6600,15 @@ JLC's placement preview, and which sensor showed no pin-1 mark.
 - Seán chose to let JLC place U3604 (W25Q01JVSFIQ, C2962013) rather than buy it at Mouser (D-9Dec.3): JLC now places
   394 parts, 17 are fitted by hand. He also turned down JLC Global Sourcing as too slow: it buys from the same
   distributors, which have none of the gating parts before late January.
+
+## 9 December 2026, late: alternates for the short parts (proposal, `hardware/burrito/alternates.md`)
+
+Opus ran the brief in `docs/briefs/burrito-shortfall-alternates-opus.md`, reading JLC's own part search live
+(16:40–16:50 UTC) instead of the jlcparts scrape, whose stock was days old (TPS1H100B: 273 in the scrape, 1 at JLC).
+JLC stocks a same-footprint alternate for four of the five lines its BOM check showed short: STM32H563VGT6 (2,100) and
+STM32H563RGT6 (23), the same die with 1 MB of flash; TPS1H100AQPWPRQ1 (1,766), a drop-in here because DIAG_EN is
+grounded and pin 14 is unconnected (Claude's earlier "not a swap" was wrong); CSD18532Q5B (1,858). C1403 stays the
+Nichicon by hand. Of D-9Dec.2's four swaps, two would be overturned (the H573 by the H563VGT6, the TPSM63603S by the
+in-stock TPSM63603EXTRDHR) and two stand (INA228-Q1, still backordered to 8 Mar; W25Q01JV, whose BOM listing at JLC
+fell to 13, with 767 under C5830874). `tools/jlc/pin_check.py` checks each alternate pin by pin; all pass. Nothing is
+decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB of flash is enough.
