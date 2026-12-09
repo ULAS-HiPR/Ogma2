@@ -276,7 +276,10 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 
 1. Burrito: the adversarial review passes, four agents with one lens each
    ([prompts](docs/briefs/burrito-adversarial-review.md); the footprint, rating and assembly
-   review before order, G1), then place the JLC order and the hand-fit orders. Burrito limits each CAN reference (B-39, D-21Nov.11).
+   review before order, G1), ran on 9 Dec: no S1, and of the six S2s only D1 (pours 0.2 mm from the edge) changes
+   the board before the order ([reports and second check](docs/reviews/2026-12-09-burrito-revA/README.md)).
+   Then a KiCad 10 export, the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`)
+   and the hand-fit orders. Burrito limits each CAN reference (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
    and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,

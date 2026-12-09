@@ -60,7 +60,8 @@ and [placement-report.json](placement-report.json) describe the 8 September PCB 
 - [Local library inventory](libraries/board-library-manifest.json).
 - [JLC stock](jlc-stock.md): what JLC places, what is fitted by hand and where it comes from.
 - [Adversarial review prompts](../../docs/briefs/burrito-adversarial-review.md): the common brief and the four lenses
-  (power, processors and buses, pyro safety, manufacture and assembly) given to four agents before the Rev A order.
+  (power, processors and buses, pyro safety, manufacture and assembly) given to four agents before the Rev A order;
+  [their reports, the second check and the arrival checks](../../docs/reviews/2026-12-09-burrito-revA/README.md).
 - [Rev A alternates](alternates.md) (D-9Dec.4–6) and the order files in [output/fab-2026-12-08](output/fab-2026-12-08):
   Gerbers and drill, KiCad's DRC report, JLC's BOM and CPL, and the hand-fit list.
 - [Architecture reading pack](../../docs/architecture/README.md).
