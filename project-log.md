@@ -6671,3 +6671,9 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   copy (`tools/pcb/kicad/conv9.py`) finds no silk issues on the board at 637cbfb and finds exactly the three
   warnings on e592962, so it stands in for KiCad 10's silk checks. `output/fab-2026-12-08` still holds the export
   from before the marks until Seán exports again.
+- The back silk's "THIS BOARD" table named the design parts, not the ones the Rev A boards carry: it now reads FLIGHT
+  STM32H563VGT6, COMMS STM32H563RGT6, BARO BMP580, LOG W25Q01JV 1 Gbit NOR and MONITOR INA237 (found in the new back
+  render, fixed on Seán's go, 9 Dec). The five `gr_text` items on the board change, each the same length or shorter, and
+  `tools/pcb/kicad/art60.py`'s table follows so a re-run prints the same. KiCad 9 DRC on a converted copy: no silk
+  findings. The README renders were made again (the copper view cropped to the board, as the renders are) with
+  full-resolution copies linked from each image. The fab set needs one more KiCad 10 export for the new back silk.
