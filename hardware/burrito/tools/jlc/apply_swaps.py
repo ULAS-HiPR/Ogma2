@@ -42,9 +42,11 @@ SWAPS = {
               'Library_Check': 'D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, '
                                '8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads.'},
 }
-HAND = ('U7101', 'U3604', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
+HAND = ('U7101', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
         # D-9Dec.1: short at JLC on 9 Dec, bought from DigiKey or Mouser and fitted by hand
         'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101', 'C1403')
+# D-9Dec.3: U3604 (W25Q01JVSFIQ, C2962013) is placed by JLC again, so it loses its Assembly field
+UNHAND = ('U3604',)
 want = {r: dict(v) for r, v in SWAPS.items()}
 for r in HAND:
     want.setdefault(r, {})['Assembly'] = 'Hand-fit after delivery (D-8Dec.3)'
@@ -83,6 +85,12 @@ def set_prop(block, k, v, new):
     return block[:j] + '\n' + new(k, v) + block[j:]
 
 
+def unhand(block, ref):
+    if ref not in UNHAND:
+        return block
+    return re.sub(r'\n\t\t\(property "Assembly" "[^"]*"\n.*?\n\t\t\)', '', block, count=1, flags=re.S)
+
+
 done = set()
 for f in sorted(glob.glob('*.kicad_sch')):
     s = open(f).read()
@@ -93,7 +101,7 @@ for f in sorted(glob.glob('*.kicad_sch')):
         if not r or r.group(1) not in want:
             continue
         at = re.search(r'\n\t\t\(at ([^)]*)\)', b).group(1)
-        nb = b
+        nb = unhand(b, r.group(1))
         for k, v in want[r.group(1)].items():
             nb = set_prop(nb, k, v, lambda k, v: SCH_PROP.format(k=k, v=v, at=at))
         done.add(r.group(1))
@@ -109,7 +117,7 @@ for m in re.finditer(r'\n\t\(footprint "([^"]+)"\n.*?\n\t\)', s, re.S):
     b = m.group(0); ref = re.search(r'\(property "Reference" "([^"]+)"', b).group(1)
     if ref not in want:
         continue
-    nb = b
+    nb = unhand(b, ref)
     for k, v in want[ref].items():
         nb = set_prop(nb, k, v, lambda k, v: PCB_PROP.format(k=k, v=v, u=uuid.uuid4()))
     if ref == 'C1403':        # D-9Dec.2: the 8 x 10 mm Nichicon again, so the model's own height

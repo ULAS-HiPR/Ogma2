@@ -6597,3 +6597,6 @@ the STM32H573VIT6 (pin data compared against the H563, identical), the spread-sp
 INA228-Q1. C1403 is the Nichicon again. The earliest dates now: U1301 25 Jan, MCUs 22–25 Feb, CAN connectors 2 Mar,
 pyro switches 1 Apr 2027. Still open: whether JLC pastes the unplaced pads (its help page says no), the rotations in
 JLC's placement preview, and which sensor showed no pin-1 mark.
+- Seán chose to let JLC place U3604 (W25Q01JVSFIQ, C2962013) rather than buy it at Mouser (D-9Dec.3): JLC now places
+  394 parts, 17 are fitted by hand. He also turned down JLC Global Sourcing as too slow: it buys from the same
+  distributors, which have none of the gating parts before late January.
