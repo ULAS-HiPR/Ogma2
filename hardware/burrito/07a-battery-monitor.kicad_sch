@@ -2537,7 +2537,7 @@
 				)
 			)
 		)
-		(property "Value" "INA228AQDGSRQ1"
+		(property "Value" "INA237AIDGSR"
 			(at 279.4 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2602,7 +2602,7 @@
 				)
 			)
 		)
-		(property "MPN" "INA228AQDGSRQ1"
+		(property "MPN" "INA237AIDGSR"
 			(at 254 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -2624,7 +2624,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads."
+		(property "Library_Check" "D-9Dec.5: TI SBOSA20A (INA237) against SLYS021A (INA228): DGS pins identical, 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+; 0x40 at A1 = A0 = GND. No ENERGY or CHARGE registers; 16-bit; gain +-0.3 %."
 			(at 254 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -2635,7 +2635,7 @@
 				)
 			)
 		)
-		(property "Assembly" "Hand-fit after delivery (D-8Dec.3)"
+		(property "LCSC" "C2864837"
 			(at 254 170.18 0)
 			(hide yes)
 			(show_name no)

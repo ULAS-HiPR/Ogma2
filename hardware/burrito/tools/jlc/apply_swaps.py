@@ -1,4 +1,4 @@
-"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4. Write the same-footprint swaps into Burrito's schematic symbols and PCB
+"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4, D-9Dec.5. Write the same-footprint swaps into Burrito's schematic symbols and PCB
 footprints, and mark the parts fitted by hand after delivery (Assembly field), so jlc_files.py leaves them
 out of JLC's BOM and position file while our own BOM keeps them. No footprint, pad or net changes.
 Run from hardware/burrito; the board and sheets stay in KiCad 10 format. Idempotent.
@@ -53,16 +53,19 @@ SWAPS = {
     'U1301': {'Value': 'TPSM63603EXTRDHR', 'MPN': 'TPSM63603EXTRDHR',
               'Library_Check': 'D-9Dec.4: TI SLVSGL3 against SLVSFS5A: pin table identical (30 pins); FB 1.0 V; '
                                'RT 16.5 kOhm = 800 kHz in both; TJ -55 to 125 C.'},
-    'U7101': {'Value': 'INA228AQDGSRQ1', 'MPN': 'INA228AQDGSRQ1',
-              'Library_Check': 'D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, '
-                               '8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads.'},
+    # D-9Dec.5: INA237 at JLC now; the INA228-Q1 can't arrive before March
+    'U7101': {'Value': 'INA237AIDGSR', 'MPN': 'INA237AIDGSR', 'Manufacturer': 'Texas Instruments', 'LCSC': 'C2864837',
+              'Library_Check': 'D-9Dec.5: TI SBOSA20A (INA237) against SLYS021A (INA228): DGS pins identical, 1 A1, '
+                               '2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+; 0x40 at A1 = A0 = GND. '
+                               'No ENERGY or CHARGE registers; 16-bit; gain +-0.3 %.'},
 }
-HAND = ('U7101', 'J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
+HAND = ('J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
         # D-9Dec.1: short at JLC on 9 Dec; D-9Dec.4 puts U201, U401, U6304-U6504 and Q101 back on JLC
         'C1403')
 # D-9Dec.3: U3604 (W25Q01JVSFIQ, C2962013) is placed by JLC again, so it loses its Assembly field
 # D-9Dec.4: so are U201, U401, U6304, U6404, U6504 and Q101, as stocked alternates
-UNHAND = ('U3604', 'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101')
+UNHAND = ('U3604', 'U201', 'U401', 'U6304', 'U6404', 'U6504', 'Q101',
+          'U7101')   # D-9Dec.5
 want = {r: dict(v) for r, v in SWAPS.items()}
 for r in HAND:
     want.setdefault(r, {})['Assembly'] = 'Hand-fit after delivery (D-8Dec.3)'

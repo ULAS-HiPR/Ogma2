@@ -6,7 +6,8 @@ Seán accepted the rows of [alternates.md](alternates.md). From JLC's own stock 
 U201 STM32H563VGT6 (C18221950, 2,100), U401 STM32H563RGT6 (C22470894, 23), U6304, U6404 and U6504 TPS1H100AQPWPRQ1
 (C478465, 1,766) and Q101 CSD18532Q5B (C882766, 1,858). U3604 moves to JLC's listing C5830874 (767; C2962013 had 13).
 U1301 is the TPSM63603EXTRDHR, still fitted by hand. **JLC places 400 of 411 (128 lines); 11 are fitted by hand.**
-Still open: U7101 and C1403.
+Then D-9Dec.5: U7101 is the INA237AIDGSR (C2864837, 9,979) at JLC, and C1403 stays the Nichicon by hand: **401 placed,
+129 lines, 10 by hand.**
 
 ## 9 December 2026: five more lines fitted by hand (D-9Dec.1)
 

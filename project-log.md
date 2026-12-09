@@ -6618,3 +6618,7 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   them rather than ask Harwin for samples. Still his: U7101 (INA228-Q1 in March or the INA237 at JLC now) and C1403
   (the Nichicon by hand or the Lelon at JLC). `check_schematic_full.py` now expects the Rev A MCUs and NOR; the
   netlist, ERC, DRC and `full-checks.json` need re-running in KiCad 10.
+- Seán said yes to both of Claude's calls (D-9Dec.5): U7101 is the INA237AIDGSR at JLC, C1403 stays the Nichicon by hand.
+  JLC places 401 parts in 129 lines; 10 are fitted by hand. The Gecko CAN connectors were looked for beyond Mouser and
+  DigiKey on 9 Dec: none in stock at Farnell (20 weeks), TME, Genalog or JLC; the reel version G125-MS10605M2R exists
+  (Harwin) but no stock was found. RS, Arrow, Avnet and Octopart could not be read from here.

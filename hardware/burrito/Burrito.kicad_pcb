@@ -87466,7 +87466,7 @@
 				)
 			)
 		)
-		(property "Value" "INA228AQDGSRQ1"
+		(property "Value" "INA237AIDGSR"
 			(at 0 2.45 0)
 			(layer "F.Fab")
 			(uuid "ded2bcc1-ef8d-48d7-8a96-a33c8f5c65dc")
@@ -87501,7 +87501,7 @@
 				)
 			)
 		)
-		(property "MPN" "INA228AQDGSRQ1"
+		(property "MPN" "INA237AIDGSR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87538,7 +87538,7 @@
 				)
 			)
 		)
-		(property "Library_Check" "D-9Dec.2: INA228-Q1 DGS pin table: 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, as INA228 and the pads."
+		(property "Library_Check" "D-9Dec.5: TI SBOSA20A (INA237) against SLYS021A (INA228): DGS pins identical, 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+; 0x40 at A1 = A0 = GND. No ENERGY or CHARGE registers; 16-bit; gain +-0.3 %."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -87561,11 +87561,11 @@
 				(pins "8" "10" "9" "1" "2" "6" "7" "4" "5" "3")
 			)
 		)
-		(property "Assembly" "Hand-fit after delivery (D-8Dec.3)"
+		(property "LCSC" "C2864837"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a4bbee84-a575-4163-816e-b36a72205330")
+			(uuid "ac0d8d5b-c2e6-4dab-9cff-26438c711d24")
 			(effects
 				(font
 					(size 1.27 1.27)

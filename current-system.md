@@ -133,7 +133,7 @@ held off above 45 °C (D-22Nov.5).
 | Radio | Wio-LR2021 (Seeed 100058045), vertical SMA |
 | GNSS | MAX-M10S-00B, external passive antenna via SMA; 80 km / 4 g / 500 m/s limits |
 | Supervision | TPS3808 supervisors, TPS3430 earned-heartbeat watchdog |
-| Current | Croí INA228 0x40 (logic path); Churro: PROP INA228 0x41, ACT INA237 0x44, ADS1115 0x48 and 0x49, charger status TCA9535 0x20 (D-22Nov.4, D-22Nov.5) |
+| Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: PROP INA228 0x41, ACT INA237 0x44, ADS1115 0x48 and 0x49, charger status TCA9535 0x20 (D-22Nov.4, D-22Nov.5) |
 | Outputs | Per channel a TPS1H100 high side and a CSD17318 low side, three channels on the one recovery arm (D-1Dec.10); a stuck high side shows on the continuity reading (D-1Dec.11); no servo outputs (D-19Nov.2) |
 | Churro rail power | Four LM74700-Q1-class ideal-diode stages, fuse and TVS (D-2Nov.7); J801 a Mini-Fit Jr. 2 × 4 with electrolytic damping per pair (D-21Nov.3, D-22Nov.6); PROP and ACT each an LM5069-2 stage, 19.4 A minimum limit (D-22Nov.4); chargers (D-22Nov.5) |
 | CAN | Two TCAN3413 transceivers wired straight to the flight MCU (D-1Dec.3: their logic pins are high impedance unpowered): bus 1 on FDCAN1 (PD1 / PD0), bus 2 on FDCAN2 (PA10 TX, PB5 RX); one standby line on PD15 and the PD10 CAN limiter for both (D-5Nov.3, D-22Nov.25) |

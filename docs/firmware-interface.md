@@ -219,7 +219,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 | CAN bus 1, to Fajita | FDCAN1: PD1 TX, PD0 RX (AF9); PD15 standby, shared with bus 2 | Classical CAN, 500 kbit/s; TCAN3413 |
 | CAN bus 2, to the active board | FDCAN2: PA10 TX, PB5 RX (AF9, checked against ST's open pin data on 21 Nov); PD15 standby, shared | Classical CAN, 500 kbit/s; second TCAN3413 (D-5Nov.3) |
 | Spare test pads | PA9, PA11, PA12 (`TP_PA9`, `TP_PA11`, `TP_PA12`) | Inputs with pull-downs. The ROM bootloader drives these pins, so they carry a pad and nothing else (D-19Nov.3, D-22Nov.25) |
-| Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí), 0x41 (Churro PROP); INA237 0x44 (Churro ACT); ADS1115 0x48, 0x49; TCA9535 0x20 (Churro charger status) |
+| Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí; INA237 on the Rev A boards, D-9Dec.5), 0x41 (Churro PROP); INA237 0x44 (Churro ACT); ADS1115 0x48, 0x49; TCA9535 0x20 (Churro charger status) |
 | Watchdog | PE4 `SUPERVISOR_WDI` | Toggled only on earned essential progress |
 | Readiness lamp | PB12 | Low or reset = red, high = green |
 | Sounder | PD5 through Q9001 | Magnetic transducer, PUI SMT-1028-T-2-R (D-21Nov.20): drive a 2.83 kHz square wave, its rated frequency; ground only, silent in flight |
@@ -407,6 +407,10 @@ Event rules: [Recovery logic](architecture/10-recovery-logic.md). Format:
   correctly. The Croí INA's bus voltage is `BAT_EFUSE_IN`. Churro PROP's INA228
   moves onto its LM5069 stage's 2.5 mΩ shunt (D-22Nov.4): `SHUNT_CAL` = 3277 at
   the same LSB.
+- **Rev A boards (D-9Dec.5):** Croí's 0x40 is an INA237, not an INA228. 16-bit, no ENERGY or CHARGE
+  registers: integrate POWER (W = 0.2 × CURRENT_LSB × POWER) in firmware. CURRENT_LSB 200 µA (±6.55 A; U101
+  limits at about 6 A), `SHUNT_CAL` = 819 for the 5 mΩ shunt (TI SBOSA20A eq. 1: 819.2 × 10⁶ × CURRENT_LSB ×
+  R_SHUNT); ADCRANGE = 0.
 - **INA237** (Churro ACT 0x44, D-22Nov.4): the same 2.5 mΩ stage shunt. Its
   configuration is written at Churro's capture, from its datasheet.
 - **TCA9535** (0x20 on Churro, D-22Nov.5): read the two input-port registers
