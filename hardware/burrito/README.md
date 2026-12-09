@@ -4,6 +4,39 @@
 (D-21Nov.9, 21 November); board placed and routed (3–8 December); the Rev A order set up on 9 December (D-9Dec.7),
 not yet placed. Not a flight release.
 
+## What Burrito does
+
+The Rev A boards, as ordered (9 December 2026).
+
+- Two processors (STM32H563 ×2)
+  - Flight: sensors, state machine, logging, pyro and CAN. Finishes the mission with comms held in reset
+  - Comms: GNSS, radio and USB. Flight can power-cycle it
+- Sensors
+  - IMUs: LSM6DSV32X and ICM-42688-P, plus ADXL375 for high g (±200 g)
+  - Barometers: BMP580 (tops out ~9 km) and MS5607, separate buses
+  - Magnetometer: MMC5983MA (heading and roll, non-essential)
+- Logging: 128 MB NOR flash (W25Q01JV), about 20 min at full rate
+- Pyro: 3 channels, one external arm switch, one 4 A fuse, fed ahead of the eFuse so a fault can't kill the logic
+  - Each: high side (TPS1H100, ~2 A limit) and low side (CSD17318), on different pin ports
+  - One channel fires at a time, and only the flight processor can fire
+  - Continuity check before arming; a leaking high side is never fired
+  - Channels 1 and 2 are recovery; 3 is a plain third channel, not for staging or motor ignition
+  - CATS Vega stays as an independent backup (own battery and e-matches)
+- CAN: 2 buses (TCAN3413), 500 kbit/s, locking Harwin Gecko connectors, "peer heard" LED on each
+  - Bus 1 to Fajita, bus 2 to Salsa (Safe, Active or Abort; stale means Safe)
+- Radio and GNSS: LoRa (Wio-LR2021, sub-GHz and 2.4 GHz) and u-blox MAX-M10S, both on SMA
+- Power: 2S pack or Churro in on a Molex Nano-Fit, switched by an external enable loop
+  - Reverse-blocking FET (CSD18532) driven by the eFuse (TPS26630)
+  - 4 V buck (TPSM63603) into 3.3 V regulators (TPS7A91) for flight and comms
+  - Ideal-diode switch (LM73100) and 1000 µF hold-up on flight for short dips
+  - Current-limited switches (TPS2553) on comms, CAN and the external port
+  - Current/voltage monitor (INA237)
+  - Firmware holds the power on after launch
+- Supervision: window watchdog (TPS3430, fed only while flight loops keep up) and reset supervisors (TPS3808)
+- Ports: USB-C for settings and logs only (flashing needs the bay open), 6-pin JST GH to Churro or an I²C sensor, status LEDs, buzzer
+
+## Files and checks
+
 Open [Burrito.kicad_pro](Burrito.kicad_pro), then its schematic and PCB from that project.
 Reopen old editors without saving stale in-memory drawings over these files.
 
