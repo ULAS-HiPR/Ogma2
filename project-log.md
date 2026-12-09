@@ -6639,3 +6639,6 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   is not for JLC: the pours must be refilled in KiCad 10 (B, save) and the fab set exported again. Also fixed: the
   library copy of `Ogma2:G125-MV10605M2P` kept two short silk lines the board copy had dropped, so KiCad 10 listed two
   more footprint mismatches.
+- Seán refilled the pours in KiCad 10 and exported the fab set again: KiCad 10.0.7 DRC, 0 unconnected, no clearance
+  errors, the 53 footprint mismatches and one text-height note of 8 Dec. The drill file has the twelve 0.55 mm holes.
+  This board, zip and DRC report are the ones for JLC.
