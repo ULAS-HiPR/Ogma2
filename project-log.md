@@ -6774,3 +6774,6 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán's calls: Churro ready to order on 20 Dec (4/5); five Burritos complete by about 15 Jan (3/5); the test stand
   not ready for a PCB order before 20 Jan at least (2/5), so he will monitor it closely; Anav ready to order next
   week, 1/5. The target moves from the end of January to mid-January.
+- Pre-order protocol (D-10Dec.5, standing rule): one JLC basket for every board in an order; Seán and Claude pick
+  same-footprint, same-function drop-ins against JLC stock; each board's owner approves them; then the order goes.
+  Seán expects Anav's boards to need drop-ins (4/5).

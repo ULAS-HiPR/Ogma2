@@ -500,3 +500,13 @@ signal nets as well. Asked what it should cover, Seán picked option (c) of thre
    wider, or when a same-net pad lies within 1 mm of the join. Other T joins on thin signal traces stay where the
    router put them. `tools/pcb/wtrace/tees.py` lists the joins in scope; none are added after a copper pass, and any
    one kept is written down with what holds it.
+
+
+## D-10Dec.5 (10 Dec 2026): pre-order protocol
+
+> "It's all going through one basket anyways. I work with you to select what needs changes and give to him for
+> approval then we order." (Thu 10 Dec)
+
+1. **D-10Dec.5 One basket, drop-ins approved by the owner.** Every board in an order goes in one JLC basket. Before
+   ordering, Seán and Claude check each board's BOM against JLC stock and pick drop-ins (same footprint, same function)
+   for the parts that need them; the board's owner approves the swaps; then the order goes.
