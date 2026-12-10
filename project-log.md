@@ -6756,3 +6756,12 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   and CPL from 10 Dec stand (402 placed, 129 lines).
 - README renders redone from the pushed board (front, back, copper plot). 1541 pads, 1088 vias, 362 nets.
 - Next: the JLC order (pad 1 against `pin1-check.csv`), the hand-fit orders, the flight debug cable.
+
+## 10 December 2026: probe points left as they are; Churro at 60 mm
+
+- Anav asked for logic-analyser headers. Of Burrito's 47 bus lines, 36 have no probe point; 29 of those have an 0402
+  resistor pad for a tacked wire, 7 only IC pins. Seán skipped the guess and agreed with Opus's call: no new pads or
+  header for Rev A; firmware logs on TP4 (PA9, USART1 TX); a bench board gets wires on the series resistors (D-10Dec.3).
+- Churro stays the power board, worked at 60 mm wide with its length from placement (D-10Dec.2), as Seán told Alex
+  Thompson on 8 Dec. Burrito's STEP is not re-exported for now (Seán, 10 Dec).
+- README: the Rev A list reads "as designed (10 December 2026)", since the order was cancelled (b319a23).

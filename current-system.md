@@ -232,8 +232,8 @@ Target vehicles, as said at the 14 October requirements meeting:
   switch and logging, and no wires to Ogma. The canard servos and their leads
   keep clear of its hot module.
 
-Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5); Churro, Salsa and Fajita are
-80 mm wide (D-21Nov.6). In Ériú the sled is two-sided or more, with Churro
+Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5). Churro, the power board, is worked at 60 mm wide,
+its length from placement (D-10Dec.2); Salsa and Fajita are 80 mm wide (D-21Nov.6). In Ériú the sled is two-sided or more, with Churro
 directly behind Burrito, so the stack fits the 321 mm bay (D-24Nov.19); the fit
 check is still to do. Burrito's six mounting holes
 have GND rings; the sled mounts it on insulating standoffs or washers
