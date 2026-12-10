@@ -281,7 +281,7 @@ have GND rings; the sled mounts it on insulating standoffs or washers
    Refilled, DRC and exported in KiCad 10 on 10 Dec. Next, once Churro is ready (D-10Dec.4): the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`),
    the hand-fit orders and the flight debug cable (J2301 pin 6 to pin 1 through 1 kΩ). Burrito limits each CAN reference (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
-   and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).
+   and date (Seán, Open), then capture and layout, worked at 60 mm wide, length from placement (D-10Dec.2); ready to order on 20 Dec (Seán's call, D-10Dec.4).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,
    and the barometer above 9 km (Open).
 4. Jay and James: the sled's fit in Ériú's 321 mm bay (D-24Nov.19) and the panel
