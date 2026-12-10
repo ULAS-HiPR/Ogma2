@@ -1848,9 +1848,9 @@
 					)
 				)
 				(pin input line
-					(at 0 -25.4 90)
+					(at 25.4 -17.78 180)
 					(length 5.08)
-					(name ""
+					(name "SET0"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -1996,7 +1996,7 @@
 					(at 0 -25.4 90)
 					(length 5.08)
 					(hide yes)
-					(name "GND_[11,3,6,5]"
+					(name "GND_[11,6,5]"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -2088,10 +2088,6 @@
 	(no_connect
 		(at 127 165.1)
 		(uuid "9f04a88f-af12-5b9c-865f-351bba0bb248")
-	)
-	(no_connect
-		(at 414.02 160.02)
-		(uuid "cb882686-57a3-5b16-8f74-ce5ce9f1577f")
 	)
 	(wire
 		(pts
@@ -4425,6 +4421,243 @@
 				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/a7d09d05-d25a-524e-adc9-0541be9c00f8"
 					(reference "R2310")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 139.7 171.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d2c6a0e-6f4b-5d55-9a4e-2312d10dec01")
+		(property "Reference" "R2312"
+			(at 143.51 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 143.51 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 139.7 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51a351b2-1a0d-5bbf-a1fb-534a5a1693d8")
+		)
+		(pin "2"
+			(uuid "b167dc1c-c719-5d49-94a0-341ee26a4358")
+		)
+		(instances
+			(project "Burrito"
+				(path "/a9e6a58d-37d4-4c26-836a-c708a8c9d69e/a7d09d05-d25a-524e-adc9-0541be9c00f8"
+					(reference "R2312")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 167.64) (xy 139.7 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73142440-9d31-544d-9c6e-f48e111a1575")
+	)
+	(wire
+		(pts
+			(xy 139.7 167.64) (xy 152.4 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a9ea525-1c6d-5418-ae10-d9c50943575d")
+	)
+	(wire
+		(pts
+			(xy 139.7 175.26) (xy 139.7 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a326c413-655d-5a4e-bb0e-8301c412e7f0")
+	)
+	(wire
+		(pts
+			(xy 414.02 160.02) (xy 419.1 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e224c69-c349-5108-8b56-787a75dc04fe")
+	)
+	(junction
+		(at 139.7 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "798eb793-ef0d-5382-8369-9ae53b1a5a5e")
+	)
+	(global_label "WATCHDOG_SET0"
+		(shape bidirectional)
+		(at 152.4 167.64 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify left)
+		)
+		(uuid "0ac46b40-dc2c-5266-a6a9-50bd5912e536")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 139.7 180.34 180)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify right)
+		)
+		(uuid "8826223d-e4b7-5b9b-822a-628da70a5cd2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 139.7 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+	)
+	(global_label "WATCHDOG_SET0"
+		(shape bidirectional)
+		(at 419.1 160.02 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify left)
+		)
+		(uuid "19ad44c7-770a-5c7e-ad65-8f08b8e81266")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 419.1 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
 				)
 			)
 		)

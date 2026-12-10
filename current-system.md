@@ -9,7 +9,7 @@ at a time (D-4Dec.7): KiCad 10 DRC 0 errors and 0 unconnected on 9 December, ERC
 on 7 December, on `main`. The Rev A order (five boards, JLC Standard PCBA) is set up but not
 placed: the boards carry stocked alternates of five parts (D-9Dec.2–5,
 [alternates](hardware/burrito/alternates.md)) and through-hole CAN connectors (D-9Dec.6); JLC
-places 401 parts per board and 10 are fitted by hand (D-9Dec.7). Churro's CAD is still the
+places 402 parts per board and 10 are fitted by hand (D-9Dec.7, D-10Dec.1). Churro's CAD is still the
 8 September draft. No firmware or flight release exists.
 
 ## The system
@@ -265,8 +265,8 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 
 | Item | State |
 | --- | --- |
-| Croí CAD | Schematic: 40 sheets, the 1 December decisions in (branch `apply-1dec`, merged) and D-4Dec.2–3 (capture steps 23–24); KiCad 10 ERC 0 errors, 25 warnings (22 the `Ogma2_Readable_Core` library-table path, 3 PWR_FLAG conflicts), 7 Dec. PCB: 446 footprints, 60 × 126.95 mm on six plated M3 holes, six layers on JLC06161H-3313 (D-22Nov.29), placed island by island (D-3Dec.5) and routed one subcircuit at a time (D-4Dec.7) under the layout rules in [standing-rules.md](standing-rules.md) (D-4Dec.13, D-7Dec.1–.5, .9); KiCad 10.0.7 DRC 0 errors, 0 unconnected (9 Dec), with the rules written for KiCad 10 (D-7Dec.10); front-silk pin-1 and cathode marks outside the part bodies (D-9Dec.7). 3D model: [`hardware/burrito/cad/Burrito.step`](hardware/burrito/cad/README.md) (D-7Dec.8). On `main`. Layout history: [project log](project-log.md). |
-| Rev A order | Set up 9 Dec, not placed (D-9Dec.7). JLC: five boards, six layers, ENIG, filled and capped vias, Standard PCBA on the top side, stencil openings for the unpopulated pads (the hand-fit pads arrive tinned), parts placement confirmed by JLC, DHL Express DDP. JLC places 401 parts per board in 129 lines; 10 are fitted by hand (BZ9001, C1403, J101, J102, J501, J502, U1301, U2302, U4302, U4606) from Mouser, DigiKey and Seeed. About €1.9k for five complete boards. Files: [output/fab-2026-12-08](hardware/burrito/output/fab-2026-12-08); sources: [jlc-stock.md](hardware/burrito/jlc-stock.md). Target: five boards complete by the end of January 2027. |
+| Croí CAD | Schematic: 40 sheets, the 1 December decisions in (branch `apply-1dec`, merged) and D-4Dec.2–3 (capture steps 23–24); KiCad 10 ERC 0 errors, 25 warnings (22 the `Ogma2_Readable_Core` library-table path, 3 PWR_FLAG conflicts), 7 Dec. PCB: 447 footprints (R2312 added 10 Dec), 60 × 126.95 mm on six plated M3 holes, six layers on JLC06161H-3313 (D-22Nov.29), placed island by island (D-3Dec.5) and routed one subcircuit at a time (D-4Dec.7) under the layout rules in [standing-rules.md](standing-rules.md) (D-4Dec.13, D-7Dec.1–.5, .9); KiCad 10.0.7 DRC 0 errors, 0 unconnected (9 Dec), with the rules written for KiCad 10 (D-7Dec.10); front-silk pin-1 and cathode marks outside the part bodies (D-9Dec.7). 3D model: [`hardware/burrito/cad/Burrito.step`](hardware/burrito/cad/README.md) (D-7Dec.8). On `main`. Layout history: [project log](project-log.md). |
+| Rev A order | Set up 9 Dec, not placed (D-9Dec.7). JLC: five boards, six layers, ENIG, filled and capped vias, Standard PCBA on the top side, stencil openings for the unpopulated pads (the hand-fit pads arrive tinned), parts placement confirmed by JLC, DHL Express DDP. JLC places 402 parts per board in 129 lines; 10 are fitted by hand (BZ9001, C1403, J101, J102, J501, J502, U1301, U2302, U4302, U4606) from Mouser, DigiKey and Seeed. About €1.9k for five complete boards. Files: [output/fab-2026-12-08](hardware/burrito/output/fab-2026-12-08); sources: [jlc-stock.md](hardware/burrito/jlc-stock.md). Target: five boards complete by the end of January 2027. |
 | Foinse CAD | 12 pages, 113 parts, unrouted, 60 × 80 mm; ERC clean; DRC 24 + unrouted. The 8 September draft: none of D-21Nov.1, D-21Nov.2, D-22Nov.4–7 or D-27Nov.3 is drawn (Open: Churro Rev A) |
 | Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)); Churro's capture |
 | Firmware | [Firmware interface](docs/firmware-interface.md); build-pipeline brief v0.1.0 (Anav); no target code yet |
@@ -277,8 +277,8 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 1. Burrito: the adversarial review passes, four agents with one lens each
    ([prompts](docs/briefs/burrito-adversarial-review.md); the footprint, rating and assembly
    review before order, G1), ran on 9 Dec: no S1; Fable's pass and Seán's yes put eleven changes into Rev A before the order
-   (D-10Dec.1, [brief](docs/briefs/burrito-revA-changes.md): values and edge clearance done, the copper by hand) ([reports and second check](docs/reviews/2026-12-09-burrito-revA/README.md)).
-   Then a KiCad 10 export, the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`)
+   (D-10Dec.1, [brief](docs/briefs/burrito-revA-changes.md): all applied 10 Dec, checked on KiCad 9) ([reports and second check](docs/reviews/2026-12-09-burrito-revA/README.md)).
+   Then, in KiCad 10, a refill, DRC and export, the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`)
    and the hand-fit orders. Burrito limits each CAN reference (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
    and date (Seán, Open), then capture and layout, working to 80 × 120 mm (D-22Nov.7).

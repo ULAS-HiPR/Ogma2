@@ -2,22 +2,38 @@
 
 9 December 2026. Fable read the four review reports and the second check and proposed what to change; Seán is happy to
 rip up and re-route by hand where it's needed. This brief is Opus's check of Fable's list, with the moves worked out on
-a KiCad 9 copy of the board. Seán approved it on 10 Dec (D-10Dec.1); step 1 is done. Reviews:
+a KiCad 9 copy of the board. Seán approved it on 10 Dec (D-10Dec.1). Reviews:
 [docs/reviews/2026-12-09-burrito-revA](../reviews/2026-12-09-burrito-revA/README.md).
 
-## Order of work
+## Done, 10 December
 
-1. Done 10 Dec (Opus): the four values below, copper-to-edge 0.4 mm in `Burrito.kicad_pro` (D1), no
-   paste on R6310, R6410, R6510 (D4). Pushed to `main`.
-2. Schematic (Seán, KiCad 10): the watchdog SET0 change. Update the PCB from the schematic.
-3. Copper (Seán, by hand): C1, C2, C6605, the shunt feed and the vias, the SET0 route.
-4. Refill (B), DRC, then the bridge scan:
-   `tools/pcb/bridge_scan.py` (run with KiCad's Python, or `exec(open('tools/pcb/bridge_scan.py').read())` in
-   KiCad's scripting console). It must end `0 broken`. Save and push.
-5. Opus: a TP34 line on the back silk if the SET0 route adds a test point, the docs and `decisions.md`, and a KiCad 9
-   check of the pushed board.
-6. Seán: the export (the fish block), then JLC, checking every part's pad 1 against
+Seán asked Opus to go ahead while he was away, so the copper went in as text edits to the KiCad 10 board
+(`tools/pcb/revA_reroute.py`, one step per change, each asserting the copper it expects), checked step by step on a
+KiCad 9 copy: refilled, DRC with no new item and nothing unconnected, `bridge_scan.py` 0 broken and 4 accepted.
+
+| Item | Planned | Done |
+| --- | --- | --- |
+| Values, D1, D4 | as below | as below |
+| C1 | R69n2 turned 180° | As planned. `OUTPUTn_HIGH` reaches R69n2's top pad by a 0.18 mm track up the 0.6 mm gap beside the TPS1H100's exposed pad (fire copper inside its courtyard keeps 0.2 mm). `TEST_MID` runs round R69n1 on F.Cu on channels 1 and 3; on channel 2 (where `OUTPUT2_HIGH` runs 1 mm wide just below) it drops through vias in the two pads to In3. A diagonal between the four pads breaks the 0.5 mm fire rule, and B.Cu fire tracks under channels 1 and 3 leave no room for vias there. |
+| C2 | R8007 turned 180° | R8007 moved 0.3 mm east instead: its armed pad is 0.955 mm from `FLIGHT_3V3`. Turning it would have put the divider's midpoint track within the armed pad's 0.5 mm. |
+| C6605 | ≥0.25 mm east | 0.25 mm east; J6601's "+1-3 -4-6" silk label 0.25 mm east to clear its mask. |
+| A1 shunt feed | 0.6 mm at x ≈ 133.6, two vias each end | 0.6 mm on In2 at x 133.45, the most that fits between BAT_SHDN_N's via and the 4V_PRE and BAT_OV_DIV vias; one GND stitching via moved. No second via fits at either end (R1002, R1406 and the In2 `ENERGY_TAP` run crowd them). |
+| Q101 → U101 | widen the link, three vias | The link wasn't the weak point: the B.Cu `ENERGY_TAP` pour already joins both vias. U101's input sat on its own F.Cu island, split from Q101's drain by BAT_BLOCK_GATE's branch to Q102. That branch now runs on In2, and the F.Cu pour joins U101's input to Q101's drain directly. |
+| Single vias | double them | Seven second vias: both ends of the pyro feed, both 4V_PRE hops, the three VBAT_PROTECTED hops. |
+| SET0 | to J2301 pin 6 with a pull-down | As planned, schematic and board: R2312 10 kΩ left of U2302, In3 under U2302 to a via beside J2301 pin 6. TP8's label moved beside its pad. |
+
+JLC now places 402 parts in 129 lines; the BOM and CPL in `output/fab-2026-12-08/jlc` are regenerated.
+
+## Still to do
+
+1. Seán, KiCad 10, after pulling: open the board and refill (B). The stored pours predate these edits, so an
+   export without a refill would put pour copper over the new tracks. Run DRC. Run Update PCB from Schematic: it
+   should change nothing. Run the bridge scan in the scripting console:
+   `exec(open('/Users/sean/Critical/HiPR/ogma2/ogma2/hardware/burrito/tools/pcb/bridge_scan.py').read())`, ending
+   `0 broken, 4 accepted`. Save and push.
+2. Seán: the export (the fish block), then JLC, checking every part's pad 1 against
    [pin1-check.csv](../reviews/2026-12-09-burrito-revA/pin1-check.csv).
+3. Make the flight debug cable: on the 10-pin side, pin 1 to pin 6 through 1 kΩ.
 
 ## Values (no copper)
 
@@ -30,7 +46,7 @@ a KiCad 9 copy of the board. Seán approved it on 10 Dec (D-10Dec.1); step 1 is 
 
 R7004 (the external port's limiter, also 210 kΩ) stays.
 
-## Copper, by hand
+## Copper: the plan, 9 December
 
 The rule behind C1, C2 and C6605: no single solder bridge may put a supply onto an igniter's high side, the pack or the
 armed rail onto a logic rail, or join two channels' high sides. `bridge_scan.py` checks it at 0.8 mm pad to pad. On

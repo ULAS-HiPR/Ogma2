@@ -6726,3 +6726,18 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   KiCad 10 may count up to three more `lib_footprint_mismatch`; don't update them from the library.
 - Next, Seán in KiCad 10: pull first, then SET0 in the schematic, update the PCB, the copper by hand, refill, DRC,
   bridge scan, push. Then Opus checks the pushed board and regenerates the BOM and CPL.
+
+## 10 December 2026: the review's copper changes, done while Seán was away
+
+- Seán said go and that he wouldn't pull for a while, so Opus made the D-10Dec.1 copper and SET0 changes itself, as
+  text edits to the KiCad 10 board (`tools/pcb/revA_reroute.py`, with `k10edit.py` and `route_one.py`), one subcircuit
+  at a time, each checked on a KiCad 9 copy (refill, DRC, `bridge_scan.py`) and looked at in a plot.
+- C1 as planned (R69n2 turned; OUT up a 0.18 mm track beside the TPS1H100's pad; TEST_MID round R69n1 on F.Cu, or
+  through In3 on channel 2). C2 by moving R8007 0.3 mm, not turning it. C6605 0.25 mm east, with J6601's label.
+- The shunt feed is 0.6 mm on In2, the most that fits; no second via fits at its ends. Q101 to U101: the weak point was
+  U101's input sitting on its own F.Cu island, split from Q101's drain by BAT_BLOCK_GATE's branch to Q102; that branch
+  now runs on In2 and the pours join. Seven second vias on the other feeds.
+- SET0: schematic (U2302's readable symbol gives pin 3 its own place; R2312 10 kΩ; labels to J2301 pin 6) and board
+  (R2312 left of U2302, In3 to J2301 pin 6; TP8's label moved).
+- KiCad 9 copy, refilled: DRC no new item, 0 unconnected; bridge scan 0 broken, 4 accepted. JLC places 402 parts in
+  129 lines; BOM and CPL regenerated. The stored pours are stale until Seán refills in KiCad 10.

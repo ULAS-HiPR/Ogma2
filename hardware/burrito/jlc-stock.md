@@ -2,7 +2,7 @@
 
 ## 9 December 2026, evening: the order as set up (D-9Dec.7)
 
-JLC places **401 of the 411 fitted parts in 129 lines**; 10 are fitted by hand. On the order: six layers
+JLC places **402 of the 412 fitted parts in 129 lines** (R2312 joined with D-10Dec.1); 10 are fitted by hand. On the order: six layers
 (JLC06161H-3313), ENIG, epoxy-filled and capped vias, Standard PCBA on the top side, parts placement confirmed by JLC,
 DHL Express DDP (duties and taxes paid at checkout). **Special stencil: openings for unpopulated pads**, so JLC prints
 and reflows paste on the hand-fit parts' SMD pads and they arrive tinned; the through-hole pads (J101, J501, J502) have
