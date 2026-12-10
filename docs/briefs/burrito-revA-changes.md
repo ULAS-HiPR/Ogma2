@@ -26,12 +26,10 @@ JLC now places 402 parts in 129 lines; the BOM and CPL in `output/fab-2026-12-08
 
 ## Still to do
 
-1. Seán, KiCad 10, after pulling: open the board and refill (B). The stored pours predate these edits, so an
-   export without a refill would put pour copper over the new tracks. Run DRC. Run Update PCB from Schematic: it
-   should change nothing. Run the bridge scan in the scripting console:
-   `exec(open('/Users/sean/Critical/HiPR/ogma2/ogma2/hardware/burrito/tools/pcb/bridge_scan.py').read())`, ending
-   `0 broken, 4 accepted`. Save and push.
-2. Seán: the export (the fish block), then JLC, checking every part's pad 1 against
+1. Done 10 Dec (27c7540): Seán refilled in KiCad 10; DRC 0 errors, 0 unconnected; bridge scan `0 broken, 4 accepted`;
+   exported. Opus checked the push: KiCad 9 DRC 0, every pour 0.400 mm from the edge in the gerbers, no paste on
+   R6310, R6410 or R6510, no part moved since the BOM and CPL.
+2. Seán: JLC, checking every part's pad 1 against
    [pin1-check.csv](../reviews/2026-12-09-burrito-revA/pin1-check.csv).
 3. Make the flight debug cable: on the 10-pin side, pin 1 to pin 6 through 1 kΩ.
 

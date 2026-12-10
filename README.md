@@ -24,9 +24,9 @@ still holds the 8 September draft. Nothing is built or flown yet.
 </tr>
 </table>
 
-60 × 126.95 mm, six layers, 1539 pads, 1076 vias, 362 nets, none unrouted; KiCad 10 DRC 0 errors
-(9 December 2026, `main`). Renders by `kicad-cli pcb render`; the copper view is a `kicad-cli pcb export svg` plot
-of all six copper layers and the front silk, pours hidden (9 December). Click an image for the full-resolution copy, about
+60 × 126.95 mm, six layers, 1541 pads, 1088 vias, 362 nets, none unrouted; KiCad 10 DRC 0 errors
+(10 December 2026, `main`, with the review's Rev A changes). Renders by `kicad-cli pcb render`; the copper view is a `kicad-cli pcb export svg` plot
+of all six copper layers and the front silk, pours hidden (10 December). Click an image for the full-resolution copy, about
 64 pixels per millimetre, to zoom in.
 
 ## Read in this order

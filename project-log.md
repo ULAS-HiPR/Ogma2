@@ -6741,3 +6741,18 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   (R2312 left of U2302, In3 to J2301 pin 6; TP8's label moved).
 - KiCad 9 copy, refilled: DRC no new item, 0 unconnected; bridge scan 0 broken, 4 accepted. JLC places 402 parts in
   129 lines; BOM and CPL regenerated. The stored pours are stale until Seán refills in KiCad 10.
+
+## 10 December 2026: Rev A closed out in KiCad 10
+
+- Seán pulled 239b4a9 and, in KiCad 10.0.7: refilled, DRC, bridge scan in the scripting console (`0 broken, 4
+  accepted`), saved, exported the fab set, pushed 27c7540. Update PCB from Schematic changed nothing (no schematic in
+  the commit).
+- KiCad 10 DRC: 0 errors, 0 unconnected; 65 `lib_footprint_mismatch` warnings (62 before, plus R6310, R6410 and R6510,
+  whose paste-less pads differ from the library on purpose) and the one silk text-height warning (the 0.8 mm pin legend "3v3 SCL SDA GND IO2 IO1" at 156.95, 125.73), as
+  before.
+- Opus checked the push: KiCad 9 copy refilled, DRC 0 and 0 unconnected, bridge scan 0 broken and 4 accepted. In the
+  gerbers every copper layer's nearest feature is 0.400 mm from the board edge; F.Paste has nothing on the three links
+  and paste on R8007 and R2312 as a control. KiCad's save only reformatted three footprints' coordinates, so the BOM
+  and CPL from 10 Dec stand (402 placed, 129 lines).
+- README renders redone from the pushed board (front, back, copper plot). 1541 pads, 1088 vias, 362 nets.
+- Next: the JLC order (pad 1 against `pin1-check.csv`), the hand-fit orders, the flight debug cable.
