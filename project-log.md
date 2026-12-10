@@ -6765,3 +6765,12 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Churro stays the power board, worked at 60 mm wide with its length from placement (D-10Dec.2), as Seán told Alex
   Thompson on 8 Dec. Burrito's STEP is not re-exported for now (Seán, 10 Dec).
 - README: the Rev A list reads "as designed (10 December 2026)", since the order was cancelled (b319a23).
+
+## 10 December 2026: the Rev A order waits for Churro
+
+- Jay wants one combined order to cut shipping and import tax and customs cost, so Burrito waits for Churro and goes
+  to JLC with it (D-10Dec.4). The liquid test stand's PCBs join only if their files are ready within one to two weeks
+  of Burrito and Churro; otherwise the flight boards go without them, since the flight computer is the critical path.
+- Seán's calls: Churro ready to order on 20 Dec (4/5); five Burritos complete by about 15 Jan (3/5); the test stand
+  not ready for a PCB order before 20 Jan at least (2/5), so he will monitor it closely; Anav ready to order next
+  week, 1/5. The target moves from the end of January to mid-January.
