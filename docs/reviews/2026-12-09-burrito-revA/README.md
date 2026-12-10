@@ -65,8 +65,7 @@ For firmware: B-3 (a held-low RX means link down), B-4 (PD7 ODR = 1 before open 
 B-6 (ignore `EXT_IO2` while `EXT_3V3` is off), B-7 (LSEDRV medium-high or high before LSEON), A5 (`CORE_IMON` can
 pass its 1.8 V maximum in an overload; R1406's value is a Rev B item).
 
-For Rev B: B-1 (SET0 jumper), A1 and A2 (feed widths), A5 (R1406), B-3 (pull-ups on the TXU inputs), B-5 (drop
-R9004), C1 (R69n2 rotation), D4 (no paste on the DNP links).
+Taken into Rev A before the order (D-10Dec.1, [the brief](../../briefs/burrito-revA-changes.md)), after Fable's pass on this list: A3 (R1401 30 kΩ), A4 (C1402 10 nF), A5 (R1406 0 Ω), A6 (R502 113 kΩ), D1, D4, C1 and C2 (rotations), a new pair found by `tools/pcb/bridge_scan.py` (C6605's `OUTPUT3_HIGH` 0.595 mm from C6603's `OUTPUT2_HIGH`), A1 and A2 (the shunt feed and the single vias), and B-1 (SET0 to J2301 pin 6 with a pull-down). For Rev B: B-3 (pull-ups on the TXU inputs), B-5 (drop R9004).
 
 Left as written, nothing to change now: A8 (reversed pack at U101's dividers), C5's leakage size, D5 (check Fajita's
 and Salsa's Gecko pad numbering when those boards are drawn), D6 (rails by routed tabs, or ask JLC), D7 (answer JLC's

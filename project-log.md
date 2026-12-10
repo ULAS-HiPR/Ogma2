@@ -6710,3 +6710,19 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   `firmware-interface.md` (one falling edge per heartbeat; comms PC5, PB1, PC2 no-connect and PC1 undriven; DIAG_EN on
   GND; MS5607 at 0x77). The bench, firmware and Rev B items are listed in the review's README.
 - The README renders link to full-resolution copies, about 64 px/mm (d50fe0a).
+
+## 10 December 2026: the review's changes go into Rev A (D-10Dec.1)
+
+- Fable read the four reports and the second check and proposed more than Opus had: three re-routes (the pyro test
+  resistors, the power feeds' single vias, SET0) and four value changes. Opus checked each against TI's datasheets and
+  the board and wrote [the brief](docs/briefs/burrito-revA-changes.md); Fable agreed with Opus's three refinements
+  (SET0 to J2301 pin 6 instead of a test pad, 0.6 mm for the shunt feed, R502's reason). Seán approved the lot.
+- `tools/pcb/bridge_scan.py` (new) lists pad pairs one solder bridge could join to harm. On the board before the
+  re-route: 5 broken (C1 three times, C2, and C6605 against C6603, which no lens had flagged), 4 accepted with an arrival
+  check.
+- Applied on 10 Dec, to the schematic and board: R1401 30 kΩ 0.1%, R1406 0 Ω, R502 113 kΩ, C1402 10 nF
+  (`tools/jlc/apply_swaps.py`); copper-to-edge 0.4 mm in `Burrito.kicad_pro`; no F.Paste on R6310, R6410, R6510.
+  KiCad 9 copy refilled: no new DRC item, 0 unconnected. The three link footprints now differ from the library, so
+  KiCad 10 may count up to three more `lib_footprint_mismatch`; don't update them from the library.
+- Next, Seán in KiCad 10: pull first, then SET0 in the schematic, update the PCB, the copper by hand, refill, DRC,
+  bridge scan, push. Then Opus checks the pushed board and regenerates the BOM and CPL.

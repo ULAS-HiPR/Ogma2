@@ -1,4 +1,4 @@
-"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4, D-9Dec.5. Write the same-footprint swaps into Burrito's schematic symbols and PCB
+"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4, D-9Dec.5, D-10Dec.1. Write the same-footprint swaps into Burrito's schematic symbols and PCB
 footprints, and mark the parts fitted by hand after delivery (Assembly field), so jlc_files.py leaves them
 out of JLC's BOM and position file while our own BOM keeps them. No footprint, pad or net changes.
 Run from hardware/burrito; the board and sheets stay in KiCad 10 format. Idempotent.
@@ -58,6 +58,11 @@ SWAPS = {
               'Library_Check': 'D-9Dec.5: TI SBOSA20A (INA237) against SLYS021A (INA228): DGS pins identical, 1 A1, '
                                '2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+; 0x40 at A1 = A0 = GND. '
                                'No ENERGY or CHARGE registers; 16-bit; gain +-0.3 %.'},
+    # D-10Dec.1: value changes from the Rev A review (docs/briefs/burrito-revA-changes.md), stock of 9 Dec
+    'R1401': {'Value': '30k 0.1%', 'LCSC': 'C723585', 'MPN': 'RT0603BRD0730KL'},       # A3: OVLO 4.72-4.90 V up, 4.30-4.47 V down
+    'R1406': {'Value': '0R', 'LCSC': 'C21189', 'MPN': '0603WAF0000T5E'},               # A5: IMON grounded, unused
+    'R502': {'Value': '113k 1%', 'LCSC': 'C2933131', 'MPN': 'FRC0603F1133TS'},         # A6: CAN limit 207-270 mA
+    'C1402': {'Value': '10n 50V X7R', 'LCSC': 'C15195', 'MPN': 'CL05B103KB5NNNC'},     # A4: dVdT <= 10 nF
 }
 HAND = ('J102', 'U4302', 'U2302', 'U1301', 'BZ9001', 'J501', 'J502', 'J101', 'U4606',
         # D-9Dec.1: short at JLC on 9 Dec; D-9Dec.4 puts U201, U401, U6304-U6504 and Q101 back on JLC

@@ -220,7 +220,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 | CAN bus 2, to the active board | FDCAN2: PA10 TX, PB5 RX (AF9, checked against ST's open pin data on 21 Nov); PD15 standby, shared | Classical CAN, 500 kbit/s; second TCAN3413 (D-5Nov.3) |
 | Spare test pads | PA9, PA11, PA12 (`TP_PA9`, `TP_PA11`, `TP_PA12`) | Inputs with pull-downs. The ROM bootloader drives these pins, so they carry a pad and nothing else (D-19Nov.3, D-22Nov.25) |
 | Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí; INA237 on the Rev A boards, D-9Dec.5), 0x41 (Churro PROP); INA237 0x44 (Churro ACT); ADS1115 0x48, 0x49; TCA9535 0x20 (Churro charger status) |
-| Watchdog | PE4 `SUPERVISOR_WDI` | One falling edge per earned heartbeat, only on essential progress (the TPS3430 counts falling edges only) |
+| Watchdog | PE4 `SUPERVISOR_WDI` | One falling edge per earned heartbeat, only on essential progress (the TPS3430 counts falling edges only). Off while the flight debug cable is plugged in (J2301 pin 6 strapped to pin 1 through 1 kΩ drives SET0 high, D-10Dec.1) |
 | Readiness lamp | PB12 | Low or reset = red, high = green |
 | Sounder | PD5 through Q9001 | Magnetic transducer, PUI SMT-1028-T-2-R (D-21Nov.20): drive a 2.83 kHz square wave, its rated frequency; ground only, silent in flight |
 | Debug | PA13 SWDIO, PA14 SWCLK; BOOT0 pulled down | Service only |

@@ -2,12 +2,12 @@
 
 9 December 2026. Fable read the four review reports and the second check and proposed what to change; Seán is happy to
 rip up and re-route by hand where it's needed. This brief is Opus's check of Fable's list, with the moves worked out on
-a KiCad 9 copy of the board. Nothing here is applied yet. Reviews:
+a KiCad 9 copy of the board. Seán approved it on 10 Dec (D-10Dec.1); step 1 is done. Reviews:
 [docs/reviews/2026-12-09-burrito-revA](../reviews/2026-12-09-burrito-revA/README.md).
 
 ## Order of work
 
-1. Text edits (Opus, after Seán's yes): the four values below, copper-to-edge 0.4 mm in `Burrito.kicad_pro` (D1), no
+1. Done 10 Dec (Opus): the four values below, copper-to-edge 0.4 mm in `Burrito.kicad_pro` (D1), no
    paste on R6310, R6410, R6510 (D4). Pushed to `main`.
 2. Schematic (Seán, KiCad 10): the watchdog SET0 change. Update the PCB from the schematic.
 3. Copper (Seán, by hand): C1, C2, C6605, the shunt feed and the vias, the SET0 route.
@@ -116,6 +116,9 @@ sits at about 3.0 V and the watchdog is off; unplugged, R2312 holds SET0 low and
 plugged in, so it can't be left off by mistake, as a clip on a test pad could. The 1 kΩ means the same cable on comms'
 J4201, where pin 6 is a driven SWO, sources only 3.3 mA. The pin mapping (TC2030 pin 6 to the 10-pin header's pin 6)
 is Tag-Connect's standard one; check it on the cable itself.
+
+Fable: check what your probe does on that pin first. A debugger with a pull-up on SWO disables the watchdog with any
+cable; harmless, but test the watchdog with the probe unplugged.
 
 The simpler fallback is a test pad on `WATCHDOG_SET0`, clipped to 3.3 V. Its drawback is that a clip left on disables
 the watchdog in flight.

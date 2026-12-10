@@ -176,7 +176,7 @@ branch fault without resetting flight.
 
 | Branch | Setting | Limit (calculated) | Restart |
 | --- | --- | --- | --- |
-| CAN U501 | R502 210 kΩ | 109–152 mA | Flight enable |
+| CAN U501 | R502 113 kΩ (D-10Dec.1) | 207–270 mA | Flight enable |
 | External port U7001 (`EXT_3V3`) | R7004 210 kΩ | 109–152 mA | `CHURRO_RETURN_EN` (PE12) |
 | Comms U1501 | R1504 66.5 kΩ | 351–449 mA | On by default; flight pulls it low |
 
