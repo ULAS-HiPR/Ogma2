@@ -6,7 +6,7 @@ not yet placed. Not a flight release.
 
 ## What Burrito does
 
-The Rev A boards, as ordered (9 December 2026).
+The Rev A boards, as designed (10 December 2026).
 
 - Two processors (STM32H563 ×2)
   - Flight: sensors, state machine, logging, pyro and CAN. Finishes the mission with comms held in reset
