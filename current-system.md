@@ -19,7 +19,7 @@ Ogma 2 is HiPR's workhorse flight computer. It owns two boards:
 | Board | Name | Job |
 | --- | --- | --- |
 | Croí2 | Burrito | Flight computer: sensing, estimation, mission state, recording, three pyro outputs on one arm, CAN; separate comms processor for GNSS, radio and USB |
-| Foinse2 | Churro | MCU-less power board: a protected 2S avionics feed and two protected 6S actuator feeds (PROP to Fajita, ACT to Salsa), from the packs or the rail umbilical; charges every pack on the rail; current, voltage and temperature monitoring (D-21Nov.1, D-21Nov.2) |
+| Foinse2 | Churro | MCU-less power board: three identical 2S charge channels (AV, actuator, CATS Vega) and two protected actuator feeds from the 2S actuator pack (PROP to Fajita, ACT to Salsa); the umbilical only charges; current, voltage and temperature monitoring (D-14Dec.5–D-14Dec.8) |
 
 Fajita, the propulsion controller, is ours too since 20 November, as its own
 project (D-20Nov.2); it governs itself. The e-reg is its own board beside the
@@ -67,8 +67,8 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   AV). An RC keeps it on for about 1 s (≥0.75 s worst case) if firmware lets go;
   after any reset in flight firmware re-asserts it within 50 ms; it releases at
   LANDED plus a delay or at a maximum flight time counted from the checkpoint's
-  launch time (D-6.3, D-2Nov.4, D-2Nov.18, D-1Dec.5). U101 and Churro U1001
-  auto-retry. Before launch detect, 4.7 µF on the enable rides J103's loop through
+  launch time (D-6.3, D-2Nov.4, D-2Nov.18, D-1Dec.5). U101 auto-retries; Churro's
+  U1001 became a fuse (D-14Dec.8). Before launch detect, 4.7 µF on the enable rides J103's loop through
   chatter (D-1Dec.5).
 - After an in-flight flight-MCU reset, recovery resumes only through the
   [recovery logic](docs/architecture/10-recovery-logic.md).
@@ -81,15 +81,15 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   (D-2Nov.9). On bus 2 Burrito sends Safe, Active or Abort with a counter at
   10–20 Hz, and stale means Safe (D-5Nov.2). Connectors are Harwin Gecko
   (D-18Nov.4).
-- Foinse owns source entry and protection; Ogma is not a power distributor. On
-  the rail the vehicle runs from a ground umbilical at Churro, through
-  per-source ideal diodes ahead of the eFuses; pulling it hands each feed to its
-  pack. The packs stay in the vehicle and charge through the umbilical: one
-  standalone charger per pack voltage, at maintenance rate, temperature-gated
-  (D-20Nov.1, D-21Nov.2). Churro has three branches: AV (logic and pyro), PROP
-  (Fajita) and ACT (Salsa), the last two from one 6S actuator pack (D-21Nov.1).
-  The CATS Vega has its own cell, charged through its own lead (D-18Nov.2,
-  D-21Nov.2). Each umbilical pair is damped against hot-plug ringing (D-21Nov.3).
+- Foinse owns source entry and protection; Ogma is not a power distributor. Every
+  pack is 2S (D-14Dec.5): AV, actuator and the CATS Vega's. The packs stay in the
+  vehicle and charge through the umbilical (D-20Nov.1, D-14Dec.6); the umbilical
+  carries the charge pair only, and each pack feeds its load all the time, held up
+  by its charger on the rail (D-14Dec.7). Churro is three identical charge
+  channels plus PROP (Fajita) and ACT (Salsa, through its key) from the actuator
+  pack, servos straight off 2S; PROP at 2S is provisional until the actuator
+  inputs exist ([14 Dec pass](docs/briefs/churro-2s-pass.md)). The Vega's pack is
+  charged at its own lead, never through the Vega (LV-0430).
 - Battery, CAN, pyro and servo use keyed, locking board connectors. Bare-wire
   terminals live only on detachable development adapters.
 - J101 takes one source: the pack or Churro (D-27Nov.3). USB carries data only; it
@@ -118,10 +118,10 @@ target ≤150 mA, to be measured.
 
 J103 is the FC battery enable: open means off, upstream circuits stay live. It
 is not an arm and not physical isolation. It is a Molex Micro-Fit 3.0 header,
-single row, two circuits (43650-0215, D-22Nov.18). Churro has separate AV and PROP
-enables. Charging is on board, through the umbilical (D-20Nov.1, D-21Nov.2): a BQ25756
-per 2S and 6S pack and a BQ25185 for the CATS cell, from a 24 V charge pair,
-held off above 45 °C (D-22Nov.5).
+single row, two circuits (43650-0215, D-22Nov.18). Churro has a PROP enable; AV is
+switched by Burrito's own enable loop (D-14Dec.8). Charging is on board, through the
+umbilical: one 2S charger per pack, held off above 45 °C; the charger part and the
+bus voltage are open again (D-14Dec.5, [14 Dec pass](docs/briefs/churro-2s-pass.md)).
 
 ## Parts (8 Sep CAD, with decided changes)
 
@@ -282,7 +282,7 @@ have GND rings; the sled mounts it on insulating standoffs or washers
    Refilled, DRC and exported in KiCad 10 on 10 Dec. Next, once Churro is ready (D-10Dec.4): the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`),
    the hand-fit orders and the flight debug cable (J2301 pin 6 to pin 1 through 1 kΩ). Burrito limits each CAN reference (B-39, D-21Nov.11).
 2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
-   and date (Seán, Open), then capture and layout, worked at 60 mm wide, length from placement (D-10Dec.2), rail bands and no holes (D-14Dec.1, D-14Dec.3), U1001 kept and missing inputs provisional (D-14Dec.2), one shared 6S (D-14Dec.4); ready to order on 20 Dec (Seán's call, D-10Dec.4).
+   and date (Seán, Open), then capture and layout, worked at 60 mm wide, length from placement (D-10Dec.2), rail bands and no holes (D-14Dec.1, D-14Dec.3), missing inputs provisional (D-14Dec.2), every pack 2S, charge-only umbilical, U1001 a fuse (D-14Dec.5–8); ready to order on 20 Dec (Seán's call, D-10Dec.4).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,
    and the barometer above 9 km (Open).
 4. Jay and James: the sled's fit in Ériú's 321 mm bay (D-24Nov.19) and the panel

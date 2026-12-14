@@ -1,5 +1,7 @@
 # Churro requirements
 
+**Revised 14 December 2026 (D-14Dec.5–8, [14 Dec pass](../briefs/churro-2s-pass.md)):** every pack is 2S and the 6S rows below are superseded (C-01, C-02, C-10, C-11, C-21, C-22); the umbilical charges only, so C-08 goes; U1001 is a fuse, so C-06 and C-07's AV half go; C-20 is 60 mm wide since D-10Dec.2. New from the single-fault analysis: each charger blocks reverse current from its pack; each pack's lead is fused at the pack; the charge bus input has over-voltage protection; each charger charges with its load attached. Rows are rewritten at capture.
+
 **Frozen 22 November 2026,** at the accepted power review (D-22Nov.4–7; [review](../briefs/churro-power-review.md)). Changes now go through decisions.md. Values still in [brackets] are open.
 
 Sources: [decisions.md](../../decisions.md) (D2, D-2Nov.7, D-20Nov.1, D-21Nov.1–D-21Nov.3, D-21Nov.10); the [rules sweep](2026-11-21-rules-sweep.md); OG-09.

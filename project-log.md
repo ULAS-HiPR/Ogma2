@@ -6799,3 +6799,20 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   Alex and Jay (c2ad3b3).
 - Churro's length: Seán's call 80 mm (2/5); Opus's estimate about 125 mm (110–145, 2/5), from the 8 September
   draft's courtyards less the Samtec plus about 2,700 mm² decided since, at Burrito's density. Placement settles it.
+
+## 14 December 2026: Churro after the Elon pass, every pack 2S
+
+- Seán asked to step back and run Elon's algorithm on the whole of Churro. Questioning each requirement's owner:
+  the 6S came from solenoid actuation, now servos; on-board charging comes from LV-0310 with Jay's no-hatch, so it
+  stays; PROP stays on Churro; the Vega's pack is charged too (EuRoC SRD v1.1 Appendix C: "if even a single battery
+  is left out"). Fable then took out the umbilical's rail pair and the AV ideal diodes, since a charger now holds
+  each pack, and U1001 became a fuse. Recorded as D-14Dec.5 to D-14Dec.8.
+- Churro is now three identical 2S charge channels plus PROP and ACT. The 6S, its ideal diodes, both LM5069s, the
+  BQ25185 and its buck, and U1001 go.
+- [actuator-2s.py](docs/calculations/actuator-2s.py): ACT at 2S holds with 2S2P; PROP to Fajita holds only with
+  2S2P, 12 AWG and staggered starts, so PROP at 2S is provisional. Seán called 20 A total stall (2/5); the model
+  says about 43 A with staggered starts, 67 A together.
+- The [14 Dec pass](docs/briefs/churro-2s-pass.md) has the mode table and the single-fault analysis: no single fault
+  takes both recovery chains if each pack has its own charger, each charger blocks reverse current, each lead is
+  fused at its pack and the bus input has over-voltage protection. Size: about 85 mm long with boost chargers,
+  115 mm with BQ25756 (MODEL, 2/5), against Seán's 80 mm call.
