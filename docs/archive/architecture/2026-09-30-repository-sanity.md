@@ -137,7 +137,7 @@ ERC JSON, then run DRC with `--schematic-parity`. Pass those fresh files to:
 
 ```text
 python3 -B hardware/croi2/tools/check_schematic_full.py hardware/croi2 <croi-netlist.xml> <croi-erc.json> --output <croi-checks.json>
-python3 -B hardware/foinse2/tools/check_schematic_full.py hardware/foinse2 <foinse-netlist.xml> <foinse-erc.json> --output <foinse-checks.json>
+python3 -B hardware/churro/tools/check_schematic_full.py hardware/churro <foinse-netlist.xml> <foinse-erc.json> --output <foinse-checks.json>
 python3 -B docs/calculations/component-proposal-checks.py
 python3 -B -m unittest discover -s tests/reset_replay -p 'test_*.py'
 python3 -B tools/architecture_budgets.py
@@ -152,4 +152,4 @@ Do not run library installation/rebuild or CAD-save tools just to review.
 [Connector/arming boundary](../../architecture/09-connectors-arming.md) ·
 [Hardware entrypoint](../../../hardware/README.md) ·
 [Native Burrito check evidence](../../../hardware/croi2/full-checks.json) ·
-[Native Churro check evidence](../../../hardware/foinse2/full-checks.json)
+[Native Churro check evidence](../../../hardware/churro/full-checks.json)

@@ -45,7 +45,7 @@ Don't start at the project log or `docs/archive/`.
 
 | Path | Contents |
 | --- | --- |
-| `hardware/burrito/`, `hardware/foinse2/` | Native KiCad projects, tracked directly; no submodules |
+| `hardware/burrito/`, `hardware/churro/` | Native KiCad projects, tracked directly; no submodules |
 | `docs/requirements/` | Requirements with their sources, mechanisms and verification; the dated rules sweep |
 | `docs/architecture/` | Block chapters, behaviour map, capture specification, justifications |
 | `interfaces/` | Owned contracts: power, flight fault, reset, vehicle boundary |

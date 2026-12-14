@@ -203,9 +203,9 @@ the Nano-Fit and ADG7421F footprints from manufacturer drawings. Stored
 8 September results: zero ERC, 24 DRC findings, unrouted. Outline, mounting,
 copper and connector fit are still to do.
 
-Sources: [netlist](../../hardware/foinse2/output/full-netlist.xml) ·
-[schematic status](../../hardware/foinse2/schematic-status.md) ·
-[earlier circuit rationale](../../hardware/foinse2/history/pre-readable-2026-09-08/schematic-status.md) ·
+Sources: [netlist](../../hardware/churro/output/full-netlist.xml) ·
+[schematic status](../../hardware/churro/schematic-status.md) ·
+[earlier circuit rationale](../../hardware/churro/history/pre-readable-2026-09-08/schematic-status.md) ·
 [TPS2663](https://www.ti.com/lit/ds/symlink/tps2663.pdf) ·
 [INA228](https://www.ti.com/lit/ds/symlink/ina228.pdf) ·
 [ADS1115](https://www.ti.com/lit/ds/symlink/ads1115.pdf) ·

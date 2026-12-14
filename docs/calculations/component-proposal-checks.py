@@ -168,7 +168,7 @@ assert short_volts < .55
 assert 2.5 > 2.40  # ideal open; real diagnostic behavior requires fault tests
 for t, v in probe_volts.items():
     assert abs(10000*v/(2.5-v)-2200-12-probe_points[t]) < 1e-6
-churro = ET.parse(ROOT / 'hardware/foinse2/output/full-netlist.xml').getroot()
+churro = ET.parse(ROOT / 'hardware/churro/output/full-netlist.xml').getroot()
 churro_refs = {c.get('ref') for c in churro.findall('./components/comp')}
 new_refs = {'U6201','U6202','C6201','C6202','C6203','R6201','R6202',
             'R6211','R6212','D6201','D6202','TP6201'}

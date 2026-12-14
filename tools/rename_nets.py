@@ -37,7 +37,7 @@ DIFF = {
 }
 SHEETS = {'07-foinse-aux': '07-churro-aux', 'f03-croi-interface': 'f03-burrito-interface'}
 SHEET_FILES = [('hardware/burrito/07-foinse-aux.kicad_sch', 'hardware/burrito/07-churro-aux.kicad_sch'),
-               ('hardware/foinse2/f03-croi-interface.kicad_sch', 'hardware/foinse2/f03-burrito-interface.kicad_sch')]
+               ('hardware/churro/f03-croi-interface.kicad_sch', 'hardware/churro/f03-burrito-interface.kicad_sch')]
 
 STRICT = r'(?<![A-Za-z0-9_]){}(?![A-Za-z0-9_])'
 RE_DIFF = re.compile('|'.join(STRICT.format(re.escape(k)) for k in sorted(DIFF, key=len, reverse=True)))
@@ -104,7 +104,7 @@ def strip_lib_symbols(s):
 
 def transform(path, s):
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-    board = rel.startswith(('hardware/burrito/', 'hardware/foinse2/'))
+    board = rel.startswith(('hardware/burrito/', 'hardware/churro/'))
     prose = board and not path.endswith('.md')
     if path.endswith('.kicad_sch'):
         parts = strip_lib_symbols(s)
@@ -115,7 +115,7 @@ def transform(path, s):
 
 
 def files():
-    for top in ('hardware/burrito', 'hardware/foinse2', 'tools', 'docs', 'interfaces'):
+    for top in ('hardware/burrito', 'hardware/churro', 'tools', 'docs', 'interfaces'):
         base = os.path.join(ROOT, top)
         for dp, dn, fn in os.walk(base):
             dn[:] = [d for d in dn if d not in SKIP_DIRS]

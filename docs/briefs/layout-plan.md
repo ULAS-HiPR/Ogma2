@@ -365,7 +365,7 @@ The brief and the review go together. The accepted points become decision rows.
    - exact netlist deltas, ERC clean;
    - its own checker.
 3. JLC stock for Churro's BOM.
-4. Layout with the same engine: Churro's spec in `hardware/foinse2/layout/`,
+4. Layout with the same engine: Churro's spec in `hardware/churro/layout/`,
    stops S6–S8, then sign-off at S9.
 
 ## 7. Gates before sign-off (both boards)

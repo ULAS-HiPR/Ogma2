@@ -5,7 +5,7 @@ The native KiCad projects live in this repository:
 | Board | Project | State, 9 December 2026 |
 | --- | --- | --- |
 | Croí2 (Burrito) | `burrito/Burrito.kicad_pro` | Captured (40 sheets) and laid out: 446 footprints, 60 × 126.95 mm, six layers, routed; KiCad 10 DRC 0 errors, 0 unconnected; ERC 0 errors; Rev A order set up, not placed (D-9Dec.7) |
-| Foinse2 (Churro) | `foinse2/Foinse2.kicad_pro` | The 8 September draft: 12 pages, 113 symbols, 112 footprints, unrouted |
+| Foinse2 (Churro) | `churro/Churro.kicad_pro` | The 8 September draft: 12 pages, 113 symbols, 112 footprints, unrouted |
 
 A normal clone has both projects with their local symbols, footprints, available
 3D models and check reports. No submodules, no second repository. Generated
@@ -13,7 +13,7 @@ scratch, backups and editor caches are left out.
 
 - [Burrito](burrito/README.md): its status, checks and [3D model](burrito/cad/README.md)
 - [Croí reading PDF](burrito/output/pdf/Burrito-readable.pdf)
-- [Foinse reading PDF](foinse2/output/Foinse2-readable.pdf)
+- [Foinse reading PDF](churro/output/Foinse2-readable.pdf)
 - [Architecture](../docs/architecture/README.md)
 - Changes waiting for Churro's capture: [decisions](../decisions.md) and the
   [capture specification](../docs/architecture/schematic-capture-spec.md)

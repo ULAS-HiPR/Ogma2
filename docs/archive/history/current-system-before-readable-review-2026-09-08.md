@@ -55,7 +55,7 @@ from the accepted architecture. Only the explicitly approved flight PD10/pad 57 
 revision; all other physical allocations remain. Physical net aliases account
 for dividers and domain crossings.
 
-Foinse's new [11-page engineering draft](hardware/foinse2/schematic-status.md)
+Foinse's new [11-page engineering draft](hardware/churro/schematic-status.md)
 implements autonomous 2S avionics and separate 6S propulsion protection,
 reverse-blocking MOSFETs, one propulsion INA228 monitor, ADS1115 temperature/voltage
 acquisition, TCA4307 bus recovery and the accepted Samtec mate. Monitoring is

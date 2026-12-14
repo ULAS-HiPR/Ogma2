@@ -159,4 +159,4 @@ Sources: [Vishay probe table](https://www.vishay.com/docs/29076/ntcle305.pdf),
 [SMF ratings](https://www.littelfuse.com/assetdocs/tvs-diode-smf-datasheet?assetguid=7eb8a5b6-bdd0-4561-8f19-0c3cc6f9b2af),
 [ATOF ratings](https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40),
 [FHAC0001ZXJ holder drawing](https://www.littelfuse.com/assetdocs/fhac0001zxj-2d-print?assetguid=3959eb51-0df1-4ffd-a2a6-c64b8e165c85),
-[Churro netlist](../../../hardware/foinse2/output/full-netlist.xml).
+[Churro netlist](../../../hardware/churro/output/full-netlist.xml).

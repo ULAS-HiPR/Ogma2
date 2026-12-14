@@ -6777,3 +6777,11 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Pre-order protocol (D-10Dec.5, standing rule): one JLC basket for every board in an order; Seán and Claude pick
   same-footprint, same-function drop-ins against JLC stock; each board's owner approves them; then the order goes.
   Seán expects Anav's boards to need drop-ins (4/5).
+
+## 14 December 2026: hardware/foinse2 renamed to hardware/churro
+
+- D-1Dec.12's rename, on Seán's go-ahead (14 Dec): `hardware/foinse2` is now `hardware/churro`, and its project files
+  are `Churro.kicad_pro`, `.kicad_pcb` and `.kicad_sch`. The sheets' `(project "Foinse2"` instances and the project's
+  filename follow; the renamed project exports the same 113 references, none unannotated (KiCad 9 netlist, before
+  and after). Paths changed in 12 docs and scripts and in the moved files' own text. project-log.md and decisions.md
+  keep their old paths as history; the 8 September board's silk and the output file names are unchanged.

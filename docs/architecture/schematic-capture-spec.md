@@ -29,7 +29,7 @@ energetic outputs, or to fly.
 
 ## Starting point
 
-- Start from native `hardware/burrito/` and `hardware/foinse2/` at review-branch
+- Start from native `hardware/burrito/` and `hardware/churro/` at review-branch
   baseline **9a8c2a2**, plus any manual changes reviewed since.
 - The 22 September audit exported both native schematics and matched the stored
   netlists on pins, nets, references, values and footprints: 2179 / 306

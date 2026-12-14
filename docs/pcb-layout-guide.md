@@ -56,7 +56,7 @@ Where this guide and [decisions.md](../decisions.md) disagree, the decisions win
 ## Open these
 
 - [Croí project](../hardware/burrito/Burrito.kicad_pro).
-- [Foinse project](../hardware/foinse2/Foinse2.kicad_pro).
+- [Foinse project](../hardware/churro/Churro.kicad_pro).
 - [Manufacturer page index](../../layout-reference-2026-09-07/DATASHEET-PAGES.md).
 - [Power sensing, indicators and RTC decision](archive/sensing-indication-time-review-2026-09-07.md).
 - [Firmware interface](firmware-interface.md) (replaces the 7 September handoff).

@@ -5,7 +5,7 @@ resolve. J301 Samtec body and J101 Nano-Fit footprint remain missing. Eleven fla
 probes need no physical body. Placement/electrical CAD unchanged.
 [Complete gaps and sources](../../docs/model-recovery-2026-09-07.md).
 
-Open **[Foinse2.kicad_pro](Foinse2.kicad_pro)**. Its schematic and PCB use local
+Open **[Churro.kicad_pro](Churro.kicad_pro)**. Its schematic and PCB use local
 symbol, footprint and 3D-model tables; no sibling project is required.
 
 11 schematic pages, 101 physical symbols, 100 imported footprints in 9 movable
@@ -35,10 +35,10 @@ conditional on actual coils and is not drawn or allocated in this board.
 With KiCad 9 and a working Python XML module, from this directory:
 
 ```sh
-kicad-cli sch export netlist --format kicadxml -o output/full-netlist.xml Foinse2.kicad_sch
-kicad-cli sch erc --format json -o output/full-erc.json Foinse2.kicad_sch
+kicad-cli sch export netlist --format kicadxml -o output/full-netlist.xml Churro.kicad_sch
+kicad-cli sch erc --format json -o output/full-erc.json Churro.kicad_sch
 python3 tools/check_foinse_schematic.py . output/full-netlist.xml output/full-erc.json --output full-checks.json
-kicad-cli pcb drc --schematic-parity --format json -o output/pcb-drc.json Foinse2.kicad_pcb
+kicad-cli pcb drc --schematic-parity --format json -o output/pcb-drc.json Churro.kicad_pcb
 ```
 
 Use KiCad's Python/wx runtime for
