@@ -1,0 +1,1254 @@
+(kicad_sch
+  (version 20250114)
+  (generator eeschema)
+  (generator_version "9.0")
+  (uuid "1ab67022-0bce-597e-9a77-9d427a7cda32")
+  (paper "A3")
+  (title_block
+    (title "Pack, Burrito and J102 connectors")
+    (date "2026-12-14")
+    (rev "A-DRAFT")
+    (company "HiPR")
+    (comment 1 "D-14Dec.1, D-14Dec.7, D-14Dec.8, D-27Nov.3")
+    (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
+  (lib_symbols
+    (symbol "Connector_Generic:Conn_01x06"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x06"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Conn_01x06_1_1"
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -11.43)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -7.493)
+          (end 0 -7.747)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -10.033)
+          (end 0 -10.287)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -7.62 0)
+          (length 3.81)
+          (name "Pin_5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -10.16 0)
+          (length 3.81)
+          (name "Pin_6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:Fuse"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse"
+        (at -1.905 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Fuse"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "fuse"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "*Fuse*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Fuse_0_1"
+        (rectangle
+          (start -0.762 -2.54)
+          (end 0.762 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Fuse_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Ogma2:1053111102"
+      (pin_names
+        (offset 0.508))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at -10.16 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "1053111102"
+        (at -10.16 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (symbol "1053111102_0_1"
+        (rectangle
+          (start -10.16 -3.81)
+          (end 10.16 3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "1053111102_1_1"
+        (pin passive line
+          (at -15.24 1.27 0)
+          (length 5.08)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -15.24 -1.27 0)
+          (length 5.08)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0))))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/1053111102"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "MPN" "1053111102"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Manufacturer" "Molex"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Vertical through-hole PCB header with solder clips"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Library_Check" "numbered contacts; polarity belongs to harness map; withheld: exact Nano-Fit retention-hole drawing not visually accessible"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes))))
+    (symbol "Ogma2:430450400"
+      (pin_names
+        (offset 0.508))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at -10.16 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "430450400"
+        (at -10.16 7.620000000000001 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (symbol "430450400_0_1"
+        (rectangle
+          (start -10.16 -6.35)
+          (end 10.16 6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "430450400_1_1"
+        (pin passive line
+          (at -15.24 3.81 0)
+          (length 5.08)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -15.24 1.27 0)
+          (length 5.08)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -15.24 -1.27 0)
+          (length 5.08)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -15.24 -3.81 0)
+          (length 5.08)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0))))))
+      (property "Footprint" "Ogma2:430450400"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/430450400"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "MPN" "430450400"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Manufacturer" "Molex"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Right-angle through-hole four-circuit header"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Library_Check" "numbered physical contacts; see harness map; pending dimensional audit"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes))))
+    (symbol "power:PWR_FLAG"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG"
+        (at 0 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "PWR_FLAG"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "flag power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.016 1.905)
+            (xy 0 2.54)
+            (xy 1.016 1.905)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (embedded_fonts no))
+  )
+  (symbol
+    (lib_id "Ogma2:430450400")
+    (at 50.8 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a44a1042-104b-5029-9a6a-33e46fec2b2c")
+    (property "Reference" "J1"
+      (at 50.8 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "43045-0400"
+      (at 50.8 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Ogma2:430450400"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "AV pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout, and all packs are 2S, so a swapped lead is harmless"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "431948b5-f14a-53d8-bae3-a1a5190fcb75"))
+    (pin "2"
+      (uuid "e1f437f3-ab38-598d-99c4-346ce427ef0d"))
+    (pin "3"
+      (uuid "dbf10fbe-1670-5aba-823a-5d64dda95c5e"))
+    (pin "4"
+      (uuid "743703ea-21ed-5e63-a16b-b70c9efca353"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "J601")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Ogma2:430450400")
+    (at 114.3 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "181a909a-e2c4-5f82-af1f-8902e9bacb89")
+    (property "Reference" "J2"
+      (at 114.3 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "43045-0400"
+      (at 114.3 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Ogma2:430450400"
+      (at 114.3 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 114.3 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "ACT pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout, and all packs are 2S, so a swapped lead is harmless"
+      (at 114.3 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "35758320-3fc7-5f4c-8cab-fb7856afb981"))
+    (pin "2"
+      (uuid "e24e2202-847c-55a5-a3b0-16eb7bd64918"))
+    (pin "3"
+      (uuid "d17c4c67-28ce-5e70-acb7-a59f1033231a"))
+    (pin "4"
+      (uuid "d0e9af1c-8726-50b5-9810-99e1f52b29bd"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "J602")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Ogma2:430450400")
+    (at 177.8 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ef6a6cdf-2aee-5a28-baaa-41de2173ee3a")
+    (property "Reference" "J3"
+      (at 177.8 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "43045-0400"
+      (at 177.8 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Ogma2:430450400"
+      (at 177.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 177.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "CATS pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout, and all packs are 2S, so a swapped lead is harmless"
+      (at 177.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "4664d4dd-2d15-5581-ad12-757abefe0d9c"))
+    (pin "2"
+      (uuid "6d1cb5f9-6c6e-5c0e-8272-dd85ce9a1a51"))
+    (pin "3"
+      (uuid "5f6c388c-113b-5d06-850b-85e9cdd43263"))
+    (pin "4"
+      (uuid "d99a8a4b-4d06-566e-8960-7763f265038b"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "J603")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:Fuse")
+    (at 76.2 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "310b04c9-e52b-5075-bd29-771f395277a6")
+    (property "Reference" "F1"
+      (at 80.01 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "7A fast"
+      (at 80.01 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Fuse:Fuse_Littelfuse-NANO2-451_453"
+      (at 76.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 76.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "Littelfuse 0451007.MRL"
+      (at 76.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "AV fuse (D-14Dec.8): opens on a Churro-side short before the pack's own fuse; Burrito's U101 limits at about 6 A"
+      (at 76.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "2e96904b-e51d-5717-bdfe-4e061c433f65"))
+    (pin "2"
+      (uuid "610c3a39-b3ed-50af-ad7e-7c444800f430"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "F601")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Ogma2:1053111102")
+    (at 114.3 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "76d4d9b7-2122-5370-93af-50997d56982d")
+    (property "Reference" "J4"
+      (at 114.3 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "105311-1102"
+      (at 114.3 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Ogma2:105311-1102"
+      (at 114.3 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 114.3 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "AV lead to Burrito J101 (Nano-Fit), the same lead as a pack (D-27Nov.3)"
+      (at 114.3 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "aa83f1b4-a10a-51d9-bfb4-037c54424c3c"))
+    (pin "2"
+      (uuid "d31b192d-4db5-5489-83f4-d950bc5f9bb1"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "J604")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x06")
+    (at 190.5 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5650a557-5d18-55a9-a201-1f06405c9671")
+    (property "Reference" "J5"
+      (at 190.5 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "GH 6-pin"
+      (at 190.5 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"
+      (at 190.5 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 190.5 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "JST SM06B-GHS-TB"
+      (at 190.5 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Mates Burrito J102: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 and 6 EXT_IO1 unused on Churro (D-27Nov.3, D-1Dec.5, D-14Dec.8)"
+      (at 190.5 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "55157c50-03af-55eb-8215-0f15b23a5070"))
+    (pin "2"
+      (uuid "066f9b81-f6a3-52d3-ab43-dfe430100c50"))
+    (pin "3"
+      (uuid "cb1db92f-dab8-5726-8518-082ea1137f77"))
+    (pin "4"
+      (uuid "2d7be769-e546-5d37-9ec5-b32f05471aa4"))
+    (pin "5"
+      (uuid "471df014-1d0f-510b-afd5-d184c15caafd"))
+    (pin "6"
+      (uuid "8dbab1bd-840b-5c09-900f-cbb747a01e7c"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "J605")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 228.6 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c266e128-48c7-581c-91e8-67ee29051e7f")
+    (property "Reference" "C1"
+      (at 232.41 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1u 16V X7R"
+      (at 232.41 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 228.6 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 228.6 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "2fafe618-44a7-54fd-80dc-6059939875b3"))
+    (pin "2"
+      (uuid "d4872dc8-0c49-5f22-80e5-125189873032"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "C601")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 228.6 104.14 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8dc97d5b-50ae-51b9-91af-a26e3593a503")
+    (property "Reference" "#FLG1"
+      (at 228.6 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "PWR_FLAG"
+      (at 228.6 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 228.6 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 228.6 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "85346d12-ac83-50ac-aa1d-dc72193706d5"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "#FLG601")
+          (unit 1))
+      )
+    )
+  )
+  (hierarchical_label "PACK_AV"
+    (shape bidirectional)
+    (at 35.56 59.69 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fb8339bd-2890-5d4a-b7b3-dec78651853d"))
+  (global_label "GND"
+    (shape passive)
+    (at 35.56 62.23 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "30666dcc-adab-500d-a926-d434381e1aba"))
+  (hierarchical_label "TS_AV"
+    (shape passive)
+    (at 35.56 64.77 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c3668be6-27d0-5e6e-87dc-46940258de55"))
+  (global_label "GND"
+    (shape passive)
+    (at 35.56 67.31 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7759a047-a2fa-5948-81d5-613f0a68d0eb"))
+  (hierarchical_label "PACK_ACT"
+    (shape bidirectional)
+    (at 99.06 59.69 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "082e1209-e8cc-5d8d-b248-20f097678be5"))
+  (global_label "GND"
+    (shape passive)
+    (at 99.06 62.23 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "693bd2e3-a618-5a94-b455-9414aa9e05b2"))
+  (hierarchical_label "TS_ACT"
+    (shape passive)
+    (at 99.06 64.77 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bfcb19d7-a4a5-5d2c-903b-d2960160f755"))
+  (global_label "GND"
+    (shape passive)
+    (at 99.06 67.31 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0e446c1f-9c3c-5350-b42a-560d410b917c"))
+  (hierarchical_label "PACK_CATS"
+    (shape bidirectional)
+    (at 162.56 59.69 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "122708b7-b6bb-5b8a-b23e-32d228829a64"))
+  (global_label "GND"
+    (shape passive)
+    (at 162.56 62.23 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c039b31d-a97d-5330-b099-21704195ebd4"))
+  (hierarchical_label "TS_CATS"
+    (shape passive)
+    (at 162.56 64.77 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e5d1ba1c-94fc-5144-96ca-48c27985273e"))
+  (global_label "GND"
+    (shape passive)
+    (at 162.56 67.31 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6872c559-127e-59ae-ad4b-f1ae0ac9e99f"))
+  (hierarchical_label "CHG_AV"
+    (shape bidirectional)
+    (at 76.2 123.19 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f5bc3820-c76f-574a-95ba-53c4b8aceecd"))
+  (label "AV_OUT"
+    (at 76.2 130.81 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "6e81c62a-ab6c-58b0-800d-9d1c8747f818"))
+  (label "AV_OUT"
+    (at 99.06 125.73 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "0278de3f-a765-52c4-97f5-b400622e2e18"))
+  (global_label "GND"
+    (shape passive)
+    (at 99.06 128.27 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "910c2525-31bd-5ec3-b98e-0e793825fa3d"))
+  (hierarchical_label "EXT_3V3"
+    (shape output)
+    (at 185.42 124.46 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f4a860ea-15bd-5f85-8886-eea2c0669081"))
+  (hierarchical_label "SCL"
+    (shape output)
+    (at 185.42 127 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6161f9ca-8c81-5ebe-8f58-fbd5bc873ac7"))
+  (hierarchical_label "SDA"
+    (shape bidirectional)
+    (at 185.42 129.54 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "aa3a6cf2-9b9c-5174-a59f-c13fbdc58236"))
+  (global_label "GND"
+    (shape passive)
+    (at 185.42 132.08 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bf799286-3f45-5d78-8f4c-fc68394ddea2"))
+  (no_connect
+    (at 185.42 134.62)
+    (uuid "154e2ca7-934d-574f-97b8-43f140f58221"))
+  (no_connect
+    (at 185.42 137.16)
+    (uuid "dd9c8503-656a-5644-95ba-3de5bc907e37"))
+  (hierarchical_label "EXT_3V3"
+    (shape output)
+    (at 228.6 123.19 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "4185c8cf-c1ec-55ad-bb13-9cc8f2da60ef"))
+  (global_label "GND"
+    (shape passive)
+    (at 228.6 130.81 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "05911f13-06e5-5be5-9c4d-ae94696622f5"))
+  (hierarchical_label "EXT_3V3"
+    (shape output)
+    (at 228.6 104.14 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "78a6beb4-0f87-5c52-889e-780686062389"))
+  (text "PROP and ACT do not pass through Churro: they leave the actuator pack through their own fuses in the harness (D-14Dec.10)."
+    (at 25.4 175.26 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "bf4d54e7-5042-50ee-b7ed-d12a04cdbb9f"))
+  (text "Each pack lead is fused at the pack, in the harness (single-fault requirement, D-14Dec.5 to D-14Dec.8)."
+    (at 25.4 180.34 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "a1e5d042-a2a8-5bb2-b159-da8bb63108e6"))
+  (text "EXT_3V3 comes from Burrito behind its limiter U7001; SCL and SDA are pulled up on Burrito."
+    (at 25.4 185.42 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "a9c8d75b-6b87-54ec-b732-6bb38cd6d1b8"))
+  (embedded_fonts no)
+)

@@ -1,3 +1,13 @@
+# Churro
+
+14 December 2026: the schematic is being recaptured to the decided design (D-14Dec.5 to D-14Dec.13). The root
+[Churro.kicad_sch](Churro.kicad_sch) places four generated sheets: [c01-charger](c01-charger.kicad_sch) three times
+(AV, actuator, CATS), [c02-input](c02-input.kicad_sch), [c03-monitor](c03-monitor.kicad_sch) and
+[c04-connectors](c04-connectors.kicad_sch). Each is built by `tools/build_*_sheet.py`: regenerate, do not hand-edit.
+ERC in KiCad 9: no findings but two footprints still to draw (the Murata DFE252012F inductor, the JST SM06B-GHS-TB).
+The PCB below is still the 8 September draft; it is replaced at placement. The 8 September sheets are kept in
+[history/2026-09-08-draft-sheets](history/2026-09-08-draft-sheets/), and the text from here down describes them.
+
 # Foinse2
 
 8 September 2026. Readable, connected engineering draft. Not ready for manufacture or flight.

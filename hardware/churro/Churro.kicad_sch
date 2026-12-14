@@ -2,426 +2,834 @@
   (version 20250114)
   (generator eeschema)
   (generator_version "9.0")
-  (uuid "2f684934-bc5c-5631-bbc6-8edc7ca5e585")
+  (uuid "1b849f32-9db7-5613-a6e0-f608200e78a3")
   (paper "A3")
   (title_block
-    (title "Foinse2")
-    (date "2026-09-07")
+    (title "Churro: 2S charging and pack monitoring")
+    (date "2026-12-14")
     (rev "A-DRAFT")
     (company "HiPR")
-    (comment 1 "ENGINEERING DRAFT - review open; not for fabrication or flight."))
+    (comment 1 "D-14Dec.5 to D-14Dec.13; capture spec docs/briefs/churro-capture-spec.md")
+    (comment 2 "Built by tools/build_root_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols)
   (sheet
-    (at 22.86 53.34)
-    (size 167.64 20.32)
+    (at 50.8 38.1)
+    (size 45.72 30.48)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "0b36d73a-3b15-5a43-b1a2-9c2569a9dd37")
-    (property "Sheetname" "f01-source"
-      (at 22.86 50.8 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "608f4f9f-3e6e-546c-a7ee-4e7050285d2b")
+    (property "Sheetname" "Charger AV"
+      (at 50.8 37.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "c01-charger.kicad_sch"
+      (at 50.8 69.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "VBUS" input
+      (at 50.8 43.18 180)
+      (uuid "e7bd3f49-3c22-5152-96f2-9451c7c24aa1")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Sheetfile" "f01-source.kicad_sch"
-      (at 22.86 76.2 0.0)
+    (pin "BAT" bidirectional
+      (at 50.8 48.26 180)
+      (uuid "a7d3007c-edd4-5f60-ad4b-bc0db80a7d71")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS" passive
+      (at 50.8 53.34 180)
+      (uuid "06547177-e224-5b75-b0ac-e76ab2584f3e")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT" output
+      (at 50.8 58.42 180)
+      (uuid "45b5b139-c8b3-5664-b8ed-42937d589952")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG" output
+      (at 50.8 63.5 180)
+      (uuid "f96d086c-c219-54de-bcb3-5ca8b3f16d54")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "2")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "2"))))
+  )
+  (label "VBUS_5V"
+    (at 50.8 43.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "6e5bc68d-6d34-5b89-bf2b-6529f92b4643"))
+  (label "CHG_AV"
+    (at 50.8 48.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "44f029ee-5b06-5030-bfc8-e1b0587c69c3"))
+  (label "TS_AV"
+    (at 50.8 53.34 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "82e71fdd-3853-53d5-a3f9-96a7a08e3b10"))
+  (label "STAT_AV"
+    (at 50.8 58.42 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ec962e9a-8317-502a-9ad0-25c03889d765"))
+  (label "PG_AV"
+    (at 50.8 63.5 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "c35b3cc0-d4c6-5256-961e-d745283825a8"))
   (sheet
-    (at 218.44 53.34)
-    (size 167.64 20.32)
+    (at 127.0 38.1)
+    (size 45.72 30.48)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "d8186f2a-751f-549b-8507-b463319e1268")
-    (property "Sheetname" "f01a-source-passives"
-      (at 218.44 50.8 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "10f350b2-667e-5b41-a0c6-a3175f8f47dd")
+    (property "Sheetname" "Charger ACT"
+      (at 127.0 37.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "c01-charger.kicad_sch"
+      (at 127.0 69.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "VBUS" input
+      (at 127.0 43.18 180)
+      (uuid "13780c27-bd5b-5f17-a22e-2f15c8350d52")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Sheetfile" "f01a-source-passives.kicad_sch"
-      (at 218.44 76.2 0.0)
+    (pin "BAT" bidirectional
+      (at 127.0 48.26 180)
+      (uuid "767feae8-8a07-5212-acf3-def84f4f54cc")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS" passive
+      (at 127.0 53.34 180)
+      (uuid "5e5d3b05-807f-5e86-9c30-d3dc33ec28fe")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT" output
+      (at 127.0 58.42 180)
+      (uuid "bfe1a932-9044-5c34-94e0-b764eb9f9b53")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG" output
+      (at 127.0 63.5 180)
+      (uuid "d436ed6f-d25c-5b59-b1f6-3d10dbd5ee1f")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "3")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "3"))))
+  )
+  (label "VBUS_5V"
+    (at 127.0 43.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "eefb3273-f5f9-51e3-9346-39bc2fcb1776"))
+  (label "CHG_ACT"
+    (at 127.0 48.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "f26cf750-94a5-5f71-a84c-de45afc75ebb"))
+  (label "TS_ACT"
+    (at 127.0 53.34 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "90e66f7e-bba6-528e-839a-c5e35fa7b884"))
+  (label "STAT_ACT"
+    (at 127.0 58.42 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d101389b-0776-5ea2-af3c-d2f8d236e678"))
+  (label "PG_ACT"
+    (at 127.0 63.5 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "030b7233-82ac-51e2-8d66-4975a98f6c7a"))
   (sheet
-    (at 22.86 91.44)
-    (size 167.64 20.32)
+    (at 203.2 38.1)
+    (size 45.72 30.48)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "208b7f87-a483-5fb2-9147-d26f50e02e61")
-    (property "Sheetname" "f02-source"
-      (at 22.86 88.9 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "bbed22d2-074e-5d6e-82fc-933cbda5c917")
+    (property "Sheetname" "Charger CATS"
+      (at 203.2 37.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "c01-charger.kicad_sch"
+      (at 203.2 69.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "VBUS" input
+      (at 203.2 43.18 180)
+      (uuid "28224d5c-9a3d-5f62-a5be-7a96e0b49009")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Sheetfile" "f02-source.kicad_sch"
-      (at 22.86 114.3 0.0)
+    (pin "BAT" bidirectional
+      (at 203.2 48.26 180)
+      (uuid "30777017-69f9-574b-bf88-c488b68e73e1")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS" passive
+      (at 203.2 53.34 180)
+      (uuid "9ce3b20c-ae1f-5c29-994d-8da2effbc103")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT" output
+      (at 203.2 58.42 180)
+      (uuid "14464a8e-9ce6-5139-a0d2-9c231bc75708")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG" output
+      (at 203.2 63.5 180)
+      (uuid "0b654523-cd56-54b3-b0eb-f4810ebb5b06")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "4")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "4"))))
+  )
+  (label "VBUS_5V"
+    (at 203.2 43.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "02a0c8fc-e59e-5f56-9a26-6e976e3417ac"))
+  (label "CHG_CATS"
+    (at 203.2 48.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "293a4153-9672-5ec1-a5b7-8ce3e06b8cf5"))
+  (label "TS_CATS"
+    (at 203.2 53.34 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d7455280-a53d-55f6-901d-a40e51587ff2"))
+  (label "STAT_CATS"
+    (at 203.2 58.42 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a8b47322-ca05-5e10-b45f-c8b5b96940de"))
+  (label "PG_CATS"
+    (at 203.2 63.5 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "8791b04e-66f4-5f08-a9b7-c11a848db295"))
   (sheet
-    (at 218.44 91.44)
-    (size 167.64 20.32)
+    (at 50.8 101.6)
+    (size 45.72 20.00)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "151d536e-782e-5920-bbf3-5af150789763")
-    (property "Sheetname" "f02a-source-passives"
-      (at 218.44 88.9 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "140873a2-1ee4-5bb8-84c1-60039d4f79d2")
+    (property "Sheetname" "Input"
+      (at 50.8 100.6 0)
       (effects
         (font
           (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f02a-source-passives.kicad_sch"
-      (at 218.44 114.3 0.0)
+        (justify left bottom)))
+    (property "Sheetfile" "c02-input.kicad_sch"
+      (at 50.8 122.60 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "VBUS_5V" output
+      (at 50.8 106.68 180)
+      (uuid "b6216806-a138-5968-b3ea-f1a678a3b18d")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "5")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "5"))))
+  )
+  (label "VBUS_5V"
+    (at 50.8 106.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "1f916920-bb69-592f-a7f6-10609bb1289a"))
   (sheet
-    (at 22.86 129.54)
-    (size 167.64 20.32)
+    (at 127.0 101.6)
+    (size 45.72 101.60)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "4eceb648-1811-55e9-bebd-de9ef516b649")
-    (property "Sheetname" "f03-burrito-interface"
-      (at 22.86 127.0 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "05a9dfef-6337-5849-9025-1bb3a3338c45")
+    (property "Sheetname" "Monitor"
+      (at 127.0 100.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "c03-monitor.kicad_sch"
+      (at 127.0 204.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "CHG_ACT" bidirectional
+      (at 127.0 106.68 180)
+      (uuid "b7620ca0-20b2-50bc-80c7-3057d59f55e7")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Sheetfile" "f03-burrito-interface.kicad_sch"
-      (at 22.86 152.4 0.0)
+    (pin "CHG_AV" bidirectional
+      (at 127.0 111.76 180)
+      (uuid "26f2cd0f-c79f-5045-85f0-c4fcbead05ed")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "CHG_CATS" bidirectional
+      (at 127.0 116.84 180)
+      (uuid "a53e701e-72fc-51c1-b6eb-9b2891ce37b6")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "EXT_3V3" input
+      (at 127.0 121.92 180)
+      (uuid "8a9eecbf-8fb7-5a88-84c0-2d72dd511599")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_ACT" bidirectional
+      (at 127.0 127.0 180)
+      (uuid "b98a97fb-35c8-5a3a-b246-76f0fcca32b5")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_AV" bidirectional
+      (at 127.0 132.08 180)
+      (uuid "77e64588-2d2e-524e-95cf-95805c9ec43b")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_CATS" bidirectional
+      (at 127.0 137.16 180)
+      (uuid "8a26fd99-ab18-5c19-93f6-d5902845757c")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG_ACT" input
+      (at 127.0 142.24 180)
+      (uuid "1127f283-ca95-5f02-9494-ecebc52f1876")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG_AV" input
+      (at 127.0 147.32 180)
+      (uuid "95f57261-3922-5f9a-9f31-f2e21aec2588")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PG_CATS" input
+      (at 127.0 152.4 180)
+      (uuid "90d5d27b-d01d-5e2a-83d5-8e2f15893718")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "SCL" input
+      (at 127.0 157.48 180)
+      (uuid "a1a4eee6-262e-5f0c-8f7f-862199792510")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "SDA" bidirectional
+      (at 127.0 162.56 180)
+      (uuid "00c74abf-816b-5e15-bc4d-a245a47e3999")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT_ACT" input
+      (at 127.0 167.64 180)
+      (uuid "177d0523-8271-5a8a-baee-a5af8384ed62")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT_AV" input
+      (at 127.0 172.72 180)
+      (uuid "85863c80-21b5-5f79-9b45-73aa0292731c")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "STAT_CATS" input
+      (at 127.0 177.8 180)
+      (uuid "6633a42d-f58e-5f89-98ef-7bacfa46051b")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_ACT" input
+      (at 127.0 182.88 180)
+      (uuid "bcdb9d00-33c5-5f92-8acb-4b8a36cbde1b")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_AV" input
+      (at 127.0 187.96 180)
+      (uuid "5db4fdfb-8f2d-5409-a1ee-2a1209a9689f")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_CATS" input
+      (at 127.0 193.04 180)
+      (uuid "263db3d9-dccd-5713-b037-758e9eed0cd4")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "VBUS_5V" input
+      (at 127.0 198.12 180)
+      (uuid "d2f0e0f2-f9c8-529f-a36b-bd06411e149a")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "6")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "6"))))
+  )
+  (label "CHG_ACT"
+    (at 127.0 106.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "7999524a-853f-5b3f-a25f-a587a5b560e0"))
+  (label "CHG_AV"
+    (at 127.0 111.76 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "24353f44-d4da-5f8b-821d-0a2fc85f365d"))
+  (label "CHG_CATS"
+    (at 127.0 116.84 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a97e13f6-c90c-5233-b507-3b3a01381777"))
+  (label "EXT_3V3"
+    (at 127.0 121.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a1b91fd2-8fa1-599c-92e9-75c94b9b1b09"))
+  (label "PACK_ACT"
+    (at 127.0 127.0 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "0ff3a84c-1dda-576c-86cd-563c7de907e3"))
+  (label "PACK_AV"
+    (at 127.0 132.08 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "b210118a-3a9a-57c2-8bb5-db24b3802937"))
+  (label "PACK_CATS"
+    (at 127.0 137.16 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d8ef2061-d707-5ec1-8a52-79748cdc106b"))
+  (label "PG_ACT"
+    (at 127.0 142.24 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "1526b723-3fd2-5fb4-8db4-497e20ef342d"))
+  (label "PG_AV"
+    (at 127.0 147.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ffc787f8-f631-5fd0-b98d-6b66791bfc3b"))
+  (label "PG_CATS"
+    (at 127.0 152.4 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "7678bd91-0f3f-5bae-b3f1-46b330000891"))
+  (label "SCL"
+    (at 127.0 157.48 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "fd491673-0e96-5e1f-9f57-4d5e6a69fed7"))
+  (label "SDA"
+    (at 127.0 162.56 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ade30570-023e-56bf-8808-a337e327980d"))
+  (label "STAT_ACT"
+    (at 127.0 167.64 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "46f77b8e-4543-5a53-b255-77683881b414"))
+  (label "STAT_AV"
+    (at 127.0 172.72 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "e748330e-736f-5250-a231-9aacee43b99a"))
+  (label "STAT_CATS"
+    (at 127.0 177.8 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ee1d13ee-5bcf-5dcd-9f82-a60ce8550fc0"))
+  (label "TS_ACT"
+    (at 127.0 182.88 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "15c54660-8af6-5bf2-acb0-b68e6cbdcca6"))
+  (label "TS_AV"
+    (at 127.0 187.96 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "e9c4b9db-8937-5883-a350-38801a752ca1"))
+  (label "TS_CATS"
+    (at 127.0 193.04 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "69bba244-863a-534a-ad28-a426207a7858"))
+  (label "VBUS_5V"
+    (at 127.0 198.12 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "9057e699-b35f-553f-842a-f0eb8a3e1a23"))
   (sheet
-    (at 218.44 129.54)
-    (size 167.64 20.32)
+    (at 228.6 101.6)
+    (size 45.72 55.88)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
+    (fields_autoplaced yes)
     (stroke
-      (width 0.254)
+      (width 0.1524)
       (type solid))
     (fill
-      (color 0 0 0 0))
-    (uuid "1bf607a6-5275-5108-ae05-d74d6f6bcd6e")
-    (property "Sheetname" "f04-monitor"
-      (at 218.44 127.0 0.0)
+      (color 0 0 0 0.0000))
+    (uuid "d34948bf-1121-59bf-9027-a042ac8be80a")
+    (property "Sheetname" "Connectors"
+      (at 228.6 100.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "c04-connectors.kicad_sch"
+      (at 228.6 158.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (pin "CHG_AV" bidirectional
+      (at 228.6 106.68 180)
+      (uuid "44f2c6b1-2bee-50fc-a895-5725fd0bc514")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Sheetfile" "f04-monitor.kicad_sch"
-      (at 218.44 152.4 0.0)
+    (pin "EXT_3V3" output
+      (at 228.6 111.76 180)
+      (uuid "dcd5b0a0-5bdf-516f-8bf6-26cc85d3e2e7")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_ACT" bidirectional
+      (at 228.6 116.84 180)
+      (uuid "92f310a7-93b1-50bd-8b55-3e70a909b856")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_AV" bidirectional
+      (at 228.6 121.92 180)
+      (uuid "8a73ef32-b0b8-5e20-80aa-09b9d6781782")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_CATS" bidirectional
+      (at 228.6 127.0 180)
+      (uuid "a70640bd-b26f-5b21-9812-2d368e615ff9")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "SCL" output
+      (at 228.6 132.08 180)
+      (uuid "13213d7a-11de-518a-800b-f3c2ccf71711")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "SDA" bidirectional
+      (at 228.6 137.16 180)
+      (uuid "e9ee3bff-315e-5341-981a-f9e1fd91c744")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_ACT" passive
+      (at 228.6 142.24 180)
+      (uuid "f3d8892b-f224-5087-8a1e-d62bca5d39f0")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_AV" passive
+      (at 228.6 147.32 180)
+      (uuid "59db0745-293b-551b-9d70-9b2861ef380c")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "TS_CATS" passive
+      (at 228.6 152.4 180)
+      (uuid "b7deb319-48e9-5786-bd52-4afd6d14510c")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (instances
       (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "7")))))
-  (sheet
-    (at 22.86 167.64)
-    (size 167.64 20.32)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "0152516c-b2f6-5fc7-9091-487d9719b38b")
-    (property "Sheetname" "f05-monitor"
-      (at 22.86 165.1 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f05-monitor.kicad_sch"
-      (at 22.86 190.5 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (instances
-      (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "8")))))
-  (sheet
-    (at 218.44 167.64)
-    (size 167.64 20.32)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "9e35c1a4-e900-5e6b-b8f6-151f46170e35")
-    (property "Sheetname" "f06-temperature-adc"
-      (at 218.44 165.1 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f06-temperature-adc.kicad_sch"
-      (at 218.44 190.5 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (instances
-      (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "9")))))
-  (sheet
-    (at 22.86 205.74)
-    (size 167.64 20.32)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "323eb3f6-9bfa-5392-899a-0da033a99fd1")
-    (property "Sheetname" "f06a-adc-isolation"
-      (at 22.86 203.2 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f06a-adc-isolation.kicad_sch"
-      (at 22.86 228.6 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (instances
-      (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "10")))))
-  (sheet
-    (at 218.44 205.74)
-    (size 167.64 20.32)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "b108e970-831d-5ab9-9cbb-391384e3b6fe")
-    (property "Sheetname" "f07-propulsion-service"
-      (at 218.44 203.2 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f07-propulsion-service.kicad_sch"
-      (at 218.44 228.6 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (instances
-      (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "11")))))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3"
+          (page "7"))))
+  )
+  (label "CHG_AV"
+    (at 228.6 106.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "370386d8-b331-5200-a46a-e3c9d063e90a"))
+  (label "EXT_3V3"
+    (at 228.6 111.76 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "b7609554-ca3a-52b3-86f1-01dae7e86485"))
+  (label "PACK_ACT"
+    (at 228.6 116.84 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "8656058e-cfe3-510d-8728-23a4febaadee"))
+  (label "PACK_AV"
+    (at 228.6 121.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "12743bc3-5d8a-5e4c-8e16-97f7b480b3ef"))
+  (label "PACK_CATS"
+    (at 228.6 127.0 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a60fb886-ac94-5708-8b22-49dc2b6fbc13"))
+  (label "SCL"
+    (at 228.6 132.08 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ef043a22-86e9-5acf-8e12-49088a1492e1"))
+  (label "SDA"
+    (at 228.6 137.16 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "f7152569-3612-519f-b15c-ab52fabd3d58"))
+  (label "TS_ACT"
+    (at 228.6 142.24 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ca18bd36-4a15-5d30-9f7b-f196b85d144e"))
+  (label "TS_AV"
+    (at 228.6 147.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "9a7e44da-110d-5895-af78-450bf17a62c4"))
+  (label "TS_CATS"
+    (at 228.6 152.4 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "1d698d11-2992-52b3-a0df-e2d1853d019e"))
   (sheet_instances
     (path "/"
       (page "1")))
   (embedded_fonts no)
-  (text "02  2S avionics source"
-    (at 27.94 60.96 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "5631d668-bc22-4986-9dff-53b297eb977d"))
-  (text "03  AV transients and probes"
-    (at 223.52 60.96 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "a19d7492-b85e-49ae-ba99-df1fb9e5781d"))
-  (text "04  6S propulsion source"
-    (at 27.94 99.06 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "fcf9bb0f-8299-4661-befb-924b0d211007"))
-  (text "05  PROP shunt and probes"
-    (at 223.52 99.06 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "ce8ed188-4719-478e-9e61-7d56f6b33d6e"))
-  (text "06  Burrito / I2C boundary"
-    (at 27.94 137.16 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "70c89323-92f3-45dd-8c73-da6583dc49b7"))
-  (text "07  AV monitor relocation"
-    (at 223.52 137.16 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "06de743f-5cb1-4233-9865-50039cecef13"))
-  (text "08  Propulsion INA228"
-    (at 27.94 175.26 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "ae606557-120a-4e1f-b58f-ead5d26ccaa4"))
-  (text "09  Pack probes / ADS1115"
-    (at 223.52 175.26 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "44f5f271-6367-440d-b673-163847dda934"))
-  (text "10  Voltage divider isolation"
-    (at 27.94 213.36 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "f9d79816-42dc-42ff-a86e-4962ec25a5da"))
-  (text "11  Propulsion output / service"
-    (at 223.52 213.36 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "661ba122-aea5-4a33-b8d2-b32ed4bf2d3b"))
-  (text "FOINSE2 / battery protection, power distribution and monitoring"
-    (at 22.86 17.78 0.0)
-    (effects
-      (font
-        (size 2.3 2.3))
-      (justify left top))
-    (uuid "79837953-b74e-4e89-9d9b-99dd907a0a10"))
-  (text "Churro distributes two battery supplies: 2S to Burrito and 6S to propulsion. Their positive rails never join.\nIt protects the sources without a microcontroller. Burrito reads voltage, current and temperature measurements.\nStart with the source pages, then the connections and monitors. External on/off contacts are on page 12."
-    (at 22.86 30.48 0.0)
-    (effects
-      (font
-        (size 1.2 1.2))
-      (justify left top))
-    (uuid "a9614a8a-5713-4e86-8a0a-331eca6119f0"))
-  (sheet
-    (at 22.86 251.46)
-    (size 167.64 20.32)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (stroke
-      (width 0.254)
-      (type solid))
-    (fill
-      (color 0 0 0 0))
-    (uuid "ba0b2e74-7d4a-461f-891d-c5ef8754f729")
-    (property "Sheetname" "f08-master-enable"
-      (at 22.86 248.92 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Sheetfile" "f08-master-enable.kicad_sch"
-      (at 22.86 274.32 0.0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (instances
-      (project "Churro"
-        (path "/2f684934-bc5c-5631-bbc6-8edc7ca5e585"
-          (page "12")))))
-  (text "12  External master-enable contacts"
-    (at 27.94 259.08 0.0)
-    (effects
-      (font
-        (size 1.4 1.4))
-      (justify left top))
-    (uuid "0cb960d6-fe08-4b1c-b9ca-53917fea5bd2")))
+)
