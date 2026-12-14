@@ -41,12 +41,13 @@ for n = 1, 2, 3.
 | Part | Chip, pin | Job | Distance |
 |---|---|---|---|
 | Cn04 (22 uF) | pad 1 to Un01 SYS 15, 16; pad 2 to Un01 GND 19, 20 | the boost's switching loop is SYS to GND, TI order 1; the rule measures both pads (D-14Dec.15). It takes the tight spot | 1.5 mm each pad [J] |
-| Cn05 (22 uF) | the same pins | second SYS capacitor; SW (17, 18) sits between SYS and GND and the inductor leaves there, so both can't be at 1.5 mm. Scarce room by consequence (D-24Nov.4 rule 5) | 3.0 mm each pad [J] |
-| Cn02, Cn03 (22 uF) | pad 1 to Un01 PMID 21, 22; pad 2 to Un01 GND 19, 20 | PMID input capacitance, TI order 2 | 1.5 mm each pad [J] |
-| Ln01 (1 uH) | Un01 SW 17, 18 | the boost inductor, TI order 3 | 1.5 mm [J] |
+| Cn05 (22 uF) | the same pins | second SYS capacitor; SW (17, 18) sits between SYS and GND and the inductor leaves there, so both can't be at 1.5 mm. Scarce room by consequence (D-24Nov.4 rule 5). Its ground pad sits beside Cn04's, as on TI's EVM (figure 35), with its own via to the L2 plane (11.1 item 1, "or GND plane") | SYS pad 3.0 mm, GND pad 4.0 mm [J] |
+| Cn02 (22 uF) | pad 1 to Un01 PMID 21, 22; pad 2 to Un01 GND 19, 20 | PMID input capacitance, TI order 2 | 1.5 mm each pad [J] |
+| Cn03 (22 uF) | the same pins | second PMID capacitor: optional in TI's figure 20, stacked beyond the first in figure 35 | 3.0 mm each pad [J] |
+| Ln01 (1 uH) | Un01 SW 17, 18 | the boost inductor, TI order 3, SW copper small | 1.5 mm [J] |
 | Cn01 (1 uF) | Un01 VBUS 23 | VBUS bypass, "as close as possible" | 1.5 mm [J] |
 | Cn07 (4.7 uF) | Un01 REGN 11 | gate-drive supply, TI order 4 | 1.5 mm [J] |
-| Cn08 (47 nF) | Un01 BTST 12 and SW 17 | bootstrap | 1.5 mm [J] |
+| Cn08 (47 nF) | pad 1 to Un01 BTST 12; pad 2 to Un01 SW 17, 18 | bootstrap; BTST and SW sit at opposite ends of the SYS side, 2.8 mm apart, so one 0402 can't be 1.5 mm from both (Fable, approved 14 Dec) | BTST 1.5 mm, SW 2.5 mm [J] |
 | Cn06 (10 uF) | Un01 BAT 13, 14 | BAT capacitance, "closely" | 2.0 mm [J] |
 | Rn01 (ILIM) | Un01 ILIM 8 | sets the input limit; a long trace picks up SW noise | 3.0 mm [J] |
 | Rn02 (ICHGSET) | Un01 ICHGSET 10 | sets the charge current | 3.0 mm [J] |

@@ -30,6 +30,8 @@ import numpy as np
 
 WRONG_SIDE_MIN_MM = 4.0       # a partner this close is reached whatever the side
 IC_MIN_PINS = 16
+GAP_TOL = 0.02                # pads are drawn as polygons up to 0.01 mm inside their outline (ERROR_INSIDE), so a
+                              # pad-to-pad gap reads up to 0.02 mm long; a distance rule allows that (Seán, 14 Dec)
 ISLAND_MIN_LOADS = 4          # D-22Nov.15: a rail gets an L3 island if it feeds four or more loads (ICs here)
 
 
@@ -294,7 +296,7 @@ def _gap(a, b):
 
 def _match(pins, caps, limit):
     """Pins matched one to one to caps within limit (augmenting paths); returns the unmatched pins."""
-    edges = {i: [j for j, c in enumerate(caps) if _gap(p, c) <= limit] for i, p in enumerate(pins)}
+    edges = {i: [j for j, c in enumerate(caps) if _gap(p, c) <= limit + GAP_TOL] for i, p in enumerate(pins)}
     owner = {}
 
     def take(i, seen):
@@ -316,7 +318,8 @@ def rule_pins(row):
 
 def near_rules(bd, spec):
     """The distance rules of stage B2 step 6 (spec.NEAR). Each row: the rule, the limit and its source; a miss lists
-    what is too far and by how much. Rules:
+    what is too far and by how much. A pad-to-pad gap passes up to GAP_TOL over its limit (the pads' polygon error).
+    Rules:
       supply_caps  every supply pin of `ic` has its own cap of `value` on its net within `mm` (one to one). The pins
                    are `ic`'s pads on `nets` when the row names them: the board's pads carry no pin types, so a row
                    without `nets` finds no pins and can't miss (it measured nothing before 23 November);
@@ -354,8 +357,8 @@ def near_rules(bd, spec):
                 caps = [d for d in bd.by_net.get(full, []) if is_cap(d['ref'])]
                 g = min((_gap(a, c) for a in ic for c in caps), default=None)
                 n += g is not None
-                if g is None or g > mm:
-                    miss.append(f"{row['ic']} {net}: nearest cap {g:.1f} mm" if g is not None else f"{row['ic']} {net}: no cap")
+                if g is None or g > mm + GAP_TOL:
+                    miss.append(f"{row['ic']} {net}: nearest cap {g:.2f} mm" if g is not None else f"{row['ic']} {net}: no cap")
         elif rule == 'part_to_pins':
             pins, hit = rule_pins(row), False
             for d in pads_of[row['part']]:
@@ -365,9 +368,9 @@ def near_rules(bd, spec):
                 if ic:
                     hit, n = True, n + 1
                     g = min(_gap(d, q) for q in ic)
-                    if g > mm:
+                    if g > mm + GAP_TOL:
                         at = '/'.join(sorted({q['num'] for q in ic}, key=lambda n: (len(n), n))) if pins else ''
-                        miss.append(f"{row['part']}.{d['num']} to {row['ic']}{'.' + at if at else ''}: {g:.1f} mm")
+                        miss.append(f"{row['part']}.{d['num']} to {row['ic']}{'.' + at if at else ''}: {g:.2f} mm")
             if pins is not None and not hit:
                 miss.append(f"{row['part']}: shares no net with {row['ic']}.{'/'.join(sorted(pins))}")
         elif rule == 'pads_to_pins':                   # D-14Dec.15: a power passive's rule names both its pads' pins
@@ -379,8 +382,8 @@ def near_rules(bd, spec):
                     continue
                 n += 1
                 g = min(_gap(mine[0], q) for q in ic)
-                if g > mm:
-                    miss.append(f"{row['part']}.{pad} to {row['ic']}.{'/'.join(map(str, pins))}: {g:.1f} mm")
+                if g > mm + GAP_TOL:
+                    miss.append(f"{row['part']}.{pad} to {row['ic']}.{'/'.join(map(str, pins))}: {g:.2f} mm")
         elif rule == 'on_line':
             full = next((n for n in bd.by_net if short(n) == row['net']), None)
             on = {d['ref']: d for d in bd.by_net.get(full, [])}

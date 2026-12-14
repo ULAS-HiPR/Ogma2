@@ -2,7 +2,9 @@
 
 Every distance is [J] (engineering judgement, approved by Seán 14 Dec) unless marked [R]. The chips' layout
 sections are cited in LAYOUT_REFS (D-24Nov.4 rule 6); every passive that serves a chip has its own row naming the
-pin it serves (D-24Nov.1); a power passive's row names the pins of both its pads (D-14Dec.15).
+pin it serves (D-24Nov.1); a power passive's row names the pins of both its pads (D-14Dec.15). The rows are in
+placement order, scarce room by consequence (D-24Nov.4 rule 5): on each charger TI 11.1's first SYS capacitor, first
+PMID capacitor and inductor, then the second SYS and PMID capacitors, then the rest.
 """
 NAME = 'Churro'
 W = 60.0                       # D-10Dec.2
@@ -30,18 +32,26 @@ for n in (1, 2, 3):
     NEAR += [
         dict(rule='pads_to_pins', part=f'C{n}04', ic=u, pads={1: (15, 16), 2: (19, 20)}, mm=1.5,
              src=f'{_BQ} item 1: the SYS-GND loop, the tight spot; 1.5 mm each pad [J]; D-14Dec.15'),
-        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={1: (15, 16), 2: (19, 20)}, mm=3.0,
-             src=f'{_BQ} item 1: second SYS capacitor, scarce room by consequence (D-24Nov.4 rule 5); 3 mm [J]'),
         dict(rule='pads_to_pins', part=f'C{n}02', ic=u, pads={1: (21, 22), 2: (19, 20)}, mm=1.5,
              src=f'{_BQ} item 2: PMID and PGND; 1.5 mm each pad [J]; D-14Dec.15'),
-        dict(rule='pads_to_pins', part=f'C{n}03', ic=u, pads={1: (21, 22), 2: (19, 20)}, mm=1.5,
-             src=f'{_BQ} item 2: PMID and PGND; 1.5 mm each pad [J]; D-14Dec.15'),
         dict(rule='part_to_pins', part=f'L{n}01', ic=u, pin=(17, 18), mm=1.5,
-             src=f'{_BQ} item 3: the inductor terminal at SW; 1.5 mm [J]'),
+             src=f'{_BQ} item 3: the inductor terminal at SW, SW copper small; 1.5 mm [J]. Widened to 2 mm and back '
+                 f'once the rows were placed by consequence (Seán, 14 Dec)'),
+        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={1: (15, 16)}, mm=3.0,
+             src=f'{_BQ} item 1: second SYS capacitor, scarce room by consequence (D-24Nov.4 rule 5); 3 mm [J]'),
+        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={2: (19, 20)}, mm=4.0,
+             src=f'{_BQ} item 1, "or GND plane": the ground pad beside C{n}04, as on TI\'s EVM (figure 35), with its '
+                 f'own via to the L2 plane; 4 mm (Seán, 14 Dec) [J]'),
+        dict(rule='pads_to_pins', part=f'C{n}03', ic=u, pads={1: (21, 22), 2: (19, 20)}, mm=3.0,
+             src=f'{_BQ} item 2: second PMID capacitor, optional in TI\'s figure 20 and stacked beyond the first in '
+                 f'figure 35; 3 mm each pad, as C{n}05 (Seán, 14 Dec) [J]'),
+        dict(rule='pads_to_pins', part=f'C{n}08', ic=u, pads={1: (12,)}, mm=1.5,
+             src=f'{_BQ} pin table: BTST 47 nF, SW to BTST; the BTST pad at its pin, 1.5 mm [J]'),
+        dict(rule='pads_to_pins', part=f'C{n}08', ic=u, pads={2: (17, 18)}, mm=2.5,
+             src=f'{_BQ} pin table: the SW pad, 2.5 mm: BTST (pin 12) and SW (pins 17, 18) sit at opposite ends of the '
+                 f'SYS side, 2.8 mm apart, so one 0402 cannot be 1.5 mm from both (Fable, approved 14 Dec) [J]'),
         dict(rule='part_to_pins', part=f'C{n}01', ic=u, pin=23, mm=1.5, src=f'{_BQ} pin table: VBUS 1 uF; 1.5 mm [J]'),
         dict(rule='part_to_pins', part=f'C{n}07', ic=u, pin=11, mm=1.5, src=f'{_BQ} item 4: REGN 4.7 uF; 1.5 mm [J]'),
-        dict(rule='part_to_pins', part=f'C{n}08', ic=u, pin=(12, 17, 18), mm=1.5,
-             src=f'{_BQ} pin table: BTST 47 nF, SW to BTST; each pad at its pin, 1.5 mm [J]'),
         dict(rule='part_to_pins', part=f'C{n}06', ic=u, pin=(13, 14), mm=2.0, src=f'{_BQ} pin table: BAT 10 uF; 2 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}01', ic=u, pin=8, mm=3.0, src='ILIM sets the input limit; 3 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}02', ic=u, pin=10, mm=3.0, src='ICHGSET sets the charge current; 3 mm [J]'),

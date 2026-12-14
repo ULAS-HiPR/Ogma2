@@ -6873,3 +6873,27 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   floor plan. Fable reviewed it; Seán approved all four corrections: the SYS capacitors' rule measures the loop, J601
   and J604 side by side, F601 removed (D-14Dec.14), no distance rule on the pull-ups. Approved as a standing rule:
   a power passive's rule names the pins of both its pads (D-14Dec.15).
+
+## 14 December 2026: Churro's first charger block, second pass (D-14Dec.16, D-14Dec.17)
+
+- Seán supplied TI's BQ25886 data sheet (not committed). Figure 20 confirms the inductor runs from PMID to SW and
+  marks the second PMID capacitor (30 µF) optional. Figure 35, TI's layout example, stacks the PMID capacitors above
+  the chip, puts the inductor above the SW corner and the SYS capacitors along the SW and SYS side: the placement
+  below has the same shape.
+- Approved by Seán: D-14Dec.16 (no part names on the silkscreen by default; the block placer hides them),
+  D-14Dec.17 (45° for a part whose row names both its pads), Ln01 at 2.0 mm, Cn08's BTST pad at 1.5 mm and its SW
+  pad at 2.5 mm.
+- The placer took its order from the rows, which put the second SYS capacitor before the first PMID capacitor and
+  the inductor, against D-24Nov.4 rule 5. With 45° in the old order: 6 misses in 20 distances. Rows reordered by
+  consequence: 4 misses, planted miss caught.
+- Probe of the C104 miss (rule 3, tool first): the courtyards touch, and its ground pad reads 1.50005 mm against
+  1.5 mm. The check draws each pad as a polygon up to 0.01 mm inside its outline, so 52 nm is below what it can
+  resolve.
+- Open, Seán's call: a 0.02 mm allowance in the shared check; Cn03 (the optional second PMID capacitor) at 3.0 mm;
+  Cn05's ground pad at 4.0 mm; Ln01 back to 1.5 mm, which it now meets at 1.1 mm. Tried together in a scratch copy:
+  0 misses in 20 distances, planted miss caught.
+- Seán approved all four ("J'approve merci"). The shared check now allows 0.02 mm on a pad-to-pad gap (GAP_TOL in
+  tools/layout/engine/metrics.py); misses print to 0.01 mm. A part whose rows together name both its pads counts
+  for D-14Dec.17, so the bootstrap capacitor, now on two rows, may turn 45°, and did. Block 1 rerun: 0 misses in
+  20 distances, planted miss caught. Burrito's planted-miss test (tools/layout/near_check_test.py) couldn't run here:
+  its board is saved by a newer KiCad than the cloud's 9.0.8.

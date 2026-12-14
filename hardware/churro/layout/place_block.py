@@ -2,11 +2,13 @@
 
     python3 place_block.py NETLIST LIBDIR OUT.kicad_pcb charger 1
 
-The block's chip sits at the origin. Its passives go in the order of TI's layout section (spec.NEAR's order), each
-tried at every rotation on a 0.1 mm grid round the chip; a spot whose courtyard overlaps a placed one is refused, and
-of the rest the one with the smallest worst gap to its named pins wins, then the smallest sum (D-4Dec.13 rule 9:
-passives pack by cost). The block's rows are then measured by tools/layout's own check, and one planted miss proves
-the check (D-24Nov.4 rule 2).
+The block's chip sits at the origin. Its passives go in spec.NEAR's order (scarce room by consequence), each
+tried at every rotation on a 0.1 mm grid round the chip: 45 degree steps for a part whose rows name both its pads
+(D-14Dec.15, D-14Dec.17), 90 degree steps for the rest. A spot whose courtyard overlaps a placed one is refused, and
+of the rest the one whose worst gap is furthest inside its row's distance wins, then the smallest sum (D-4Dec.13
+rule 9: passives pack by cost). A part with several rows is placed once, against all of them. Reference text is
+hidden on the silkscreen (D-14Dec.16). The block's rows are then measured by tools/layout's own check, and one
+planted miss proves the check (D-24Nov.4 rule 2).
 """
 import importlib.util
 import math
@@ -31,7 +33,14 @@ MM = K.FromMM
 OX, OY = spec.ORIGIN
 CHIP = f'U{N}01'
 ROWS = [r for r in spec.NEAR if r.get('ic') == CHIP]
-PARTS = [CHIP] + [r['part'] for r in ROWS]
+PARTS = [CHIP] + list(dict.fromkeys(r['part'] for r in ROWS))
+SQUARE = (0, 90, 180, 270)
+DIAGONAL = (0, 45, 90, 135, 180, 225, 270, 315)    # D-14Dec.17: 45 degrees where it closes a power loop shortest
+
+
+def loop_part(ref):
+    """A part whose rows name both its pads closes a loop (D-14Dec.15); only it may sit at 45 degrees."""
+    return len({p for r in ROWS if r['part'] == ref and r['rule'] == 'pads_to_pins' for p in r['pads']}) > 1
 
 board = K.BOARD()
 board.SetCopperLayerCount(spec.COPPER_LAYERS)
@@ -51,6 +60,7 @@ for c in t.iter('comp'):
     lib, name = c.find('footprint').text.split(':')
     fp = K.FootprintLoad(f'{LIBS}/{lib}.pretty', name)
     fp.SetReference(ref)
+    fp.Reference().SetVisible(False)            # D-14Dec.16: no part names on the silkscreen by default
     fp.SetValue(c.find('value').text)
     fp.SetPath(K.KIID_PATH(c.find('sheetpath').get('tstamps') + c.find('tstamps').text.strip()))
     for p in fp.Pads():
@@ -92,9 +102,10 @@ chip_pads = placed[CHIP][1]
 
 
 def targets(row):
-    """(my pad, chip pins) pairs a row measures."""
+    """(my pad, chip pins, mm) triples a row measures."""
+    mm = row['mm']
     if row['rule'] == 'pads_to_pins':
-        return [(str(p), {str(q) for q in pins}) for p, pins in row['pads'].items()]
+        return [(str(p), {str(q) for q in pins}, mm) for p, pins in row['pads'].items()]
     pins = M.rule_pins(row)
     out = []
     for p in fps[row['part']].Pads():
@@ -103,20 +114,19 @@ def targets(row):
         mine = {q.GetNumber() for q in fps[CHIP].Pads() if q.GetNetname() == p.GetNetname()
                 and (pins is None or q.GetNumber() in pins)}
         if mine:
-            out.append((p.GetNumber(), mine))
+            out.append((p.GetNumber(), mine, mm))
     return out
 
 
 report = []
 from shapely.affinity import translate as _tr
 from shapely.prepared import prep
-for row in ROWS:
-    ref, mm = row['part'], row['mm']
-    pairs = targets(row)
+for ref in PARTS[1:]:
+    pairs = [t for row in ROWS if row['part'] == ref for t in targets(row)]
     taken = unary_union([c for c, _ in placed.values()])
     ptaken = prep(taken)
     best = None
-    for rot in (0, 90, 180, 270):
+    for rot in (DIAGONAL if loop_part(ref) else SQUARE):
         put(ref, 0.0, 0.0, rot)                       # shapes once per rotation, then moved in shapely
         crt0, pads0 = shapes(ref)
         crt0 = _tr(crt0, -OX, -OY)
@@ -131,15 +141,16 @@ for row in ROWS:
                 crt = _tr(crt0, x, y)
                 if crt.intersects(tk) and crt.intersection(tk).area > 1e-4:
                     continue
-                gaps = [min(_tr(pads0[p], x, y).distance(chip[q]) for q in pins) for p, pins in pairs]
-                worst = max(gaps)
-                key = (worst > mm, round(worst, 2), round(sum(gaps), 2), round(math.hypot(x, y), 2))
+                gaps = [min(_tr(pads0[p], x, y).distance(chip[q]) for q in pins) for p, pins, _ in pairs]
+                over = max(g - mm for g, (_, _, mm) in zip(gaps, pairs))
+                key = (over > 0, round(over, 2), round(sum(gaps), 2), round(math.hypot(x, y), 2))
                 if best is None or key < best[0]:
-                    best = (key, x, y, rot)
-    _, x, y, rot = best
+                    best = (key, x, y, rot, gaps)
+    _, x, y, rot, gaps = best
     put(ref, x, y, rot)
     placed[ref] = shapes(ref)
-    report.append(f'{ref} at ({x:.1f}, {y:.1f}) {rot} deg: worst gap {best[0][1]:.2f} mm against {mm} mm')
+    report.append(f'{ref} at ({x:.1f}, {y:.1f}) {rot} deg: ' + ', '.join(
+        f'pad {p} {g:.2f}/{mm} mm' for g, (p, _, mm) in zip(gaps, pairs)))
 
 K.SaveBoard(OUT, board)
 print('\n'.join(report))

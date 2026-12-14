@@ -523,3 +523,34 @@ Proposed by Claude (Fable) in its review of Churro's layout plan; approved by Se
    - **Today:** Churro's first plan gave the BQ25886's SYS capacitors one 1.5 mm distance to the SYS pins. In a boost
      the loop that switches is SYS to GND, and the SW pins sit between them, so a single distance could pass with
      the loop wide open.
+
+## D-14Dec.16 (14 Dec 2026): no part names on the silkscreen by default
+
+Asked for by Seán when he saw Churro's first charger block; the wording is Claude's (Fable), approved by Seán.
+
+> "aussi pourquoi est que les noms sérigraphie visible? les supprimer comme defaut, et cre une regle"
+>
+> "1.oui"
+
+1. **Every footprint's reference text is hidden on the silkscreen when a board is built.** A name goes back only where
+   someone at the bench needs it, and each one is a choice written in the board's spec: connector and test-point names,
+   LED labels beside their LEDs (D-4Dec.11), the board's name. Pin-1 and polarity marks are footprint graphics, not
+   names, and stay. D-4Dec.10 still sets the size of any text that is shown.
+   - **Today:** Churro's block placer printed every passive's name inside the 13 × 12 mm charger block. Burrito
+     already worked this way: only its 33 test points are named on the silkscreen; the chips' names are on the
+     fabrication layer, which isn't printed.
+
+## D-14Dec.17 (14 Dec 2026): a part may sit at 45° to close a power loop
+
+Proposed by Claude (Fable) in its review of Churro's first charger block; approved by Seán and logged in Claude's
+words (D-24Nov.3).
+
+> "3.oui, le mis dans les regleges"
+
+1. **A passive whose rule names both its pads (D-14Dec.15) may be placed at 45° when that closes its loop shortest.**
+   Every other part stays at 0°, 90°, 180° or 270°. The placer tries 45° steps only for those parts.
+   - **Today:** on the BQ25886 the SYS pins and the GND pins sit on two sides of one corner, with SW between them.
+     At 90° steps the first SYS capacitor missed its 1.5 mm by less than 0.05 mm; the rule wasn't widened, and the
+     tool was suspected first (D-24Nov.4 rule 3). With 45° allowed the SYS capacitors stayed square: the corner went
+     to the PMID capacitor and the inductor, and the miss was 52 nm, its courtyard touching the chip's. The bootstrap
+     capacitor took 45°: its BTST pad sits 0.9 mm from its pin, against 1.4 mm square.
