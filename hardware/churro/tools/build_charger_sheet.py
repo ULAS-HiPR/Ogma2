@@ -144,7 +144,7 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
         body += '      )\n    )\n  )\n'
         out.append(body)
         for num, (px, py, outward) in pp.items():
-            net = nets[num]
+            net = nets.get(num, 'NC')
             lx, ly = x + px, y - py
             labels.append((net, lx, ly, ref, num, outward))
     seen = set()
@@ -154,7 +154,9 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
         if key in seen:
             continue
         seen.add(key)
-        if net == GND:
+        if net == 'NC':
+            out.append(f'  (no_connect\n    (at {fmt(lx)} {fmt(ly)})\n    (uuid "{uid(sid, "nc", ref, num)}"))\n')
+        elif net == GND:
             out.append(f'''  (global_label "GND"
     (shape passive)
     (at {fmt(lx)} {fmt(ly)} {rot})
