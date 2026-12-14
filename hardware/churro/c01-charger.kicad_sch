@@ -772,7 +772,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_Murata_DFE252012F"
+    (property "Footprint" "Inductor_SMD:L_1008_2520Metric"
       (at 152.4 63.5 0)
       (effects
         (font
@@ -790,7 +790,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "PMID to SW, the boost inductor (INFERRED from the pin text; check TI figure 9-1)"
+    (property "Note" "PMID to SW, the boost inductor (INFERRED from the pin text; check TI figure 9-1). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata"
       (at 152.4 63.5 0)
       (effects
         (font
