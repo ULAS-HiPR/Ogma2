@@ -19,3 +19,12 @@ the board, 700 × 1481 px like the renders. The full-resolution copies the READM
 (`docs/assets/burrito-top-full.png`, `burrito-bottom-full.png`, `burrito-copper-full.png`, about 64 px/mm) are the
 same with `-w 4400 -h 9200` for the renders and the plot rasterised 4272 px wide, cropped to the board, not scaled.
 From KiCad 10, the same lines on `Burrito.kicad_pcb`. `Burrito.step` above is still the 8 December export.
+
+`Burrito-envelope.step` (14 December 2026): a stand-in for the av-bay CAD (Rose, Alex, Jay). The board outline and
+its six M3 holes, and only the ten parts that stick out kept as real shapes: J101, J102, J103, J501, J502, J4401,
+J4501, J4601, J6101 and J6601. Exported from the 10 December board with `kicad-cli pcb export step --subst-models
+--no-dnp --component-filter "<those ten>" --user-origin 103.75x176.95mm` (KiCad 9.0.8), so the origin is the board
+corner at J101's end, +Y towards J6601 and +Z out of the parts side. Each Gecko (J501, J502) then gets an
+approximate M2 × 5 mm stud and a 4 mm nut on the back, drawn with OpenCascade, since its model is the SMT variant's
+and has no studs. Behind the board: pins to 2.4 mm, studs and nuts to 3.45 mm. In front, the parts left out reach
+11.5 mm (C1403's can); the SMA tops are at 17.7 mm before the cable. Re-export when the board or a connector changes.
