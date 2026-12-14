@@ -124,7 +124,10 @@ switched by Burrito's own enable loop (D-14Dec.8). Charging is on board, through
 umbilical: a 5 V charge bus and one standalone BQ25886 boost charger per 2S pack, set
 by resistors, with the pack and its load on the charger's BAT pin (D-14Dec.9,
 [14 Dec pass](docs/briefs/churro-2s-pass.md)). The chargers hold full packs on the
-rail; they do not balance them.
+rail; they do not balance them. The input is protected by a fuse and a TVS
+(D-14Dec.11). Three status LEDs (green, white, amber) sit on the TCA9535, the one
+thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER0064
+(5–8.4 V) straight off 2S, PROP fused at 20 A and ACT at 25 A at the pack (D-14Dec.13).
 
 ## Parts (8 Sep CAD, with decided changes)
 

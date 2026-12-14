@@ -18,7 +18,7 @@ Burrito's side is frozen ([B-36](burrito.md)). Every Churro change keeps to thes
 | IR-4. AV at Burrito stays as today: ≤8.4 V nominal from pack, umbilical or charger, with tolerance under Churro's 8.99 V and Burrito's U101 trip (the TPS2121 goes, D-1Dec.9); a current limit no lower than today's ≈6 A; auto-retry; a shutdown input that keeps the J102 hold's timing (`EXT_IO1`, D-2Nov.18) | Burrito's over-voltage trips, all-fire margin (B-05) and reset ride-through (B-14) stay valid |
 | IR-5. Churro's monitors stay within AUX's 109–152 mA limit; chargers and actuator branches never run from AUX | AUX is a monitoring supply from Burrito's limiter |
 | IR-6. Actuator return current never routes through Burrito: actuator returns go to the actuator pack through Churro's ground | Burrito's CAN references and ground plane aren't sized for it; Burrito limits each reference (B-39) |
-| IR-7. Burrito only reads Churro. Any I²C-set output ever added powers up in its safe state and holds it through a Burrito reset | A Burrito reset never switches power on Churro |
+| IR-7. Burrito only reads Churro, except the three status-LED outputs on the TCA9535 (D-14Dec.12). Any I²C-set output ever added powers up in its safe state and holds it through a Burrito reset | A Burrito reset never switches power on Churro |
 
 ## Branches and protection
 

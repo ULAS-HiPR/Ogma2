@@ -1,0 +1,27 @@
+flowchart TB
+  PSU["Ground: 5 V supply"] -- "umbilical, about 2 m" --> IN
+  subgraph CHURRO["Churro (no MCU)"]
+    IN["Umbilical input: 5 V pair + sense<br/>fuse 5 A, TVS (about 7 V)"]
+    C1["BQ25886, AV"]
+    C2["BQ25886, actuator"]
+    C3["BQ25886, CATS"]
+    FUSE["AV fuse (was U1001)"]
+    MON["INA237 x3, ADS1115 x2<br/>TCA9535: STAT, PG x3 in"]
+    LED["3 LEDs: green, white, amber<br/>TCA9535 out, a MOSFET each,<br/>lit from the actuator pack"]
+  end
+  IN --> C1
+  IN --> C2
+  IN --> C3
+  C1 -- "charge" --> PAV["AV pack, 2S1P P45B"]
+  C2 -- "charge leg, fused at pack" --> PACT["Actuator pack, 2S2P P45B"]
+  C3 -- "charge leg at pack lead" --> PCATS["CATS pack, 2S1P P45B"]
+  PAV --> FUSE
+  FUSE --> BUR["Burrito<br/>J101 power, J102 I2C4 (shares U7101)"]
+  PACT -- "own fuse at pack" --> FAJ["Fajita (PROP)"]
+  PACT -- "own fuse at pack" --> SAL["Salsa (ACT), through its key"]
+  PCATS --> VEGA["CATS Vega, unmodified"]
+  C1 -. "STAT, PG" .-> MON
+  C2 -. "STAT, PG" .-> MON
+  C3 -. "STAT, PG" .-> MON
+  MON --> LED
+  MON -- "I2C: Burrito reads, writes the LEDs only" --- BUR

@@ -6838,3 +6838,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Lost: Churro no longer measures the branch currents, since they no longer flow through it. Fajita and Salsa can
   report their own over CAN, or a sensor can sit on the harness.
 - Seán's call on Churro's length now: 60 mm (2/5).
+
+## 14 December 2026: second Elon pass, status LEDs, the servo (D-14Dec.11 to D-14Dec.13)
+
+- A second pass proposed charging-only Churro with no link to Burrito; Seán kept the AV path, the monitoring and
+  J102, and took a fuse and TVS in place of the active input cut-off (D-14Dec.11).
+- Three status LEDs on the TCA9535, the one write Burrito makes on Churro; IR-7 amended. Checked: J102 is I2C4,
+  apart from the flight sensors, but shared with U7101 (D-14Dec.12).
+- The servo: DFRobot SER0064 for fins and valves; branch fuses 20 A and 25 A. Rerun of actuator-2s.py: PROP at 2S
+  holds. Seán's 20 A call settled near; the model's 43 A was about twice too high (D-14Dec.13).
+- The [capture spec](docs/briefs/churro-capture-spec.md) and its [diagram](docs/briefs/churro-capture-diagram.mmd)
+  added as the draft the KiCad sheets follow. Antennas proposed there (Molex 211140-0100, Taoglas FXP611), not decided.

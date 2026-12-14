@@ -66,3 +66,12 @@ if __name__ == '__main__':
                 print(f'    2S{p}P, {g}: ' + ';  '.join(cells))
         print()
     print('HV servos are specified down to 6.0 V.')
+    # D-14Dec.13: DFRobot SER0064 on both branches, stall 3.9 A at 7.4 V (element14), rated 5.0-8.4 V.
+    VALVE_STALL_A = FIN_STALL_A = (3.9, 3.9, 3.9)
+    print()
+    print('SER0064, 3.9 A stall (D-14Dec.13):')
+    for name, fn in (('PROP (Fajita)', prop_amps), ('ACT (Salsa)', act_amps)):
+        a = fn(1)
+        late = [at_servo(7.4, a[k], 2, AWG['12 AWG'], LEN[name]) for k in ('staggered', 'together')]
+        print(f"  {name}: {a['staggered']:.1f} A staggered, {a['together']:.1f} A together; "
+              f"late, 2S2P, 12 AWG: {late[0]:.1f} / {late[1]:.1f} V")

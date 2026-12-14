@@ -417,8 +417,9 @@ Event rules: [Recovery logic](architecture/10-recovery-logic.md). Format:
 - **INA237** (Churro ACT 0x44, D-22Nov.4): the same 2.5 mΩ stage shunt. Its
   configuration is written at Churro's capture, from its datasheet.
 - **TCA9535** (0x20 on Churro, D-22Nov.5): read the two input-port registers
-  only. Never write its configuration or output registers: every pin stays an
-  input (IR-7). Bits: each charger's STAT1, STAT2 and PG, each temperature
+  only, except the three status-LED outputs (green, white, amber, D-14Dec.12):
+  configure and write those three pins and never the others (IR-7). Guard I2C4
+  with time-outs and a nine-clock bus clear: U7101 shares it with J102. Bits: each charger's STAT1, STAT2 and PG, each temperature
   gate, the branch faults; the map is fixed at capture.
 - **ADS1115** (0x48 and 0x49 on Churro; 0x49 reads the CATS cell and ACT's key
   state, D-22Nov.4): ±4.096 V, 128 SPS single-shot. Voltages at 10 Hz,
