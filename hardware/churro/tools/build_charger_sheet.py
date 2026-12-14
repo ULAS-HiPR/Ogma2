@@ -30,7 +30,7 @@ def block(text, name):
     raise KeyError(name)
 
 
-LIBS = {'Device': (LIB / 'Device.kicad_sym').read_text(), 'Ogma2': (LIB / 'Ogma2.kicad_sym').read_text()}
+LIBS = {n: (LIB / f'{n}.kicad_sym').read_text() for n in ('Device', 'Ogma2', 'power', 'Connector_Generic', 'Transistor_FET')}
 
 
 def lib_symbol(lib_id):
@@ -92,30 +92,32 @@ def prop(k, v, x, y, hide=True):
           (size 1.27 1.27)){h}))\n'''
 
 
-def build(root_uuid, sheet_paths):
+def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, title=None, comment=None):
     """sheet_paths: list of (instance path, reference prefix number), e.g. ('/root/sheet', 1)."""
-    used = sorted({p[1] for p in PARTS})
+    PARTS_ = parts or PARTS
+    HIER_ = hier if hier is not None else HIER
+    used = sorted({p[1] for p in PARTS_})
     out = [f'''(kicad_sch
   (version 20250114)
   (generator eeschema)
   (generator_version "9.0")
-  (uuid "{uid('c01')}")
+  (uuid "{uid(sid)}")
   (paper "A3")
   (title_block
-    (title "One 2S charge channel (BQ25886), placed three times")
+    (title "{title or 'One 2S charge channel (BQ25886), placed three times'}")
     (date "2026-12-14")
     (rev "A-DRAFT")
     (company "HiPR")
-    (comment 1 "D-14Dec.9, D-14Dec.11; values in docs/briefs/churro-capture-spec.md section 3")
-    (comment 2 "Built by tools/build_charger_sheet.py; regenerate, do not hand-edit"))
+    (comment 1 "{comment or 'D-14Dec.9, D-14Dec.11; values in docs/briefs/churro-capture-spec.md section 3'}")
+    (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
 ''']
     for u in used:
         out.append('    ' + lib_symbol(u).replace('\n', '\n  ') + '\n')
     out.append('  )\n')
     labels = []
-    for ref, lib_id, val, fp, x, y, nets, extra in PARTS:
-        u = uid('c01', ref)
+    for ref, lib_id, val, fp, x, y, nets, extra in PARTS_:
+        u = uid(sid, ref)
         body = f'''  (symbol
     (lib_id "{lib_id}")
     (at {fmt(x)} {fmt(y)} 0)
@@ -134,10 +136,10 @@ def build(root_uuid, sheet_paths):
             body += prop(k, v, x, y)
         pp = pins(lib_id)
         for num in pp:
-            body += f'    (pin "{num}"\n      (uuid "{uid("c01", ref, "pin", num)}"))\n'
+            body += f'    (pin "{num}"\n      (uuid "{uid(sid, ref, "pin", num)}"))\n'
         body += '    (instances\n      (project "Churro"\n'
         for path, n in sheet_paths:
-            r = re.sub(r'\d+$', '', ref) + f'{n}{int(re.sub(r"^[A-Z]+", "", ref)):02d}'
+            r = re.sub(r'\d+$', '', ref) + f'{n}{int(re.sub(r"^#?[A-Z]+", "", ref)):02d}'
             body += f'        (path "{path}"\n          (reference "{r}")\n          (unit 1))\n'
         body += '      )\n    )\n  )\n'
         out.append(body)
@@ -160,17 +162,17 @@ def build(root_uuid, sheet_paths):
       (font
         (size 1.27 1.27))
       (justify {just}))
-    (uuid "{uid("c01", "gl", ref, num)}"))
+    (uuid "{uid(sid, "gl", ref, num)}"))
 ''')
-        elif net in HIER:
+        elif net in HIER_:
             out.append(f'''  (hierarchical_label "{net}"
-    (shape {HIER[net]})
+    (shape {HIER_[net]})
     (at {fmt(lx)} {fmt(ly)} {rot})
     (effects
       (font
         (size 1.27 1.27))
       (justify {just}))
-    (uuid "{uid("c01", "hl", ref, num)}"))
+    (uuid "{uid(sid, "hl", ref, num)}"))
 ''')
         else:
             out.append(f'''  (label "{net}"
@@ -179,9 +181,9 @@ def build(root_uuid, sheet_paths):
       (font
         (size 1.27 1.27))
       (justify {just} bottom))
-    (uuid "{uid("c01", "l", ref, num)}"))
+    (uuid "{uid(sid, "l", ref, num)}"))
 ''')
-    notes = ['D+ and D- shorted: BC1.2 reads a dedicated charger, 3 A, so ILIM sets the limit (INFERRED).',
+    notes = notes or ['D+ and D- shorted: BC1.2 reads a dedicated charger, 3 A, so ILIM sets the limit (INFERRED).',
              'CE and OTG to GND: always charging, never driving the bus from the pack.',
              'The pack and its load sit on BAT, never on SYS (D-14Dec.9). SYS carries only its capacitors.',
              'STAT and PG are open drain; their pull-ups sit at the TCA9535.']
@@ -192,7 +194,7 @@ def build(root_uuid, sheet_paths):
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "{uid("c01", "note", str(k))}"))
+    (uuid "{uid(sid, "note", str(k))}"))
 ''')
     out.append('  (embedded_fonts no)\n)\n')
     return ''.join(out)
