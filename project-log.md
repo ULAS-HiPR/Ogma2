@@ -6829,3 +6829,12 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   shared actuator pack couples the branches through its own 15 mΩ: about 0.45 V off PROP for a 30 A stall on ACT
   (MODEL). Candidates and the proposed requirement are in the [14 Dec pass](docs/briefs/churro-2s-pass.md), section 6.
 - Seán's call on the umbilical: about 2 m (2/5).
+
+## 14 December 2026: PROP and ACT leave Churro (D-14Dec.10)
+
+- Seán confirmed the BQ25886 ("Oui") and said nothing on Churro has to switch PROP off ("Non."), then "oui" to
+  recording the consequence: PROP and ACT leave the actuator pack through their own fuses in the harness; Churro
+  keeps a small fused lead to that pack for its charger. Churro is three charge channels and their measurement.
+- Lost: Churro no longer measures the branch currents, since they no longer flow through it. Fajita and Salsa can
+  report their own over CAN, or a sensor can sit on the harness.
+- Seán's call on Churro's length now: 60 mm (2/5).

@@ -19,7 +19,7 @@ Ogma 2 is HiPR's workhorse flight computer. It owns two boards:
 | Board | Name | Job |
 | --- | --- | --- |
 | Croí2 | Burrito | Flight computer: sensing, estimation, mission state, recording, three pyro outputs on one arm, CAN; separate comms processor for GNSS, radio and USB |
-| Foinse2 | Churro | MCU-less power board: three identical 2S charge channels (AV, actuator, CATS Vega) and two protected actuator feeds from the 2S actuator pack (PROP to Fajita, ACT to Salsa); the umbilical only charges; current, voltage and temperature monitoring (D-14Dec.5–D-14Dec.8) |
+| Foinse2 | Churro | MCU-less power board: three identical 2S charge channels (AV, actuator, CATS Vega) and their monitoring; PROP and ACT leave the actuator pack through their own fuses in the harness, not through Churro; the umbilical only charges (D-14Dec.5–D-14Dec.10) |
 
 Fajita, the propulsion controller, is ours too since 20 November, as its own
 project (D-20Nov.2); it governs itself. The e-reg is its own board beside the
@@ -86,8 +86,9 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   vehicle and charge through the umbilical (D-20Nov.1, D-14Dec.6); the umbilical
   carries the charge pair only, and each pack feeds its load all the time, held up
   by its charger on the rail (D-14Dec.7). Churro is three identical charge
-  channels plus PROP (Fajita) and ACT (Salsa, through its key) from the actuator
-  pack, servos straight off 2S; PROP at 2S is provisional until the actuator
+  channels; PROP (Fajita) and ACT (Salsa, through its key) leave the actuator pack
+  through their own fuses in the harness, not through Churro (D-14Dec.10), servos
+  straight off 2S; PROP at 2S is provisional until the actuator
   inputs exist ([14 Dec pass](docs/briefs/churro-2s-pass.md)). The Vega's pack is
   charged at its own lead, never through the Vega (LV-0430).
 - Battery, CAN, pyro and servo use keyed, locking board connectors. Bare-wire
@@ -118,7 +119,7 @@ target ≤150 mA, to be measured.
 
 J103 is the FC battery enable: open means off, upstream circuits stay live. It
 is not an arm and not physical isolation. It is a Molex Micro-Fit 3.0 header,
-single row, two circuits (43650-0215, D-22Nov.18). Churro has a PROP enable; AV is
+single row, two circuits (43650-0215, D-22Nov.18). Nothing on Churro switches PROP (D-14Dec.10); AV is
 switched by Burrito's own enable loop (D-14Dec.8). Charging is on board, through the
 umbilical: a 5 V charge bus and one standalone BQ25886 boost charger per 2S pack, set
 by resistors, with the pack and its load on the charger's BAT pin (D-14Dec.9,
