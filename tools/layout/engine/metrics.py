@@ -251,7 +251,7 @@ def measure(bd, spec, fan=None):
     out['near_accepted'] = sum(len(r['accepted']) for r in out['near'])
     out['near_measured'] = f"{sum(r['measured'] for r in out['near'])} distances in {len(out['near'])} rows" 
     # D-24Nov.1: every passive has a rule of its own, naming the part and the pin it serves
-    named = {r['part'] for r in getattr(spec, 'NEAR', []) if r.get('part') and r['rule'] in ('part_to_pins', 'on_line')}
+    named = {r['part'] for r in getattr(spec, 'NEAR', []) if r.get('part') and r['rule'] in ('part_to_pins', 'on_line', 'pads_to_pins')}
     out['passives_without_rule'] = sorted({d['ref'] for d in bd.pads if re.match(r'^(R|C|L|FB|F)\d+$', d['ref'])} - named)
     # D-24Nov.4: each chip a rule serves has its maker's layout section read and cited (spec.LAYOUT_REFS)
     served = {r['ic'] for r in getattr(spec, 'NEAR', []) if r.get('ic', '').startswith('U') and r.get('part')}
@@ -323,6 +323,8 @@ def near_rules(bd, spec):
       net_caps     on each of `nets`, a cap pad within `mm` of `ic`'s pad on that net;
       part_to_pins each pad of `part` within `mm` of `ic`'s pad on the same net; with `pin` (a pin number or a tuple
                    of them, D-24Nov.1), only that pin counts, so the part must sit at the pin it serves;
+      pads_to_pins each pad of `part` named in `pads` ({pad: (ic pins)}) within `mm` of one of those pins of `ic`,
+                   GND included: the loop a power passive closes (D-14Dec.15);
       on_line      `part`'s pad on `net` within `mm` of the line from `from`'s pad to `to`'s pad, between them; with
                    line='drawn' (D-24Nov.11), within `mm` of `net`'s drawn L1 copper instead, once the line is drawn."""
     out = []
@@ -368,6 +370,17 @@ def near_rules(bd, spec):
                         miss.append(f"{row['part']}.{d['num']} to {row['ic']}{'.' + at if at else ''}: {g:.1f} mm")
             if pins is not None and not hit:
                 miss.append(f"{row['part']}: shares no net with {row['ic']}.{'/'.join(sorted(pins))}")
+        elif rule == 'pads_to_pins':                   # D-14Dec.15: a power passive's rule names both its pads' pins
+            for pad, pins in row['pads'].items():
+                mine = [d for d in pads_of[row['part']] if d['num'] == str(pad)]
+                ic = [q for q in pads_of[row['ic']] if q['num'] in {str(x) for x in pins}]
+                if not mine or not ic:
+                    miss.append(f"{row['part']}.{pad}: no pad or no {row['ic']}.{'/'.join(map(str, pins))}")
+                    continue
+                n += 1
+                g = min(_gap(mine[0], q) for q in ic)
+                if g > mm:
+                    miss.append(f"{row['part']}.{pad} to {row['ic']}.{'/'.join(map(str, pins))}: {g:.1f} mm")
         elif rule == 'on_line':
             full = next((n for n in bd.by_net if short(n) == row['net']), None)
             on = {d['ref']: d for d in bd.by_net.get(full, [])}

@@ -1,0 +1,166 @@
+"""Place one Churro block by its distance rows, then check it (run with KiCad 9's Python, pcbnew and shapely).
+
+    python3 place_block.py NETLIST LIBDIR OUT.kicad_pcb charger 1
+
+The block's chip sits at the origin. Its passives go in the order of TI's layout section (spec.NEAR's order), each
+tried at every rotation on a 0.1 mm grid round the chip; a spot whose courtyard overlaps a placed one is refused, and
+of the rest the one with the smallest worst gap to its named pins wins, then the smallest sum (D-4Dec.13 rule 9:
+passives pack by cost). The block's rows are then measured by tools/layout's own check, and one planted miss proves
+the check (D-24Nov.4 rule 2).
+"""
+import importlib.util
+import math
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pcbnew as K
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+HERE = Path(__file__).resolve().parent
+NET, LIBS, OUT, KIND, N = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
+ENGINE = Path(sys.argv[6]) if len(sys.argv) > 6 else HERE.parents[2] / 'tools' / 'layout'
+sys.path.insert(0, str(ENGINE))
+from engine import metrics as M          # noqa: E402
+
+s = importlib.util.spec_from_file_location('spec', HERE / 'spec.py')
+spec = importlib.util.module_from_spec(s)
+s.loader.exec_module(spec)
+MM = K.FromMM
+OX, OY = spec.ORIGIN
+CHIP = f'U{N}01'
+ROWS = [r for r in spec.NEAR if r.get('ic') == CHIP]
+PARTS = [CHIP] + [r['part'] for r in ROWS]
+
+board = K.BOARD()
+board.SetCopperLayerCount(spec.COPPER_LAYERS)
+t = ET.parse(NET)
+nets, pad_net = {}, {}
+for n in t.iter('net'):
+    ni = K.NETINFO_ITEM(board, n.get('name'))
+    board.Add(ni)
+    nets[n.get('name')] = ni
+    for node in n.iter('node'):
+        pad_net[(node.get('ref'), node.get('pin'))] = ni
+fps = {}
+for c in t.iter('comp'):
+    ref = c.get('ref')
+    if ref not in PARTS:
+        continue
+    lib, name = c.find('footprint').text.split(':')
+    fp = K.FootprintLoad(f'{LIBS}/{lib}.pretty', name)
+    fp.SetReference(ref)
+    fp.SetValue(c.find('value').text)
+    fp.SetPath(K.KIID_PATH(c.find('sheetpath').get('tstamps') + c.find('tstamps').text.strip()))
+    for p in fp.Pads():
+        if (ref, p.GetNumber()) in pad_net:
+            p.SetNet(pad_net[(ref, p.GetNumber())])
+    board.Add(fp)
+    fps[ref] = fp
+
+
+def polyset(ps):
+    out = []
+    for i in range(ps.OutlineCount()):
+        o = ps.Outline(i)
+        pts = [(K.ToMM(o.CPoint(j).x), K.ToMM(o.CPoint(j).y)) for j in range(o.PointCount())]
+        if len(pts) >= 3:
+            out.append(Polygon(pts).buffer(0))
+    return unary_union(out)
+
+
+def shapes(ref):
+    f = fps[ref]
+    crt = polyset(f.GetCourtyard(K.F_Crtyd if hasattr(K, 'F_Crtyd') else K.F_CrtYd))
+    pads = {}
+    for p in f.Pads():
+        ps = K.SHAPE_POLY_SET()
+        p.TransformShapeToPolygon(ps, K.F_Cu, 0, MM(0.01), K.ERROR_INSIDE)
+        pads[p.GetNumber()] = polyset(ps)
+    return crt, pads
+
+
+def put(ref, x, y, rot):
+    fps[ref].SetPosition(K.VECTOR2I(MM(OX + x), MM(OY + y)))
+    fps[ref].SetOrientationDegrees(rot)
+
+
+put(CHIP, 0.0, 0.0, 0.0)
+placed = {CHIP: shapes(CHIP)}
+chip_pads = placed[CHIP][1]
+
+
+def targets(row):
+    """(my pad, chip pins) pairs a row measures."""
+    if row['rule'] == 'pads_to_pins':
+        return [(str(p), {str(q) for q in pins}) for p, pins in row['pads'].items()]
+    pins = M.rule_pins(row)
+    out = []
+    for p in fps[row['part']].Pads():
+        if not p.GetNetname() or p.GetNetname().endswith('GND'):
+            continue
+        mine = {q.GetNumber() for q in fps[CHIP].Pads() if q.GetNetname() == p.GetNetname()
+                and (pins is None or q.GetNumber() in pins)}
+        if mine:
+            out.append((p.GetNumber(), mine))
+    return out
+
+
+report = []
+from shapely.affinity import translate as _tr
+from shapely.prepared import prep
+for row in ROWS:
+    ref, mm = row['part'], row['mm']
+    pairs = targets(row)
+    taken = unary_union([c for c, _ in placed.values()])
+    ptaken = prep(taken)
+    best = None
+    for rot in (0, 90, 180, 270):
+        put(ref, 0.0, 0.0, rot)                       # shapes once per rotation, then moved in shapely
+        crt0, pads0 = shapes(ref)
+        crt0 = _tr(crt0, -OX, -OY)
+        pads0 = {k: _tr(v, -OX, -OY) for k, v in pads0.items()}
+        chip = {k: _tr(v, -OX, -OY) for k, v in chip_pads.items()}
+        tk = _tr(taken, -OX, -OY)
+        for ix in range(-70, 71):
+            for iy in range(-70, 71):
+                x, y = ix * 0.1, iy * 0.1
+                if math.hypot(x, y) > 7.0:
+                    continue
+                crt = _tr(crt0, x, y)
+                if crt.intersects(tk) and crt.intersection(tk).area > 1e-4:
+                    continue
+                gaps = [min(_tr(pads0[p], x, y).distance(chip[q]) for q in pins) for p, pins in pairs]
+                worst = max(gaps)
+                key = (worst > mm, round(worst, 2), round(sum(gaps), 2), round(math.hypot(x, y), 2))
+                if best is None or key < best[0]:
+                    best = (key, x, y, rot)
+    _, x, y, rot = best
+    put(ref, x, y, rot)
+    placed[ref] = shapes(ref)
+    report.append(f'{ref} at ({x:.1f}, {y:.1f}) {rot} deg: worst gap {best[0][1]:.2f} mm against {mm} mm')
+
+K.SaveBoard(OUT, board)
+print('\n'.join(report))
+
+# the check: tools/layout's own near_rules on this block's rows, then one planted miss (D-24Nov.4 rule 2)
+bd = M.BoardData(K.LoadBoard(OUT), spec.ORIGIN, (spec.W, spec.H))
+sub = type('S', (), {'NEAR': ROWS})
+res = M.near_rules(bd, sub)
+measured = sum(r['measured'] for r in res)
+misses = [m for r in res for m in r['misses']]
+print(f'check: {measured} distances in {len(res)} rows, {len(misses)} misses')
+for m in misses:
+    print('  miss:', m)
+import copy
+victim = ROWS[0]['part']
+b2 = copy.copy(bd)
+from shapely.affinity import translate
+b2.pads = [dict(d, x=d['x'] + 30, poly={l: translate(g, 30, 0) for l, g in d['poly'].items()}) if d['ref'] == victim else d
+           for d in bd.pads]
+b2.by_net = {}
+for d in b2.pads:
+    b2.by_net.setdefault(d['net'], []).append(d)
+planted = [m for r in M.near_rules(b2, sub) if r['what'] == victim for m in r['misses']]
+print(f'planted miss ({victim} moved 30 mm):', 'caught' if planted else 'NOT CAUGHT', planted[:2])
