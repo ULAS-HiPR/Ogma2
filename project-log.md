@@ -6849,3 +6849,17 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   holds. Seán's 20 A call settled near; the model's 43 A was about twice too high (D-14Dec.13).
 - The [capture spec](docs/briefs/churro-capture-spec.md) and its [diagram](docs/briefs/churro-capture-diagram.mmd)
   added as the draft the KiCad sheets follow. Antennas proposed there (Molex 211140-0100, Taoglas FXP611), not decided.
+
+## 14 December 2026: current-system brought in line with D-14Dec.5 to D-14Dec.13
+
+- Seán said yes to fixing `current-system.md` where it still described the
+  pre-2S Churro. Salsa's power, in the summary and in the actuator bullet, now
+  comes from the actuator pack's ACT feed, fused at the pack, not through Churro
+  (D-14Dec.10).
+- In the parts table, the Churro current row now has three INA237s, one per pack,
+  with addresses set at capture (D-14Dec.11). The rail-power row has become
+  Churro's 5 V input and its three chargers (D-14Dec.9, D-14Dec.11).
+- In the interfaces, J6101 no longer names Churro's J701, and the umbilical
+  carries the charge pair only (D-14Dec.7).
+- The "servo supply OK" health state Seán asked to record was already in
+  D-14Dec.12, so it has no new row.

@@ -25,8 +25,8 @@ Fajita, the propulsion controller, is ours too since 20 November, as its own
 project (D-20Nov.2); it governs itself. The e-reg is its own board beside the
 valve bay, on its own CAN link to Fajita (D-21Nov.10). The active board, Salsa, runs roll
 control and the grid fins in a closed loop, on its
-own CAN bus from Burrito, powered through Churro's ACT branch (D-2Nov.8, D-5Nov.3,
-D-21Nov.1); at IREC it also drives Ériú's nose canards (D-21Nov.7). It is
+own CAN bus from Burrito, powered from the 2S actuator pack's ACT feed, fused at
+the pack and through its own key, not through Churro (D-2Nov.8, D-5Nov.3, D-14Dec.10); at IREC it also drives Ériú's nose canards (D-21Nov.7). It is
 designed with the build group from 19 November. The CATS Vega is the
 independent COTS recovery set (D-18Nov.2). The groundstation and payloads are
 external. Start with the [system tour](docs/architecture/system-tour.md).
@@ -60,8 +60,9 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   closed-loop actuator has its own processor and fast sensor (the active board
   adds its own magnetometer, D-5Nov.1), goes to neutral through a path that
   survives hung firmware, acts only on a fresh Active from Burrito (D-5Nov.2),
-  and takes its actuator power from Churro's ACT branch through its own arm
-  key, never from Burrito (D-2Nov.8, D-21Nov.1). Unpowered, its surfaces sit
+  and takes its actuator power from the 2S actuator pack's ACT feed, fused at
+  the pack, through its own arm key, never from Burrito or Churro (D-2Nov.8,
+  D-14Dec.10). Unpowered, its surfaces sit
   neutral by mechanical centring (D-21Nov.7).
 - After launch detect, firmware holds the battery enable on (Croí and Churro
   AV). An RC keeps it on for about 1 s (≥0.75 s worst case) if firmware lets go;
@@ -142,9 +143,9 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 | Radio | Wio-LR2021 (Seeed 100058045), vertical SMA |
 | GNSS | MAX-M10S-00B, external passive antenna via SMA; 80 km / 4 g / 500 m/s limits |
 | Supervision | TPS3808 supervisors, TPS3430 earned-heartbeat watchdog |
-| Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: PROP INA228 0x41, ACT INA237 0x44, ADS1115 0x48 and 0x49, charger status TCA9535 0x20 (D-22Nov.4, D-22Nov.5) |
+| Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: three INA237s, one per pack, addresses set at capture; ADS1115 0x48 and 0x49; charger status and status LEDs on TCA9535 0x20 (D-14Dec.11, D-14Dec.12). The PROP INA228 and ACT INA237 went with D-14Dec.10 |
 | Outputs | Per channel a TPS1H100 high side and a CSD17318 low side, three channels on the one recovery arm (D-1Dec.10); a stuck high side shows on the continuity reading (D-1Dec.11); no servo outputs (D-19Nov.2) |
-| Churro rail power | Four LM74700-Q1-class ideal-diode stages, fuse and TVS (D-2Nov.7); J801 a Mini-Fit Jr. 2 × 4 with electrolytic damping per pair (D-21Nov.3, D-22Nov.6); PROP and ACT each an LM5069-2 stage, 19.4 A minimum limit (D-22Nov.4); chargers (D-22Nov.5) |
+| Churro power | 5 V umbilical input: fuse, TVS (6.0 V stand-off) and bulk (D-14Dec.11); three BQ25886 charge channels (D-14Dec.9). The ideal-diode stages and both LM5069s are gone (D-14Dec.5, D-14Dec.7, D-14Dec.10) |
 | CAN | Two TCAN3413 transceivers wired straight to the flight MCU (D-1Dec.3: their logic pins are high impedance unpowered): bus 1 on FDCAN1 (PD1 / PD0), bus 2 on FDCAN2 (PA10 TX, PB5 RX); one standby line on PD15 and the PD10 CAN limiter for both (D-5Nov.3, D-22Nov.25) |
 | Indication | Red/green readiness, comms amber, hardware power LED, magnetic sounder, PUI SMT-1028-T-2-R at 2.83 kHz (D-21Nov.20); a "peer heard" LED at each CAN connector (D-1Dec.6) |
 
@@ -154,12 +155,12 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 | --- | --- |
 | Croí ↔ Foinse | J101 takes Churro's AV feed, the same lead as a pack (D-27Nov.3). J102 is a 6-pin JST GH external port (D-27Nov.3, D-1Dec.5): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault from Churro), 6 `EXT_IO1` (power hold to Churro); an I²C sensor can plug in instead. Was the Samtec MPT/MPS-08 pair. |
 | Pack or Churro, J101 | Molex Nano-Fit 1053111102; footprint from Molex drawing SD-105311-100 (capture step 15) |
-| Pyro arm J6101 | The one arm for all three channels (D-1Dec.10), behind F6101: Molex Mini-Fit Jr. 39281023, 2-way, to an external maintained switch (D-21Nov.12). Must not mate Churro J701 (Micro-Fit 430450200, raw PROP) or the enable loops (D-19Nov.5) |
+| Pyro arm J6101 | The one arm for all three channels (D-1Dec.10), behind F6101: Molex Mini-Fit Jr. 39281023, 2-way, to an external maintained switch (D-21Nov.12). Must not mate the PROP or ACT harness connectors (no longer on Churro, D-14Dec.10) or the enable loops (D-19Nov.5) |
 | Outputs J6601 | Micro-Fit 430450600: 1/2/3 high sides, 4/5/6 returns through each channel's low side |
 | Servos J6602 | Removed (D-19Nov.2) |
 | CAN J501, bus 1 | Harwin Gecko-SL G125-MV10605M2P, through-hole with 5 mm M2 board studs and nuts (D-18Nov.4, D-9Dec.6; was JST GH): 1 CAN H, 2 CAN L, 3 reference; no power. To Fajita, whose end has to match |
 | CAN bus 2 | Harwin Gecko-SL G125-MV10605M2P (J502), same pinout, to the active board; reference set at capture (D-5Nov.3) |
-| Umbilical J801 (Churro) | AV and actuator power pairs plus charge contacts (D-21Nov.2); AV 8.4 V at Churro; part, contact count and mechanism with the vehicle owner |
+| Umbilical J801 (Churro) | The 5 V charge pair only, 2 contacts, keyed and locking (D-14Dec.7, D-14Dec.9); the AV and actuator power pairs are gone (D-14Dec.7). Part and mechanism with the vehicle owner |
 | Inter-MCU | Framed UART, 2 Mbaud |
 | Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |
 
