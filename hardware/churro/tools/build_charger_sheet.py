@@ -1,0 +1,206 @@
+"""Build c01-charger.kicad_sch: one BQ25886 charge channel for Churro (D-14Dec.9, D-14Dec.11).
+
+The same sheet is placed three times (AV, actuator, CATS). Values come from the TI BQ25886 data sheet and
+docs/briefs/churro-capture-spec.md section 3. Every pin gets a label at its connection point, so the nets are
+explicit and the drawing is regenerated, never hand-edited.
+Run: python3 hardware/churro/tools/build_charger_sheet.py
+"""
+import re, uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+LIB = HERE / 'libraries'
+NS = uuid.UUID('6f1c2c6e-0b8e-4c43-9a51-churro000001'.replace('churro', 'c0ffee'))
+
+
+def uid(*parts):
+    return str(uuid.uuid5(NS, '/'.join(parts)))
+
+
+def block(text, name):
+    i = text.find(f'(symbol "{name}"')
+    d = 0
+    for j in range(i, len(text)):
+        if text[j] == '(':
+            d += 1
+        elif text[j] == ')':
+            d -= 1
+            if d == 0:
+                return text[i:j + 1]
+    raise KeyError(name)
+
+
+LIBS = {'Device': (LIB / 'Device.kicad_sym').read_text(), 'Ogma2': (LIB / 'Ogma2.kicad_sym').read_text()}
+
+
+def lib_symbol(lib_id):
+    lib, name = lib_id.split(':')
+    b = block(LIBS[lib], name)
+    return b.replace(f'(symbol "{name}"', f'(symbol "{lib_id}"', 1)
+
+
+def pins(lib_id):
+    lib, name = lib_id.split(':')
+    out = {}
+    for m in re.finditer(r'\(pin \w+ \w+\s+\(at ([-\d.]+) ([-\d.]+) (\d+)\)(?:(?!\(pin ).)*?\(number "([^"]+)"', block(LIBS[lib], name), re.S):
+        out[m.group(4)] = (float(m.group(1)), float(m.group(2)), (int(m.group(3)) + 180) % 360)
+    return out
+
+
+# (ref, lib_id, value, footprint, x, y, {pin: net}, extra fields)
+GND = 'GND'
+PARTS = [
+    ('U1', 'Ogma2:BQ25886RGER', 'BQ25886RGER', 'Ogma2:BQ25886RGER', 120.65, 101.6,
+     {'23': 'VBUS', '21': 'PMID', '22': 'PMID', '24': 'DPDM', '1': 'DPDM', '8': 'ILIM', '10': 'ICHGSET',
+      '6': 'VSET', '3': GND, '5': GND, '7': 'TS', '17': 'SW', '18': 'SW', '12': 'BTST', '11': 'REGN',
+      '15': 'SYS', '16': 'SYS', '13': 'BAT', '14': 'BAT', '2': 'STAT', '9': 'PG', '4': GND, '19': GND,
+      '20': GND, '25': GND}, {'LCSC': 'C2765094'}),
+    ('L1', 'Device:L', '1u Isat>=2.5A', 'Inductor_SMD:L_Murata_DFE252012F', 152.4, 63.5, {'1': 'PMID', '2': 'SW'},
+     {'MPN': 'DFE252012F-1R0M=P2', 'Note': 'PMID to SW, the boost inductor (INFERRED from the pin text; check TI figure 9-1)'}),
+    ('C1', 'Device:C', '1u 25V X7R', 'Capacitor_SMD:C_0603_1608Metric', 50.8, 63.5, {'1': 'VBUS', '2': GND}, {}),
+    ('C2', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 76.2, 63.5, {'1': 'PMID', '2': GND}, {}),
+    ('C3', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 101.6, 63.5, {'1': 'PMID', '2': GND}, {}),
+    ('C4', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 203.2, 63.5, {'1': 'SYS', '2': GND}, {}),
+    ('C5', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 228.6, 63.5, {'1': 'SYS', '2': GND}, {}),
+    ('C6', 'Device:C', '10u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 254.0, 63.5, {'1': 'BAT', '2': GND}, {}),
+    ('C7', 'Device:C', '4.7u 10V X7R', 'Capacitor_SMD:C_0603_1608Metric', 203.2, 139.7, {'1': 'REGN', '2': GND}, {}),
+    ('C8', 'Device:C', '47n 25V X7R', 'Capacitor_SMD:C_0402_1005Metric', 177.8, 63.5, {'1': 'BTST', '2': 'SW'}, {}),
+    ('R1', 'Device:R', '909 1%', 'Resistor_SMD:R_0402_1005Metric', 50.8, 139.7, {'1': 'ILIM', '2': GND},
+     {'Note': 'IINMAX = 1110 / R = 1.22 A'}),
+    ('R2', 'Device:R', '2.26k 1%', 'Resistor_SMD:R_0402_1005Metric', 76.2, 139.7, {'1': 'ICHGSET', '2': GND},
+     {'Note': 'ICHG = R / 3810 = 0.59 A'}),
+    ('R3', 'Device:R', '1M', 'Resistor_SMD:R_0402_1005Metric', 101.6, 139.7, {'1': 'VSET', '2': GND},
+     {'Note': '> 150 k selects 8.4 V'}),
+    ('R4', 'Device:R', '5.23k 1%', 'Resistor_SMD:R_0402_1005Metric', 228.6, 139.7, {'1': 'REGN', '2': 'TS'},
+     {'Note': 'RT1, TI value for 103AT, 0-60 C'}),
+    ('R5', 'Device:R', '30.1k 1%', 'Resistor_SMD:R_0402_1005Metric', 254.0, 139.7, {'1': 'TS', '2': GND},
+     {'Note': 'RT2'}),
+]
+HIER = {'VBUS': 'input', 'BAT': 'bidirectional', 'TS': 'passive', 'STAT': 'output', 'PG': 'output'}
+
+
+def fmt(v):
+    return f'{v:.2f}'.rstrip('0').rstrip('.')
+
+
+def prop(k, v, x, y, hide=True):
+    h = '\n        (hide yes)' if hide else ''
+    return f'''    (property "{k}" "{v}"
+      (at {fmt(x)} {fmt(y)} 0)
+      (effects
+        (font
+          (size 1.27 1.27)){h}))\n'''
+
+
+def build(root_uuid, sheet_paths):
+    """sheet_paths: list of (instance path, reference prefix number), e.g. ('/root/sheet', 1)."""
+    used = sorted({p[1] for p in PARTS})
+    out = [f'''(kicad_sch
+  (version 20250114)
+  (generator eeschema)
+  (generator_version "9.0")
+  (uuid "{uid('c01')}")
+  (paper "A3")
+  (title_block
+    (title "One 2S charge channel (BQ25886), placed three times")
+    (date "2026-12-14")
+    (rev "A-DRAFT")
+    (company "HiPR")
+    (comment 1 "D-14Dec.9, D-14Dec.11; values in docs/briefs/churro-capture-spec.md section 3")
+    (comment 2 "Built by tools/build_charger_sheet.py; regenerate, do not hand-edit"))
+  (lib_symbols
+''']
+    for u in used:
+        out.append('    ' + lib_symbol(u).replace('\n', '\n  ') + '\n')
+    out.append('  )\n')
+    labels = []
+    for ref, lib_id, val, fp, x, y, nets, extra in PARTS:
+        u = uid('c01', ref)
+        body = f'''  (symbol
+    (lib_id "{lib_id}")
+    (at {fmt(x)} {fmt(y)} 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "{u}")
+'''
+        dx = 3.81 if lib_id.startswith('Device') else 0
+        dy = 0 if lib_id.startswith('Device') else -16.51
+        body += prop('Reference', ref, x + dx, y - 1.27 + dy, False) + prop('Value', val, x + dx, y + 1.27 + dy, False)
+        body += prop('Footprint', fp, x, y) + prop('Datasheet', '~', x, y)
+        for k, v in extra.items():
+            body += prop(k, v, x, y)
+        pp = pins(lib_id)
+        for num in pp:
+            body += f'    (pin "{num}"\n      (uuid "{uid("c01", ref, "pin", num)}"))\n'
+        body += '    (instances\n      (project "Churro"\n'
+        for path, n in sheet_paths:
+            r = re.sub(r'\d+$', '', ref) + f'{n}{int(re.sub(r"^[A-Z]+", "", ref)):02d}'
+            body += f'        (path "{path}"\n          (reference "{r}")\n          (unit 1))\n'
+        body += '      )\n    )\n  )\n'
+        out.append(body)
+        for num, (px, py, outward) in pp.items():
+            net = nets[num]
+            lx, ly = x + px, y - py
+            labels.append((net, lx, ly, ref, num, outward))
+    seen = set()
+    for net, lx, ly, ref, num, rot in labels:
+        just = 'right' if rot in (180, 270) else 'left'
+        key = (net, round(lx, 2), round(ly, 2))
+        if key in seen:
+            continue
+        seen.add(key)
+        if net == GND:
+            out.append(f'''  (global_label "GND"
+    (shape passive)
+    (at {fmt(lx)} {fmt(ly)} {rot})
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify {just}))
+    (uuid "{uid("c01", "gl", ref, num)}"))
+''')
+        elif net in HIER:
+            out.append(f'''  (hierarchical_label "{net}"
+    (shape {HIER[net]})
+    (at {fmt(lx)} {fmt(ly)} {rot})
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify {just}))
+    (uuid "{uid("c01", "hl", ref, num)}"))
+''')
+        else:
+            out.append(f'''  (label "{net}"
+    (at {fmt(lx)} {fmt(ly)} {rot})
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify {just} bottom))
+    (uuid "{uid("c01", "l", ref, num)}"))
+''')
+    notes = ['D+ and D- shorted: BC1.2 reads a dedicated charger, 3 A, so ILIM sets the limit (INFERRED).',
+             'CE and OTG to GND: always charging, never driving the bus from the pack.',
+             'The pack and its load sit on BAT, never on SYS (D-14Dec.9). SYS carries only its capacitors.',
+             'STAT and PG are open drain; their pull-ups sit at the TCA9535.']
+    for k, t in enumerate(notes):
+        out.append(f'''  (text "{t}"
+    (at 25.4 {fmt(175.26 + 5.08 * k)} 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "{uid("c01", "note", str(k))}"))
+''')
+    out.append('  (embedded_fonts no)\n)\n')
+    return ''.join(out)
+
+
+if __name__ == '__main__':
+    import sys
+    root = sys.argv[1] if len(sys.argv) > 1 else uid('root')
+    paths = [(f'/{root}/{uid("sheet", str(n))}', n) for n in (1, 2, 3)]
+    (HERE / 'c01-charger.kicad_sch').write_text(build(root, paths))
+    print('wrote c01-charger.kicad_sch;', len(PARTS), 'parts, instances', [p for p, _ in paths])
