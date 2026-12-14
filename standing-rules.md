@@ -510,3 +510,16 @@ signal nets as well. Asked what it should cover, Seán picked option (c) of thre
 1. **D-10Dec.5 One basket, drop-ins approved by the owner.** Every board in an order goes in one JLC basket. Before
    ordering, Seán and Claude check each board's BOM against JLC stock and pick drop-ins (same footprint, same function)
    for the parts that need them; the board's owner approves the swaps; then the order goes.
+
+## D-14Dec.15 (14 Dec 2026): a power passive's rule names the loop
+
+Proposed by Claude (Fable) in its review of Churro's layout plan; approved by Seán and logged in Claude's words
+(D-24Nov.3).
+
+> "5  j'approuve"
+
+1. **A power passive's rule names the pins of both its pads, not one distance.** A capacitor in a switching loop is
+   measured pad by pad: one pad to the power pin it serves, the other to the ground pin that closes the loop.
+   - **Today:** Churro's first plan gave the BQ25886's SYS capacitors one 1.5 mm distance to the SYS pins. In a boost
+     the loop that switches is SYS to GND, and the SW pins sit between them, so a single distance could pass with
+     the loop wide open.

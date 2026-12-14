@@ -9,9 +9,104 @@
     (date "2026-12-14")
     (rev "A-DRAFT")
     (company "HiPR")
-    (comment 1 "D-14Dec.1, D-14Dec.7, D-14Dec.8, D-27Nov.3")
+    (comment 1 "D-14Dec.1, D-14Dec.7, D-14Dec.14, D-27Nov.3")
     (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
+    (symbol "Connector_Generic:Conn_01x02"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x02"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Conn_01x02_1_1"
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Connector_Generic:Conn_01x06"
       (pin_names
         (offset 1.016)
@@ -276,181 +371,6 @@
               (font
                 (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Device:Fuse"
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "F"
-        (at 2.032 0 90)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Value" "Fuse"
-        (at -1.905 0 90)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at -1.778 0 90)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Fuse"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "ki_keywords" "fuse"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "ki_fp_filters" "*Fuse*"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (symbol "Fuse_0_1"
-        (rectangle
-          (start -0.762 -2.54)
-          (end 0.762 2.54)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 0 2.54)
-            (xy 0 -2.54))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "Fuse_1_1"
-        (pin passive line
-          (at 0 3.81 270)
-          (length 1.27)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 0 -3.81 90)
-          (length 1.27)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no))
-    (symbol "Ogma2:1053111102"
-      (pin_names
-        (offset 0.508))
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "J"
-        (at -10.16 6.35 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "1053111102"
-        (at -10.16 5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (symbol "1053111102_0_1"
-        (rectangle
-          (start -10.16 -3.81)
-          (end 10.16 3.81)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background))))
-      (symbol "1053111102_1_1"
-        (pin passive line
-          (at -15.24 1.27 0)
-          (length 5.08)
-          (name "1"
-            (effects
-              (font
-                (size 1.0 1.0))))
-          (number "1"
-            (effects
-              (font
-                (size 1.0 1.0)))))
-        (pin passive line
-          (at -15.24 -1.27 0)
-          (length 5.08)
-          (name "2"
-            (effects
-              (font
-                (size 1.0 1.0))))
-          (number "2"
-            (effects
-              (font
-                (size 1.0 1.0))))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/1053111102"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "MPN" "1053111102"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Manufacturer" "Molex"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Vertical through-hole PCB header with solder clips"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Library_Check" "numbered contacts; polarity belongs to harness map; withheld: exact Nano-Fit retention-hole drawing not visually accessible"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes))))
     (symbol "Ogma2:430450400"
       (pin_names
         (offset 0.508))
@@ -791,62 +711,7 @@
     )
   )
   (symbol
-    (lib_id "Device:Fuse")
-    (at 76.2 127 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "310b04c9-e52b-5075-bd29-771f395277a6")
-    (property "Reference" "F1"
-      (at 80.01 125.73 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Value" "7A fast"
-      (at 80.01 128.27 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" "Fuse:Fuse_Littelfuse-NANO2-451_453"
-      (at 76.2 127 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "~"
-      (at 76.2 127 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "MPN" "Littelfuse 0451007.MRL"
-      (at 76.2 127 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Note" "AV fuse (D-14Dec.8): opens on a Churro-side short before the pack's own fuse; Burrito's U101 limits at about 6 A"
-      (at 76.2 127 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid "2e96904b-e51d-5717-bdfe-4e061c433f65"))
-    (pin "2"
-      (uuid "610c3a39-b3ed-50af-ad7e-7c444800f430"))
-    (instances
-      (project "Churro"
-        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
-          (reference "F601")
-          (unit 1))
-      )
-    )
-  )
-  (symbol
-    (lib_id "Ogma2:1053111102")
+    (lib_id "Connector_Generic:Conn_01x02")
     (at 114.3 127 0)
     (unit 1)
     (exclude_from_sim no)
@@ -859,12 +724,12 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "105311-1102"
+    (property "Value" "43045-0200"
       (at 114.3 111.76 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Ogma2:105311-1102"
+    (property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
       (at 114.3 127 0)
       (effects
         (font
@@ -876,7 +741,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "AV lead to Burrito J101 (Nano-Fit), the same lead as a pack (D-27Nov.3)"
+    (property "Note" "AV lead to Burrito J101: Micro-Fit here, horizontal (D-14Dec.1); the lead ends in a Nano-Fit 105310 at Burrito (D-27Nov.3). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it"
       (at 114.3 127 0)
       (effects
         (font
@@ -1139,29 +1004,15 @@
     (uuid "6872c559-127e-59ae-ad4b-f1ae0ac9e99f"))
   (hierarchical_label "CHG_AV"
     (shape bidirectional)
-    (at 76.2 123.19 90)
+    (at 109.22 127 180)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left))
-    (uuid "f5bc3820-c76f-574a-95ba-53c4b8aceecd"))
-  (label "AV_OUT"
-    (at 76.2 130.81 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "6e81c62a-ab6c-58b0-800d-9d1c8747f818"))
-  (label "AV_OUT"
-    (at 99.06 125.73 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "0278de3f-a765-52c4-97f5-b400622e2e18"))
+      (justify right))
+    (uuid "b49c1c1a-17fc-5959-830e-e855da85d000"))
   (global_label "GND"
     (shape passive)
-    (at 99.06 128.27 180)
+    (at 109.22 129.54 180)
     (effects
       (font
         (size 1.27 1.27))

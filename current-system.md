@@ -69,7 +69,7 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   after any reset in flight firmware re-asserts it within 50 ms; it releases at
   LANDED plus a delay or at a maximum flight time counted from the checkpoint's
   launch time (D-6.3, D-2Nov.4, D-2Nov.18, D-1Dec.5). U101 auto-retries; Churro's
-  U1001 became a fuse (D-14Dec.8). Before launch detect, 4.7 µF on the enable rides J103's loop through
+  U1001 and then its fuse were removed (D-14Dec.8, D-14Dec.14): the pack-end fuse in the harness protects the AV lead. Before launch detect, 4.7 µF on the enable rides J103's loop through
   chatter (D-1Dec.5).
 - After an in-flight flight-MCU reset, recovery resumes only through the
   [recovery logic](docs/architecture/10-recovery-logic.md).

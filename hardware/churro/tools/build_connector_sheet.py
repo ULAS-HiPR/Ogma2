@@ -1,7 +1,7 @@
-"""Build c04-connectors.kicad_sch: Churro's pack, Burrito and J102 connectors (D-14Dec.1, D-14Dec.7, D-14Dec.8).
+"""Build c04-connectors.kicad_sch: Churro's pack, Burrito and J102 connectors (D-14Dec.1, D-14Dec.7, D-14Dec.14).
 
-Three identical pack connectors (one 2S pack each: +, -, NTC), the AV lead to Burrito's J101 through the AV fuse
-(U1001 became a fuse, D-14Dec.8), and the GH lead that mates Burrito's J102 (I2C4 and EXT_3V3).
+Three identical pack connectors (one 2S pack each: +, -, NTC), the AV lead to Burrito's J101 straight from the AV
+node (U1001 and then its fuse removed, D-14Dec.8, D-14Dec.14), and the GH lead that mates Burrito's J102 (I2C4 and EXT_3V3).
 Run: python3 hardware/churro/tools/build_connector_sheet.py
 """
 from build_charger_sheet import build, uid, HERE
@@ -14,11 +14,9 @@ for k, ch in enumerate(['AV', 'ACT', 'CATS']):
                   {'Note': f'{ch} pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); '
                            'all three share one pinout, and all packs are 2S, so a swapped lead is harmless'}))
 PARTS += [
-    ('F1', 'Device:Fuse', '7A fast', 'Fuse:Fuse_Littelfuse-NANO2-451_453', 76.2, 127.0, {'1': 'CHG_AV', '2': 'AV_OUT'},
-     {'MPN': 'Littelfuse 0451007.MRL', 'Note': 'AV fuse (D-14Dec.8): opens on a Churro-side short before the pack\'s own fuse; '
-                                               'Burrito\'s U101 limits at about 6 A'}),
-    ('J4', 'Ogma2:1053111102', '105311-1102', 'Ogma2:105311-1102', 114.3, 127.0, {'1': 'AV_OUT', '2': G},
-     {'Note': 'AV lead to Burrito J101 (Nano-Fit), the same lead as a pack (D-27Nov.3)'}),
+    ('J4', 'Connector_Generic:Conn_01x02', '43045-0200', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal',
+     114.3, 127.0, {'1': 'CHG_AV', '2': G},
+     {'Note': 'AV lead to Burrito J101: Micro-Fit here, horizontal (D-14Dec.1); the lead ends in a Nano-Fit 105310 at Burrito (D-27Nov.3). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it'}),
     ('J5', 'Connector_Generic:Conn_01x06', 'GH 6-pin', 'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal',
      190.5, 127.0, {'1': 'EXT_3V3', '2': 'SCL', '3': 'SDA', '4': G, '5': 'NC', '6': 'NC'},
      {'MPN': 'JST SM06B-GHS-TB', 'Note': 'Mates Burrito J102: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 and 6 EXT_IO1 unused on Churro '
@@ -39,5 +37,5 @@ if __name__ == '__main__':
     paths = [(f'/{root}/{uid("sheet", "connectors")}', 6)]
     (HERE / 'c04-connectors.kicad_sch').write_text(build(root, paths, sid='c04', parts=PARTS, hier=HIER, notes=NOTES,
                                                           title='Pack, Burrito and J102 connectors',
-                                                          comment='D-14Dec.1, D-14Dec.7, D-14Dec.8, D-27Nov.3'))
+                                                          comment='D-14Dec.1, D-14Dec.7, D-14Dec.14, D-27Nov.3'))
     print('wrote c04-connectors.kicad_sch;', len(PARTS), 'parts')

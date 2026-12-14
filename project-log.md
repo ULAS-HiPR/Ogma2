@@ -6863,3 +6863,13 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   carries the charge pair only (D-14Dec.7).
 - The "servo supply OK" health state Seán asked to record was already in
   D-14Dec.12, so it has no new row.
+
+## 14 December 2026: Churro's layout plan, Fable's review (D-14Dec.14, D-14Dec.15)
+
+- Seán asked where Burrito's learning was and whether the skill existed. It was in standing-rules.md, never folded
+  into a skill; the first Churro placement had been made without it and was withdrawn. Two skills now exist on his
+  account, pcb-layout (his method) and hipr-board (HiPR's rules), from standing-rules.md as of today.
+- docs/briefs/churro-layout-plan.md: TI's layout sections read and cited, the hard copper, one row per passive, the
+  floor plan. Fable reviewed it; Seán approved all four corrections: the SYS capacitors' rule measures the loop, J601
+  and J604 side by side, F601 removed (D-14Dec.14), no distance rule on the pull-ups. Approved as a standing rule:
+  a power passive's rule names the pins of both its pads (D-14Dec.15).
