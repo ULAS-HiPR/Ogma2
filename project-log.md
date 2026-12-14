@@ -6897,3 +6897,21 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   for D-14Dec.17, so the bootstrap capacitor, now on two rows, may turn 45°, and did. Block 1 rerun: 0 misses in
   20 distances, planted miss caught. Burrito's planted-miss test (tools/layout/near_check_test.py) couldn't run here:
   its board is saved by a newer KiCad than the cloud's 9.0.8.
+
+## 14 December 2026: Churro's channel strips; the chargers' capacitors against TI's minimum
+
+- `hardware/churro/layout/place_strip.py` places a channel strip: the pack connector's mating face on the board
+  edge, the shunt where the floor plan puts it (R501 across under J601 and J604, side by side, D-14Dec.14; R502 and
+  R503 upright under their connector's right-hand column), then the INA237 and its capacitor searched inside the
+  connectors' width; among passing spots the shallowest strip wins. Strip 1 is 19.3 × 20.7 mm, strips 2 and 3
+  11.2 × 17.6 mm and identical. Each: 0 misses in 3 distances, planted miss caught.
+- Seán skipped his call on the 22 µF's derating and asked for another route when the manufacturers' files were
+  blocked. Murata's SimSurfing exports, found copied in two public GitHub repositories (CDFER/Ceramic-Capacitor-
+  Derating, grkidwell/pdis_2or3lvl_bb), agree: GRM21BR61E226ME44 (22 µF 25 V X5R 0805) keeps 5.7 µF at 8.4 V,
+  GRM21BR61E106KA73 (10 µF 25 V 0805) 2.5 µF. TI's pin table asks for 2 × 22 µF on SYS and 10 µF on BAT after
+  derating (44 µF minimum on SYS up to 2.2 A, 9.2.2.3); the capture gives 11.4 µF and 2.5 µF. PMID at 5 V gets
+  about 20 µF against TI's 10 µF minimum. Proposed to Seán: five 1206 22 µF 25 V X6S on SYS (GRM31CC81E226ME11,
+  9.8 µF each at 8.4 V) and two 1206 10 µF 50 V X7T on BAT (GRM31CD71H106KE11, 8.4 µF each; a 1206 50 V X5R keeps
+  4.8 µF); JLC stock not checked; open.
+- Antennas for Rose: Seán wants them to end in SMA and likes patch antennas. The flexible patches are sold with
+  U.FL; proposed: keep them with a short U.FL-to-SMA plug lead each; open.
