@@ -120,8 +120,10 @@ J103 is the FC battery enable: open means off, upstream circuits stay live. It
 is not an arm and not physical isolation. It is a Molex Micro-Fit 3.0 header,
 single row, two circuits (43650-0215, D-22Nov.18). Churro has a PROP enable; AV is
 switched by Burrito's own enable loop (D-14Dec.8). Charging is on board, through the
-umbilical: one 2S charger per pack, held off above 45 °C; the charger part and the
-bus voltage are open again (D-14Dec.5, [14 Dec pass](docs/briefs/churro-2s-pass.md)).
+umbilical: a 5 V charge bus and one standalone BQ25886 boost charger per 2S pack, set
+by resistors, with the pack and its load on the charger's BAT pin (D-14Dec.9,
+[14 Dec pass](docs/briefs/churro-2s-pass.md)). The chargers hold full packs on the
+rail; they do not balance them.
 
 ## Parts (8 Sep CAD, with decided changes)
 

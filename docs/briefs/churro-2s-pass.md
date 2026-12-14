@@ -5,7 +5,8 @@ for the decisions, not a decision itself. Every number without a source is marke
 
 ## What Churro is now
 
-Three identical 2S charge channels and two protected actuator feeds. No MCU, no ORing, no 6S.
+Three identical 2S charge channels and two protected actuator feeds. No MCU, no ORing, no 6S. Sections 5 and 6
+were rewritten the same day from the data sheets (D-14Dec.9).
 
 | Channel | Pack | Charged from | Feeds |
 |---|---|---|---|
@@ -83,29 +84,70 @@ Burrito's chain and the Vega's chain share only Churro: the charge bus, its grou
 No single fault takes both chains if four requirements hold: each pack has its own charger; each charger blocks
 reverse current; each pack's lead is fused at the pack; the bus input has over-voltage protection.
 
-## 5. Charger
+## 5. Charger (decided, D-14Dec.9)
 
-Needs: 2S, 0.2 C or less (about 0.9 A on a 4.5 Ah cell), charging with its load connected, so termination
-settable or defeatable; standalone, or configured by Burrito over I²C; reverse blocking; JLC stock (D-10Dec.5).
+Needs: 2S, 0.2 C or less, charging with its load connected, standalone, reverse blocking, JLC stock (D-10Dec.5).
+TI data sheets and product pages read 14 December; stock from LCSC's pages (copies of 26 Nov to 5 Dec).
 
-- **Low-voltage bus, boost chargers.** TI BQ25887 (2S from a 5 V input, cell balancing, I²C): UNVERIFIED, the data
-  sheet is not read yet. For it: a shorted charger puts 5 V on a 2S pack, which is harmless. Against it: the bus
-  carries about 3 × 9 W at 5 V, about 5.6 A; three parts on one I²C address need a mux or must run on defaults.
-  Configuring them from Burrito would also break IR-7 (Burrito only reads Churro), so they would have to run on
-  their defaults.
-- **24 V bus, buck-boost.** BQ25756, already decided (D-22Nov.5): standalone by resistors, any pack voltage. Against
-  it: about 500 mm² each with four FETs and an inductor, and a shorted charger can put 24 V on a pack.
-- The termination behaviour with a load attached is UNVERIFIED for both. The choice waits on the data sheets.
+| | BQ25886 (chosen) | BQ25887 | BQ25756 (D-22Nov.5) |
+|---|---|---|---|
+| Bus | 5 V (4.3–6.2 V) | 5 V (3.9–6.2 V) | 24 V |
+| Set by | pins: VSET, ICHGSET, ILIM | I²C registers; runs on factory defaults | resistors |
+| Input over-voltage | stops at 6.2–6.6 V, withstands 20 V | the same | 70 V operating |
+| Mid-point wire | none | MID and CBSET pins, balancing on by default | none |
+| Area | about 200 mm² (MODEL) | about 200 mm² (MODEL) | about 500 mm² (MODEL) |
+| A charger failed short | 5 V on an 8 V pack | the same | 24 V on a pack |
+| LCSC stock | 4,608 | 97 | not re-read |
 
-## 6. PROP and ACT protection at 2S
+- The chargers do not have to charge. Packs go in full; the job is to hold them for 6 h on the rail (LV-0320)
+  against Burrito's, the Vega's and the actuators' idle draw. So balancing has no job and the mid-point wire goes.
+- Load on BAT, not on SYS. The BQ25886 has a power path (SYS, through a 17 mΩ battery FET that opens at
+  termination and at depletion). Using it would put a switch in each recovery chain's flight path and cannot be done
+  for the Vega, whose pack is charged at its own lead. With the load on BAT the charger sees load plus pack current,
+  so termination (a tenth of ICHG) may never come; it then holds 8.4 V until the 12 h timer, which counts at half
+  rate while the input limits. On expiry it stops until CE toggles (data sheet); whether pulling and refitting the
+  umbilical also restarts it is UNVERIFIED.
+- Input limit on a plain 5 V supply: D+ and D− left open read as an unknown adapter, 500 mA; shorted together they
+  read as a dedicated charger, 3 A, capped by ILIM (KILIM/RILIM, 500 mA minimum). 500 mA at 5 V is about 0.28 A into
+  the pack, above Burrito's 0.15 A.
+- The cable: Seán's call is about 2 m (2/5). 2 m of 18 AWG at 3 A drops about 0.25 V, 22 AWG about 0.65 V, against
+  0.7 V between a 5.0 V supply and the 4.3 V minimum. Past that the chargers cut their own current (VINDPM).
+- Reverse blocking is INFERRED: with the converter off the pack sits above the bus behind the boost stage's
+  high-side switch and the input blocking FET (QBLK). TI does not state it for a shorted bus. OTG, the one mode that
+  drives the bus from the pack, is tied off by its pin. Bench test before trusting it.
+- TS: charge stops below 0 °C and above 60 °C and the voltage drops to 8.0 V above 45 °C. If that is accepted for
+  C-12, the three NTC comparators of D-22Nov.5 go.
 
-The LM5069 needs 9 V or more. Needs: 6–8.4 V, a limit at the staggered current (20–23 A central), auto-retry so
-PROP stays on through an abort (C-05), a fault output for J102 pin 5.
+## 6. PROP and ACT protection at 2S (open, waits on the servo list)
 
-- TI LM5060: high-side controller with an external FET, 5.5–65 V, but it latches on over-current until EN or
-  UVLO toggles (TI product page). That fights C-05.
-- TI TPS25985, an integrated eFuse for about 4.5–16 V at tens of amps: UNVERIFIED, product page not read yet.
-- Pick after the servo currents exist; the limit follows the staggered figure.
+Needs as written on 14 December: 6–8.4 V, a limit near the staggered current (20–23 A central), auto-retry so PROP
+stays on through an abort (C-05), a fault output for J102 pin 5. Read 14 December:
+
+| Part | Fits electrically | Out of the box | LCSC stock |
+|---|---|---|---|
+| TI TPS25985 | 4.5–16 V, 60 A, limit 10–60 A, retry or latch | pins only | not listed |
+| TI TPS25990 | 2.9–16 V, 50 A, limit 7–50 A | latches off (RETRY_CONFIG default); under-voltage fault default about 11 V; its memory programs only with VDD at 10 V or more | 2,988, about $14 |
+| TI TPS25984B | 4.5–16 V, 55 A | not read | 5 |
+| TI TPS24770 with a FET | 2.5–18 V | the 70 latches, the 71 retries | 7 (the 70) |
+| TI LM5060 with a FET | 5.5–65 V | latches until EN or UVLO toggles | not read |
+
+No eFuse in stock works at 2S without a programming step. Two candidates, neither decided:
+
+- **A fuse on each lead, at the pack.** A fuse opens only on a real short, where a retry would save nothing, so
+  C-05's purpose holds. If PROP's and ACT's leads each leave the pack through their own fuse, the 40 A need not
+  cross Churro at all: Churro keeps a third, small fused lead for the charger. Against it: Churro has a PROP enable
+  today, and something would still have to do that job, or the job be questioned; no fault line (a divider after
+  each fuse into the TCA9535 would report it).
+- **The TPS25990 programmed once on a bench**, as the branch switch and limit.
+
+What neither fixes, and what it costs. PROP and ACT share one pack. With the two leads joined only at the pack, the
+shared resistance is the pack's own: 15 mΩ for 2S2P P45B (MODEL from the cell's 15 mΩ). An ACT servo stalled at
+30 A, below any limit sized for four fins, takes 0.45 V off PROP for as long as it lasts and empties a 9 Ah pack
+in about 18 minutes. PROP's late, staggered figure in section 2 is 6.4 V, so this lands at about 5.95 V against the
+servos' 6.0 V. It is bounded and visible (Burrito reads the pack's voltage), not unbounded. Ways out, in order of
+cost: Salsa's firmware limits how long a fin may stall; ACT's fuse sized just above its own staggered current;
+Salsa back on its own pack with a fourth charge channel (option D of D-14Dec.4).
+Proposed requirement: PROP holds 6.0 V at the servo with ACT drawing its fuse rating.
 
 ## 7. Size
 
@@ -125,4 +167,5 @@ chargers, **115 mm** with BQ25756. Seán's call: 80 mm (2/5). MODEL, 2/5.
 | Fajita's harness length | Jay, propulsion |
 | RCS solenoid voltage and current | Salsa owner |
 | The CATS Vega's input range | its manual |
-| Charger and branch-protection data sheets | Opus, once ti.com can be read |
+| The umbilical's length and gauge | Jay, launch operations |
+| Whether anything must switch PROP off on Churro | Seán, propulsion |

@@ -6816,3 +6816,16 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   takes both recovery chains if each pack has its own charger, each charger blocks reverse current, each lead is
   fused at its pack and the bus input has over-voltage protection. Size: about 85 mm long with boost chargers,
   115 mm with BQ25756 (MODEL, 2/5), against Seán's 80 mm call.
+
+## 14 December 2026: Churro's charger and charge bus (D-14Dec.9)
+
+- Data sheets read (TI: BQ25887, BQ25886, TPS25985, TPS25990, TPS25984, TPS24770). Seán said "Oui" to three
+  BQ25887s on a 5 V bus, then asked for what that left open to be resolved and recorded.
+- Decided, D-14Dec.9: a 5 V charge bus and one standalone BQ25886 per 2S pack, set by resistors, load and pack on
+  BAT. It replaces the BQ25887 Seán had approved (I²C part, mid-point wire for its balancing, 97 at LCSC against
+  4,608), so his word on the swap is the open item. D-22Nov.5's BQ25756 and 24 V pair are replaced.
+- The chargers hold full packs for the 6 h on the rail; they do not balance.
+- PROP and ACT protection stays open until the servo list: no stocked eFuse works at 2S without programming. The
+  shared actuator pack couples the branches through its own 15 mΩ: about 0.45 V off PROP for a 30 A stall on ACT
+  (MODEL). Candidates and the proposed requirement are in the [14 Dec pass](docs/briefs/churro-2s-pass.md), section 6.
+- Seán's call on the umbilical: about 2 m (2/5).
