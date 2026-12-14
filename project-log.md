@@ -6785,3 +6785,17 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   filename follow; the renamed project exports the same 113 references, none unannotated (KiCad 9 netlist, before
   and after). Paths changed in 12 docs and scripts and in the moved files' own text. project-log.md and decisions.md
   keep their old paths as history; the 8 September board's silk and the output file names are unchanged.
+
+## 14 December 2026: Churro in the new av-bay
+
+- The av-bay changed on 13 Dec (RADAX lugs): Burrito and the CATS Vega face outwards, Churro and Salsa slide into
+  rails in one printed structure. Seán chose 4 mm of bare PCB along both short edges (he had said 5 on the call and
+  3 to Rose), connectors horizontal on the long edges (D-14Dec.1). Churro has no mounting holes; the structure
+  retains it (D-14Dec.3).
+- Churro keeps U1001 and is captured with the 22 Nov working values where inputs are missing; Rev A's scope stays
+  open (D-14Dec.2). The actuator power stays one shared 6S behind two LM5069 limits, after the four options were
+  laid out (D-14Dec.4).
+- Burrito's envelope STEP (outline, holes, ten connectors, Gecko studs) is in `hardware/burrito/cad/` for Rose,
+  Alex and Jay (c2ad3b3).
+- Churro's length: Seán's call 80 mm (2/5); Opus's estimate about 125 mm (110–145, 2/5), from the 8 September
+  draft's courtyards less the Samtec plus about 2,700 mm² decided since, at Burrito's density. Placement settles it.
