@@ -1,0 +1,362 @@
+"""Place the whole of Churro from its floor plan, then check it (run with KiCad 9's Python, pcbnew and shapely).
+
+    python3 place_board.py NETLIST LIBDIR OUT.kicad_pcb LENGTH [ENGINE] [J401=x] [J605=x]
+
+The three channel strips (spec.STRIP_TEMPLATE) go along the top long edge and their charger blocks
+(spec.CHARGER_TEMPLATE, turned spec.BLOCK_TURN degrees) below them, where spec.FLOOR puts them. The bottom long edge
+then takes the 5 V input connector J401 and Burrito's lead J605, mating faces on the edge, the three LEDs in a row
+beside J605, and the rest (the input parts by J401, the TCA9535 and its pull-ups by J605, the ADS1115 and the LED
+drivers) is placed greedily in the free board: each part at
+every 90 degree rotation on a 0.25 mm grid near the pads it connects to, no courtyard overlap, inside the rail bands;
+the spot that best meets its rows wins, then the shortest connections. LENGTH is the board's length in mm. Reference
+text is hidden (D-14Dec.16). Every row of spec.NEAR is then measured by tools/layout's own check, with one planted
+miss.
+"""
+import importlib.util
+import math
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pcbnew as K
+from shapely.affinity import translate as _tr
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+
+HERE = Path(__file__).resolve().parent
+NET, LIBS, OUT, LENGTH = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+ENGINE = Path(sys.argv[5]) if len(sys.argv) > 5 else HERE.parents[2] / 'tools' / 'layout'
+EDGE_X = {k: float(v) for k, v in (a.split('=') for a in sys.argv[6:])}   # e.g. J401=48: an edge connector's x
+sys.path.insert(0, str(ENGINE))
+from engine import metrics as M          # noqa: E402
+
+s = importlib.util.spec_from_file_location('spec', HERE / 'spec.py')
+spec = importlib.util.module_from_spec(s)
+s.loader.exec_module(spec)
+MM = K.FromMM
+OX, OY = spec.ORIGIN
+W, BAND = spec.W, spec.RAIL_BAND
+
+board = K.BOARD()
+board.SetCopperLayerCount(spec.COPPER_LAYERS)
+t = ET.parse(NET)
+pad_net = {}
+for n in t.iter('net'):
+    ni = K.NETINFO_ITEM(board, n.get('name'))
+    board.Add(ni)
+    for node in n.iter('node'):
+        pad_net[(node.get('ref'), node.get('pin'))] = ni
+fps = {}
+for c in t.iter('comp'):
+    ref = c.get('ref')
+    lib, name = c.find('footprint').text.split(':')
+    fp = K.FootprintLoad(f'{LIBS}/{lib}.pretty', name)
+    fp.SetFPID(K.LIB_ID(lib, name))               # keep the library link, so KiCad can update from the library
+    fp.SetReference(ref)
+    fp.Reference().SetVisible(False)            # D-14Dec.16
+    fp.SetValue(c.find('value').text)
+    fp.SetPath(K.KIID_PATH(c.find('sheetpath').get('tstamps') + c.find('tstamps').text.strip()))
+    for p in fp.Pads():
+        if (ref, p.GetNumber()) in pad_net:
+            p.SetNet(pad_net[(ref, p.GetNumber())])
+    board.Add(fp)
+    fps[ref] = fp
+
+# the outline
+for (a, b) in [((0, 0), (W, 0)), ((W, 0), (W, LENGTH)), ((W, LENGTH), (0, LENGTH)), ((0, LENGTH), (0, 0))]:
+    sh = K.PCB_SHAPE(board)
+    sh.SetShape(K.SHAPE_T_SEGMENT)
+    sh.SetStart(K.VECTOR2I(MM(OX + a[0]), MM(OY + a[1])))
+    sh.SetEnd(K.VECTOR2I(MM(OX + b[0]), MM(OY + b[1])))
+    sh.SetLayer(K.Edge_Cuts)
+    sh.SetWidth(MM(0.05))
+    board.Add(sh)
+
+
+def polyset(ps):
+    out = []
+    for i in range(ps.OutlineCount()):
+        o = ps.Outline(i)
+        pts = [(K.ToMM(o.CPoint(j).x) - OX, K.ToMM(o.CPoint(j).y) - OY) for j in range(o.PointCount())]
+        if len(pts) >= 3:
+            out.append(Polygon(pts).buffer(0))
+    return unary_union(out)
+
+
+def put(ref, x, y, rot):
+    fps[ref].SetPosition(K.VECTOR2I(MM(OX + x), MM(OY + y)))
+    fps[ref].SetOrientationDegrees(rot)
+    fps[ref].BuildCourtyardCaches()
+
+
+def crt(ref):
+    return polyset(fps[ref].GetCourtyard(K.F_CrtYd))
+
+
+def padpolys(ref):
+    out = {}
+    for p in fps[ref].Pads():
+        if not p.GetNumber():
+            continue
+        ps = K.SHAPE_POLY_SET()
+        p.TransformShapeToPolygon(ps, K.F_Cu, 0, MM(0.01), K.ERROR_INSIDE)
+        out.setdefault(p.GetNumber(), []).append(polyset(ps))
+    return {k: unary_union(v) for k, v in out.items()}
+
+
+def fab_extent(ref):
+    put(ref, 0.0, 0.0, 0.0)
+    bbs = [g.GetBoundingBox() for g in fps[ref].GraphicalItems() if g.GetLayer() == K.F_Fab]
+    return min(K.ToMM(b.GetTop()) for b in bbs) - OY, max(K.ToMM(b.GetBottom()) for b in bbs) - OY
+
+
+placed = {}
+report = []
+
+# 1. the strips along the top edge
+for n, parts in spec.STRIP_TEMPLATE.items():
+    sx = spec.FLOOR[n]['strip_x']
+    for ref, (x, y, rot) in parts.items():
+        put(ref, sx + x, y, rot)
+        placed[ref] = crt(ref)
+
+# 2. the charger blocks, turned, below their strips
+th = math.radians(spec.BLOCK_TURN)
+for n in (1, 2, 3):
+    chip = f'U{n}01'
+    refs = {chip: (0.0, 0.0, 0.0), **{f'{k[0]}{n}{k[1:]}': v for k, v in spec.CHARGER_TEMPLATE.items()}}
+    turned = {}
+    for ref, (x, y, rot) in refs.items():
+        # KiCad turns counter-clockwise on screen with y down: (x, y) -> (x cos + y sin, -x sin + y cos)
+        turned[ref] = (x * math.cos(th) + y * math.sin(th), -x * math.sin(th) + y * math.cos(th),
+                       (rot + spec.BLOCK_TURN) % 360)
+    for ref, (x, y, rot) in turned.items():
+        put(ref, x, y, rot)
+    bx0 = min(crt(r).bounds[0] for r in turned)
+    by0 = min(crt(r).bounds[1] for r in turned)
+    dx, dy = spec.FLOOR[n]['block_left'] - bx0, spec.FLOOR[n]['block_top'] - by0
+    for ref, (x, y, rot) in turned.items():
+        put(ref, x + dx, y + dy, rot)
+        placed[ref] = crt(ref)
+
+# 3. the bottom edge and the band
+inside = box(BAND, 0.0, W - BAND, LENGTH)
+EDGE_CU = 0.4                                     # copper to board edge, Churro.kicad_pro (JLC, as Burrito)
+pads_of = {}
+
+
+def centres(ref):
+    out = []
+    for p in fps[ref].Pads():
+        if p.GetNetname() and not p.GetNetname().endswith('GND'):
+            out.append((p.GetNetname(), K.ToMM(p.GetPosition().x) - OX, K.ToMM(p.GetPosition().y) - OY))
+    return out
+
+
+net_pts = {}
+for ref in placed:
+    for net, x, y in centres(ref):
+        net_pts.setdefault(net, []).append((x, y))
+ROWS = spec.NEAR
+pp = {r: padpolys(r) for r in placed}
+
+
+def row_pairs(ref):
+    out = []
+    for row in ROWS:
+        if row.get('part') != ref and row.get('ic') != ref:
+            continue
+        other = row['ic'] if row['part'] == ref else row['part']
+        if other not in placed or other == ref:
+            continue
+        if row['rule'] == 'pads_to_pins':
+            for pad, pins in row['pads'].items():
+                out.append((row['part'] == ref, str(pad), other, {str(q) for q in pins}, row['mm']))
+            continue
+        pins = M.rule_pins(row)
+        part, ic = row['part'], row['ic']
+        for p in fps[part].Pads():
+            if not p.GetNetname() or p.GetNetname().endswith('GND'):
+                continue
+            mine = {q.GetNumber() for q in fps[ic].Pads() if q.GetNetname() == p.GetNetname()
+                    and (pins is None or q.GetNumber() in pins)}
+            if not mine:
+                continue
+            if part == ref:
+                out.append((True, p.GetNumber(), ic, mine, row['mm']))
+            else:
+                for q in mine:
+                    out.append((False, q, part, {p.GetNumber()}, row['mm']))
+    return out
+
+
+def place_free(ref, rots=(0, 90, 180, 270), edge=None, wide=False):
+    """Greedy spot for one part; edge=('bottom', face) pins its mating face to the bottom edge."""
+    taken = unary_union(list(placed.values()))
+    pairs = row_pairs(ref)
+    # search round the parts its rows name, else round the pads it connects to
+    anchors = [pp[o][q].centroid for _, _, o, qs, _ in pairs for q in qs if q in pp[o]]
+    targets = [(a.x, a.y) for a in anchors] or [pt for net, _, _ in centres(ref) for pt in net_pts.get(net, [])]
+    cx = sum(p[0] for p in targets) / len(targets) if targets else W / 2
+    cy = sum(p[1] for p in targets) / len(targets) if targets else LENGTH - 8
+    best = None
+    for rot in rots:
+        put(ref, 0.0, 0.0, rot)
+        c0 = crt(ref)
+        p0 = padpolys(ref)
+        cen0 = centres(ref)
+        if edge:
+            ys = [LENGTH - edge]
+            xs = [EDGE_X[ref]] if ref in EDGE_X else [BAND + 0.25 * i for i in range(int((W - 2 * BAND) / 0.25) + 1)]
+        elif wide:                                  # the whole board, coarser, when nothing near was free
+            xs = [BAND + 0.5 * i for i in range(int((W - 2 * BAND) / 0.5) + 1)]
+            ys = [0.5 * i for i in range(int(LENGTH / 0.5) + 1)]
+        else:
+            xs = [cx + 0.25 * i for i in range(-60, 61)]
+            ys = [cy + 0.25 * i for i in range(-60, 61)]
+        for x in xs:
+            for y in ys:
+                cc = _tr(c0, x, y)
+                if not inside.contains(cc) and not edge:
+                    continue
+                if edge and (cc.bounds[0] < BAND - 1e-6 or cc.bounds[2] > W - BAND + 1e-6):
+                    continue
+                if not edge and any(_tr(g, x, y).bounds[3] > LENGTH - EDGE_CU for g in p0.values()):
+                    continue                            # copper keeps clear of the bottom edge
+                if cc.distance(taken) < 0.02:          # KiCad's DRC counts touching courtyards as overlapping
+                    continue
+                over = 0.0
+                for mine, pad, other, pins, mm in pairs:
+                    if mine:
+                        g = min(_tr(p0[pad], x, y).distance(pp[other][q]) for q in pins if q in pp[other])
+                    else:
+                        g = min(pp[other][pad].distance(_tr(p0[q], x, y)) for q in pins if q in p0)
+                    over = max(over, g - mm)
+                wire = 0.0
+                for net, px, py in cen0:
+                    pts = net_pts.get(net)
+                    if pts:
+                        wire += min(math.hypot(px + x - a, py + y - b) for a, b in pts)
+                key = (over > 0.02, round(max(over, 0), 2), round(wire, 1))
+                if best is None or key < best[0]:
+                    best = (key, x, y, rot)
+    if best is None:
+        return None
+    _, x, y, rot = best
+    put(ref, x, y, rot)
+    placed[ref] = crt(ref)
+    pp[ref] = padpolys(ref)
+    for net, px, py in centres(ref):
+        net_pts.setdefault(net, []).append((px, py))
+    return best
+
+
+# the connectors on the bottom edge, mating face on it
+j401_top, j401_bot = fab_extent('J401')           # Micro-Fit: the face is the fab outline's top at 0 degrees
+j605_top, j605_bot = fab_extent('J605')           # JST GH: the face is the fab outline's bottom at 0 degrees
+order = [(r, 'BAND') for r in spec.BAND_TEMPLATE]
+LEDS = ('D501', 'D502', 'D503')                   # green, white, amber (D-14Dec.12)
+order += [('LEDS', {})]
+# the input parts by J401, then the TCA9535 block next to J605, where the I2C arrives (Seán, 15 Dec "2. Oui"),
+# then the rest
+order += [(r, {}) for r in ('C601', 'C505', 'R506', 'R507', 'R508', 'R509', 'R510', 'R511',
+                            'U504', 'C504', 'R505', 'R504',
+                            'Q501', 'Q502', 'Q503', 'R515', 'R516', 'R517', 'R512', 'R513', 'R514')]
+
+
+def place_leds():
+    """The three LEDs in a row on the bottom edge, just right of J605, upright, courtyards touching (Seán, 15 Dec,
+    "1. Défaut": in a row at the bottom edge beside J605, labels beside them, D-4Dec.11)."""
+    x = placed['J605'].bounds[2]
+    for ref in LEDS:
+        put(ref, 0.0, 0.0, 90)
+        c0 = crt(ref)
+        w = c0.bounds[2] - c0.bounds[0]
+        put(ref, x + 0.02 - c0.bounds[0], LENGTH - 1.65, 90)   # pads 0.4 mm clear of the edge, 0.02 mm apart
+        x += w + 0.02
+        placed[ref] = crt(ref)
+        pp[ref] = padpolys(ref)
+        for net, px, py in centres(ref):
+            net_pts.setdefault(net, []).append((px, py))
+        report.append(f'{ref} at the bottom edge, x {K.ToMM(fps[ref].GetPosition().x) - OX:.2f} (LED row)')
+    return True
+
+
+failed = []
+for ref, kw in order:
+    if ref == 'LEDS':
+        place_leds()
+        continue
+    if kw == 'BAND':
+        x, up, rot = spec.BAND_TEMPLATE[ref]
+        put(ref, x, LENGTH - up, rot)
+        placed[ref] = crt(ref)
+        pp[ref] = padpolys(ref)
+        for net, px, py in centres(ref):
+            net_pts.setdefault(net, []).append((px, py))
+        report.append(f'{ref} at ({x:.2f}, {LENGTH - up:.2f}) {rot} deg (band template)')
+        continue
+    b = place_free(ref, **kw)
+    if b is None and not kw:
+        b = place_free(ref, wide=True)
+    if b is None:
+        failed.append(ref)
+    else:
+        report.append(f'{ref} at ({b[1]:.2f}, {b[2]:.2f}) {b[3]} deg: worst over {b[0][1]} mm, wire {b[0][2]} mm')
+print('\n'.join(report))
+if failed:
+    print('NO ROOM:', failed)
+left = [r for r in fps if r not in placed]
+if left:
+    print('not placed:', left)
+
+FIXED = {r for r in placed if r.startswith('J') or r in {f'U{n}01' for n in (1, 2, 3)}}
+
+
+def separate():
+    """KiCad's DRC flags courtyards that touch. Every touching pair is pulled 0.01 mm apart, moving the part that
+    isn't a connector or a charger chip (the smaller, if both can move), until none touch."""
+    moves = 0
+    for _ in range(40):
+        touching = [(a, b) for a in placed for b in placed if a < b and placed[a].distance(placed[b]) < 0.005]
+        if not touching:
+            return moves
+        for a, b in touching:
+            pa, pb = placed[a], placed[b]
+            mover, other = (b, a) if (a in FIXED or (b not in FIXED and pb.area < pa.area)) else (a, b)
+            if mover in FIXED:
+                continue
+            m, o = placed[mover].bounds, placed[other].bounds
+            gaps = {(1, 0): abs(m[0] - o[2]), (-1, 0): abs(o[0] - m[2]), (0, 1): abs(m[1] - o[3]), (0, -1): abs(o[1] - m[3])}
+            (ux, uy), _ = min(gaps.items(), key=lambda kv: kv[1])
+            pos = fps[mover].GetPosition()
+            put(mover, K.ToMM(pos.x) - OX + 0.01 * ux, K.ToMM(pos.y) - OY + 0.01 * uy,
+                fps[mover].GetOrientationDegrees())
+            placed[mover] = crt(mover)
+            moves += 1
+    return moves
+
+
+print('courtyards separated:', separate(), 'moves of 0.01 mm')
+for a in placed:
+    for b in placed:
+        if a < b and placed[a].distance(placed[b]) < 0.005:
+            print(f'courtyard overlap or touch: {a} and {b}')
+K.SaveBoard(OUT, board)
+bd = M.BoardData(K.LoadBoard(OUT), spec.ORIGIN, (spec.W, LENGTH))
+res = M.near_rules(bd, spec)
+measured = sum(r['measured'] for r in res)
+misses = [m for r in res for m in r['misses']]
+print(f'board {W:.0f} x {LENGTH:.1f} mm; check: {measured} distances in {len(res)} rows, {len(misses)} misses')
+for m in misses:
+    print('  miss:', m)
+import copy                                       # noqa: E402
+victim = 'C104'
+b2 = copy.copy(bd)
+b2.pads = [dict(d, x=d['x'] + 30, poly={l: _tr(g, 30, 0) for l, g in d['poly'].items()}) if d['ref'] == victim else d
+           for d in bd.pads]
+b2.by_net = {}
+for d in b2.pads:
+    b2.by_net.setdefault(d['net'], []).append(d)
+planted = [m for r in M.near_rules(b2, spec) if r['what'] == victim for m in r['misses']]
+print(f'planted miss ({victim} moved 30 mm):', 'caught' if planted else 'NOT CAUGHT', planted[:2])

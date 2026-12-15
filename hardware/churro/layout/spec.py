@@ -9,7 +9,7 @@ BAT capacitors last.
 """
 NAME = 'Churro'
 W = 60.0                       # D-10Dec.2
-H = 60.0                       # working length until placement sets it (D-4Dec.6: no free space)
+H = 47.0                       # set by the first full placement, 15 Dec: J401's depth and the band (D-4Dec.6)
 ORIGIN = (100.0, 100.0)
 RAIL_BAND = 4.0                # D-14Dec.1: bare board along both short edges for the rails
 COPPER_LAYERS = 4              # Seán, 14 Dec (D-14Dec.14)
@@ -51,6 +51,39 @@ CHARGER_TEMPLATE = {
     'C10': (10.95, -2.05, 90),
     'C11': (10.95, 2.65, 270),
 }
+
+# Each channel strip as place_strip.py placed it (15 Dec), relative to its pack connector's pin 1, the board edge at
+# y = 0 and the strip running inward: 0 misses in 3 distances each.
+STRIP_TEMPLATE = {
+    1: {'J601': (0.0, 9.068, 0), 'J604': (11.17, 9.068, 0), 'R501': (5.575, 15.238, 0), 'U501': (2.875, 18.938, 0),
+        'C501': (6.975, 17.638, 0)},
+    **{n: {f'J60{n}': (0.0, 9.068, 0), f'R50{n}': (6.13, 14.988, -90), f'U50{n}': (1.93, 15.088, 0),
+           f'C50{n}': (4.63, 17.188, 0)} for n in (2, 3)},
+}
+
+# The floor plan (Seán, 15 Dec, "1. Oui"): three channel columns along the top long edge, AV, actuator and CATS from
+# the left, each its strip at the edge and its charger block below it turned 90 degrees, so the block's BAT side faces
+# the strip's shunt; the 5 V input, the monitoring and the LEDs along the bottom long edge. Per channel: the strip's
+# pin-1 x, and the block's left x and top y, in board mm from the top-left corner; the rail bands keep x 0-4 and
+# 56-60 bare (D-14Dec.1).
+FLOOR = {1: dict(strip_x=8.12, block_left=6.2, block_top=20.75),
+         2: dict(strip_x=27.76, block_left=23.36, block_top=17.65),
+         3: dict(strip_x=42.36, block_left=37.96, block_top=17.65)}
+BLOCK_TURN = 90        # the charger template turned this many degrees on the board
+
+# The bottom band, by hand once the greedy placer kept giving the TCA9535's place by J605 to the input capacitor
+# (15 Dec): x in board mm, the distance up from the bottom edge, rotation. J401 under the CATS column (its 13.4 mm
+# depth sets the board's length), the input chain F401, D401, C401 along the top of the band, J605 in the middle with
+# the LEDs on its right and the TCA9535 on its left. The rest of the band is placed greedily round them.
+BAND_TEMPLATE = {
+    'J401': (50.0, 9.07, 180),
+    'J605': (31.0, 3.1, 0),                # face 0.6 mm in, so its mounting pads keep 0.4 mm from the edge
+    'F401': (44.0, 9.2, 270),
+    'D401': (39.8, 9.26, 90),
+    'C401': (32.75, 9.97, 0),
+    'U505': (21.07, 4.5, 0),
+}
+LENGTH = 47.0
 
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
@@ -110,12 +143,16 @@ NEAR += [
     dict(rule='part_to_pins', part='R504', ic='C401', mm=5.0,
          src='the divider top at the VBUS_5V rail, measured to its bulk capacitor (D-24Nov.4 rule 4); 5 mm [J]'),
     dict(rule='part_to_pins', part='C505', ic='U505', pin=24, mm=2.0, src='TI TCA9535 7.4.1: VCC bypass; 2 mm [J]'),
+    dict(rule='part_to_pins', part='U505', ic='J605', pin=(2, 3), mm=6.0,
+         src='the TCA9535 by J605, where the I2C arrives (Seán, 15 Dec, "2. Oui"); 6 mm [J]'),
     *[dict(rule='part_to_pins', part=f'R51{k}', ic='C206', mm=5.0,
            src='LED current leaves the actuator pack through its resistor, at the pack copper (D-24Nov.4 rule 4); 5 mm [J]')
       for k in (2, 3, 4)],
     *[dict(rule='part_to_pins', part=f'R51{k}', ic=f'Q50{k - 4}', pin=1, mm=2.0,
            src='gate pull-down at the gate, so an open line holds the LED off; 2 mm [J]') for k in (5, 6, 7)],
-    dict(rule='part_to_pins', part='D401', ic='J401', mm=5.0, src='the TVS where the bus enters; 5 mm [J]'),
+    dict(rule='part_to_pins', part='D401', ic='F401', pin=2, mm=5.0,
+         src='the TVS where the bus enters, at the fuse\'s output: it sits on VBUS_5V, after F401, so it shares no '
+             'net with J401 (the first row named J401 and measured nothing, found 15 Dec); 5 mm [J]'),
     dict(rule='part_to_pins', part='F401', ic='J401', mm=5.0, src='the fuse on the line from the connector; 5 mm [J]'),
     dict(rule='part_to_pins', part='C401', ic='D401', mm=10.0, src='bulk by the TVS against the cable; 10 mm [J]'),
     dict(rule='part_to_pins', part='C601', ic='J605', pin=1, mm=3.0, src='bulk where Burrito\'s 3.3 V arrives; 3 mm [J]'),

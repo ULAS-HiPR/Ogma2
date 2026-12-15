@@ -6940,3 +6940,32 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   pins kept free, a 10 mm search); the monitor and input blocks still use it.
 - Lesson Fable drew: compute each power capacitor's real capacitance at its working voltage at capture, before any
   distance rule.
+
+## 15 December 2026: Churro's first full placement, 60 × 46 mm
+
+- Floor plan as Seán approved: three channel columns along the top long edge (AV, actuator, CATS), each strip at the
+  edge and its charger block below, turned 90° so the BAT side faces the shunt; J401 and J605 on the bottom long
+  edge, the rest placed greedily in the free board. `spec.py` records the strips (`STRIP_TEMPLATE`, from
+  place_strip.py) and the floor (`FLOOR`, `BLOCK_TURN`); `layout/place_board.py` places and checks the whole board.
+- Seán's call before placement: "60x40-50mm conf 3". Result: 60 × 46 mm, all 100 parts, 0 misses in 101 distances
+  over 86 rows, planted miss caught; J401's Micro-Fit (13.4 mm deep) under the CATS column sets the length; 45 mm has
+  no room for it. Unrouted.
+- Row fixed: D401 (the TVS) sits on VBUS_5V after F401, so its row to J401 measured nothing; it now measures to
+  F401's output pad, 5 mm, same intent.
+- Not yet blocked: the TCA9535, its pull-ups, the LED drivers and the LEDs were placed one by one and are scattered;
+  the LEDs aren't grouped or at an edge.
+- The bottom band blocked as Seán approved ("1. Défaut", "2. Oui"): the three LEDs in a row on the bottom edge right of
+  J605; the TCA9535 by J605 (new row: within 6 mm of J605's I²C pins); J401, F401, D401, C401 and the TCA9535 by hand
+  (`BAND_TEMPLATE`), the rest greedy. The greedy placer had kept giving the TCA9535's place to the input
+  capacitor. With them in place the board grows to 60 × 47 mm: 0 misses in 103 distances over 87 rows, planted miss
+  caught.
+- KiCad's DRC counts courtyards that touch as overlapping, which the layout check didn't: the placer now keeps
+  greedy parts 0.02 mm apart and pulls any touching pair 0.01 mm apart at the end. Churro.kicad_pro still had the
+  8 September rules (0.3 mm minimum drill, so the BQ25886's 0.2 mm thermal vias failed); it now takes Burrito's JLC
+  rules (D-23Nov.17: 0.15 mm drill, 0.25 mm via, 0.4 mm copper to edge). J605 sits 0.6 mm in from the edge so its
+  mounting pads keep that 0.4 mm. DRC: no errors but the 264 unconnected items of an unrouted board; silkscreen
+  warnings left for the silk pass.
+- `hardware/churro/Churro.kicad_pcb` is now this placement, written by `layout/place_board.py`; the 8 September
+  draft board moved to `history/2026-09-08-draft-board/` (Seán, "3. Oui"). Unrouted.
+- Still loose: two of the three LED drivers (Q502, Q503) aren't beside their LEDs (no row holds them); the LED
+  labels aren't on the silkscreen yet.
