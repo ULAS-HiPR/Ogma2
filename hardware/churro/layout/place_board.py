@@ -42,7 +42,10 @@ board.SetCopperLayerCount(spec.COPPER_LAYERS)
 t = ET.parse(NET)
 pad_net = {}
 for n in t.iter('net'):
-    ni = K.NETINFO_ITEM(board, n.get('name'))
+    name = n.get('name')
+    if name.startswith('unconnected-('):       # the netlist writes a pin name's '/' bare; the schematic, as {slash}
+        name = 'unconnected-(' + name[len('unconnected-('):].replace('/', '{slash}')
+    ni = K.NETINFO_ITEM(board, name)
     board.Add(ni)
     for node in n.iter('node'):
         pad_net[(node.get('ref'), node.get('pin'))] = ni

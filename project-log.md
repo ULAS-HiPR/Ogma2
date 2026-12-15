@@ -7019,3 +7019,37 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   points add three); the 15 silkscreen-to-edge warnings (the Micro-Fit bodies' own outlines at the edge) and 3
   overlaps between charger resistors are unchanged, for the silkscreen pass. Parity flags only U504's unused
   ALERT/RDY pin, whose net name KiCad writes two ways. Burrito's copper checks: 0 hits over 56 segments and 101 vias.
+
+## 15 December 2026: Churro routing, stage 2: charger block 1's subcircuits
+
+- Seán, "1. allez !": block 1 alone, then a stop before copying to blocks 2 and 3; the silkscreen pass at the end
+  ("2. a la fin"). `spec.CHARGER_SUB`, in the block frame, drawn by `hard_copper.py` on `spec.SUB_BLOCKS` (now 1).
+- On L1: BTST (pin 12 out and up to C108), REGN (pin 11 to C107, C107 to R104 under C107's body), ILIM (pin 8 to
+  R101), TS (pin 7 to its via, on under R101's and R104's bodies to R104, down to R105), VSET (pin 6 to R103), DPDM
+  (pin 24 round the corner to pin 1). Two pins boxed in go through L3: C108's SW pad to a via in the SW pour beside
+  pin 18, and ICHGSET from a via beside pin 10 up into R102's pad. STAT, PG and TS end at their own via, where the
+  routes between blocks start. Every 0402 ground pad and C107's has its own via.
+- Checks: DRC no errors; 133 unconnected (148 before), none inside block 1 but STAT, PG and TS on to the TCA9535,
+  the pack NTC and the ADS1115; 3 "via dangling" warnings are those three vias. Burrito's weird.py first found six
+  0.21 mm corners (under its 0.25 mm least jog); corners now have 0.2 mm legs, and weird.py, junctions.py, tees.py
+  and dupvia.py give 0 over 84 segments and 113 vias. A hole beside C107 sat 0.175 mm from its pad against JLC's
+  0.19 mm; the three fan-out vias now line up at x 15.36.
+- Schematic parity now clean: the placer writes an unused pin's net name with KiCad's {slash}, as the schematic does
+  (U504's ALERT/RDY).
+
+## 15 December 2026: DPDM shortened; the subcircuits on all three blocks; Claude routes between blocks
+
+- Seán: "DPDM fil est trop long, tu as un solution?" Round the chip's corner, D+ (pin 1) to D− (pin 24) took 3.5 mm,
+  the shortest path that leaves both pins straight. Now one 45° diagonal across the corner, 1.3 mm, clear of the
+  thermal pad by 0.58 mm; it meets the two corner pins at 45°, an exception to "enters a pad straight" for Seán to
+  approve.
+- Seán, "1. Oui": block 1's subcircuits copied to blocks 2 and 3 (`spec.SUB_BLOCKS`): DRC no errors, nothing in
+  either block in the way. "3. Droit": VSET stays the straight line into R n03's pad edge.
+- Seán, "2. Toi. Je ne route pas entre les blocs." Recorded as D-15Dec.1 (standing-rules.md, decisions.md); it
+  supersedes D-4Dec.7's "nothing global" in part. The routes between blocks are Claude's, one at a time.
+- Checks: DRC with libraries and parity: no errors, parity clean; 103 unconnected (133 before); the 9 "via
+  dangling" warnings are the STAT, PG and TS vias of the three blocks, waiting for their routes. Burrito's weird.py,
+  junctions.py, tees.py and dupvia.py: 0 over 122 segments and 137 vias.
+- Seán, "1. Oui": the DPDM diagonal's exception to "enters a pad straight" approved; "2. Cet ordre": the routes
+  between blocks go STAT, PG and TS first, then the Kelvin lines, EXT_3V3 and I²C, the LEDs, the VBUS divider and
+  the last ground vias, with a stop after each.

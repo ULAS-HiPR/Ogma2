@@ -201,7 +201,8 @@ CHANNEL = {1: 'AV', 2: 'ACT', 3: 'CATS'}
 BLOCK_SHIFT = {n: (FLOOR[n]['block_left'] - FLOOR[1]['block_left'], FLOOR[n]['block_top'] - FLOOR[1]['block_top'])
                for n in FLOOR}
 ROLE_NET = {'SW': '/Charger {ch}/SW', 'SYS': '/Charger {ch}/SYS', 'PMID': '/Charger {ch}/PMID', 'BAT': '/CHG_{ch}',
-            'VBUS': '/VBUS_5V', 'GND': 'GND'}
+            'VBUS': '/VBUS_5V', 'GND': 'GND', 'TS': '/TS_{ch}', 'STAT': '/STAT_{ch}', 'PG': '/PG_{ch}',
+            **{r: '/Charger {ch}/' + r for r in ('BTST', 'REGN', 'ICHGSET', 'ILIM', 'VSET', 'DPDM')}}
 _GV = dict(d=0.45, drill=0.2)            # a ground via in a capacitor's ground pad (filled and capped, D-22Nov.29)
 CHARGER_COPPER = [
     # TI BQ25886 11.1, in its order. 1: SYS loop. The SYS pour joins pins 15-16, Cn04 and the four 1206s; Cn04's
@@ -246,6 +247,50 @@ CHARGER_COPPER = [
     dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.42), (10.2, 33.595)]),
     dict(net='VBUS', layer='B.Cu', w=1.0, path=[(9.375, 34.87), (10.6, 36.095), (10.6, 37.6)]),
     dict(net='SYS', via=(13.1, 21.6), **_GV),             # in TP n01's pad, on L4 under the SYS pour
+]
+# Routing stage 2, the charger block's subcircuits (Seán, 15 Dec: "1. allez !": block 1 alone first, then a stop
+# before copying them to blocks 2 and 3; "nothing global", so STAT, PG and TS end at their own via, where the routes
+# between blocks start). Same frame as CHARGER_COPPER. Signal vias 0.35/0.2 mm; every 0402 ground pad has its via.
+# Corners are 45° with legs of 0.2 mm (0.28 mm diagonals), over the 0.25 mm least jog.
+SUB_BLOCKS = (1, 2, 3)       # Seán, 15 Dec: "1. Oui", copied to blocks 2 and 3
+_SV = dict(d=0.35, drill=0.2)
+CHARGER_SUB = [
+    # BTST: pin 12 out and up to Cn08's BTST pad; its SW pad drops through a via to L3 and back up in the SW pour
+    # beside pin 18 (SW, BAT and SYS lie between them on L1).
+    dict(net='BTST', layer='F.Cu', w=0.25, path=[(14.737, 31.595), (15.214, 31.595), (15.414, 31.395), (15.414, 30.284)]),
+    dict(net='SW', via=(14.736, 29.606), **_SV), dict(net='SW', via=(11.0, 30.9), **_SV),
+    dict(net='SW', layer='In2.Cu', w=0.25, path=[(11.0, 30.9), (13.442, 30.9), (14.736, 29.606)]),
+    # REGN: pin 11 to Cn07, and Cn07 to Rn04 (the TS divider's top) under Cn07's body.
+    dict(net='REGN', layer='F.Cu', w=0.25, path=[(14.737, 32.095), (16.11, 32.095)]),
+    dict(net='REGN', layer='F.Cu', w=0.2, path=[(16.11, 32.445), (16.675, 32.445), (16.875, 32.645), (16.875, 33.635)]),
+    # ICHGSET: pin 10 is boxed in by Cn07, so it drops through a via beside the pin and comes up in Rn02's pad. The
+    # three vias beside pins 10, 9 and 7 line up at x 15.36: JLC's 0.19 mm from a hole to Cn07's pad.
+    dict(net='ICHGSET', layer='F.Cu', w=0.15, path=[(14.737, 32.595), (15.36, 32.595)]),
+    dict(net='ICHGSET', via=(15.36, 32.595), **_SV), dict(net='ICHGSET', via=(15.965, 31.245), **_SV),
+    dict(net='ICHGSET', layer='In2.Cu', w=0.15, path=[(15.36, 32.595), (15.36, 31.85), (15.965, 31.245)]),
+    # PG: out of pin 9 to its via (on to the TCA9535 between blocks).
+    dict(net='PG', layer='F.Cu', w=0.15, path=[(14.737, 33.095), (15.36, 33.095)]),
+    dict(net='PG', via=(15.36, 33.095), **_SV),
+    # ILIM: pin 8 straight to Rn01.
+    dict(net='ILIM', layer='F.Cu', w=0.15, path=[(14.737, 33.595), (15.875, 33.595)]),
+    # TS: pin 7 to its via (the pack NTC and the ADS1115 between blocks), which joins Rn04's bottom under Rn01's and
+    # Rn04's bodies, and Rn05 below.
+    dict(net='TS', layer='F.Cu', w=0.15, path=[(14.737, 34.095), (15.36, 34.095)]),
+    dict(net='TS', via=(15.36, 34.095), **_SV),
+    dict(net='TS', layer='F.Cu', w=0.15, path=[(15.36, 34.095), (16.675, 34.095), (16.875, 34.295), (16.875, 34.655)]),
+    dict(net='TS', layer='F.Cu', w=0.15, path=[(15.36, 34.095), (15.36, 35.545)]),
+    # VSET: pin 6 straight down to Rn03.
+    dict(net='VSET', layer='F.Cu', w=0.15, path=[(14.025, 34.808), (14.025, 35.945)]),
+    # DPDM: D+ (pin 1) to D- (pin 24) on one 45° diagonal across the chip's corner, 1.3 mm (Seán, 15 Dec: "DPDM fil
+    # est trop long"; round the corner it was 3.5 mm). It meets both corner pins at 45°, against "enters a pad
+    # straight": an exception Seán approved ("1. Oui", 15 Dec).
+    dict(net='DPDM', layer='F.Cu', w=0.15, path=[(10.5, 34.195), (11.425, 35.12)]),
+    # STAT: out of pin 2 to its via (on to the TCA9535 between blocks).
+    dict(net='STAT', layer='F.Cu', w=0.15, path=[(12.025, 34.808), (12.025, 35.9)]),
+    dict(net='STAT', via=(12.025, 35.9), **_SV),
+    # Ground vias in the ground pads of Rn01, Rn02, Rn03, Rn05 and Cn07.
+    *[dict(net='GND', via=v, **_GV) for v in ((15.875, 34.655), (16.985, 31.245), (12.765, 35.945), (16.485, 35.545),
+                                               (17.66, 32.445))],
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

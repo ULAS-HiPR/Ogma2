@@ -1,13 +1,15 @@
-"""Churro routing stage 1, the hard copper (run with KiCad 9's Python and pcbnew).
+"""Churro routing, the copper in spec.py (run with KiCad 9's Python and pcbnew): stage 1 the hard copper, stage 2
+the charger blocks' subcircuits.
 
     python3 hard_copper.py PLACED.kicad_pcb OUT.kicad_pcb [ENGINE]
     python3 hard_copper.py --fill OUT.kicad_pcb     (the fill step alone; the first form runs it)
 
 Draws spec.CHARGER_COPPER once per charger block (block 1's copper moved by spec.BLOCK_SHIFT, its roles named for
-the block's channel), then spec.CHANNEL_COPPER, spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS,
-onto the placed board; fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and
-.kicad_dru beside OUT) and saves. Nothing global: what isn't in the spec isn't drawn. Prints what it drew and each
-zone's filled area, so a zone the clearances cut off shows as zero.
+the block's channel), spec.CHARGER_SUB on the blocks in spec.SUB_BLOCKS, then spec.CHANNEL_COPPER,
+spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed board; fills every zone with
+KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT) and saves. Nothing global:
+what isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a zone the clearances cut
+off shows as zero.
 """
 import importlib.util
 import subprocess
@@ -102,6 +104,10 @@ def draw(items, shift=(0.0, 0.0), role=None, tag=''):
 for k, ch in spec.CHANNEL.items():
     r = draw(spec.CHARGER_COPPER, spec.BLOCK_SHIFT[k], lambda role: spec.ROLE_NET[role].format(ch=ch), f'U{k}01 ')
     print(f'charger block {k} ({ch}):', r)
+for k in spec.SUB_BLOCKS:
+    ch = spec.CHANNEL[k]
+    r = draw(spec.CHARGER_SUB, spec.BLOCK_SHIFT[k], lambda role: spec.ROLE_NET[role].format(ch=ch), f'U{k}01 ')
+    print(f'charger block {k} ({ch}) subcircuits:', r)
 print('channels:', draw(spec.CHANNEL_COPPER))
 print('input:', draw(spec.INPUT_COPPER))
 print('test points:', draw(spec.TEST_COPPER))

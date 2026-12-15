@@ -349,6 +349,8 @@ Proposed by Claude (Fable) after the trial first counted plane pads; approved by
 
 ## D-4Dec.7 (3 and 4 Dec 2026): Opus places vias and subcircuit copper, nothing global
 
+*Superseded in part by D-15Dec.1 (15 Dec): Claude routes between blocks too.*
+
 > "it may place the vias" (3 Dec)
 >
 > "opus may place the copper traces for individual subcircuits / use an autorouter to solve each individual one. but
@@ -554,3 +556,12 @@ words (D-24Nov.3).
      tool was suspected first (D-24Nov.4 rule 3). With 45° allowed the SYS capacitors stayed square: the corner went
      to the PMID capacitor and the inductor, and the miss was 52 nm, its courtyard touching the chip's. The bootstrap
      capacitor took 45°: its BTST pad sits 0.9 mm from its pin, against 1.4 mm square.
+
+## D-15Dec.1 (15 Dec 2026): Claude routes between blocks too
+
+> "2. Toi. Je ne route pas entre les blocs."
+
+The answer to whether Seán or Claude routes Churro's connections between blocks (STAT and PG to the TCA9535, TS to
+the pack connector and the ADS1115, then the Kelvin lines, I²C and LEDs). *Supersedes D-4Dec.7 in part* ("nothing
+global. i will attack that"): the rest of that rule holds, one subcircuit or connection at a time, each looked at as
+it is solved.
