@@ -7,7 +7,7 @@ the charger blocks' subcircuits.
 Draws spec.CHARGER_COPPER once per charger block (block 1's copper moved by spec.BLOCK_SHIFT, its roles named for
 the block's channel), spec.CHARGER_SUB on the blocks in spec.SUB_BLOCKS, then spec.CHANNEL_COPPER,
 spec.BETWEEN_COPPER, spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed board;
-fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT) and
+writes spec.STACKUP into the board's setup; fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT) and
 saves. What isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a zone the
 clearances cut off shows as zero.
 """
@@ -116,10 +116,11 @@ print('planes:', draw(spec.PLANES, tag='plane '))
 for ra in spec.RULE_AREAS:
     z = K.ZONE(b)
     z.SetIsRuleArea(True); z.SetZoneName(ra['name'])
-    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True)
-    z.SetDoNotAllowPads(True); z.SetDoNotAllowFootprints(False)
+    only = ra.get('tracks_only', False)          # a keep-out for tracks and pours alone lets vias and pads through
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(not only); z.SetDoNotAllowCopperPour(True)
+    z.SetDoNotAllowPads(not only); z.SetDoNotAllowFootprints(False)
     ls = K.LSET()
-    for l in LAYER.values():
+    for l in (LAYER[n] for n in ra.get('layers', LAYER)):
         ls.AddLayer(l)
     z.SetLayerSet(ls)
     outline(z, ra['poly'])
@@ -131,6 +132,22 @@ for ref in spec.SOLID_PADS:
             p.SetLocalZoneConnection(K.ZONE_CONNECTION_FULL)
 
 K.SaveBoard(OUT, b)
+# The stack-up (spec.STACKUP), written into the board's setup as KiCad 9 writes it; masks and silk keep KiCad's
+# defaults.
+_side = lambda s: [f'\t\t\t(layer "{s}.SilkS"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Silk Screen")\n\t\t\t)',
+                   f'\t\t\t(layer "{s}.Paste"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Solder Paste")\n\t\t\t)',
+                   f'\t\t\t(layer "{s}.Mask"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Solder Mask")\n'
+                   f'\t\t\t\t(thickness 0.01)\n\t\t\t)']
+_mid = []
+for name, kind, t, mat in spec.STACKUP:
+    extra = f'\n\t\t\t\t(material "{mat}")\n\t\t\t\t(epsilon_r 4.5)\n\t\t\t\t(loss_tangent 0.02)' if mat else ''
+    _mid.append(f'\t\t\t(layer "{name}"\n\t\t\t\t(type "{kind}")\n\t\t\t\t(thickness {t}){extra}\n\t\t\t)')
+_stack = '\t\t(stackup\n' + '\n'.join(_side('F') + _mid + _side('B')[::-1]) + \
+         '\n\t\t\t(copper_finish "None")\n\t\t\t(dielectric_constraints no)\n\t\t)\n'
+_txt = Path(OUT).read_text()
+assert '(stackup' not in _txt and _txt.count('\n\t(setup\n') == 1
+Path(OUT).write_text(_txt.replace('\n\t(setup\n', '\n\t(setup\n' + _stack, 1))
+print('stack-up:', ', '.join(f'{n} {t}' for n, _, t, _m in spec.STACKUP))
 # The fill runs in a fresh process: pcbnew keeps the first project it loaded for the whole process, so a fill here
 # would use the placed board's old rules (found 15 Dec: every pour kept 0.2 mm, not the project's 0.1 mm).
 r = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--fill', OUT], capture_output=True, text=True)

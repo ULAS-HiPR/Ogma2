@@ -417,7 +417,7 @@ I2C_COPPER = [
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(13.195, 19.938), (11.47, 19.938), (9.97, 18.438), (8.795, 18.438)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(25.606, 12.843), (24.6, 12.843), (24.4, 13.043), (24.4, 14.663),
          (24.6, 14.863), (25.356, 14.863)]),
-    dict(net=_IV, layer='F.Cu', w=0.15, path=[(27.2, 14.088), (27.2, 13.343), (26.7, 12.843), (25.606, 12.843)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(27.49, 14.088), (27.49, 13.8), (26.533, 12.843), (25.606, 12.843)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(27.49, 14.088), (29.0, 14.088), (31.0, 16.088), (31.91, 16.088)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(31.91, 16.088), (31.91, 17.188)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(42.09, 14.088), (42.09, 14.588)]),
@@ -441,13 +441,17 @@ LED_COPPER = [
     dict(net=_LG + 'GATE', layer='F.Cu', w=0.15, path=[(38.3, 47.075), (38.3, 42.193), (38.1, 41.993), (37.64, 41.993)]),
     dict(net=_LW + 'GATE', layer='F.Cu', w=0.15, path=[(41.7, 46.425), (41.7, 42.193), (41.5, 41.993), (41.05, 41.993)]),
     dict(net=_LA + 'GATE', layer='F.Cu', w=0.15, path=[(45.75, 45.775), (45.75, 44.682), (45.55, 44.482), (44.96, 44.482)]),
-    dict(net=_LG + 'GATE', layer='F.Cu', w=0.15, path=[(37.5, 40.493), (37.5, 41.993)]),      # R515 - Q501
-    dict(net=_LW + 'GATE', layer='F.Cu', w=0.15, path=[(40.9, 40.502), (40.9, 41.993)]),      # R516 - Q502
-    dict(net=_LA + 'GATE', layer='F.Cu', w=0.15, path=[(44.7, 41.993), (44.7, 44.482)]),      # Q503 - R517
+    # Pull-down to gate, pad centre to pad centre (Fable's review, Seán "2. Oui", 15 Dec).
+    dict(net=_LG + 'GATE', layer='F.Cu', w=0.15, path=[(37.38, 40.493), (37.38, 40.912), (37.64, 41.172),
+         (37.64, 41.993)]),                                                                    # R515 - Q501
+    dict(net=_LW + 'GATE', layer='F.Cu', w=0.15, path=[(40.8, 40.502), (40.8, 40.873), (41.05, 41.123),
+         (41.05, 41.993)]),                                                                    # R516 - Q502
+    dict(net=_LA + 'GATE', layer='F.Cu', w=0.15, path=[(44.46, 41.993), (44.46, 43.6), (44.96, 44.1),
+         (44.96, 44.482)]),                                                                    # Q503 - R517
     *[dict(net=n + 'K', layer='F.Cu', w=0.15, path=[(x, 43.868), (x, 45.562)]) for n, x in (
         (_LG, 36.69), (_LW, 40.1), (_LA, 43.51))],
-    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(35.2, 27.095), (35.2, 25.7), (35.0, 25.5), (34.16, 25.5)]),
-    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(36.2, 28.52), (36.2, 27.495), (36.0, 27.295), (35.41, 27.295)]),
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(35.41, 27.095), (35.41, 25.295), (35.21, 25.095), (34.16, 25.095)]),
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(36.485, 28.52), (36.485, 27.68), (35.9, 27.095), (35.41, 27.095)]),
     *[dict(net=n + 'A', via=v, **_SV) for n, v in (
         (_LA, (36.0, 23.095)), (_LW, (36.85, 27.095)), (_LG, (36.4, 30.17)),
         (_LA, (42.3, 44.0)), (_LW, (38.9, 44.0)), (_LG, (35.5, 44.0)))],
@@ -463,7 +467,7 @@ LED_COPPER = [
 # gap west of charger 2 east of the I2C trunk, to a via under R505, and on L1 round the inside of pin 6 to pin 7.
 _VH = '/Monitor/VBUS_HALF'
 DIVIDER_COPPER = [
-    dict(net='/VBUS_5V', layer='F.Cu', w=0.15, path=[(25.31, 31.825), (26.3, 31.825)]),
+    dict(net='/VBUS_5V', layer='F.Cu', w=0.15, path=[(25.31, 31.825), (26.535, 31.825)]),
     dict(net=_VH, via=(24.29, 31.825), **_SV),
     dict(net=_VH, layer='B.Cu', w=0.15, path=[(24.29, 31.825), (23.2, 30.735), (23.2, 19.496), (24.846, 17.85)]),
     dict(net=_VH, via=(24.846, 17.85), **_SV),
@@ -476,9 +480,11 @@ DIVIDER_COPPER = [
 # capacitor's ground pad, which carries the via, so the bypass loop closes on L1; R505's ground pad joins C210's.
 _G = 'GND'
 GND_COPPER = [
+    # In the 0.3 mm pads of U504's GND pins and U502's A0 strap the via is 0.35 mm, as the I2C pins' (Fable's review,
+    # Seán "1. Oui", 15 Dec: 0.45 mm left 0.125 mm to the neighbouring pads for nothing).
+    *[dict(net=_G, via=v, **_SV) for v in ((20.7, 13.863), (20.7, 14.863), (27.25, 14.588))],
     *[dict(net=_G, via=v, **_GV) for v in (
-        (7.6, 17.938), (12.0, 19.438), (15.575, 18.25), (20.7, 13.863), (20.7, 14.863), (25.606, 11.883),
-        (27.25, 14.588), (32.87, 17.188), (47.47, 17.188), (15.05, 40.575), (23.05, 41.875), (15.05, 47.075),
+        (7.6, 17.938), (12.0, 19.438), (15.575, 18.25), (25.606, 11.883), (32.87, 17.188), (47.47, 17.188), (15.05, 40.575), (23.05, 41.875), (15.05, 47.075),
         (21.3, 38.3), (25.4, 39.6), (29.625, 41.95), (35.74, 41.6), (39.15, 41.6), (42.56, 41.6), (38.4, 41.1),
         (40.8, 39.482), (44.96, 46.3))],
     dict(net=_G, layer='F.Cu', w=0.15, path=[(8.795, 17.938), (7.6, 17.938)]),                 # U501 A1
@@ -486,7 +492,7 @@ GND_COPPER = [
     dict(net=_G, layer='F.Cu', w=0.15, path=[(15.575, 17.638), (15.575, 18.25)]),              # C501
     dict(net=_G, layer='F.Cu', w=0.15, path=[(31.89, 15.588), (32.67, 15.588), (32.87, 15.788), (32.87, 17.188)]),
     dict(net=_G, layer='F.Cu', w=0.15, path=[(46.49, 15.588), (47.27, 15.588), (47.47, 15.788), (47.47, 17.188)]),
-    dict(net=_G, layer='F.Cu', w=0.15, path=[(26.0, 17.113), (26.0, 18.35)]),                  # R505 - C210
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(25.865, 17.113), (26.21, 17.113), (26.41, 17.313), (26.41, 18.795)]),
     dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 40.575), (16.207, 41.225)]),             # U505 A1 - A2
     dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 40.575), (15.05, 40.575)]),
     dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 41.875), (23.05, 41.875)]),              # U505 A0
@@ -561,6 +567,18 @@ PLANES = [dict(zone='GND', layer='In1.Cu', prio=0, poly=[(RAIL_BAND, 0.0), (W - 
                (W - RAIL_BAND, H), (RAIL_BAND, H)])]
 RULE_AREAS = [dict(name='Rail band, left (D-14Dec.1)', poly=[(0.0, 0.0), (RAIL_BAND, 0.0), (RAIL_BAND, H), (0.0, H)]),
               dict(name='Rail band, right (D-14Dec.1)', poly=[(W - RAIL_BAND, 0.0), (W, 0.0), (W, H), (W - RAIL_BAND, H)])]
+# The stack-up: JLC's four-layer 1.6 mm "JLC7628" (JLC's PCB Stackup help page: prepreg 7628 0.2 mm, core 1.065 mm,
+# prepreg 0.2 mm; copper per JLC's impedance calculator guide: outer 1 oz, 1.6 mil finished; inner 0.5 oz, 15.2 um).
+# Nothing on Churro is impedance-controlled, so the dielectric constants stay KiCad's defaults (Fable's review, Seán
+# "3. Oui", 15 Dec). On it L3 sits 0.2 mm from L4 and 1.065 mm from the L2 plane.
+STACKUP = [('F.Cu', 'copper', 0.041, None), ('dielectric 1', 'prepreg', 0.2, '7628'),
+           ('In1.Cu', 'copper', 0.0152, None), ('dielectric 2', 'core', 1.065, 'FR4'),
+           ('In2.Cu', 'copper', 0.0152, None), ('dielectric 3', 'prepreg', 0.2, '7628'),
+           ('B.Cu', 'copper', 0.041, None)]
+# So L4 keeps tracks and pours out from under each charger's L3 SW link (block 1's coordinates, moved per block).
+_SW_KEEP = [(10.5, 29.1), (15.24, 29.1), (15.24, 31.4), (10.5, 31.4)]
+RULE_AREAS += [dict(name=f'No L4 track or pour under charger {k}\'s L3 SW link', layers=('B.Cu',), tracks_only=True,
+                    poly=[(x + BLOCK_SHIFT[k][0], y + BLOCK_SHIFT[k][1]) for x, y in _SW_KEEP]) for k in CHANNEL]
 SOLID_PADS = ('U101', 'U201', 'U301')
 TEST_COPPER = [dict(net='GND', via=TP_TEMPLATE['TP604'][:2], **_GV)]     # TP604's pad to the L2 plane
     # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)

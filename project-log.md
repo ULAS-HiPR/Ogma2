@@ -7156,3 +7156,52 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   silkscreen-to-edge and 3 silkscreen-overlap warnings, all from footprint silk).
 - Seán, "1. Oui": the ground vias as placed; "2. Oui, avec fable dans un moment": Fable reviews the whole routing
   before the silkscreen pass; "3. Oui": the silkscreen pass after that review.
+
+## 15 December 2026: Churro routing, Fable's review before the silkscreen pass
+
+- Fable reviewed the routing from the record and the spec's coordinates, switched into the routing session (so it had
+  seen the work: not a cold read). Verdict: nothing blocks electrically; three copper fixes before the silkscreen and
+  one schematic check before ordering. Its verdict on the router's soft spots: keep the tight clearances (all at or
+  over JLC's minimums, and no margin of our own, D-23Nov.17), the 0.35 mm I²C vias in pads, the tee vias, the
+  ACT/CATS Kelvin arrangement (the pad's error calibrates out per channel in firmware), TS_CATS under U504, the SW
+  links on L3 and the long LED anode lines; the router's claim that L3 is referenced to L2 was wrong (on JLC's four-
+  layer stacks L3 sits 0.1 to 0.2 mm from L4), but nothing on the board needs a close reference.
+- Seán, to each: "1. Oui": U504's two GND vias and U502's A0 via in 0.3 mm pads go from 0.45 to 0.35 mm; "2. Oui":
+  track ends off their pads' centres are re-centred (Q503 to R517 worst, 0.06 mm from R517's pad edge; R515 to Q501,
+  R516 to Q502, the CHG_ACT links to R512 and R513, R505 to C210, R504 to C201, U502's A1 strap); "3. Oui": the
+  stack-up is set to JLC's 7628 four-layer stack, with an L4 keep-out under the chargers' L3 SW links; "4. Oui": check
+  on the data sheets that TS never exceeds what the ADS1115's inputs take (TS is biased from REGN, the ADC runs on
+  3.3 V); "5. Oui": the silkscreen pass after fixes 1 to 3.
+- Notes from the review, no action yet: no I²C pull-ups on Churro (confirm they are on Burrito in the interface);
+  VBUS_HALF runs 11 mm beside charger 2's PMID patch on L3/L4 (look at it with a scope at bring-up); U501 closes its
+  bypass loop through the L2 plane while U502 and U503 close theirs on L1.
+
+## 15 December 2026: Churro, the review's fixes 1 to 3, and the TS check
+
+- Fix 1: U504's two GND vias and U502's A0 via, in 0.3 mm pads, are now 0.35 mm (0.175 mm to the neighbouring
+  pads, as the I²C vias).
+- Fix 2: the eight links the review named now run pad centre to pad centre (R515 to Q501, R516 to Q502, Q503 to
+  R517, the CHG_ACT links to R512 and R513, R505 to C210, R504 to C201, U502's A1 strap to C504). A scan of every
+  free track end inside a pad (295 ends) found all 14 off-centre ends of those links before the fix and none after,
+  but for R504 to C201, whose pad centres differ by 0.055 mm in y. The other off-centre ends it lists are stage 1
+  and 2 copper as approved (the chargers' thermal-pad stubs, the 0.4 mm power legs, DPDM, the Kelvin ends).
+- Fix 3: the board's stack-up is JLC's four-layer "JLC7628" (`spec.STACKUP`: prepreg 0.2 mm, core 1.065 mm, per
+  JLC's PCB Stackup help page; outer copper 1.6 mil and inner 15.2 µm, per JLC's impedance calculator guide;
+  dielectric constants left at KiCad's defaults, nothing being impedance-controlled), and L4 keeps tracks and pours
+  out from under each charger's L3 SW link (three rule areas, proven on a planted L4 track under charger 2's link).
+- Checks: DRC no errors, parity clean, 0 unconnected. Burrito's weird.py, junctions.py, tees.py and dupvia.py: 0 over
+  392 segments and 208 vias. Distance rows: 0 misses in 106.
+- The TS check (item 4), from TI's data sheets and the charger sheet's values: TS is biased from REGN through RT1
+  (5.23 kΩ) with RT2 (30.1 kΩ) and the pack's 103AT to ground. REGN is 4.7 to 5.15 V (4.8 V typical, BQ25886 data
+  sheet), and on only while VBUS is present. The charger's cold limit VT1 is 73.25 % of REGN (3.44 to 3.77 V); with
+  the pack unplugged TS sits at 85 % of REGN (4.0 to 4.4 V). The ADS1115, on 3.3 V, takes at most VDD + 0.3 V
+  (3.6 V) on an input (ADS1115 data sheet, absolute maximum ratings), and its input diodes clamp above that. So
+  each TS input is overdriven whenever its pack is near or below 0 °C or unplugged with the umbilical in, and with
+  Burrito off the TS nodes back-feed EXT_3V3 through those diodes. Inferred, not measured: the clamp could hold TS a
+  few tens of millivolts below VT1 at the top of REGN's range, so a cold pack might not be suspended. Open: a fix
+  in the schematic (proposed: a series resistor of about 100 kΩ from each TS node to its ADS1115 input), Seán's
+  call.
+- The review's first note is answered by the monitor sheet: SDA and SCL pull up on Burrito (R7005, R7006 to
+  EXT_3V3).
+- Seán, "1. oui": a series resistor of about 100 kΩ from each TS node to its ADS1115 input, in the schematic;
+  "2. oui": the silkscreen pass after that fix.
