@@ -7098,3 +7098,23 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   dupvia.py: 0 over 206 segments and 146 vias. Distance rows: 0 misses in 106.
 - Seán, "1. Oui": IN+ on ACT and CATS straight into the side of the PACK pad; "2. Oui": IN- on pin 8 with the bar to
   pin 9; "3 continue": stage (c), EXT_3V3 and I²C, next.
+
+## 15 December 2026: Churro routing, stage 3 (c), EXT_3V3 and I²C
+
+- EXT_3V3, SDA and SCL now reach every pin on them from J605 (`spec.I2C_COPPER`), 0.15 mm. At the bottom, J605
+  feeds U505, C601 and the three test points (TP601 and TP602 by a via in the pad, TP603 on L4), and C505 feeds the
+  six STAT and PG pull-ups: their 3V3 pads join on L1 down the left column and on L4 down the right one, as the left
+  column's signal lines cross the right.
+- J605 orders its pins 3V3, SCL, SDA and U505 orders them 3V3, SDA, SCL, so SDA and SCL reach U505's vias on L4.
+  From those vias the trunk runs on L3 over the L4 5 V band, then up the gap west of charger 2 on L4, to three vias
+  that tee it into L3 lines running west to U501 and C501 and east to U502 and U503 and their capacitors.
+- U504 orders SCL above SDA and U502 the reverse, so U504's two lines come off U502's vias on L4, SCL round SDA's
+  vias. On L1, C504 feeds U504's VDD with no via between them (TI ADS1115 11.1) and also takes U502's A1 strap; each
+  INA237's VS pin joins its 3V3 address strap under the chip's body; U503's A0 and A1 join by a bar.
+- Signal vias sit in the I²C pads of U502, U503 and U504 and in the 3V3 pads of C501, C502, C503 and the right
+  pull-up column (filled and capped, D-22Nov.29); U501's and U505's sit beside their pins.
+- Checks: DRC no errors, parity clean; 42 unconnected (76 before): 25 GND, the LEDs and the VBUS divider. Burrito's
+  weird.py, junctions.py, tees.py and dupvia.py: 0 over 308 segments and 173 vias. Distance rows: 0 misses in 106.
+- For stage (f): C505's ground via goes beside its pad, not in it, since the L3 3V3 trunk passes over the pad.
+- Seán, "1. Oui": the three tee vias west of charger 2; "2. Oui": the I²C vias in the pads of U502, U503 and U504;
+  "Continue": stage (d), the LEDs, next.

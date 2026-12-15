@@ -345,6 +345,85 @@ KELVIN_COPPER = [
              (33.89 + d, 15.6)]),
         dict(net=f'/CHG_{ch}', layer='F.Cu', w=0.15, path=[(31.89 + d, 14.588), (31.89 + d, 15.088)]))],
 ]
+# EXT_3V3, SDA and SCL (stage 3 c), 0.15 mm. J605 brings all three from Burrito. At the bottom, J605 feeds U505
+# (TCA9535), C601, the test points and, through C505, the STAT and PG pull-ups (their 3V3 pads join on L1 down the
+# left column and on L4 down the right one, as the left column's signal lines cross the right). J605's pins run 3V3,
+# SCL, SDA and U505's run 3V3, SDA, SCL, so SDA and SCL reach U505's vias on L4. The trunk climbs on L3 from vias at
+# U505's pins, crosses the L4 5 V band, and climbs the gap west of charger 2 on L4, to three vias that tee it into L3
+# lines running west to U501 (and C501) and east to U502 and U503 (and C502, C503). U504's SCL and SDA come off U502's
+# vias on L4, as U504 orders them SCL, SDA top down and U502 SDA, SCL. On L1, C504 feeds U504's VDD with no via between
+# (TI ADS1115 11.1) and takes U502's A1 strap; each INA237's VS pin joins its address strap under its body.
+_IV, _IS, _IC = '/EXT_3V3', '/SDA', '/SCL'
+I2C_COPPER = [
+    # Bottom: J605, U505, C601, C505, the test points (TP601 and TP602 by a via in the pad, TP603 on L4).
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(25.875, 43.05), (25.875, 41.625), (25.0, 40.75), (24.05, 40.75),
+         (23.85, 40.55), (23.85, 39.8)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 39.925), (23.85, 39.925)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 38.905), (21.933, 39.925)]),
+    dict(net=_IC, layer='F.Cu', w=0.15, path=[(27.125, 43.05), (27.125, 41.375), (28.0, 40.5), (28.5, 40.5)]),
+    dict(net=_IS, layer='F.Cu', w=0.15, path=[(28.375, 43.05), (28.375, 41.35)]),
+    dict(net=_IS, layer='F.Cu', w=0.15, path=[(21.933, 40.575), (23.05, 40.575)]),
+    dict(net=_IC, layer='F.Cu', w=0.15, path=[(21.933, 41.225), (23.05, 41.225)]),
+    *[dict(net=n, via=v, **_SV) for n, v in (
+        (_IV, (25.0, 40.75)), (_IC, (28.5, 40.5)), (_IC, (27.125, 41.85)), (_IS, (28.375, 41.35)),
+        (_IV, (23.05, 39.925)), (_IS, (23.05, 40.575)), (_IC, (23.05, 41.225)))],
+    dict(net=_IS, layer='B.Cu', w=0.15, path=[(32.0, 40.5), (31.15, 41.35), (28.375, 41.35), (23.825, 41.35),
+         (23.05, 40.575)]),
+    dict(net=_IC, layer='B.Cu', w=0.15, path=[(27.125, 41.85), (23.675, 41.85), (23.05, 41.225)]),
+    # The pull-ups' 3V3 pads.
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 38.905), (13.94, 38.905), (13.74, 39.105), (13.74, 41.875)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(13.74, 41.875), (11.99, 41.875), (11.79, 42.075), (11.79, 42.525)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(11.79, 42.525), (11.79, 43.825), (11.79, 45.125)]),
+    *[dict(net=_IV, via=(13.74, y), **_SV) for y in (41.875, 43.175, 44.475)],
+    dict(net=_IV, layer='B.Cu', w=0.15, path=[(13.74, 41.875), (13.74, 43.175), (13.74, 44.475)]),
+    # Trunk: L3 off U505's vias, L4 up the gap west of charger 2.
+    dict(net=_IV, layer='In2.Cu', w=0.15, path=[(23.05, 39.925), (23.4, 39.925), (23.6, 39.725), (23.6, 39.4),
+         (20.6, 36.4)]),
+    dict(net=_IS, layer='In2.Cu', w=0.15, path=[(23.05, 40.575), (23.8, 40.575), (24.0, 40.375), (24.0, 39.0),
+         (21.0, 36.0)]),
+    dict(net=_IC, layer='In2.Cu', w=0.15, path=[(23.05, 41.225), (24.2, 41.225), (24.4, 41.025), (24.4, 38.6),
+         (21.4, 35.6)]),
+    *[dict(net=n, via=v, **_SV) for n, v in (
+        (_IV, (20.6, 36.4)), (_IS, (21.0, 36.0)), (_IC, (21.4, 35.6)),
+        (_IV, (20.6, 17.4)), (_IS, (21.0, 16.5)), (_IC, (21.4, 16.95)))],
+    dict(net=_IV, layer='B.Cu', w=0.15, path=[(20.6, 36.4), (20.6, 17.4)]),
+    dict(net=_IS, layer='B.Cu', w=0.15, path=[(21.0, 36.0), (21.0, 16.5)]),
+    dict(net=_IC, layer='B.Cu', w=0.15, path=[(21.4, 35.6), (21.4, 16.95)]),
+    # West, on L3: U501's SDA and SCL by vias beside its pins, C501 by a via in its pad.
+    dict(net=_IS, layer='In2.Cu', w=0.15, path=[(21.0, 16.5), (11.4, 16.5), (11.2, 16.7), (11.2, 19.238),
+         (11.0, 19.438), (7.6, 19.438)]),
+    dict(net=_IC, layer='In2.Cu', w=0.15, path=[(21.4, 16.95), (11.7, 16.95), (11.5, 17.15), (11.5, 19.738),
+         (11.3, 19.938), (7.6, 19.938)]),
+    dict(net=_IV, layer='In2.Cu', w=0.15, path=[(20.6, 17.4), (14.815, 17.4), (14.615, 17.6)]),
+    *[dict(net=n, via=v, **_SV) for n, v in ((_IS, (7.6, 19.438)), (_IC, (7.6, 19.938)), (_IV, (14.615, 17.6)))],
+    dict(net=_IS, layer='F.Cu', w=0.15, path=[(8.795, 19.438), (7.6, 19.438)]),
+    dict(net=_IC, layer='F.Cu', w=0.15, path=[(8.795, 19.938), (7.6, 19.938)]),
+    # East, on L3: U502, then U503, by vias in their pads; C502 and C503 by vias in theirs.
+    dict(net=_IS, layer='In2.Cu', w=0.15, path=[(21.0, 16.5), (25.5, 16.5), (26.412, 15.588), (27.25, 15.588),
+         (41.85, 15.588)]),
+    dict(net=_IC, layer='In2.Cu', w=0.15, path=[(21.4, 16.95), (25.686, 16.95), (26.548, 16.088), (27.25, 16.088),
+         (41.85, 16.088)]),
+    dict(net=_IV, layer='In2.Cu', w=0.15, path=[(20.6, 17.4), (31.71, 17.4), (31.91, 17.2)]),
+    dict(net=_IV, layer='In2.Cu', w=0.15, path=[(31.91, 17.2), (32.56, 17.85), (45.86, 17.85), (46.51, 17.2)]),
+    *[dict(net=n, via=v, **_SV) for n, v in (
+        (_IS, (27.25, 15.588)), (_IC, (27.25, 16.088)), (_IS, (41.85, 15.588)), (_IC, (41.85, 16.088)),
+        (_IS, (25.6, 14.363)), (_IC, (25.6, 13.863)), (_IV, (31.91, 17.2)), (_IV, (46.51, 17.2)))],
+    # U504 off U502, on L4: SDA straight, SCL round SDA's vias to the east.
+    dict(net=_IS, layer='B.Cu', w=0.15, path=[(27.25, 15.588), (26.825, 15.588), (25.6, 14.363)]),
+    dict(net=_IC, layer='B.Cu', w=0.15, path=[(27.25, 16.088), (27.7, 16.088), (27.9, 15.888), (27.9, 13.763),
+         (27.7, 13.563), (25.9, 13.563), (25.6, 13.863)]),
+    # 3V3 on L1 at the chips.
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(14.615, 17.638), (14.615, 19.738), (14.415, 19.938), (13.195, 19.938)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(13.195, 19.938), (11.47, 19.938), (9.97, 18.438), (8.795, 18.438)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(25.606, 12.843), (24.6, 12.843), (24.4, 13.043), (24.4, 14.663),
+         (24.6, 14.863), (25.356, 14.863)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(27.2, 14.088), (27.2, 13.343), (26.7, 12.843), (25.606, 12.843)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(27.49, 14.088), (29.0, 14.088), (31.0, 16.088), (31.91, 16.088)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(31.91, 16.088), (31.91, 17.188)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(42.09, 14.088), (42.09, 14.588)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(42.09, 14.588), (43.765, 14.588), (45.265, 16.088), (46.51, 16.088)]),
+    dict(net=_IV, layer='F.Cu', w=0.15, path=[(46.51, 16.088), (46.51, 17.188)]),
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -368,6 +447,7 @@ BETWEEN_COPPER = [
          (46.6, _YP[9] - 0.2), (46.4, _YP[9]), (_XB, _YP[9])]),
     *TS_COPPER,
     *KELVIN_COPPER,
+    *I2C_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from
