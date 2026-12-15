@@ -6969,3 +6969,13 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   draft board moved to `history/2026-09-08-draft-board/` (Seán, "3. Oui"). Unrouted.
 - Still loose: two of the three LED drivers (Q502, Q503) aren't beside their LEDs (no row holds them); the LED
   labels aren't on the silkscreen yet.
+
+## 15 December 2026: Churro's LED block (60 × 48 mm)
+
+- Seán, "1. Défaut", "2. Oui": the LEDs' colours on the silkscreen beside them ("G", "W", "A", 1 mm, `LED_LABELS`),
+  and each LED driver beside its LED (new rows: the drain within 3 mm of the cathode).
+- The greedy placer couldn't keep the drivers there (12–15 mm misses), so `place_board.py` now builds an LED block
+  right of J605: one column per LED, the LED at the edge with its cathode up and its 2N7002 right above it, drain
+  down. J605 and the TCA9535 moved 2 mm left to make room; the input chain went back to the greedy placer.
+- 60 × 48 mm (47 mm leaves the input capacitor 15.9 mm from the TVS against 10): 0 misses in 106 distances over
+  90 rows, planted miss caught; DRC no errors but the unrouted nets; the labels clear the silkscreen.

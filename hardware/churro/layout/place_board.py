@@ -259,26 +259,56 @@ LEDS = ('D501', 'D502', 'D503')                   # green, white, amber (D-14Dec
 order += [('LEDS', {})]
 # the input parts by J401, then the TCA9535 block next to J605, where the I2C arrives (Seán, 15 Dec "2. Oui"),
 # then the rest
-order += [(r, {}) for r in ('C601', 'C505', 'R506', 'R507', 'R508', 'R509', 'R510', 'R511',
+order += [(r, {}) for r in ('F401', 'D401', 'C401', 'R515', 'R516', 'R517',
+                            'C601', 'C505', 'R506', 'R507', 'R508', 'R509', 'R510', 'R511',
                             'U504', 'C504', 'R505', 'R504',
-                            'Q501', 'Q502', 'Q503', 'R515', 'R516', 'R517', 'R512', 'R513', 'R514')]
+                            'R512', 'R513', 'R514')]
 
 
 def place_leds():
-    """The three LEDs in a row on the bottom edge, just right of J605, upright, courtyards touching (Seán, 15 Dec,
-    "1. Défaut": in a row at the bottom edge beside J605, labels beside them, D-4Dec.11)."""
-    x = placed['J605'].bounds[2]
-    for ref in LEDS:
-        put(ref, 0.0, 0.0, 90)
-        c0 = crt(ref)
-        w = c0.bounds[2] - c0.bounds[0]
-        put(ref, x + 0.02 - c0.bounds[0], LENGTH - 1.65, 90)   # pads 0.4 mm clear of the edge, 0.02 mm apart
-        x += w + 0.02
-        placed[ref] = crt(ref)
-        pp[ref] = padpolys(ref)
-        for net, px, py in centres(ref):
-            net_pts.setdefault(net, []).append((px, py))
-        report.append(f'{ref} at the bottom edge, x {K.ToMM(fps[ref].GetPosition().x) - OX:.2f} (LED row)')
+    """The LED block on the bottom edge, just right of J605 (Seán, 15 Dec: "1. Défaut", in a row at the bottom edge
+    beside J605, labels beside them; "2. Oui", each driver beside its LED): one column per LED, the LED at the edge
+    with its cathode up, its N-MOSFET right above it with the drain down, the LED's colour on the silkscreen beside it
+    (D-4Dec.11, 1 mm text, D-4Dec.10). Columns 0.02 mm apart; copper 0.4 mm from the edge."""
+    def rot_where(ref, test):
+        for r in (0, 90, 180, 270):
+            put(ref, 0.0, 0.0, r)
+            pads = {p.GetNumber(): (K.ToMM(p.GetPosition().x), K.ToMM(p.GetPosition().y)) for p in fps[ref].Pads()}
+            if test(pads):
+                return r
+        return 0
+    x = placed['J605'].bounds[2] + 0.02
+    for k, ref in enumerate(LEDS, 1):
+        q = f'Q50{k}'
+        lr = rot_where(ref, lambda p: p['1'][1] < p['2'][1] - 0.5)          # cathode up
+        qr = rot_where(q, lambda p: p['3'][1] > max(p['1'][1], p['2'][1]))  # drain down
+        put(ref, 0.0, 0.0, lr)
+        lc = crt(ref)
+        put(q, 0.0, 0.0, qr)
+        qc = crt(q)
+        width = max(lc.bounds[2] - lc.bounds[0], qc.bounds[2] - qc.bounds[0])
+        cx = x + width / 2
+        ly = LENGTH - 1.65
+        put(ref, cx - (lc.bounds[0] + lc.bounds[2]) / 2, ly, lr)
+        ltop = crt(ref).bounds[1]
+        put(q, cx - (qc.bounds[0] + qc.bounds[2]) / 2, ltop - 0.02 - qc.bounds[3], qr)
+        for r in (ref, q):
+            placed[r] = crt(r)
+            pp[r] = padpolys(r)
+            for net, px, py in centres(r):
+                net_pts.setdefault(net, []).append((px, py))
+        report.append(f'{ref} and {q}: LED column at x {cx:.2f}')
+        label = spec.LED_LABELS.get(ref)
+        if label:
+            tx = K.PCB_TEXT(board)
+            tx.SetText(label)
+            tx.SetLayer(K.F_SilkS)
+            tx.SetTextSize(K.VECTOR2I(MM(1.0), MM(1.0)))
+            tx.SetTextThickness(MM(0.15))
+            lb = placed[ref].bounds
+            tx.SetPosition(K.VECTOR2I(MM(OX + lb[0] - 0.8), MM(OY + ly)))
+            board.Add(tx)
+        x += width + 0.02
     return True
 
 

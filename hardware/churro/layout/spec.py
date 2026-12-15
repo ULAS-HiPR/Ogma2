@@ -9,7 +9,7 @@ BAT capacitors last.
 """
 NAME = 'Churro'
 W = 60.0                       # D-10Dec.2
-H = 47.0                       # set by the first full placement, 15 Dec: J401's depth and the band (D-4Dec.6)
+H = 48.0                       # set by placement, 15 Dec: J401's depth and the bottom band (D-4Dec.6)
 ORIGIN = (100.0, 100.0)
 RAIL_BAND = 4.0                # D-14Dec.1: bare board along both short edges for the rails
 COPPER_LAYERS = 4              # Seán, 14 Dec (D-14Dec.14)
@@ -72,18 +72,18 @@ FLOOR = {1: dict(strip_x=8.12, block_left=6.2, block_top=20.75),
 BLOCK_TURN = 90        # the charger template turned this many degrees on the board
 
 # The bottom band, by hand once the greedy placer kept giving the TCA9535's place by J605 to the input capacitor
-# (15 Dec): x in board mm, the distance up from the bottom edge, rotation. J401 under the CATS column (its 13.4 mm
-# depth sets the board's length), the input chain F401, D401, C401 along the top of the band, J605 in the middle with
-# the LEDs on its right and the TCA9535 on its left. The rest of the band is placed greedily round them.
+# (15 Dec): x in board mm, the distance up from the bottom edge, rotation. J401 under the CATS column, J605 in the
+# middle with the LED block on its right (place_board.py) and the TCA9535 on its left. The rest of the band, the
+# input chain first, is placed greedily round them.
 BAND_TEMPLATE = {
     'J401': (50.0, 9.07, 180),
-    'J605': (31.0, 3.1, 0),                # face 0.6 mm in, so its mounting pads keep 0.4 mm from the edge
-    'F401': (44.0, 9.2, 270),
-    'D401': (39.8, 9.26, 90),
-    'C401': (32.75, 9.97, 0),
-    'U505': (21.07, 4.5, 0),
+    'J605': (29.0, 3.1, 0),                # face 0.6 mm in, so its mounting pads keep 0.4 mm from the edge
+    'U505': (19.07, 4.5, 0),
 }
-LENGTH = 47.0
+LENGTH = 48.0
+# Silkscreen names that stay (D-14Dec.16 hides the rest): each LED's colour beside it (D-4Dec.11; Seán, 15 Dec,
+# "1. Défaut"), 1 mm text, 0.15 mm line (D-4Dec.10). Their meaning is Burrito's to set.
+LED_LABELS = {'D501': 'G', 'D502': 'W', 'D503': 'A'}
 
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
@@ -143,6 +143,9 @@ NEAR += [
     dict(rule='part_to_pins', part='R504', ic='C401', mm=5.0,
          src='the divider top at the VBUS_5V rail, measured to its bulk capacitor (D-24Nov.4 rule 4); 5 mm [J]'),
     dict(rule='part_to_pins', part='C505', ic='U505', pin=24, mm=2.0, src='TI TCA9535 7.4.1: VCC bypass; 2 mm [J]'),
+    *[dict(rule='part_to_pins', part=f'Q50{k}', ic=f'D50{k}', pin=1, mm=3.0,
+           src='each LED driver beside its LED, its drain at the cathode (Seán, 15 Dec, "2. Oui"); 3 mm [J]')
+      for k in (1, 2, 3)],
     dict(rule='part_to_pins', part='U505', ic='J605', pin=(2, 3), mm=6.0,
          src='the TCA9535 by J605, where the I2C arrives (Seán, 15 Dec, "2. Oui"); 6 mm [J]'),
     *[dict(rule='part_to_pins', part=f'R51{k}', ic='C206', mm=5.0,
