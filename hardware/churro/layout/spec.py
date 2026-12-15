@@ -326,6 +326,25 @@ TS_COPPER = [
     dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TJ3, (_TJ3[0] + 1.082, 13.15), (50.0, 13.15), (50.2, 13.35),
          (50.2, 30.795), (50.0, 30.995), (47.12, 30.995)]),
 ]
+# Kelvin lines (stage 3 b; TI INA237 10.1: IN+ and IN- Kelvin to the shunt), L1, 0.15 mm, no current. AV: R501 lies
+# across the strip above U501; each line leaves its pad's inner edge at the middle, and the pair turns down under
+# the shunt's body, IN+ into the top of pin 10, IN- east of pin 10 into pin 9. ACT and CATS: the shunt stands beside
+# the chip, PACK pad level with pin 10, so IN+ is one straight run; IN- leaves pin 8 between the shunt's pads and
+# drops into the CHG pad's inner edge. VBUS (pin 8) and IN- (pin 9) are one net, joined by a bar at the chip; on ACT
+# and CATS the line lands on pin 8, as pin 9 is level with the PACK pad's edge, and the bar carries only VBUS's
+# input current, microamps.
+KELVIN_COPPER = [
+    dict(net='/PACK_AV', layer='F.Cu', w=0.15, path=[(10.733, 15.248), (12.995, 15.248), (13.195, 15.448),
+         (13.195, 17.938)]),
+    dict(net='/CHG_AV', layer='F.Cu', w=0.15, path=[(16.657, 15.248), (14.33, 15.248), (14.13, 15.448), (14.13, 18.238),
+         (13.93, 18.438), (13.195, 18.438)]),
+    dict(net='/CHG_AV', layer='F.Cu', w=0.15, path=[(13.195, 18.438), (13.195, 18.938)]),
+    *[c for d, ch in ((0.0, 'ACT'), (14.6, 'CATS')) for c in (
+        dict(net=f'/PACK_{ch}', layer='F.Cu', w=0.15, path=[(31.89 + d, 14.088), (33.5 + d, 14.088)]),
+        dict(net=f'/CHG_{ch}', layer='F.Cu', w=0.15, path=[(31.89 + d, 15.088), (33.69 + d, 15.088), (33.89 + d, 15.288),
+             (33.89 + d, 15.6)]),
+        dict(net=f'/CHG_{ch}', layer='F.Cu', w=0.15, path=[(31.89 + d, 14.588), (31.89 + d, 15.088)]))],
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -348,6 +367,7 @@ BETWEEN_COPPER = [
     dict(net='/PG_CATS', layer='In2.Cu', w=0.15, path=[(47.12, 29.995), (46.8, 29.995), (46.6, 30.195),
          (46.6, _YP[9] - 0.2), (46.4, _YP[9]), (_XB, _YP[9])]),
     *TS_COPPER,
+    *KELVIN_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

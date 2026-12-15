@@ -7084,3 +7084,17 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   junctions.py, tees.py and dupvia.py: 0 over 187 segments and 146 vias. Distance rows: 0 misses in 106.
 - Seán, "1. Oui": TS between blocks on L4; "2. Oui": TS_ACT across on L3 above U504 and TS_CATS out under its body
   and between J602's pin rows; "3 continue": stage (b), the INA237 Kelvin lines, next.
+
+## 15 December 2026: Churro routing, stage 3 (b), the INA237 Kelvin lines
+
+- Each INA237's IN+ and IN- now run from its shunt on L1, 0.15 mm (`spec.KELVIN_COPPER`). AV: R501 lies across
+  the strip above U501; each line leaves its pad's inner edge at the middle and the pair turns down under the
+  shunt's body, IN+ into the top of pin 10 and IN- past pin 10 into pin 9. ACT and CATS: the shunt stands beside the
+  chip with its PACK pad level with pin 10, so IN+ is one straight 0.6 mm run into the side of that pad; IN- leaves
+  pin 8 between the shunt's pads and drops into the CHG pad's inner edge.
+- VBUS (pin 8) and IN- (pin 9) are one net and join by a bar at the chip. On ACT and CATS the sense line lands on
+  pin 8, since pin 9 sits level with the PACK pad's edge; the bar then carries only VBUS's input current.
+- Checks: DRC no errors, parity clean; 76 unconnected (85 before). Burrito's weird.py, junctions.py, tees.py and
+  dupvia.py: 0 over 206 segments and 146 vias. Distance rows: 0 misses in 106.
+- Seán, "1. Oui": IN+ on ACT and CATS straight into the side of the PACK pad; "2. Oui": IN- on pin 8 with the bar to
+  pin 9; "3 continue": stage (c), EXT_3V3 and I²C, next.
