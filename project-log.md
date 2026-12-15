@@ -7260,3 +7260,25 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   stale lines in their own commit, the pre-order pass (JLC stock and drop-ins, the Murata inductor's land pattern,
   the fab files), and ("2. Oui") a cold read of the whole board by a fresh agent after the silkscreen pass, before
   the fab files.
+
+## 15 December 2026: Churro silkscreen pass
+
+- New check, `layout/silkcheck.py` (Burrito's rules, standing rules 1 Dec list, 3 and 9): every silk item 0.3 mm
+  inside the edge and 0.15 mm from other parts' silk; the board's own texts and marks also 0.15 mm from pads and
+  0.1 mm from vias. A footprint's own lines are the library's, as on Burrito, and KiCad's DRC keeps them off exposed
+  copper. Proven on a planted line at the edge and one over a pad (both caught). Before the pass: 26 misses in 334
+  items, the 18 DRC warnings and 8 texts on vias added by the routing stages.
+- Texts: J605's "I2C" moves over its unused pins 5 and 6 (over pins 2 and 3 it sat on their vias); the LED labels sit
+  level with each LED's upper pad (lower down, W and A sat on the gate vias); the four names under J605's test points
+  start 1.55 mm below the pad centre instead of 0.95 (SCL and GND sat on vias).
+- Footprint lines (`place_board.py`, `tidy_silk`): each is cut to stay 0.3 mm inside the edge, round ends included,
+  so the connectors' outlines stop short of the edge their faces sit on (J601 to J604 and J401: 10 lines cut, 5
+  dropped); where two parts' lines are closer than 0.15 mm the later reference's line goes (R104, R204, R304, each
+  beside its R n01).
+- Checks: silkscreen 0 misses in 326 items; DRC no errors, parity clean, 0 unconnected; tracks, vias, pads and fills
+  equal to the last build. DRC's warnings are now 8 `lib_footprint_mismatch` (those eight footprints' silk differs
+  from the library on purpose; don't update them from the library, as on Burrito), against 18 silkscreen warnings
+  before.
+- Seán, "1. Accepteer": the 8 `lib_footprint_mismatch` warnings stand (silk-only edits, never updated from the
+  library); "2 garder": a footprint's own lines are checked against the edge and other parts' silk only, as on
+  Burrito.

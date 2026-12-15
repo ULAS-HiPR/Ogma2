@@ -82,18 +82,21 @@ BAND_TEMPLATE = {
 }
 LENGTH = 48.0
 # Silkscreen names that stay (D-14Dec.16 hides the rest): each LED's colour beside it (D-4Dec.11; Seán, 15 Dec,
-# "1. Défaut"), 1 mm text, 0.15 mm line (D-4Dec.10). Their meaning is Burrito's to set.
+# "1. Défaut"), 1 mm text, 0.15 mm line (D-4Dec.10). Their meaning is Burrito's to set. Each sits level with its
+# LED's upper pad (the silkscreen pass, 15 Dec: lower down, W and A sat on the LED gate vias).
 LED_LABELS = {'D501': 'G', 'D502': 'W', 'D503': 'A'}
 # Bench test points (Seán, 15 Dec: "1. oui", Fable's default): 1.0 mm pads on L4, each named on the bottom silkscreen
 # beside it ('left' or 'right' of the pad, or 'below' it). SYS sits under each charger block's SYS pour, between the
 # 1206s' ground vias, joined by a via in the pad; VBUS_5V on the L4 bus; EXT_3V3, SCL, SDA and GND under J605 in its
-# pin order, 3.5 mm apart so their names stand apart. A name clears the pad's own silk ring (0.76 mm) by 0.15 mm.
+# pin order, 3.5 mm apart so their names stand apart. A name clears the pad's own silk ring (0.76 mm) by 0.15 mm; a
+# fifth field sets a 'below' name's top further down (the silkscreen pass, 15 Dec: J605's names clear its pin vias).
 TP_TEMPLATE = {
     **{f'TP{k}01': (13.1 + FLOOR[k]['block_left'] - FLOOR[1]['block_left'],
                     21.6 + FLOOR[k]['block_top'] - FLOOR[1]['block_top'], f'SYS\n{ch}', 'below')
        for k, ch in ((1, 'AV'), (2, 'ACT'), (3, 'CATS'))},
     'TP401': (34.0, 35.0, '5V', 'right'),
-    **{f'TP60{k}': (25.0 + 3.5 * (k - 1), 40.5, name, 'below') for k, name in enumerate(('3V3', 'SCL', 'SDA', 'GND'), 1)},
+    **{f'TP60{k}': (25.0 + 3.5 * (k - 1), 40.5, name, 'below', 1.55)
+       for k, name in enumerate(('3V3', 'SCL', 'SDA', 'GND'), 1)},
 }
 # Connector silkscreen (Seán, 15 Dec: "2. oui", Fable's default): each connector's name, 1 mm, and a filled triangle
 # pointing at pin 1. Offsets from pin 1's pad centre, board mm; a label's edge sits there ('left': text ends at it,
@@ -105,8 +108,13 @@ CONNECTOR_SILK = {
     'J603': dict(text='CATS', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
     'J604': dict(text='AV OUT', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
     'J401': dict(text='5V IN', at=(1.0, -4.0), side='right', mark=(1.25, 0.0), point='left'),
-    'J605': dict(text='I2C', at=(1.87, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
+    'J605': dict(text='I2C', at=(6.125, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
 }
+# J605's name sits over its unused pins 5 and 6 (the silkscreen pass, 15 Dec: over pins 2 and 3 it sat on their vias).
+# Footprint silk (the silkscreen pass): each line keeps 0.3 mm inside the board edge (standing rules, 1 Dec list, 3), so
+# the connectors' outlines stop short of the edge their faces sit on; where two parts' lines come closer than 0.15 mm
+# (KiCad's silk clearance), the later reference's line goes (the charger dividers' R n01 and R n04, side by side).
+SILK_EDGE, SILK_GAP = 0.3, 0.15
 BOARD_TEXT = dict(text='CHURRO\nR1.0', left=4.8, y=41.0, size=1.0)   # Burrito's form, "BURRITO R1.0", in two lines
 # The STAT and PG pull-ups beside the TCA9535's pins (15 Dec, for routing stage 3; they carry no distance row, NO_ROW):
 # each 0402 level with its pin, signal pad (2) towards it, in two staggered columns so the second column's traces pass

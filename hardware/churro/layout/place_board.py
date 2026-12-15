@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pcbnew as K
 from shapely.affinity import translate as _tr
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
@@ -309,7 +309,8 @@ def place_leds():
             tx.SetTextSize(K.VECTOR2I(MM(1.0), MM(1.0)))
             tx.SetTextThickness(MM(0.15))
             lb = placed[ref].bounds
-            tx.SetPosition(K.VECTOR2I(MM(OX + lb[0] - 0.8), MM(OY + ly)))
+            top = min((q.GetPosition() for q in fps[ref].Pads()), key=lambda v: v.y)     # level with the upper pad
+            tx.SetPosition(K.VECTOR2I(MM(OX + lb[0] - 0.8), top.y))
             board.Add(tx)
         x += width + 0.02
     return True
@@ -387,16 +388,17 @@ def triangle(x, y, point, layer=K.F_SilkS, s=0.3):
 
 # The test points on L4, each named beside it on the bottom silkscreen (spec.TP_TEMPLATE)
 tps = {}
-for ref, (x, y, name, side) in spec.TP_TEMPLATE.items():
+for ref, (x, y, name, side, *gap) in spec.TP_TEMPLATE.items():
+    gap = gap[0] if gap else 0.95
     put(ref, x, y, 0)
     fps[ref].SetLayerAndFlip(K.B_Cu)
     put(ref, x, y, 0)
     tps[ref] = polyset(fps[ref].GetCourtyard(K.B_CrtYd))
     lx, ly = {'left': (x - 0.95, y), 'right': (x + 0.95, y), 'below': (x, y)}[side]    # past the 0.76 mm ring
     tx = silk(name, lx, ly, K.B_SilkS, side='centre' if side == 'below' else side)
-    if side == 'below':                         # the name's box starts 0.95 mm below the pad's centre
+    if side == 'below':                         # the name's box starts 0.95 mm (or gap) below the pad's centre
         top = K.ToMM(tx.GetBoundingBox().GetTop()) - OY
-        tx.SetPosition(K.VECTOR2I(tx.GetPosition().x, tx.GetPosition().y + MM(y + 0.95 - top)))
+        tx.SetPosition(K.VECTOR2I(tx.GetPosition().x, tx.GetPosition().y + MM(y + gap - top)))
 report.append(f'{len(tps)} test points on L4: ' + ', '.join(tps))
 # Each connector's name and a pin-1 triangle (spec.CONNECTOR_SILK), and the board's name (spec.BOARD_TEXT)
 for ref, c in spec.CONNECTOR_SILK.items():
@@ -483,6 +485,50 @@ for a in placed:
     for b in placed:
         if a < b and placed[a].distance(placed[b]) < 0.005:
             print(f'courtyard overlap or touch: {a} and {b}')
+
+
+def tidy_silk():
+    """Footprint silk lines (spec.SILK_EDGE, SILK_GAP): each line is cut to stay SILK_EDGE inside the board edge,
+    its round ends included, and dropped if nothing is left; then, of two parts' lines closer than SILK_GAP, the later
+    reference's goes. Prints what it changed."""
+    inner = lambda w: box(spec.SILK_EDGE + w / 2, spec.SILK_EDGE + w / 2, W - spec.SILK_EDGE - w / 2,
+                          LENGTH - spec.SILK_EDGE - w / 2)
+    cut, gone = [], []
+    lines = []
+    for f in sorted(fps.values(), key=lambda f: f.GetReference()):
+        for d in list(f.GraphicalItems()):
+            if d.GetLayer() not in (K.F_SilkS, K.B_SilkS) or d.GetShape() != K.SHAPE_T_SEGMENT:
+                continue
+            w = K.ToMM(d.GetWidth())
+            a = (K.ToMM(d.GetStart().x) - OX, K.ToMM(d.GetStart().y) - OY)
+            e = (K.ToMM(d.GetEnd().x) - OX, K.ToMM(d.GetEnd().y) - OY)
+            seg = LineString([a, e])
+            keep = seg.intersection(inner(w))
+            if keep.is_empty or keep.length < 1e-6:
+                f.Remove(d)
+                gone.append(f.GetReference())
+                continue
+            if keep.length < seg.length - 1e-6:
+                (x0, y0), (x1, y1) = keep.coords[0], keep.coords[-1]
+                d.SetStart(K.VECTOR2I(round((OX + x0) * 1e6), round((OY + y0) * 1e6)))
+                d.SetEnd(K.VECTOR2I(round((OX + x1) * 1e6), round((OY + y1) * 1e6)))
+                cut.append(f.GetReference())
+                seg = keep
+            lines.append((f.GetReference(), d, d.GetLayer(), seg.buffer(w / 2)))
+    print(f'silk at the edge: {len(cut)} lines cut, {len(gone)} dropped, on', sorted(set(cut + gone)) or 'none')
+    drop = {}
+    for i, (ra, da, la, ga) in enumerate(lines):
+        for rb, db, lb_, gb in lines[i + 1:]:
+            if ra != rb and la == lb_ and ga.distance(gb) < spec.SILK_GAP - 1e-6:
+                ref, d = (rb, db) if rb > ra else (ra, da)
+                drop[id(d)] = (ref, d)
+    for ref, d in drop.values():
+        fps[ref].Remove(d)
+    print(f'silk lines closer than {spec.SILK_GAP} mm: the later part\'s line dropped,', len(drop), 'on',
+          sorted({r for r, _ in drop.values()}) or 'none')
+
+
+tidy_silk()
 K.SaveBoard(OUT, board)
 bd = M.BoardData(K.LoadBoard(OUT), spec.ORIGIN, (spec.W, LENGTH))
 res = M.near_rules(bd, spec)
