@@ -1,0 +1,129 @@
+"""Churro routing stage 1, the hard copper (run with KiCad 9's Python and pcbnew).
+
+    python3 hard_copper.py PLACED.kicad_pcb OUT.kicad_pcb [ENGINE]
+    python3 hard_copper.py --fill OUT.kicad_pcb     (the fill step alone; the first form runs it)
+
+Draws spec.CHARGER_COPPER once per charger block (block 1's copper moved by spec.BLOCK_SHIFT, its roles named for
+the block's channel), then spec.CHANNEL_COPPER, spec.INPUT_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed
+board; fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT)
+and saves. Nothing global: what isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a
+zone the clearances cut off shows as zero.
+"""
+import importlib.util
+import subprocess
+import sys
+from pathlib import Path
+
+import pcbnew as K
+from shapely.geometry import LineString
+
+HERE = Path(__file__).resolve().parent
+if sys.argv[1] == '--fill':             # the second step: fill OUT's zones under OUT's own project rules
+    b = K.LoadBoard(sys.argv[2])
+    K.ZONE_FILLER(b).Fill(b.Zones())
+    zero = [z.GetZoneName() for z in b.Zones() if not z.GetIsRuleArea()
+            and sum(z.GetFilledPolysList(l).Area() for l in z.GetLayerSet().Seq()) / 1e12 < 0.05]
+    clr = K.ToMM(b.GetDesignSettings().m_NetSettings.GetDefaultNetclass().GetClearance())
+    print(f'zones filled: {sum(1 for z in b.Zones() if not z.GetIsRuleArea())}; empty: {zero or "none"}; '
+          f'Default clearance {clr} mm')
+    K.SaveBoard(sys.argv[2], b)
+    sys.exit(0)
+SRC, OUT = sys.argv[1], sys.argv[2]
+ENGINE = Path(sys.argv[3]) if len(sys.argv) > 3 else HERE.parents[2] / 'tools' / 'layout'
+sys.path.insert(0, str(ENGINE))
+from engine.copper import add_track      # noqa: E402  (Burrito's track writer)
+
+s = importlib.util.spec_from_file_location('spec', HERE / 'spec.py')
+spec = importlib.util.module_from_spec(s)
+s.loader.exec_module(spec)
+MM = K.FromMM
+OX, OY = spec.ORIGIN
+LAYER = {'F.Cu': K.F_Cu, 'In1.Cu': K.In1_Cu, 'In2.Cu': K.In2_Cu, 'B.Cu': K.B_Cu}
+
+b = K.LoadBoard(SRC)
+assert not list(b.GetTracks()) and not list(b.Zones()), 'expects the placed board, with no copper yet'
+NETS = {str(n): item for n, item in b.GetNetsByName().items()}
+
+
+def net(name):
+    assert name in NETS, f'no net {name!r}'
+    return NETS[name]
+
+
+def outline(z, poly):
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in poly:
+        o.Append(MM(x + OX), MM(y + OY))
+
+
+def zone(name, layer, prio, poly, tag):
+    z = K.ZONE(b)
+    z.SetLayer(LAYER[layer])
+    z.SetNet(net(name))
+    z.SetZoneName(tag)
+    z.SetAssignedPriority(prio)
+    z.SetLocalClearance(MM(0.1))
+    z.SetMinThickness(MM(0.2))
+    z.SetIslandRemovalMode(K.ISLAND_REMOVAL_MODE_ALWAYS)
+    z.SetPadConnection(K.ZONE_CONNECTION_THT_THERMAL if layer == 'In1.Cu' else K.ZONE_CONNECTION_FULL)
+    z.SetThermalReliefGap(MM(0.3))
+    z.SetThermalReliefSpokeWidth(MM(0.5))
+    z.SetCornerSmoothingType(K.ZONE_SETTINGS.SMOOTHING_CHAMFER)
+    z.SetCornerRadius(MM(0.2))
+    outline(z, poly)
+    b.Add(z)
+    return z
+
+
+def draw(items, shift=(0.0, 0.0), role=None, tag=''):
+    dx, dy = shift
+    mv = lambda p: (p[0] + dx, p[1] + dy)
+    n = {'zones': 0, 'tracks': 0, 'vias': 0}
+    for it in items:
+        name = role(it.get('zone', it.get('net'))) if role else it.get('zone', it.get('net'))
+        if 'zone' in it:
+            zone(name, it['layer'], it['prio'], [mv(p) for p in it['poly']], f'{tag}{name} {it["layer"]}')
+            n['zones'] += 1
+        elif 'via' in it:
+            v = K.PCB_VIA(b)
+            x, y = mv(it['via'])
+            v.SetPosition(K.VECTOR2I(MM(x + OX), MM(y + OY)))
+            v.SetWidth(MM(it['d'])); v.SetDrill(MM(it['drill'])); v.SetViaType(K.VIATYPE_THROUGH)
+            v.SetNet(net(name)); v.SetLocked(True)
+            b.Add(v)
+            n['vias'] += 1
+        else:
+            add_track(b, spec.ORIGIN, LineString([mv(p) for p in it['path']]), it['w'], net(name), LAYER[it['layer']])
+            n['tracks'] += len(it['path']) - 1
+    return n
+
+
+for k, ch in spec.CHANNEL.items():
+    r = draw(spec.CHARGER_COPPER, spec.BLOCK_SHIFT[k], lambda role: spec.ROLE_NET[role].format(ch=ch), f'U{k}01 ')
+    print(f'charger block {k} ({ch}):', r)
+print('channels:', draw(spec.CHANNEL_COPPER))
+print('input:', draw(spec.INPUT_COPPER))
+print('planes:', draw(spec.PLANES, tag='plane '))
+for ra in spec.RULE_AREAS:
+    z = K.ZONE(b)
+    z.SetIsRuleArea(True); z.SetZoneName(ra['name'])
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True)
+    z.SetDoNotAllowPads(True); z.SetDoNotAllowFootprints(False)
+    ls = K.LSET()
+    for l in LAYER.values():
+        ls.AddLayer(l)
+    z.SetLayerSet(ls)
+    outline(z, ra['poly'])
+    b.Add(z)
+print('rule areas:', len(spec.RULE_AREAS))
+for ref in spec.SOLID_PADS:
+    for p in b.FindFootprintByReference(ref).Pads():
+        if p.GetNetname() == 'GND':
+            p.SetLocalZoneConnection(K.ZONE_CONNECTION_FULL)
+
+K.SaveBoard(OUT, b)
+# The fill runs in a fresh process: pcbnew keeps the first project it loaded for the whole process, so a fill here
+# would use the placed board's old rules (found 15 Dec: every pour kept 0.2 mm, not the project's 0.1 mm).
+r = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--fill', OUT], capture_output=True, text=True)
+print(r.stdout.strip()) if r.returncode == 0 else sys.exit(r.stderr)

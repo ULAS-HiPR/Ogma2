@@ -6979,3 +6979,25 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   down. J605 and the TCA9535 moved 2 mm left to make room; the input chain went back to the greedy placer.
 - 60 × 48 mm (47 mm leaves the input capacitor 15.9 mm from the TVS against 10): 0 misses in 106 distances over
   90 rows, planted miss caught; DRC no errors but the unrouted nets; the labels clear the silkscreen.
+
+## 15 December 2026: Churro routing, stage 1: the hard copper
+
+- Seán, "2. Oui": routing band by band as on Burrito, the hard copper first (layout plan section 2), then each
+  subcircuit; Seán does the final pass. `layout/hard_copper.py` draws `spec.py`'s new copper section on the placed
+  board and fills it with KiCad's filler; no part moved.
+- Rules: Churro's Default net class takes Burrito's (0.15 mm track, 0.1 mm clearance, 0.45/0.2 mm via) and a new
+  `Churro.kicad_dru` carries Burrito's JLC minimums (D-23Nov.17) and keeps L2 free of tracks. JLC's 4-layer boards
+  are 1 oz outside and 0.5 oz inside by default (JLC copper-weight page), so the current stays on L1 and L4.
+- Drawn: L2 one GND plane; no copper in the rail bands (rule areas); per charger block, identical three times, the
+  SYS, PMID, SW and BAT pours in TI's order with the ground joins at the thermal pad and two vias in each capacitor's
+  ground pad; the AV pours both ways from R501; 0.4 mm charge legs for ACT and CATS; the 5 V input pour, F401's
+  output pour with six vias to an L4 bus (1.5 mm to C401 and charger 2, 1.0 mm on to charger 1).
+- Three places where the charger template leaves no room on L1, each drawn and flagged: PMID reaches the inductor
+  through 0.34 mm between the two PMID capacitors' ground pads, so an L3 patch with six vias runs beside it; pin 23
+  (VBUS) is boxed in by Cn02 and pin 24, so it leaves through a 0.35/0.2 mm via and meets its 1 µF on L4; BAT reaches
+  Cn06 through a 0.35 mm slot between Cn04 and Cn08.
+- Found: pcbnew keeps the first project it loads for the whole process, so the first fill used the placed board's
+  old 0.2 mm clearance and cut BAT off its pins. The fill now runs in a fresh process under the project's rules.
+- Checks: KiCad DRC no errors, 145 unconnected items (264 before), all of them subcircuit work; ERC 0. Burrito's
+  weird.py, junctions.py, wtrace/tees.py and dupvia.py read a copy with named nets (`layout/netnames.py`): 0 hits
+  over 56 segments and 97 vias, each shown catching a planted miss first.

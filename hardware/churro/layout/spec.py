@@ -163,3 +163,100 @@ NEAR += [
 # Parts with no distance row, and why (Seán, 14 Dec: the pull-ups carry none; LEDs and MOSFETs are not passives
 # serving a chip's pin): R506-R511 (STAT and PG pull-ups, slow DC).
 NO_ROW = ('R506', 'R507', 'R508', 'R509', 'R510', 'R511')
+
+# ---------------------------------------------------------------------------------------------------------------
+# Hard copper, routing stage 1 (Seán, 15 Dec 2026: "2. Oui" to routing band by band, the hard copper first; the
+# reservations of docs/briefs/churro-layout-plan.md section 2). Board mm, y down. Drawn by hard_copper.py.
+# Zones: dict(zone=net, layer, prio, poly); tracks: dict(net, layer, w, path); vias: dict(net, via, d, drill).
+# Zones fill under the project's rules (Churro.kicad_dru): 0.1 mm from other nets (JLC pad to track, D-23Nov.17),
+# SMD pads joined solid, islands removed. A higher prio fills first; the lower one keeps its clearance from it.
+# Widths by IPC-2221 on 1 oz outer copper (JLC 4-layer: 1 oz outer, 0.5 oz inner by default, JLC copper-weight page).
+# ---------------------------------------------------------------------------------------------------------------
+CHANNEL = {1: 'AV', 2: 'ACT', 3: 'CATS'}
+# Each charger block's copper is block 1's, moved by its block's shift (FLOOR), so the three are identical.
+BLOCK_SHIFT = {n: (FLOOR[n]['block_left'] - FLOOR[1]['block_left'], FLOOR[n]['block_top'] - FLOOR[1]['block_top'])
+               for n in FLOOR}
+ROLE_NET = {'SW': '/Charger {ch}/SW', 'SYS': '/Charger {ch}/SYS', 'PMID': '/Charger {ch}/PMID', 'BAT': '/CHG_{ch}',
+            'VBUS': '/VBUS_5V', 'GND': 'GND'}
+_GV = dict(d=0.45, drill=0.2)            # a ground via in a capacitor's ground pad (filled and capped, D-22Nov.29)
+CHARGER_COPPER = [
+    # TI BQ25886 11.1, in its order. 1: SYS loop. The SYS pour joins pins 15-16, Cn04 and the four 1206s; Cn04's
+    # ground returns through its own two vias to L2 and the thermal pad's vias (SW lies between it and PGND).
+    dict(zone='SYS', layer='F.Cu', prio=5, poly=[(11.5, 20.9), (14.65, 20.9), (14.65, 25.3), (14.25, 25.3),
+         (14.25, 28.45), (13.75, 28.45), (13.75, 30.0), (13.25, 30.0), (13.25, 30.6), (12.35, 30.6), (12.35, 28.45),
+         (11.5, 28.45)]),
+    # 2: PMID. Pins 21-22 to Cn02 and Cn03, and up to Ln01 through the gap between the two caps' ground pads; the
+    # gap is 0.34 mm of copper, so an L3 patch with six vias carries the inductor current alongside it.
+    dict(zone='PMID', layer='F.Cu', prio=5, poly=[(6.87, 28.0), (8.4, 28.0), (8.4, 32.25), (10.45, 32.25),
+         (10.45, 33.35), (9.95, 33.35), (9.95, 34.1), (6.35, 34.1), (6.35, 32.25), (7.95, 32.25), (7.95, 30.5),
+         (6.87, 30.5)]),
+    dict(zone='PMID', layer='In2.Cu', prio=5, poly=[(6.4, 28.3), (9.9, 28.3), (9.9, 34.1), (6.4, 34.1)]),
+    *[dict(net='PMID', via=v, **_GV) for v in ((7.6, 28.75), (7.6, 29.75), (6.8, 33.5), (7.55, 33.5),
+                                                (8.8, 33.4), (9.45, 33.2))],
+    # 3: SW. Pins 17-18 to Ln01, under Cn04's ground pad and left of pin 18: as small as the current allows.
+    dict(zone='SW', layer='F.Cu', prio=6, poly=[(9.0, 28.0), (10.6, 28.0), (10.6, 29.95), (12.3, 29.95),
+         (12.3, 31.35), (10.75, 31.35), (10.75, 30.5), (9.0, 30.5)]),
+    # BAT: pins 13-14 up the slot between Cn04 and Cn08 to Cn06 and Cn12, face to face.
+    dict(zone='BAT', layer='F.Cu', prio=4, poly=[(13.3, 30.6), (13.3, 30.0), (13.9, 30.0), (13.9, 28.55),
+         (14.3, 28.55), (14.3, 27.55), (17.7, 27.55), (17.7, 29.2), (14.35, 29.2), (14.35, 30.6)]),
+    # 5: PGND and AGND meet at the thermal pad: pins 19-20 and 3-5 joined to it; Cn02's ground to pins 19-20.
+    dict(zone='GND', layer='F.Cu', prio=1, poly=[(8.4, 30.55), (10.45, 30.55), (10.45, 32.3), (8.4, 32.3)]),
+    *[dict(net='GND', layer='F.Cu', w=0.25, path=p) for p in (
+        [(10.812, 31.595), (11.62, 31.595)], [(10.812, 32.095), (11.62, 32.095)],
+        [(12.525, 34.808), (12.525, 34.0)], [(13.025, 34.808), (13.025, 34.0)], [(13.525, 34.808), (13.525, 34.0)])],
+    # Each capacitor ground pad has its own vias to the L2 plane (plan section 3).
+    *[dict(net='GND', via=v, **_GV) for v in (
+        (11.42, 28.88), (11.42, 29.6),                       # Cn04
+        (9.25, 21.45), (9.25, 22.35), (9.25, 23.85), (9.25, 24.75),        # Cn10, Cn05
+        (16.9, 21.45), (16.9, 22.35), (16.9, 23.85), (16.9, 24.75),        # Cn11, Cn09
+        (14.72, 26.3), (15.43, 26.3),                        # Cn06
+        (19.955, 27.75), (19.955, 28.65),                    # Cn12
+        (8.8, 31.5), (9.53, 31.5),                           # Cn02
+        (6.8, 31.6), (7.55, 31.6),                           # Cn03
+        (9.375, 36.42))],                                    # Cn01
+    # VBUS: pin 23 is boxed in by Cn02 and pin 24, so it leaves through a via beside the pin (0.35/0.2) and meets
+    # Cn01 and the L4 bus there; Cn01 takes a via in its pad. Up to 1.22 A per charger (ILIM, D-14Dec.9).
+    dict(net='VBUS', layer='F.Cu', w=0.25, path=[(10.812, 33.595), (10.2, 33.595)]),
+    dict(net='VBUS', via=(10.2, 33.595), d=0.35, drill=0.2),
+    dict(net='VBUS', via=(9.375, 34.87), d=0.6, drill=0.3),
+    dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.42), (10.2, 33.595)]),
+    dict(net='VBUS', layer='B.Cu', w=1.0, path=[(9.375, 34.87), (10.6, 36.095), (10.6, 37.6)]),
+]
+# Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
+# Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from
+# the CHG_AV node to C112 carries charge current only. ACT and CATS: the charge legs, 0.6 A, 0.4 mm [J, plan].
+CHANNEL_COPPER = [
+    dict(zone='/PACK_AV', layer='F.Cu', prio=5, poly=[(4.0, 7.5), (10.25, 7.5), (10.25, 13.4), (11.45, 13.4),
+         (11.45, 17.05), (4.0, 17.05)]),
+    dict(zone='/CHG_AV', layer='F.Cu', prio=5, poly=[(12.0, 7.5), (21.0, 7.5), (21.0, 13.0), (18.6, 13.0),
+         (18.6, 17.05), (15.95, 17.05), (15.95, 13.3), (12.0, 13.3)]),
+    dict(net='/CHG_AV', layer='F.Cu', w=0.4, path=[(17.0, 16.6), (17.0, 17.3), (17.9, 18.2), (17.9, 25.35),
+         (17.35, 25.9), (17.35, 28.0)]),
+    *[dict(net=f'/PACK_{c}', layer='F.Cu', w=0.4, path=[(27.76 + d, 9.068), (27.76 + d, 10.068), (28.26 + d, 10.568),
+           (32.39 + d, 10.568), (33.89 + d, 12.068), (33.89 + d, 14.076)]) for c, d in (('ACT', 0.0), ('CATS', 14.6))],
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.4, path=[(34.3, 16.1), (34.3, 16.66), (35.03, 17.39), (35.03, 22.795),
+         (34.73, 23.095), (34.16, 23.095)]),
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.4, path=[(34.16, 23.095), (34.16, 25.095)]),         # R514 to C212
+    dict(net='/CHG_CATS', layer='F.Cu', w=0.4, path=[(48.9, 16.1), (48.9, 16.66), (49.63, 17.39), (49.63, 23.3),
+         (49.14, 23.79), (49.14, 25.095)]),
+]
+# The 5 V input (plan section 2: 3 x 1.22 A, 3.7 A at most). J401 to F401 on L1; F401's output feeds D401, C301 and
+# six vias to the L4 bus, 1.5 mm wide (2.44 A) to C401 and charger 2, then 1.0 mm (1.22 A) to charger 1.
+INPUT_COPPER = [
+    dict(zone='/Input/VIN_RAW', layer='F.Cu', prio=5, poly=[(42.0, 38.45), (51.0, 38.45), (51.0, 40.85),
+         (42.0, 40.85)]),
+    dict(zone='/VBUS_5V', layer='F.Cu', prio=5, poly=[(36.75, 31.45), (41.65, 31.45), (41.65, 32.35), (39.25, 32.35),
+         (39.25, 33.9), (45.42, 33.9), (45.42, 35.8), (36.75, 35.8)]),
+    *[dict(net='/VBUS_5V', via=(x, y), d=0.6, drill=0.3) for x in (39.8, 40.6, 41.4) for y in (34.45, 35.25)],
+    dict(zone='/VBUS_5V', layer='B.Cu', prio=5, poly=[(27.26, 34.25), (42.86, 34.25), (42.86, 35.75), (29.2, 35.75),
+         (29.2, 37.85), (10.1, 37.85), (10.1, 36.85), (25.9, 36.85), (25.9, 35.75), (27.26, 35.75)]),
+    *[dict(net='/VBUS_5V', via=(x, 37.075), d=0.6, drill=0.3) for x in (26.6, 27.55, 28.5)],          # C401 pad 1
+    *[dict(net='GND', via=(x, 37.075), d=0.6, drill=0.3) for x in (32.0, 32.95, 33.9)],               # C401 pad 2
+    *[dict(net='GND', via=(x, y), d=0.6, drill=0.3) for x in (37.4, 38.6) for y in (36.6, 37.6)],     # D401 pad 2
+]
+# L2 is one unbroken GND plane (plan section 2); no copper in the rail bands (D-14Dec.1).
+PLANES = [dict(zone='GND', layer='In1.Cu', prio=0, poly=[(RAIL_BAND, 0.0), (W - RAIL_BAND, 0.0),
+               (W - RAIL_BAND, H), (RAIL_BAND, H)])]
+RULE_AREAS = [dict(name='Rail band, left (D-14Dec.1)', poly=[(0.0, 0.0), (RAIL_BAND, 0.0), (RAIL_BAND, H), (0.0, H)]),
+              dict(name='Rail band, right (D-14Dec.1)', poly=[(W - RAIL_BAND, 0.0), (W, 0.0), (W, H), (W - RAIL_BAND, H)])]
+SOLID_PADS = ('U101', 'U201', 'U301')    # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)
