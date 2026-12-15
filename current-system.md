@@ -142,12 +142,12 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 | Pressure | Bosch BMP580 (D-8Dec.3; 300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |
 | Magnetometer | MEMSIC MMC5983MA on I²C3, 100 Hz, non-essential (D-2Nov.11) |
 | Recording | MX66L2G45GMI00, 256 MiB NOR; the Rev A boards carry the 128 MiB W25Q01JVSFIQ on the same footprint, as no 2 Gbit part could be bought (D-9Dec.2) |
-| Radio | Wio-LR2021 (Seeed 100058045), vertical SMA |
-| GNSS | MAX-M10S-00B, external passive antenna via SMA; 80 km / 4 g / 500 m/s limits |
+| Radio | Wio-LR2021 (Seeed 100058045), vertical SMA; the C&T RF adhesive blade, SMA male, 868/915 MHz (D-14Dec.18) |
+| GNSS | MAX-M10S-00B, external passive antenna via SMA (Taoglas TFX125.B, no U.FL in the path, D-14Dec.18); 80 km / 4 g / 500 m/s limits |
 | Supervision | TPS3808 supervisors, TPS3430 earned-heartbeat watchdog |
 | Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: three INA237s, one per pack, addresses set at capture; ADS1115 0x48 and 0x49; charger status and status LEDs on TCA9535 0x20 (D-14Dec.11, D-14Dec.12). The PROP INA228 and ACT INA237 went with D-14Dec.10 |
 | Outputs | Per channel a TPS1H100 high side and a CSD17318 low side, three channels on the one recovery arm (D-1Dec.10); a stuck high side shows on the continuity reading (D-1Dec.11); no servo outputs (D-19Nov.2) |
-| Churro power | 5 V umbilical input: fuse, TVS (6.0 V stand-off) and bulk (D-14Dec.11); three BQ25886 charge channels (D-14Dec.9). The ideal-diode stages and both LM5069s are gone (D-14Dec.5, D-14Dec.7, D-14Dec.10) |
+| Churro power | 5 V umbilical input: fuse, TVS (6.0 V stand-off) and bulk (D-14Dec.11); three BQ25886 charge channels (D-14Dec.9), each with an 0805 at the SYS and BAT pins and 22 µF 1206s behind, four on SYS and one on BAT (D-14Dec.19). The ideal-diode stages and both LM5069s are gone (D-14Dec.5, D-14Dec.7, D-14Dec.10) |
 | CAN | Two TCAN3413 transceivers wired straight to the flight MCU (D-1Dec.3: their logic pins are high impedance unpowered): bus 1 on FDCAN1 (PD1 / PD0), bus 2 on FDCAN2 (PA10 TX, PB5 RX); one standby line on PD15 and the PD10 CAN limiter for both (D-5Nov.3, D-22Nov.25) |
 | Indication | Red/green readiness, comms amber, hardware power LED, magnetic sounder, PUI SMT-1028-T-2-R at 2.83 kHz (D-21Nov.20); a "peer heard" LED at each CAN connector (D-1Dec.6) |
 

@@ -40,15 +40,16 @@ for n = 1, 2, 3.
 
 | Part | Chip, pin | Job | Distance |
 |---|---|---|---|
-| Cn04 (22 uF) | pad 1 to Un01 SYS 15, 16; pad 2 to Un01 GND 19, 20 | the boost's switching loop is SYS to GND, TI order 1; the rule measures both pads (D-14Dec.15). It takes the tight spot | 1.5 mm each pad [J] |
-| Cn05 (22 uF) | the same pins | second SYS capacitor; SW (17, 18) sits between SYS and GND and the inductor leaves there, so both can't be at 1.5 mm. Scarce room by consequence (D-24Nov.4 rule 5). Its ground pad sits beside Cn04's, as on TI's EVM (figure 35), with its own via to the L2 plane (11.1 item 1, "or GND plane") | SYS pad 3.0 mm, GND pad 4.0 mm [J] |
+| Cn04 (22 uF 0805) | pad 1 to Un01 SYS 15, 16; pad 2 to Un01 GND 19, 20 | the boost's switching loop is SYS to GND, TI order 1; the rule measures both pads (D-14Dec.15). It takes the tight spot | 1.5 mm each pad [J] |
+| Cn05, Cn09–Cn11 (22 uF 1206) | Un01 SYS 15, 16, by the SYS pad only | bulk SYS capacitance behind the 0805 (D-14Dec.19): two face-to-face pairs on one SYS pour, each SYS pad within 1 mm of its partner's, each ground pad with its own plane via | 8.0 mm from the SYS pins, 1.0 mm to the partner [J] |
 | Cn02 (22 uF) | pad 1 to Un01 PMID 21, 22; pad 2 to Un01 GND 19, 20 | PMID input capacitance, TI order 2 | 1.5 mm each pad [J] |
 | Cn03 (22 uF) | the same pins | second PMID capacitor: optional in TI's figure 20, stacked beyond the first in figure 35 | 3.0 mm each pad [J] |
 | Ln01 (1 uH) | Un01 SW 17, 18 | the boost inductor, TI order 3, SW copper small | 1.5 mm [J] |
 | Cn01 (1 uF) | Un01 VBUS 23 | VBUS bypass, "as close as possible" | 1.5 mm [J] |
 | Cn07 (4.7 uF) | Un01 REGN 11 | gate-drive supply, TI order 4 | 1.5 mm [J] |
 | Cn08 (47 nF) | pad 1 to Un01 BTST 12; pad 2 to Un01 SW 17, 18 | bootstrap; BTST and SW sit at opposite ends of the SYS side, 2.8 mm apart, so one 0402 can't be 1.5 mm from both (Fable, approved 14 Dec) | BTST 1.5 mm, SW 2.5 mm [J] |
-| Cn06 (10 uF) | Un01 BAT 13, 14 | BAT capacitance, "closely" | 2.0 mm [J] |
+| Cn06 (22 uF 0805) | Un01 BAT 13, 14 | BAT capacitance, "closely" (D-14Dec.19) | 2.0 mm [J] |
+| Cn12 (22 uF 1206) | Cn06's BAT pad | bulk BAT capacitance, face to face with Cn06 | 1.0 mm [J] |
 | Rn01 (ILIM) | Un01 ILIM 8 | sets the input limit; a long trace picks up SW noise | 3.0 mm [J] |
 | Rn02 (ICHGSET) | Un01 ICHGSET 10 | sets the charge current | 3.0 mm [J] |
 | Rn03 (VSET) | Un01 VSET 6 | selects 8.4 V | 3.0 mm [J] |

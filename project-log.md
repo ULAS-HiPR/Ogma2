@@ -6922,3 +6922,21 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   LiPo or Li-ion, reverse-polarity protected, about 100 mA). Its 2S1P P45B pack stays: 8.4 V full, 7.0 V floor, so it
   flies fully charged. A 1S cell, as D-21Nov.2 and D-22Nov.5 once said, could
   not run it. Capture spec section 6 and current-system updated; D-21Nov.2 annotated.
+
+## 15 December 2026: Churro's charger block, by hand template (D-14Dec.18, D-14Dec.19)
+
+- Seven 1206s a channel (five on SYS, two on BAT) failed the block placer: 9 to 14 misses in 28 distances over four
+  part orders, with the search widened, bulk capacitors chained to their first one, and later parts' pins kept free.
+  The cause was geometry, not the tool: a 1206 between SYS and GND covers the whole SW side of the BQ25886, so the
+  inductor (1.57 mm against 1.5) or the bootstrap capacitor (over 3 mm against 2.5) misses. And a file of capacitors
+  paired by both pads can only be a straight line, which Fable's "two rows" had missed.
+- Seán, 15 Dec, to Fable's review: an 0805 22 µF at the SYS pins and at the BAT pins, the 1206s behind (four on SYS,
+  one on BAT: 44.9 µF and 15.5 µF at 8.4 V), measured by their SYS or BAT pad only, each ground pad with its own
+  plane via. LoRa antenna: the C&T RF blade (D-14Dec.18).
+- `hardware/churro/layout/template_block.py` places each charger block from a hand template in `spec.py`
+  (`CHARGER_TEMPLATE`, after TI's figure 35) and checks it. All three channels: 0 misses in 26 distances, planted
+  miss caught; the block is 16.4 × 14.6 mm.
+- `place_block.py` keeps what was added on the way (rows chained to a block part, a part order to try, later parts'
+  pins kept free, a 10 mm search); the monitor and input blocks still use it.
+- Lesson Fable drew: compute each power capacitor's real capacitance at its working voltage at capture, before any
+  distance rule.

@@ -49,6 +49,7 @@ def pins(lib_id):
 
 # (ref, lib_id, value, footprint, x, y, {pin: net}, extra fields)
 GND = 'GND'
+X6S = {'MPN': 'GRM31CC81E226KE11L', 'LCSC': 'C521069', 'Note': 'about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)'}
 PARTS = [
     ('U1', 'Ogma2:BQ25886RGER', 'BQ25886RGER', 'Ogma2:BQ25886RGER', 120.65, 101.6,
      {'23': 'VBUS', '21': 'PMID', '22': 'PMID', '24': 'DPDM', '1': 'DPDM', '8': 'ILIM', '10': 'ICHGSET',
@@ -56,13 +57,19 @@ PARTS = [
       '15': 'SYS', '16': 'SYS', '13': 'BAT', '14': 'BAT', '2': 'STAT', '9': 'PG', '4': GND, '19': GND,
       '20': GND, '25': GND}, {'LCSC': 'C2765094'}),
     ('L1', 'Device:L', '1u Isat>=2.5A', 'Inductor_SMD:L_1008_2520Metric', 152.4, 63.5, {'1': 'PMID', '2': 'SW'},
-     {'MPN': 'DFE252012F-1R0M=P2', 'Note': 'PMID to SW, the boost inductor (INFERRED from the pin text; check TI figure 9-1). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata'}),
+     {'MPN': 'DFE252012F-1R0M=P2', 'Note': 'PMID to SW, the boost inductor (TI SLUSD88A figure 20). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata'}),
     ('C1', 'Device:C', '1u 25V X7R', 'Capacitor_SMD:C_0603_1608Metric', 50.8, 63.5, {'1': 'VBUS', '2': GND}, {}),
     ('C2', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 76.2, 63.5, {'1': 'PMID', '2': GND}, {}),
     ('C3', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 101.6, 63.5, {'1': 'PMID', '2': GND}, {}),
+    # SYS and BAT: TI asks 2 x 22 uF on SYS and 10 uF on BAT after derating (SLUSD88A pin table; 44 uF minimum,
+    # 9.2.2.3). At 8.4 V Murata's curves give 5.7 uF for the 0805 and 9.8 uF for the 1206 X6S. An 0805 at the pins
+    # closes the fast loop, as on TI's EVM, with the 1206s behind it (Seán, 15 Dec): SYS 0805 + 4 x 1206 = 44.9 uF,
+    # BAT 0805 + 1206 = 15.5 uF (D-14Dec.19).
     ('C4', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 203.2, 63.5, {'1': 'SYS', '2': GND}, {}),
-    ('C5', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 228.6, 63.5, {'1': 'SYS', '2': GND}, {}),
-    ('C6', 'Device:C', '10u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 254.0, 63.5, {'1': 'BAT', '2': GND}, {}),
+    ('C6', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 254.0, 63.5, {'1': 'BAT', '2': GND}, {}),
+    *[(f'C{k}', 'Device:C', '22u 25V X6S', 'Capacitor_SMD:C_1206_3216Metric', x, 63.5, {'1': 'SYS', '2': GND}, X6S)
+      for k, x in ((5, 228.6), (9, 279.4), (10, 304.8), (11, 330.2))],
+    ('C12', 'Device:C', '22u 25V X6S', 'Capacitor_SMD:C_1206_3216Metric', 355.6, 63.5, {'1': 'BAT', '2': GND}, X6S),
     ('C7', 'Device:C', '4.7u 10V X7R', 'Capacitor_SMD:C_0603_1608Metric', 203.2, 139.7, {'1': 'REGN', '2': GND}, {}),
     ('C8', 'Device:C', '47n 25V X7R', 'Capacitor_SMD:C_0402_1005Metric', 177.8, 63.5, {'1': 'BTST', '2': 'SW'}, {}),
     ('R1', 'Device:R', '909 1%', 'Resistor_SMD:R_0402_1005Metric', 50.8, 139.7, {'1': 'ILIM', '2': GND},

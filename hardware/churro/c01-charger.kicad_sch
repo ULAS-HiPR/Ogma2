@@ -790,7 +790,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "PMID to SW, the boost inductor (INFERRED from the pin text; check TI figure 9-1). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata"
+    (property "Note" "PMID to SW, the boost inductor (TI SLUSD88A figure 20). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata"
       (at 152.4 63.5 0)
       (effects
         (font
@@ -1012,55 +1012,6 @@
   )
   (symbol
     (lib_id "Device:C")
-    (at 228.6 63.5 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "712eb5fe-485b-516d-b667-7f99d8000dba")
-    (property "Reference" "C5"
-      (at 232.41 62.23 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Value" "22u 25V X5R"
-      (at 232.41 64.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 228.6 63.5 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "~"
-      (at 228.6 63.5 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid "8e1babfe-c850-5d9a-913c-7679b0f6b47b"))
-    (pin "2"
-      (uuid "d4732dc1-0cd9-506a-940e-9def0a5b21b9"))
-    (instances
-      (project "Churro"
-        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
-          (reference "C105")
-          (unit 1))
-        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
-          (reference "C205")
-          (unit 1))
-        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
-          (reference "C305")
-          (unit 1))
-      )
-    )
-  )
-  (symbol
-    (lib_id "Device:C")
     (at 254 63.5 0)
     (unit 1)
     (exclude_from_sim no)
@@ -1073,7 +1024,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "10u 25V X5R"
+    (property "Value" "22u 25V X5R"
       (at 257.81 64.77 0)
       (effects
         (font
@@ -1104,6 +1055,341 @@
           (unit 1))
         (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
           (reference "C306")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 228.6 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "712eb5fe-485b-516d-b667-7f99d8000dba")
+    (property "Reference" "C5"
+      (at 232.41 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22u 25V X6S"
+      (at 232.41 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 228.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 228.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "GRM31CC81E226KE11L"
+      (at 228.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C521069"
+      (at 228.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)"
+      (at 228.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "8e1babfe-c850-5d9a-913c-7679b0f6b47b"))
+    (pin "2"
+      (uuid "d4732dc1-0cd9-506a-940e-9def0a5b21b9"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "C105")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "C205")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "C305")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 279.4 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "30acc14d-9c07-5a83-9f05-3fea31d75793")
+    (property "Reference" "C9"
+      (at 283.21 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22u 25V X6S"
+      (at 283.21 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 279.4 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 279.4 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "GRM31CC81E226KE11L"
+      (at 279.4 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C521069"
+      (at 279.4 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)"
+      (at 279.4 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "e0e77f52-2430-53fe-94bb-2aba21e67a51"))
+    (pin "2"
+      (uuid "7810a0e8-5a22-5170-a91d-d24136babf3f"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "C109")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "C209")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "C309")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 304.8 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a02d7899-e85a-50ea-8492-36f959ee9a8f")
+    (property "Reference" "C10"
+      (at 308.61 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22u 25V X6S"
+      (at 308.61 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "GRM31CC81E226KE11L"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C521069"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "9098a083-5572-5931-af89-be992b95aa80"))
+    (pin "2"
+      (uuid "ae7e19fe-5305-5617-979f-fd83af34c075"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "C110")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "C210")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "C310")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 330.2 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "41483fba-c9bd-5f0f-939a-49960c72c7bd")
+    (property "Reference" "C11"
+      (at 334.01 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22u 25V X6S"
+      (at 334.01 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "GRM31CC81E226KE11L"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C521069"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "a71b2517-f851-5f69-bec8-ba166d9d885f"))
+    (pin "2"
+      (uuid "b6c47663-30ef-54d2-a0e1-5d77cd7de231"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "C111")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "C211")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "C311")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 355.6 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8917ca15-bfb1-5a09-af0d-495fc65d2152")
+    (property "Reference" "C12"
+      (at 359.41 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22u 25V X6S"
+      (at 359.41 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 355.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 355.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "GRM31CC81E226KE11L"
+      (at 355.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C521069"
+      (at 355.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)"
+      (at 355.6 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "5c6e218b-654e-5f9c-9c66-dc43e1aa0016"))
+    (pin "2"
+      (uuid "52fa8805-81e1-5a71-81c5-ff9c92cd2d9e"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "C112")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "C212")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "C312")
           (unit 1))
       )
     )
@@ -1690,21 +1976,6 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "79061cdc-49fb-5944-af3a-5dfde4b7138b"))
-  (label "SYS"
-    (at 228.6 59.69 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "ea2ec95a-1c91-5e64-ae5e-71183ae2e736"))
-  (global_label "GND"
-    (shape passive)
-    (at 228.6 67.31 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "830fc4a7-c89d-5865-b13b-5736167ae84d"))
   (hierarchical_label "BAT"
     (shape bidirectional)
     (at 254 59.69 90)
@@ -1721,6 +1992,82 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "7e26e971-2fdd-565b-9c11-ab8ed1b205d2"))
+  (label "SYS"
+    (at 228.6 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "ea2ec95a-1c91-5e64-ae5e-71183ae2e736"))
+  (global_label "GND"
+    (shape passive)
+    (at 228.6 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "830fc4a7-c89d-5865-b13b-5736167ae84d"))
+  (label "SYS"
+    (at 279.4 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "636e9f99-2d01-5829-9690-f7b1f218f9fb"))
+  (global_label "GND"
+    (shape passive)
+    (at 279.4 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3d2ec8a7-82a6-5d64-991c-83530c04fcd7"))
+  (label "SYS"
+    (at 304.8 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "09546281-8f56-53f3-b57d-f5bdbfde80bc"))
+  (global_label "GND"
+    (shape passive)
+    (at 304.8 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b2dda1da-9194-5798-bc3d-4b02900ba1cd"))
+  (label "SYS"
+    (at 330.2 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "e8f76eb5-cad6-5c0a-a08f-0d4bfed0bbc4"))
+  (global_label "GND"
+    (shape passive)
+    (at 330.2 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8c30e9b5-9c18-55b7-b332-fc8e149888a3"))
+  (hierarchical_label "BAT"
+    (shape bidirectional)
+    (at 355.6 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "522003a7-e99f-5fcc-a2be-4c59ae385dd5"))
+  (global_label "GND"
+    (shape passive)
+    (at 355.6 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "096cff82-063b-542e-83a2-d707d1d0cc8d"))
   (label "REGN"
     (at 203.2 135.89 90)
     (effects

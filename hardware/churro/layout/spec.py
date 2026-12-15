@@ -4,7 +4,8 @@ Every distance is [J] (engineering judgement, approved by Seán 14 Dec) unless m
 sections are cited in LAYOUT_REFS (D-24Nov.4 rule 6); every passive that serves a chip has its own row naming the
 pin it serves (D-24Nov.1); a power passive's row names the pins of both its pads (D-14Dec.15). The rows are in
 placement order, scarce room by consequence (D-24Nov.4 rule 5): on each charger TI 11.1's first SYS capacitor, first
-PMID capacitor and inductor, then the second SYS and PMID capacitors, then the rest.
+PMID capacitor and inductor, then the second SYS and PMID capacitors, the chip's small parts, and the bulk SYS and
+BAT capacitors last.
 """
 NAME = 'Churro'
 W = 60.0                       # D-10Dec.2
@@ -25,23 +26,45 @@ LAYOUT_REFS = {
     'U505': 'TI TCA9535 data sheet 7.4.1: bypass capacitors as close to the TCA9535 as possible',
 }
 
+# Each charger block's parts relative to its BQ25886, by suffix (C04 is C104, C204, C304): x, y in mm, rotation in
+# degrees. Written by hand after TI's layout example (SLUSD88A figure 35) once the block placer failed with the
+# 1206s (Seán, 15 Dec, "3. Oui"): PMID capacitors stacked above, the inductor above the SW corner, the 0805 SYS
+# capacitor upright on the SYS side, the bulk SYS capacitors in two face-to-face pairs to its right, BAT below-right,
+# the small parts on the bottom and left. Placed and checked by template_block.py.
+CHARGER_TEMPLATE = {
+    'C04': (3.6, -0.4, 90),
+    'L01': (3.6, -4.1, 270),
+    'C02': (0.4, -3.6, 0),
+    'C03': (0.3, -5.6, 0),
+    'C01': (-2.8, -3.4, 180),
+    'C08': (2.9, 2.3, 45),
+    'C07': (0.4, 4.1, 270),
+    'C06': (5.6, 2.3, 0),
+    'C12': (4.65, 5.7, 270),
+    'R01': (-1.3, 3.1, 180),
+    'R02': (1.6, 3.7, 270),
+    'R03': (-3.1, 0.5, 90),
+    'R05': (-2.7, 3.2, 270),
+    'R04': (-1.3, 4.1, 180),
+    'C05': (8.55, -2.05, 90),
+    'C09': (8.55, 2.65, 270),
+    'C10': (10.95, -2.05, 90),
+    'C11': (10.95, 2.65, 270),
+}
+
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
 for n in (1, 2, 3):
     u = f'U{n}01'
     NEAR += [
         dict(rule='pads_to_pins', part=f'C{n}04', ic=u, pads={1: (15, 16), 2: (19, 20)}, mm=1.5,
-             src=f'{_BQ} item 1: the SYS-GND loop, the tight spot; 1.5 mm each pad [J]; D-14Dec.15'),
+             src=f'{_BQ} item 1: the SYS-GND loop, the tight spot, an 0805 at the pins (D-14Dec.19); 1.5 mm each pad '
+                 f'[J]; D-14Dec.15'),
         dict(rule='pads_to_pins', part=f'C{n}02', ic=u, pads={1: (21, 22), 2: (19, 20)}, mm=1.5,
              src=f'{_BQ} item 2: PMID and PGND; 1.5 mm each pad [J]; D-14Dec.15'),
         dict(rule='part_to_pins', part=f'L{n}01', ic=u, pin=(17, 18), mm=1.5,
              src=f'{_BQ} item 3: the inductor terminal at SW, SW copper small; 1.5 mm [J]. Widened to 2 mm and back '
                  f'once the rows were placed by consequence (Seán, 14 Dec)'),
-        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={1: (15, 16)}, mm=3.0,
-             src=f'{_BQ} item 1: second SYS capacitor, scarce room by consequence (D-24Nov.4 rule 5); 3 mm [J]'),
-        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={2: (19, 20)}, mm=4.0,
-             src=f'{_BQ} item 1, "or GND plane": the ground pad beside C{n}04, as on TI\'s EVM (figure 35), with its '
-                 f'own via to the L2 plane; 4 mm (Seán, 14 Dec) [J]'),
         dict(rule='pads_to_pins', part=f'C{n}03', ic=u, pads={1: (21, 22), 2: (19, 20)}, mm=3.0,
              src=f'{_BQ} item 2: second PMID capacitor, optional in TI\'s figure 20 and stacked beyond the first in '
                  f'figure 35; 3 mm each pad, as C{n}05 (Seán, 14 Dec) [J]'),
@@ -52,7 +75,8 @@ for n in (1, 2, 3):
                  f'SYS side, 2.8 mm apart, so one 0402 cannot be 1.5 mm from both (Fable, approved 14 Dec) [J]'),
         dict(rule='part_to_pins', part=f'C{n}01', ic=u, pin=23, mm=1.5, src=f'{_BQ} pin table: VBUS 1 uF; 1.5 mm [J]'),
         dict(rule='part_to_pins', part=f'C{n}07', ic=u, pin=11, mm=1.5, src=f'{_BQ} item 4: REGN 4.7 uF; 1.5 mm [J]'),
-        dict(rule='part_to_pins', part=f'C{n}06', ic=u, pin=(13, 14), mm=2.0, src=f'{_BQ} pin table: BAT 10 uF; 2 mm [J]'),
+        dict(rule='part_to_pins', part=f'C{n}06', ic=u, pin=(13, 14), mm=2.0,
+             src=f'{_BQ} pin table: BAT 10 uF after derating; the 0805 at the pins, a 1206 behind (D-14Dec.19); 2 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}01', ic=u, pin=8, mm=3.0, src='ILIM sets the input limit; 3 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}02', ic=u, pin=10, mm=3.0, src='ICHGSET sets the charge current; 3 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}03', ic=u, pin=6, mm=3.0, src='VSET selects 8.4 V; 3 mm [J]'),
@@ -60,6 +84,19 @@ for n in (1, 2, 3):
              src='the TS divider bottom at its pin (D-24Nov.4 rule 4); 3 mm [J]'),
         dict(rule='part_to_pins', part=f'R{n}04', ic=u, pin=(7, 11), mm=3.0,
              src='the TS divider top, from REGN to TS; 3 mm [J]'),
+        # the bulk capacitors (D-14Dec.19; Seán, 15 Dec, "1. Oui", "2.oui" to Fable): four 1206 on SYS behind the 0805
+        # at the pins, one 1206 on BAT. Each is measured by its SYS or BAT pad only, within 1 mm of the one it pairs
+        # with, so they sit face to face on one pour; each ground pad gets its own via to the plane, checked at the
+        # copper stage. Every SYS pad stays within 8 mm of the SYS pins.
+        dict(rule='pads_to_pins', part=f'C{n}05', ic=u, pads={1: (15, 16)}, mm=8.0,
+             src=f'{_BQ} item 1: the first bulk SYS capacitor; its SYS pad within 8 mm of the SYS pins [J]'),
+        *[r for k, prev in ((9, 5), (10, 5), (11, 9)) for r in (
+            dict(rule='pads_to_pins', part=f'C{n}{k:02d}', ic=f'C{n}{prev:02d}', pads={1: (1,)}, mm=1.0,
+                 src=f'{_BQ} item 1: bulk SYS capacitor, its SYS pad beside C{n}{prev:02d}\'s; 1 mm [J]'),
+            dict(rule='pads_to_pins', part=f'C{n}{k:02d}', ic=u, pads={1: (15, 16)}, mm=8.0,
+                 src=f'{_BQ} item 1: the bound on the bulk SYS capacitors; SYS pad within 8 mm [J]'))],
+        dict(rule='pads_to_pins', part=f'C{n}12', ic=f'C{n}06', pads={1: (1,)}, mm=1.0,
+             src=f'{_BQ} pin table: the bulk BAT capacitor, its BAT pad beside C{n}06\'s; 1 mm [J]'),
     ]
 for n in (1, 2, 3):
     NEAR += [

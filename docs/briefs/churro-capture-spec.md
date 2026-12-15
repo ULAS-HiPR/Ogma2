@@ -57,9 +57,9 @@ Charge leg: BAT+, BAT−, NTC (the NTC's other end on BAT−). Each leg fused at
 | PG | TCA9535 input, 10 kΩ pull-up to `EXT_3V3` | also shows the umbilical is in |
 | Inductor | 1 µH, Isat ≥ 2.5 A (Murata DFE252012F-1R0 or Vishay IHLP2525CZER1R0M01) | TI's typical application |
 | VBUS | 1 µF 25 V | data sheet minimum |
-| PMID | 2 × 22 µF 25 V | 44 µF recommended |
-| SYS | 2 × 22 µF 25 V | boost output; no load on SYS |
-| BAT | 10 µF 25 V | data sheet minimum |
+| PMID | 2 × 22 µF 25 V 0805 | about 20 µF at 5 V; TI's minimum is 10 µF after derating, 44 µF recommended |
+| SYS | 22 µF 25 V 0805 at the pins, 4 × 22 µF 25 V X6S 1206 behind | boost output, no load on SYS; about 44.9 µF at 8.4 V against TI's 44 µF after derating (D-14Dec.19) |
+| BAT | 22 µF 25 V 0805 at the pins, 22 µF 25 V X6S 1206 behind | about 15.5 µF at 8.4 V against TI's 10 µF after derating (D-14Dec.19) |
 | REGN | 4.7 µF 10 V | |
 | BTST | 47 nF | SW to BTST |
 
@@ -91,16 +91,17 @@ about 100 mA). Its pack stays 2S1P Molicel P45B (sizing provisional): 8.4 V full
 higher floor than the 6.0 V the servos need on the actuator pack, so it flies fully charged. The BQ25886 at 8.4 V is
 inside the range. Checked 14 Dec 2026.
 
-## 7. Antennas (proposed)
+## 7. Antennas (D-14Dec.18)
 
-Burrito's J4501 (GNSS) and J4601 (LoRa) are vertical SMA, so each antenna needs an SMA-to-U.FL pigtail.
+Burrito's J4501 (GNSS) and J4601 (LoRa) are vertical SMA. Each antenna ends in SMA, with no U.FL joint in the path
+(Seán: a U.FL is a point of failure under launch loads).
 
-| Job | Proposal | Alternative |
-|---|---|---|
-| LoRa, 868 and 902–928 MHz | Molex 211140-0100: flexible, 38 × 10 mm, 100 mm cable to U.FL, 1.0 dBi at 902 MHz | an SMA whip through a bulkhead, if the airframe blocks RF |
-| GNSS, passive, L1 | Taoglas FXP611.07.0092C: flexible patch, U.FL, 3 dBi | a passive ceramic patch on a small ground plane |
+| Job | Antenna |
+|---|---|
+| GNSS, passive, L1 | Taoglas TFX125.B: flexible film, 176 × 37 mm, SMA jack on its housing, SMA male-to-male lead |
+| LoRa, 868 and 902–928 MHz | C&T RF adhesive blade (115 × 22 mm, SMA male, 1 m RG174; a shorter cable if the maker allows; VSWR measured on arrival) |
 
-Both assume the av-bay wall is RF-transparent at that point; that is Rose and Alex's material choice.
+Both assume the av-bay wall is RF-transparent where they sit; that is Rose and Alex's material choice.
 
 ## 8. Status lights (Seán, 14 Dec: "les ajoute sur churro", then "Trois leds? Vert, blanc, or.")
 

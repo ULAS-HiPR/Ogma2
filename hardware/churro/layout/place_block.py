@@ -1,12 +1,14 @@
 """Place one Churro block by its distance rows, then check it (run with KiCad 9's Python, pcbnew and shapely).
 
-    python3 place_block.py NETLIST LIBDIR OUT.kicad_pcb charger 1
+    python3 place_block.py NETLIST LIBDIR OUT.kicad_pcb charger 1 [ENGINE] [FIRST]
+
+FIRST is an optional comma list of parts to place before the rest (e.g. L101,C104), to try another order.
 
 The block's chip sits at the origin. Its passives go in spec.NEAR's order (scarce room by consequence), each
 tried at every rotation on a 0.1 mm grid round the chip: 45 degree steps for a part whose rows name both its pads
 (D-14Dec.15, D-14Dec.17), 90 degree steps for the rest. A spot whose courtyard overlaps a placed one is refused, and
-of the rest the one whose worst gap is furthest inside its row's distance wins, then the smallest sum (D-4Dec.13
-rule 9: passives pack by cost). A part with several rows is placed once, against all of them. Reference text is
+of the rest the one whose worst gap is furthest inside its row's distance wins, then the one covering least of the
+pins later parts still need, then the smallest sum (D-4Dec.13 rule 9: passives pack by cost). A part with several rows is placed once, against all of them. Reference text is
 hidden on the silkscreen (D-14Dec.16). The block's rows are then measured by tools/layout's own check, and one
 planted miss proves the check (D-24Nov.4 rule 2).
 """
@@ -33,7 +35,15 @@ MM = K.FromMM
 OX, OY = spec.ORIGIN
 CHIP = f'U{N}01'
 ROWS = [r for r in spec.NEAR if r.get('ic') == CHIP]
+while True:                                       # add parts chained to a block part, then theirs
+    _mine = {CHIP} | {r['part'] for r in ROWS}
+    _more = [r for r in spec.NEAR if r.get('ic') in _mine - {CHIP} and r not in ROWS]
+    if not _more:
+        break
+    ROWS += _more
 PARTS = [CHIP] + list(dict.fromkeys(r['part'] for r in ROWS))
+FIRST = [f.strip() for f in sys.argv[7].split(',')] if len(sys.argv) > 7 else []    # an order to try, e.g. L101,C104
+PARTS = [CHIP] + [p for p in FIRST if p in PARTS] + [p for p in PARTS[1:] if p not in FIRST]
 SQUARE = (0, 90, 180, 270)
 DIAGONAL = (0, 45, 90, 135, 180, 225, 270, 315)    # D-14Dec.17: 45 degrees where it closes a power loop shortest
 
@@ -102,28 +112,34 @@ chip_pads = placed[CHIP][1]
 
 
 def targets(row):
-    """(my pad, chip pins, mm) triples a row measures."""
-    mm = row['mm']
+    """(my pad, the part it is measured to, that part's pins, mm) a row measures."""
+    mm, ic = row['mm'], row['ic']
     if row['rule'] == 'pads_to_pins':
-        return [(str(p), {str(q) for q in pins}, mm) for p, pins in row['pads'].items()]
+        return [(str(p), ic, {str(q) for q in pins}, mm) for p, pins in row['pads'].items()]
     pins = M.rule_pins(row)
     out = []
     for p in fps[row['part']].Pads():
         if not p.GetNetname() or p.GetNetname().endswith('GND'):
             continue
-        mine = {q.GetNumber() for q in fps[CHIP].Pads() if q.GetNetname() == p.GetNetname()
+        mine = {q.GetNumber() for q in fps[ic].Pads() if q.GetNetname() == p.GetNetname()
                 and (pins is None or q.GetNumber() in pins)}
         if mine:
-            out.append((p.GetNumber(), mine, mm))
+            out.append((p.GetNumber(), ic, mine, mm))
     return out
 
 
 report = []
 from shapely.affinity import translate as _tr
 from shapely.prepared import prep
-for ref in PARTS[1:]:
+for k, ref in enumerate(PARTS[1:], 1):
     pairs = [t for row in ROWS if row['part'] == ref for t in targets(row)]
     taken = unary_union([c for c, _ in placed.values()])
+    # the chip pins later parts still need, 1 mm out from their pads: a spot covering them scores worse, so an early
+    # part doesn't park on a pin a later part must reach (D-24Nov.4 rule 3: the tool before the rule)
+    mine = {q for _, ic, pins, _ in pairs if ic == CHIP for q in pins}
+    later = {q for r2 in PARTS[k + 1:] for row in ROWS if row['part'] == r2 and row['ic'] == CHIP
+             for _, _, pins, _ in targets(row) for q in pins} - mine
+    zone = _tr(unary_union([chip_pads[q].buffer(1.0) for q in later if q in chip_pads]), -OX, -OY) if later else None
     ptaken = prep(taken)
     best = None
     for rot in (DIAGONAL if loop_part(ref) else SQUARE):
@@ -131,26 +147,27 @@ for ref in PARTS[1:]:
         crt0, pads0 = shapes(ref)
         crt0 = _tr(crt0, -OX, -OY)
         pads0 = {k: _tr(v, -OX, -OY) for k, v in pads0.items()}
-        chip = {k: _tr(v, -OX, -OY) for k, v in chip_pads.items()}
+        other = {ic: {k: _tr(v, -OX, -OY) for k, v in placed[ic][1].items()} for _, ic, _, _ in pairs}
         tk = _tr(taken, -OX, -OY)
-        for ix in range(-70, 71):
-            for iy in range(-70, 71):
+        for ix in range(-100, 101):
+            for iy in range(-100, 101):
                 x, y = ix * 0.1, iy * 0.1
-                if math.hypot(x, y) > 7.0:
+                if math.hypot(x, y) > 10.0:
                     continue
                 crt = _tr(crt0, x, y)
                 if crt.intersects(tk) and crt.intersection(tk).area > 1e-4:
                     continue
-                gaps = [min(_tr(pads0[p], x, y).distance(chip[q]) for q in pins) for p, pins, _ in pairs]
-                over = max(g - mm for g, (_, _, mm) in zip(gaps, pairs))
-                key = (over > 0, round(over, 2), round(sum(gaps), 2), round(math.hypot(x, y), 2))
+                gaps = [min(_tr(pads0[p], x, y).distance(other[ic][q]) for q in pins) for p, ic, pins, _ in pairs]
+                over = max(g - mm for g, (_, _, _, mm) in zip(gaps, pairs))
+                block = round(crt.intersection(zone).area, 2) if zone is not None and crt.intersects(zone) else 0.0
+                key = (over > 0, round(over, 2), block, round(sum(gaps), 2), round(math.hypot(x, y), 2))
                 if best is None or key < best[0]:
                     best = (key, x, y, rot, gaps)
     _, x, y, rot, gaps = best
     put(ref, x, y, rot)
     placed[ref] = shapes(ref)
     report.append(f'{ref} at ({x:.1f}, {y:.1f}) {rot} deg: ' + ', '.join(
-        f'pad {p} {g:.2f}/{mm} mm' for g, (p, _, mm) in zip(gaps, pairs)))
+        f'pad {p} {g:.2f}/{mm} mm' for g, (p, _, _, mm) in zip(gaps, pairs)))
 
 K.SaveBoard(OUT, board)
 print('\n'.join(report))
