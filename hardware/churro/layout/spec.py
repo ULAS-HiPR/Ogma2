@@ -424,6 +424,40 @@ I2C_COPPER = [
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(42.09, 14.588), (43.765, 14.588), (45.265, 16.088), (46.51, 16.088)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(46.51, 16.088), (46.51, 17.188)]),
 ]
+# LEDs (stage 3 d), 0.15 mm. Gates: U505 pins 15, 14 and 13 drop by vias beside them to L3, run east under J605
+# below the STAT and PG lines, and come up by a via in each gap between the LEDs to the FET's gate on L1, where each
+# gate's pull-down already sits. Anodes: a via in each anode resistor's LED pad (moved off the pad's centre to clear
+# TS_ACT on L4 and each other), L3 down the gap east of charger 2 between D401's ground vias, a via west of each LED,
+# and L1 into the anode. Drains go straight down to the cathodes. R512 and R513 take CHG_ACT from C212.
+_LG, _LW, _LA = '/Monitor/LED_G_', '/Monitor/LED_W_', '/Monitor/LED_A_'
+LED_COPPER = [
+    *[dict(net=n + 'GATE', layer='F.Cu', w=0.15, path=[(21.933, y), (23.05, y)]) for n, y in (
+        (_LA, 45.775), (_LW, 46.425), (_LG, 47.075))],
+    *[dict(net=n + 'GATE', via=v, **_SV) for n, v in (
+        (_LA, (23.05, 45.775)), (_LW, (23.05, 46.425)), (_LG, (23.05, 47.075)),
+        (_LA, (45.75, 45.775)), (_LW, (41.7, 46.425)), (_LG, (38.3, 47.075)))],
+    *[dict(net=n + 'GATE', layer='In2.Cu', w=0.15, path=[(23.05, y), (x, y)]) for n, x, y in (
+        (_LA, 45.75, 45.775), (_LW, 41.7, 46.425), (_LG, 38.3, 47.075))],
+    dict(net=_LG + 'GATE', layer='F.Cu', w=0.15, path=[(38.3, 47.075), (38.3, 42.193), (38.1, 41.993), (37.64, 41.993)]),
+    dict(net=_LW + 'GATE', layer='F.Cu', w=0.15, path=[(41.7, 46.425), (41.7, 42.193), (41.5, 41.993), (41.05, 41.993)]),
+    dict(net=_LA + 'GATE', layer='F.Cu', w=0.15, path=[(45.75, 45.775), (45.75, 44.682), (45.55, 44.482), (44.96, 44.482)]),
+    dict(net=_LG + 'GATE', layer='F.Cu', w=0.15, path=[(37.5, 40.493), (37.5, 41.993)]),      # R515 - Q501
+    dict(net=_LW + 'GATE', layer='F.Cu', w=0.15, path=[(40.9, 40.502), (40.9, 41.993)]),      # R516 - Q502
+    dict(net=_LA + 'GATE', layer='F.Cu', w=0.15, path=[(44.7, 41.993), (44.7, 44.482)]),      # Q503 - R517
+    *[dict(net=n + 'K', layer='F.Cu', w=0.15, path=[(x, 43.868), (x, 45.562)]) for n, x in (
+        (_LG, 36.69), (_LW, 40.1), (_LA, 43.51))],
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(35.2, 27.095), (35.2, 25.7), (35.0, 25.5), (34.16, 25.5)]),
+    dict(net='/CHG_ACT', layer='F.Cu', w=0.15, path=[(36.2, 28.52), (36.2, 27.495), (36.0, 27.295), (35.41, 27.295)]),
+    *[dict(net=n + 'A', via=v, **_SV) for n, v in (
+        (_LA, (36.0, 23.095)), (_LW, (36.85, 27.095)), (_LG, (36.4, 30.17)),
+        (_LA, (42.3, 44.0)), (_LW, (38.9, 44.0)), (_LG, (35.5, 44.0)))],
+    dict(net=_LA + 'A', layer='In2.Cu', w=0.15, path=[(36.0, 23.095), (37.5, 23.095), (37.7, 23.295), (37.7, 35.4),
+         (38.0, 35.7), (38.0, 39.7), (42.3, 44.0)]),
+    dict(net=_LW + 'A', layer='In2.Cu', w=0.15, path=[(36.85, 27.095), (36.85, 41.95), (38.9, 44.0)]),
+    dict(net=_LG + 'A', layer='In2.Cu', w=0.15, path=[(36.4, 30.17), (36.4, 43.1), (35.5, 44.0)]),
+    *[dict(net=n + 'A', layer='F.Cu', w=0.15, path=[(x, 44.0), (x, 46.937), (x + 0.2, 47.137), (xl, 47.137)])
+      for n, x, xl in ((_LG, 35.5, 36.69), (_LW, 38.9, 40.1), (_LA, 42.3, 43.51))],
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -448,6 +482,7 @@ BETWEEN_COPPER = [
     *TS_COPPER,
     *KELVIN_COPPER,
     *I2C_COPPER,
+    *LED_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

@@ -7118,3 +7118,16 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - For stage (f): C505's ground via goes beside its pad, not in it, since the L3 3V3 trunk passes over the pad.
 - Seán, "1. Oui": the three tee vias west of charger 2; "2. Oui": the I²C vias in the pads of U502, U503 and U504;
   "Continue": stage (d), the LEDs, next.
+
+## 15 December 2026: Churro routing, stage 3 (d), the LEDs
+
+- The three LED channels are routed (`spec.LED_COPPER`), 0.15 mm. Gates: U505 pins 15, 14 and 13 drop by vias
+  beside them to L3, run east under J605 below the STAT and PG lines, and come up by a via in each gap between the
+  LEDs to the FET's gate on L1, where each gate's pull-down already sits. Drains go straight down to the cathodes.
+- Anodes: a via in each anode resistor's LED pad (off the pad's centre, to clear TS_ACT on L4 and each other), L3 down
+  the gap east of charger 2, between D401's ground vias, to a via west of each LED, and L1 into the anode. R512 and
+  R513 take CHG_ACT from C212's pad on L1.
+- Checks: DRC no errors, parity clean; 28 unconnected (42 before): 25 GND and the VBUS divider. Burrito's weird.py,
+  junctions.py, tees.py and dupvia.py: 0 over 354 segments and 185 vias. Distance rows: 0 misses in 106.
+- Seán, "1. Oui": the LED gates on L3 under J605 and the anodes on L3 east of charger 2; "2. Continue": stage (e), the
+  VBUS divider, next.
