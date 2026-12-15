@@ -7053,3 +7053,18 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán, "1. Oui": the DPDM diagonal's exception to "enters a pad straight" approved; "2. Cet ordre": the routes
   between blocks go STAT, PG and TS first, then the Kelvin lines, EXT_3V3 and I²C, the LEDs, the VBUS divider and
   the last ground vias, with a stop after each.
+
+## 15 December 2026: Churro routing, stage 3 (a), STAT and PG to the TCA9535
+
+- The six STAT and PG pull-ups (R506–R511, no distance row) had been placed by the greedy pass, scattered round the
+  TCA9535; routed as they stood, the charger signals crossed. They now sit level with their pins (pins 4–9), signal
+  pad towards the pin, in two staggered columns (`spec.PULLUP_TEMPLATE`), moved after the greedy pass so no other
+  part's place changed; 0 misses in 106 distances. The board's name drops to 1 mm to clear them.
+- On L1 each pull-up's signal pad runs straight to its pin. On L3 (`spec.BETWEEN_COPPER`) each charger's STAT and PG
+  come in to a via in that pad: the AV pair round each other east of the pull-ups, the ACT and CATS pairs down and
+  west under the TCA9535 in pin order, so nothing crosses. Both PG routes leave west of their block's via column,
+  between the thermal vias and C401's ground vias, so each TS via can leave east next.
+- Checks: DRC no errors, parity clean; 91 unconnected (103 before); the 3 "via dangling" warnings are the TS vias,
+  next. Burrito's weird.py, junctions.py, tees.py and dupvia.py: 0 over 159 segments and 143 vias.
+- Seán, "1. Oui": the pull-ups stay level with their TCA9535 pins; "1. Défaut … Faire ton mieux !": TS next, as
+  planned.

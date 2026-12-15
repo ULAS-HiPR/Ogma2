@@ -107,7 +107,12 @@ CONNECTOR_SILK = {
     'J401': dict(text='5V IN', at=(1.0, -4.0), side='right', mark=(1.25, 0.0), point='left'),
     'J605': dict(text='I2C', at=(1.87, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
 }
-BOARD_TEXT = dict(text='CHURRO\nR1.0', left=5.0, y=41.0, size=1.2)   # Burrito's form, "BURRITO R1.0", in two lines
+BOARD_TEXT = dict(text='CHURRO\nR1.0', left=4.8, y=41.0, size=1.0)   # Burrito's form, "BURRITO R1.0", in two lines
+# The STAT and PG pull-ups beside the TCA9535's pins (15 Dec, for routing stage 3; they carry no distance row, NO_ROW):
+# each 0402 level with its pin, signal pad (2) towards it, in two staggered columns so the second column's traces pass
+# between the first's parts. ref: (U505 pin, x offset of the resistor's centre from the pin's centre), at 0 degrees.
+PULLUP_TEMPLATE = {'R506': (4, -1.9575), 'R507': (5, -3.9075), 'R508': (6, -1.9575), 'R509': (7, -3.9075),
+                   'R510': (8, -1.9575), 'R511': (9, -3.9075)}
 
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
@@ -291,6 +296,34 @@ CHARGER_SUB = [
     # Ground vias in the ground pads of Rn01, Rn02, Rn03, Rn05 and Cn07.
     *[dict(net='GND', via=v, **_GV) for v in ((15.875, 34.655), (16.985, 31.245), (12.765, 35.945), (16.485, 35.545),
                                                (17.66, 32.445))],
+]
+# Routing stage 3 (a), between blocks (D-15Dec.1; Seán, 15 Dec, "2. Cet ordre"): STAT and PG from each charger's via
+# to the TCA9535 and its pull-up. On L1 each pull-up's signal pad runs straight to its pin; on L3 each charger's two
+# signals come in to a via in that pad, the AV pair round each other east of the pull-ups, the ACT and CATS pairs down
+# and west under the TCA9535 in pin order, so nothing crosses. Corners have 0.2 mm legs.
+_YP = {k: 41.875 + 0.65 * (k - 4) for k in range(4, 10)}          # U505 pins 4-9, centre at x 16.2075
+_XA, _XB = 14.76, 12.81                                            # signal pads of the two pull-up columns
+BETWEEN_COPPER = [
+    *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
+        (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
+        (9, '/PG_CATS', _XB))],
+    *[dict(net=n, via=(x, _YP[k]), **_SV) for k, n, x in (
+        (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
+        (9, '/PG_CATS', _XB))],
+    dict(net='/STAT_AV', layer='In2.Cu', w=0.15, path=[(12.025, 35.9), (12.025, 39.3), (12.225, 39.5), (16.3, 39.5),
+         (16.5, 39.7), (16.5, _YP[4] - 0.2), (16.3, _YP[4]), (_XA, _YP[4])]),
+    dict(net='/PG_AV', layer='In2.Cu', w=0.15, path=[(15.36, 33.095), (14.6, 33.855), (14.6, 38.8), (14.8, 39.0),
+         (16.8, 39.0), (17.0, 39.2), (17.0, _YP[5] - 0.2), (16.8, _YP[5]), (_XB, _YP[5])]),
+    dict(net='/STAT_ACT', layer='In2.Cu', w=0.15, path=[(29.185, 32.8), (29.185, _YP[6] - 0.2), (28.985, _YP[6]),
+         (_XA, _YP[6])]),
+    dict(net='/PG_ACT', layer='In2.Cu', w=0.15, path=[(32.52, 29.995), (32.2, 29.995), (31.5, 30.695),
+         (31.5, _YP[7] - 0.2), (31.3, _YP[7]), (_XB, _YP[7])]),
+    dict(net='/STAT_CATS', layer='In2.Cu', w=0.15, path=[(43.785, 32.8), (43.785, _YP[8] - 0.2), (43.585, _YP[8]),
+         (_XA, _YP[8])]),
+    # Each PG leaves west of its block's via column, between the thermal vias and C401's ground vias, so the TS via
+    # below it can leave east (stage 3 a, TS).
+    dict(net='/PG_CATS', layer='In2.Cu', w=0.15, path=[(47.12, 29.995), (46.8, 29.995), (46.6, 30.195),
+         (46.6, _YP[9] - 0.2), (46.4, _YP[9]), (_XB, _YP[9])]),
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

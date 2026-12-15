@@ -6,10 +6,10 @@ the charger blocks' subcircuits.
 
 Draws spec.CHARGER_COPPER once per charger block (block 1's copper moved by spec.BLOCK_SHIFT, its roles named for
 the block's channel), spec.CHARGER_SUB on the blocks in spec.SUB_BLOCKS, then spec.CHANNEL_COPPER,
-spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed board; fills every zone with
-KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT) and saves. Nothing global:
-what isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a zone the clearances cut
-off shows as zero.
+spec.BETWEEN_COPPER, spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed board;
+fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT) and
+saves. What isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a zone the
+clearances cut off shows as zero.
 """
 import importlib.util
 import subprocess
@@ -109,6 +109,7 @@ for k in spec.SUB_BLOCKS:
     r = draw(spec.CHARGER_SUB, spec.BLOCK_SHIFT[k], lambda role: spec.ROLE_NET[role].format(ch=ch), f'U{k}01 ')
     print(f'charger block {k} ({ch}) subcircuits:', r)
 print('channels:', draw(spec.CHANNEL_COPPER))
+print('between blocks:', draw(spec.BETWEEN_COPPER))
 print('input:', draw(spec.INPUT_COPPER))
 print('test points:', draw(spec.TEST_COPPER))
 print('planes:', draw(spec.PLANES, tag='plane '))

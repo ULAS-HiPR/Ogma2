@@ -398,6 +398,16 @@ bt = spec.BOARD_TEXT
 silk(bt['text'], bt['left'], bt['y'], K.F_SilkS, size=bt['size'], side='right')
 left = [r for r in fps if r not in placed and r not in tps]
 print('test points and silkscreen added; still not placed:', left or 'none')
+# The STAT and PG pull-ups beside the TCA9535's pins (spec.PULLUP_TEMPLATE). Moved after the greedy pass, so no
+# other part's place changes; their old places are left empty.
+for ref, (pin, dx) in spec.PULLUP_TEMPLATE.items():
+    pp1 = next(q for q in fps['U505'].Pads() if q.GetNumber() == str(pin)).GetPosition()
+    put(ref, K.ToMM(pp1.x) - OX + dx, K.ToMM(pp1.y) - OY, 0)
+    placed[ref] = crt(ref)
+    sig, top = (next(q for q in fps[ref].Pads() if q.GetNumber() == n).GetPosition() for n in ('2', '1'))
+    assert sig.x > top.x and abs(K.ToMM(sig.y) - K.ToMM(pp1.y)) < 0.01, ref      # signal pad towards the pin
+report.append('pull-ups beside the TCA9535: ' + ', '.join(spec.PULLUP_TEMPLATE))
+
 FIXED = {r for r in placed if r.startswith('J') or r in {f'U{n}01' for n in (1, 2, 3)}}
 
 
