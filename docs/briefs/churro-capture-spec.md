@@ -84,7 +84,12 @@ The pack and its load sit on BAT, never on SYS (D-14Dec.9).
 
 ## 6. Packs (provisional, Seán 14 Dec)
 
-AV 2S1P Molicel P45B; actuator 2S2P P45B; CATS Vega 2S1P P45B, pending its input range from its manual.
+AV 2S1P Molicel P45B; actuator 2S2P P45B; CATS Vega 2S1P P45B.
+
+CATS Vega battery port: 7–24 V (CATS manual §5.1.1; §5.4: 2–5 cell LiPo or Li-ion, reverse-polarity protected,
+about 100 mA). Its pack stays 2S1P Molicel P45B (sizing provisional): 8.4 V full, 7.0 V floor (3.5 V a cell), a
+higher floor than the 6.0 V the servos need on the actuator pack, so it flies fully charged. The BQ25886 at 8.4 V is
+inside the range. Checked 14 Dec 2026.
 
 ## 7. Antennas (proposed)
 

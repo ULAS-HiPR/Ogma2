@@ -6915,3 +6915,10 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   4.8 µF); JLC stock not checked; open.
 - Antennas for Rose: Seán wants them to end in SMA and likes patch antennas. The flexible patches are sold with
   U.FL; proposed: keep them with a short U.FL-to-SMA plug lead each; open.
+
+## 15 December 2026: the CATS Vega's input range
+
+- From Seán's other chat, which read the CATS manual: the Vega's battery port takes 7–24 V (§5.1.1; §5.4: 2–5 cell
+  LiPo or Li-ion, reverse-polarity protected, about 100 mA). Its 2S1P P45B pack stays: 8.4 V full, 7.0 V floor, so it
+  flies fully charged. A 1S cell, as D-21Nov.2 and D-22Nov.5 once said, could
+  not run it. Capture spec section 6 and current-system updated; D-21Nov.2 annotated.

@@ -49,7 +49,7 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   with no latch (D-1Dec.10). No channel ignites a motor: a staged vehicle brings
   a staging arm and latch back in a new revision.
 - Recovery has two independent chains: Burrito's channels 1 and 2 on the AV
-  pack through Churro, and the CATS Vega, COTS, on its own cell, with its own
+  pack through Churro, and the CATS Vega, COTS, on its own pack, with its own
   e-match for each event wired directly (D-18Nov.2; LV-0240, 0250).
 - Before arming, firmware checks each low side against continuity; after
   arming, a high side that reads as leaking is never fired. The continuity legs
@@ -91,7 +91,9 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   through their own fuses in the harness, not through Churro (D-14Dec.10), servos
   straight off 2S; PROP at 2S is provisional until the actuator
   inputs exist ([14 Dec pass](docs/briefs/churro-2s-pass.md)). The Vega's pack is
-  charged at its own lead, never through the Vega (LV-0430).
+  charged at its own lead, never through the Vega (LV-0430). The Vega takes 7–24 V
+  (CATS manual §5.1.1), so its 2S1P P45B is usable from 8.4 V down to 7.0 V only:
+  it flies fully charged.
 - Battery, CAN, pyro and servo use keyed, locking board connectors. Bare-wire
   terminals live only on detachable development adapters.
 - J101 takes one source: the pack or Churro (D-27Nov.3). USB carries data only; it
