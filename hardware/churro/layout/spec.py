@@ -471,6 +471,31 @@ DIVIDER_COPPER = [
     dict(net=_VH, layer='F.Cu', w=0.15, path=[(24.846, 17.113), (23.95, 17.113), (23.75, 16.913), (23.75, 15.563),
          (23.95, 15.363), (25.356, 15.363)]),
 ]
+# The last ground pads (stage 3 f): each reaches the L2 plane by its own 0.45 mm via, in the pad where the pad takes
+# one and nothing on L3 or L4 passes over it, else beside it (D-22Nov.29). Each INA237's GND pin joins its VS
+# capacitor's ground pad, which carries the via, so the bypass loop closes on L1; R505's ground pad joins C210's.
+_G = 'GND'
+GND_COPPER = [
+    *[dict(net=_G, via=v, **_GV) for v in (
+        (7.6, 17.938), (12.0, 19.438), (15.575, 18.25), (20.7, 13.863), (20.7, 14.863), (25.606, 11.883),
+        (27.25, 14.588), (32.87, 17.188), (47.47, 17.188), (15.05, 40.575), (23.05, 41.875), (15.05, 47.075),
+        (21.3, 38.3), (25.4, 39.6), (29.625, 41.95), (35.74, 41.6), (39.15, 41.6), (42.56, 41.6), (38.4, 41.1),
+        (40.8, 39.482), (44.96, 46.3))],
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(8.795, 17.938), (7.6, 17.938)]),                 # U501 A1
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(13.195, 19.438), (12.0, 19.438)]),               # U501 GND, under the body
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(15.575, 17.638), (15.575, 18.25)]),              # C501
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(31.89, 15.588), (32.67, 15.588), (32.87, 15.788), (32.87, 17.188)]),
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(46.49, 15.588), (47.27, 15.588), (47.47, 15.788), (47.47, 17.188)]),
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(26.0, 17.113), (26.0, 18.35)]),                  # R505 - C210
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 40.575), (16.207, 41.225)]),             # U505 A1 - A2
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 40.575), (15.05, 40.575)]),
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 41.875), (23.05, 41.875)]),              # U505 A0
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 47.075), (15.05, 47.075)]),              # U505 GND
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 37.945), (21.5, 37.945), (21.3, 38.145), (21.3, 38.3)]),  # C505
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(29.625, 43.05), (29.625, 41.95)]),               # J605 pin 4
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(38.4, 40.493), (38.4, 41.1)]),                   # R515
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(44.96, 45.502), (44.96, 46.3)]),                 # R517
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -497,6 +522,7 @@ BETWEEN_COPPER = [
     *I2C_COPPER,
     *LED_COPPER,
     *DIVIDER_COPPER,
+    *GND_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

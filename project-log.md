@@ -7142,3 +7142,17 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   junctions.py, tees.py and dupvia.py: 0 over 364 segments and 187 vias. Distance rows: 0 misses in 106.
 - Seán, "1. Oui": the divider's half-voltage node on L4 west of charger 2 and round the inside of U504's pin 6;
   "Continue": stage (f), the last ground connections, next.
+
+## 15 December 2026: Churro routing, stage 3 (f), the last ground pads; every connection made
+
+- The 25 ground pads left open now reach the L2 plane (`spec.GND_COPPER`): 21 new 0.45 mm vias, each in its pad
+  where the pad takes one and nothing on L3 or L4 passes over it, else beside it (D-22Nov.29). The address straps
+  go to ground the same way. Each INA237's GND pin joins its VS capacitor's ground pad, which carries the via, so
+  the bypass loop closes on L1; R505's ground pad joins C210's, which already has two.
+- U504's two ground pins and U502's A0 strap take 0.45 mm vias in their 0.3 mm pads at 0.5 mm pitch: 0.125 mm to
+  the neighbouring pads (JLC 0.1 mm).
+- Checks: DRC no errors, parity clean, 0 unconnected (25 before). Burrito's weird.py, junctions.py, tees.py and
+  dupvia.py: 0 over 384 segments and 208 vias. Distance rows: 0 misses in 106. Left: the silkscreen pass (15
+  silkscreen-to-edge and 3 silkscreen-overlap warnings, all from footprint silk).
+- Seán, "1. Oui": the ground vias as placed; "2. Oui, avec fable dans un moment": Fable reviews the whole routing
+  before the silkscreen pass; "3. Oui": the silkscreen pass after that review.
