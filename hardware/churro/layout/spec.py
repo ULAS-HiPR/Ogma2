@@ -303,6 +303,29 @@ CHARGER_SUB = [
 # and west under the TCA9535 in pin order, so nothing crosses. Corners have 0.2 mm legs.
 _YP = {k: 41.875 + 0.65 * (k - 4) for k in range(4, 10)}          # U505 pins 4-9, centre at x 16.2075
 _XA, _XB = 14.76, 12.81                                            # signal pads of the two pull-up columns
+# TS (stage 3 a): each pack NTC's line joins its connector's pin 3, its charger's TS via and its ADS1115 input. The
+# runs between blocks are on L4, the far layer, DC lines kept off the chargers' switching areas: AV down the gap west
+# of charger 2, ACT down the gap east of it, CATS down the right of charger 3. Each line's taps are a pad or a via: AV
+# at the via beside U504 pin 4, ACT and CATS at their connector pins. U504 has pins 5 (ACT) and 6 (CATS) on opposite
+# sides and both lines go east, so ACT crosses on L3 above the chip, and CATS leaves pin 6 under the body and runs
+# north of J602's pin 3, between its rows, out of ACT's way. Nothing runs between U504 and U502 (x 26.1 to 26.8), the
+# I2C gap for stage (c).
+_TP4, _TP5, _TP6 = (20.9555, 15.3631), (20.9555, 15.8631), (25.3555, 15.8631)      # U504 pins 4, 5, 6
+_TV4, _TV5, _TV6 = (19.3, 15.3631), (19.85, 15.8631), (24.2, 15.8631)
+_TJ1, _TJ2, _TJ3 = (8.12, 12.068), (27.76, 12.068), (42.36, 12.068)               # J601, J602, J603 pin 3
+TS_COPPER = [
+    *[dict(net=n, layer='F.Cu', w=0.15, path=[p, v]) for n, p, v in (
+        ('/TS_AV', _TP4, _TV4), ('/TS_ACT', _TP5, _TV5), ('/TS_CATS', _TP6, _TV6))],
+    *[dict(net=n, via=v, **_SV) for n, v in (('/TS_AV', _TV4), ('/TS_ACT', _TV5), ('/TS_CATS', _TV6))],
+    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TJ1, (_TJ1[0] + _TV4[1] - _TJ1[1], _TV4[1]), _TV4]),
+    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TV4, (19.3, 33.895), (19.1, 34.095), (15.36, 34.095)]),
+    dict(net='/TS_ACT', layer='In2.Cu', w=0.15, path=[_TV5, (19.85, 13.2), (20.05, 13.0), (_TJ2[0] - 0.932, 13.0), _TJ2]),
+    dict(net='/TS_ACT', layer='B.Cu', w=0.15, path=[_TJ2, (_TJ2[0] + 1.082, 13.15), (35.4, 13.15), (35.6, 13.35),
+         (35.6, 30.795), (35.4, 30.995), (32.52, 30.995)]),
+    dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TV6, (24.2, 10.768), (24.4, 10.568), (_TJ3[0] - 1.5, 10.568), _TJ3]),
+    dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TJ3, (_TJ3[0] + 1.082, 13.15), (50.0, 13.15), (50.2, 13.35),
+         (50.2, 30.795), (50.0, 30.995), (47.12, 30.995)]),
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -324,6 +347,7 @@ BETWEEN_COPPER = [
     # below it can leave east (stage 3 a, TS).
     dict(net='/PG_CATS', layer='In2.Cu', w=0.15, path=[(47.12, 29.995), (46.8, 29.995), (46.6, 30.195),
          (46.6, _YP[9] - 0.2), (46.4, _YP[9]), (_XB, _YP[9])]),
+    *TS_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

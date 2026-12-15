@@ -7068,3 +7068,19 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   next. Burrito's weird.py, junctions.py, tees.py and dupvia.py: 0 over 159 segments and 143 vias.
 - Seán, "1. Oui": the pull-ups stay level with their TCA9535 pins; "1. Défaut … Faire ton mieux !": TS next, as
   planned.
+
+## 15 December 2026: Churro routing, stage 3 (a), TS to the connectors and the ADS1115
+
+- Each pack NTC's line now joins its connector's pin 3, its charger's TS via and its ADS1115 input
+  (`spec.TS_COPPER`). The long runs are on L4, the far layer, and stay off the chargers' switching areas: TS_AV down
+  the gap west of charger 2 to block 1's via, TS_ACT down the gap east of charger 2, TS_CATS down the right of
+  charger 3. Taps are at a pad or a via: TS_AV at its via beside U504 pin 4, TS_ACT and TS_CATS at their connector
+  pins.
+- U504 has TS_ACT (pin 5) and TS_CATS (pin 6) on opposite sides and both go east, so one had to cross the other:
+  TS_ACT's tap crosses on L3 above U504, and TS_CATS leaves pin 6 under the chip's body and runs on L4 between
+  J602's two pin rows, north of TS_ACT's pin. Nothing runs in the 0.7 mm gap between U504's and U502's pins, which the
+  I²C of stage (c) needs.
+- Checks: DRC no errors, parity clean, no dangling vias; 85 unconnected (91 before). Burrito's weird.py,
+  junctions.py, tees.py and dupvia.py: 0 over 187 segments and 146 vias. Distance rows: 0 misses in 106.
+- Seán, "1. Oui": TS between blocks on L4; "2. Oui": TS_ACT across on L3 above U504 and TS_CATS out under its body
+  and between J602's pin rows; "3 continue": stage (b), the INA237 Kelvin lines, next.
