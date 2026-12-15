@@ -12,6 +12,77 @@
     (comment 1 "D-14Dec.9, D-14Dec.11; values in docs/briefs/churro-capture-spec.md section 3")
     (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
+    (symbol "Connector:TestPoint"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.762)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 6.858 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "test point tp"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Pin* Test*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:C"
       (pin_numbers
         (hide yes))
@@ -1767,6 +1838,59 @@
       )
     )
   )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 381 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "417f8abe-5c69-5481-8eb7-a52665f91b9b")
+    (property "Reference" "TP1"
+      (at 381 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SYS"
+      (at 381 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 381 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 381 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Boost output, probed from the bottom"
+      (at 381 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "001a590f-3005-552d-b137-f9fc9d371b82"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/608f4f9f-3e6e-546c-a7ee-4e7050285d2b"
+          (reference "TP101")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/10f350b2-667e-5b41-a0c6-a3175f8f47dd"
+          (reference "TP201")
+          (unit 1))
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/bbed22d2-074e-5d6e-82fc-933cbda5c917"
+          (reference "TP301")
+          (unit 1))
+      )
+    )
+  )
   (hierarchical_label "VBUS"
     (shape input)
     (at 105.41 88.9 180)
@@ -2173,6 +2297,13 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "ffa45424-1892-5683-bf22-c23082d7db8d"))
+  (label "SYS"
+    (at 381 63.5 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "54efa5f0-5ef0-5234-92aa-9983dd284554"))
   (text "D+ and D- shorted: BC1.2 reads a dedicated charger, 3 A, so ILIM sets the limit (INFERRED)."
     (at 25.4 175.26 0)
     (effects

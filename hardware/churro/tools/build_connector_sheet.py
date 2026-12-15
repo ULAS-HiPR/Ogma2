@@ -22,7 +22,8 @@ PARTS += [
      {'MPN': 'JST SM06B-GHS-TB', 'Note': 'Mates Burrito J102: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 and 6 EXT_IO1 unused on Churro '
                                          '(D-27Nov.3, D-1Dec.5, D-14Dec.8)'}),
     ('C1', 'Device:C', '1u 16V X7R', 'Capacitor_SMD:C_0603_1608Metric', 228.6, 127.0, {'1': 'EXT_3V3', '2': G}, {}),
-    ('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', 228.6, 104.14, {'1': 'EXT_3V3'}, {}),
+    ('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', 228.6, 104.14, {'1': 'EXT_3V3'}, {}),    *[(f'TP{k}', 'Connector:TestPoint', n, 'TestPoint:TestPoint_Pad_D1.0mm', 254.0 + 25.4 * (k - 1), 127.0, {'1': n},
+       {'Note': 'Bench test point on L4 (Seán, 15 Dec)'}) for k, n in enumerate(('EXT_3V3', 'SCL', 'SDA', G), 1)],
 ]
 HIER = {'PACK_AV': 'bidirectional', 'PACK_ACT': 'bidirectional', 'PACK_CATS': 'bidirectional', 'TS_AV': 'passive',
         'TS_ACT': 'passive', 'TS_CATS': 'passive', 'CHG_AV': 'bidirectional', 'EXT_3V3': 'output', 'SCL': 'output',

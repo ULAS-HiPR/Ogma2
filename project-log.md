@@ -7001,3 +7001,21 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Checks: KiCad DRC no errors, 145 unconnected items (264 before), all of them subcircuit work; ERC 0. Burrito's
   weird.py, junctions.py, wtrace/tees.py and dupvia.py read a copy with named nets (`layout/netnames.py`): 0 hits
   over 56 segments and 97 vias, each shown catching a planted miss first.
+
+## 15 December 2026: Churro test points and connector silkscreen
+
+- Seán agreed with Fable's read of the stage-1 decisions ("1-5 : je suis d'accord"): the three tight spots, Cn04's
+  ground through L2 and the solid THT joins stay; the next routing stage takes charger block 1's subcircuits alone
+  first, then copies them to blocks 2 and 3, then the Kelvin lines, I²C and LEDs.
+- Seán, "1. oui": eight test points, 1.0 mm pads on L4 (`TestPoint_Pad_D1.0mm`, already in the board library, out
+  of the BOM and placement files). In the schematic: SYS on the charger sheet (TP101, TP201, TP301), VBUS_5V on the
+  input sheet (TP401), EXT_3V3, SCL, SDA and GND on the connector sheet (TP601 to TP604). ERC 0. Each SYS point sits
+  under its block's SYS pour with a via in its pad; TP401 on the L4 bus; TP601 to TP604 under J605 in its pin order,
+  3.5 mm apart; each is named on the bottom silkscreen. The I²C three join in the I²C stage.
+- Seán, "2. oui": each connector's name on the top silkscreen, 1 mm (AV, ACT, CATS, AV OUT, 5V IN, I2C), a filled
+  triangle at each pin 1, and "CHURRO R1.0" in Burrito's form. No part moved: 0 misses in 106 distances, planted miss
+  caught.
+- Checks: KiCad DRC with the board's libraries and schematic parity: no errors; 148 unconnected (the three I²C
+  points add three); the 15 silkscreen-to-edge warnings (the Micro-Fit bodies' own outlines at the edge) and 3
+  overlaps between charger resistors are unchanged, for the silkscreen pass. Parity flags only U504's unused
+  ALERT/RDY pin, whose net name KiCad writes two ways. Burrito's copper checks: 0 hits over 56 segments and 101 vias.

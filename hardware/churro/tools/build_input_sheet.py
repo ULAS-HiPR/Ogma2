@@ -16,6 +16,8 @@ PARTS = [
      {'Note': 'TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high or reversed, so F1 opens (D-14Dec.11)'}),
     ('C1', 'Device:C_Polarized', '100u 16V', 'Capacitor_SMD:CP_Elec_6.3x7.7', 177.8, 101.6, {'1': 'VBUS_5V', '2': GND},
      {'Note': 'Bulk against the cable inductance on a hot plug'}),
+    ('TP1', 'Connector:TestPoint', 'VBUS_5V', 'TestPoint:TestPoint_Pad_D1.0mm', 228.6, 101.6, {'1': 'VBUS_5V'},
+     {'Note': 'Bench test point on L4, after F1 (Seán, 15 Dec)'}),
     ('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', 127.0, 81.28, {'1': 'VBUS_5V'}, {}),
     ('#FLG2', 'power:PWR_FLAG', 'PWR_FLAG', '', 127.0, 121.92, {'1': GND}, {}),
 ]

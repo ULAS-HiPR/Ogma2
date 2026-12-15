@@ -84,6 +84,30 @@ LENGTH = 48.0
 # Silkscreen names that stay (D-14Dec.16 hides the rest): each LED's colour beside it (D-4Dec.11; Seán, 15 Dec,
 # "1. Défaut"), 1 mm text, 0.15 mm line (D-4Dec.10). Their meaning is Burrito's to set.
 LED_LABELS = {'D501': 'G', 'D502': 'W', 'D503': 'A'}
+# Bench test points (Seán, 15 Dec: "1. oui", Fable's default): 1.0 mm pads on L4, each named on the bottom silkscreen
+# beside it ('left' or 'right' of the pad, or 'below' it). SYS sits under each charger block's SYS pour, between the
+# 1206s' ground vias, joined by a via in the pad; VBUS_5V on the L4 bus; EXT_3V3, SCL, SDA and GND under J605 in its
+# pin order, 3.5 mm apart so their names stand apart. A name clears the pad's own silk ring (0.76 mm) by 0.15 mm.
+TP_TEMPLATE = {
+    **{f'TP{k}01': (13.1 + FLOOR[k]['block_left'] - FLOOR[1]['block_left'],
+                    21.6 + FLOOR[k]['block_top'] - FLOOR[1]['block_top'], f'SYS\n{ch}', 'below')
+       for k, ch in ((1, 'AV'), (2, 'ACT'), (3, 'CATS'))},
+    'TP401': (34.0, 35.0, '5V', 'right'),
+    **{f'TP60{k}': (25.0 + 3.5 * (k - 1), 40.5, name, 'below') for k, name in enumerate(('3V3', 'SCL', 'SDA', 'GND'), 1)},
+}
+# Connector silkscreen (Seán, 15 Dec: "2. oui", Fable's default): each connector's name, 1 mm, and a filled triangle
+# pointing at pin 1. Offsets from pin 1's pad centre, board mm; a label's edge sits there ('left': text ends at it,
+# 'right': text starts at it, 'centre'). AV's name sits left of its pins (AV OUT is on their right); ACT's and CATS's
+# right of their charge legs (C504 takes the left of J602's pins, and the legs cross the space beside them).
+CONNECTOR_SILK = {
+    'J601': dict(text='AV', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
+    'J602': dict(text='ACT', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
+    'J603': dict(text='CATS', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
+    'J604': dict(text='AV OUT', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
+    'J401': dict(text='5V IN', at=(1.0, -4.0), side='right', mark=(1.25, 0.0), point='left'),
+    'J605': dict(text='I2C', at=(1.87, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
+}
+BOARD_TEXT = dict(text='CHURRO\nR1.0', left=5.0, y=41.0, size=1.2)   # Burrito's form, "BURRITO R1.0", in two lines
 
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
@@ -221,6 +245,7 @@ CHARGER_COPPER = [
     dict(net='VBUS', via=(9.375, 34.87), d=0.6, drill=0.3),
     dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.42), (10.2, 33.595)]),
     dict(net='VBUS', layer='B.Cu', w=1.0, path=[(9.375, 34.87), (10.6, 36.095), (10.6, 37.6)]),
+    dict(net='SYS', via=(13.1, 21.6), **_GV),             # in TP n01's pad, on L4 under the SYS pour
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from
@@ -259,4 +284,6 @@ PLANES = [dict(zone='GND', layer='In1.Cu', prio=0, poly=[(RAIL_BAND, 0.0), (W - 
                (W - RAIL_BAND, H), (RAIL_BAND, H)])]
 RULE_AREAS = [dict(name='Rail band, left (D-14Dec.1)', poly=[(0.0, 0.0), (RAIL_BAND, 0.0), (RAIL_BAND, H), (0.0, H)]),
               dict(name='Rail band, right (D-14Dec.1)', poly=[(W - RAIL_BAND, 0.0), (W, 0.0), (W, H), (W - RAIL_BAND, H)])]
-SOLID_PADS = ('U101', 'U201', 'U301')    # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)
+SOLID_PADS = ('U101', 'U201', 'U301')
+TEST_COPPER = [dict(net='GND', via=TP_TEMPLATE['TP604'][:2], **_GV)]     # TP604's pad to the L2 plane
+    # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)

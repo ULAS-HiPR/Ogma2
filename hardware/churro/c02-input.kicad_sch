@@ -12,6 +12,77 @@
     (comment 1 "D-14Dec.7, D-14Dec.11")
     (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
+    (symbol "Connector:TestPoint"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.762)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 6.858 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "test point tp"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Pin* Test*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Connector_Generic:Conn_01x02"
       (pin_names
         (offset 1.016)
@@ -686,6 +757,53 @@
     )
   )
   (symbol
+    (lib_id "Connector:TestPoint")
+    (at 228.6 101.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "04c498f7-879d-5529-bb7c-f3e99e572d38")
+    (property "Reference" "TP1"
+      (at 228.6 83.82 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "VBUS_5V"
+      (at 228.6 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 228.6 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 228.6 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Bench test point on L4, after F1 (Seán, 15 Dec)"
+      (at 228.6 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "03dade79-cb54-53d8-a268-42e086642a5d"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/140873a2-1ee4-5bb8-84c1-60039d4f79d2"
+          (reference "TP401")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
     (lib_id "power:PWR_FLAG")
     (at 127 81.28 0)
     (unit 1)
@@ -829,6 +947,14 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "7090494e-5e61-5d30-b57b-adb793b3cac5"))
+  (hierarchical_label "VBUS_5V"
+    (shape output)
+    (at 228.6 101.6 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "eb62b04d-1087-5577-aaec-52e16f5d5246"))
   (hierarchical_label "VBUS_5V"
     (shape output)
     (at 127 81.28 270)

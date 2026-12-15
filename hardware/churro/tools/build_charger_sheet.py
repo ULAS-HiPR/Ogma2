@@ -30,7 +30,7 @@ def block(text, name):
     raise KeyError(name)
 
 
-LIBS = {n: (LIB / f'{n}.kicad_sym').read_text() for n in ('Device', 'Ogma2', 'power', 'Connector_Generic', 'Transistor_FET')}
+LIBS = {n: (LIB / f'{n}.kicad_sym').read_text() for n in ('Device', 'Ogma2', 'power', 'Connector_Generic', 'Transistor_FET', 'Connector')}
 
 
 def lib_symbol(lib_id):
@@ -81,7 +81,10 @@ PARTS = [
     ('R4', 'Device:R', '5.23k 1%', 'Resistor_SMD:R_0402_1005Metric', 228.6, 139.7, {'1': 'REGN', '2': 'TS'},
      {'Note': 'RT1, TI value for 103AT, 0-60 C'}),
     ('R5', 'Device:R', '30.1k 1%', 'Resistor_SMD:R_0402_1005Metric', 254.0, 139.7, {'1': 'TS', '2': GND},
-     {'Note': 'RT2'}),
+     {'Note': 'RT2'}),    # Bench test points, 1.0 mm pads on L4 (Seán, 15 Dec: "1. oui"): SYS here; VBUS_5V on the input sheet; EXT_3V3,
+    # SCL, SDA and GND on the connector sheet. BAT and the pack ends are probed at the connector pins.
+    ('TP1', 'Connector:TestPoint', 'SYS', 'TestPoint:TestPoint_Pad_D1.0mm', 381.0, 63.5, {'1': 'SYS'},
+     {'Note': 'Boost output, probed from the bottom'}),
 ]
 HIER = {'VBUS': 'input', 'BAT': 'bidirectional', 'TS': 'passive', 'STAT': 'output', 'PG': 'output'}
 
@@ -130,7 +133,7 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
     (at {fmt(x)} {fmt(y)} 0)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom {'no' if lib_id == 'Connector:TestPoint' else 'yes'})
     (on_board yes)
     (dnp no)
     (uuid "{u}")

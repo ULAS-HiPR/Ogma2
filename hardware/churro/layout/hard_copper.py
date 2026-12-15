@@ -4,10 +4,10 @@
     python3 hard_copper.py --fill OUT.kicad_pcb     (the fill step alone; the first form runs it)
 
 Draws spec.CHARGER_COPPER once per charger block (block 1's copper moved by spec.BLOCK_SHIFT, its roles named for
-the block's channel), then spec.CHANNEL_COPPER, spec.INPUT_COPPER, spec.PLANES and spec.RULE_AREAS, onto the placed
-board; fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and .kicad_dru beside OUT)
-and saves. Nothing global: what isn't in the spec isn't drawn. Prints what it drew and each zone's filled area, so a
-zone the clearances cut off shows as zero.
+the block's channel), then spec.CHANNEL_COPPER, spec.INPUT_COPPER, spec.TEST_COPPER, spec.PLANES and spec.RULE_AREAS,
+onto the placed board; fills every zone with KiCad's own filler under the project's rules (the .kicad_pro and
+.kicad_dru beside OUT) and saves. Nothing global: what isn't in the spec isn't drawn. Prints what it drew and each
+zone's filled area, so a zone the clearances cut off shows as zero.
 """
 import importlib.util
 import subprocess
@@ -104,6 +104,7 @@ for k, ch in spec.CHANNEL.items():
     print(f'charger block {k} ({ch}):', r)
 print('channels:', draw(spec.CHANNEL_COPPER))
 print('input:', draw(spec.INPUT_COPPER))
+print('test points:', draw(spec.TEST_COPPER))
 print('planes:', draw(spec.PLANES, tag='plane '))
 for ra in spec.RULE_AREAS:
     z = K.ZONE(b)

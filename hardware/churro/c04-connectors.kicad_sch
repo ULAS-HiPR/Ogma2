@@ -12,6 +12,77 @@
     (comment 1 "D-14Dec.1, D-14Dec.7, D-14Dec.14, D-27Nov.3")
     (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
+    (symbol "Connector:TestPoint"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.762)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 6.858 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "test point tp"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Pin* Test*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Connector_Generic:Conn_01x02"
       (pin_names
         (offset 1.016)
@@ -906,6 +977,194 @@
       )
     )
   )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 254 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "a6f57a05-ba0c-512c-a455-40e37924ac21")
+    (property "Reference" "TP1"
+      (at 254 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "EXT_3V3"
+      (at 254 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 254 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 254 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Bench test point on L4 (Seán, 15 Dec)"
+      (at 254 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "3823539b-dde7-55f4-bc09-c1bfc656e513"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "TP601")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 279.4 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "272c9685-f249-503a-a6ab-b0f4aa746fdb")
+    (property "Reference" "TP2"
+      (at 279.4 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SCL"
+      (at 279.4 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 279.4 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 279.4 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Bench test point on L4 (Seán, 15 Dec)"
+      (at 279.4 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "ed0331c4-7e24-5fb7-91a1-9b7f0aaa8b38"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "TP602")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 304.8 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "feac929b-6a1a-5a27-9e99-abf932839387")
+    (property "Reference" "TP3"
+      (at 304.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SDA"
+      (at 304.8 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 304.8 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 304.8 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Bench test point on L4 (Seán, 15 Dec)"
+      (at 304.8 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "fc2f157e-3744-588b-9895-56043e2bd9e4"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "TP603")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 330.2 127 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "e619b5f1-b679-5c04-9ecb-7aaea0ec1f2d")
+    (property "Reference" "TP4"
+      (at 330.2 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "GND"
+      (at 330.2 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 330.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 330.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Bench test point on L4 (Seán, 15 Dec)"
+      (at 330.2 127 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "c4212c66-ec43-5161-94cd-8fe718238264"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/d34948bf-1121-59bf-9027-a042ac8be80a"
+          (reference "TP604")
+          (unit 1))
+      )
+    )
+  )
   (hierarchical_label "PACK_AV"
     (shape bidirectional)
     (at 35.56 59.69 180)
@@ -1080,6 +1339,38 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "78a6beb4-0f87-5c52-889e-780686062389"))
+  (hierarchical_label "EXT_3V3"
+    (shape output)
+    (at 254 127 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ae45a637-93a6-5911-b205-eb8094032b4c"))
+  (hierarchical_label "SCL"
+    (shape output)
+    (at 279.4 127 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f1c009fc-ab9e-5a26-a959-7afffebdce57"))
+  (hierarchical_label "SDA"
+    (shape bidirectional)
+    (at 304.8 127 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f2dfe5b7-bec5-55b7-b1e1-1ff5086b29fe"))
+  (global_label "GND"
+    (shape passive)
+    (at 330.2 127 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "44f211c5-3f7c-5959-91e0-4e1f65277b01"))
   (text "PROP and ACT do not pass through Churro: they leave the actuator pack through their own fuses in the harness (D-14Dec.10)."
     (at 25.4 175.26 0)
     (effects

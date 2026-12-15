@@ -336,10 +336,65 @@ for ref, kw in order:
 print('\n'.join(report))
 if failed:
     print('NO ROOM:', failed)
-left = [r for r in fps if r not in placed]
+left = [r for r in fps if r not in placed and r not in spec.TP_TEMPLATE]    # test points go on L4 below
 if left:
     print('not placed:', left)
 
+
+
+def silk(text, x, y, layer, size=1.0, side='centre'):
+    """Silkscreen text whose edge (side 'left': its right end; 'right': its left end) or centre sits at x."""
+    tx = K.PCB_TEXT(board)
+    tx.SetText(text)
+    tx.SetLayer(layer)
+    tx.SetTextSize(K.VECTOR2I(MM(size), MM(size)))
+    tx.SetTextThickness(MM(0.15 if size <= 1.0 else 0.18))
+    tx.SetMirrored(layer == K.B_SilkS)
+    tx.SetPosition(K.VECTOR2I(MM(OX + x), MM(OY + y)))
+    board.Add(tx)
+    w = K.ToMM(tx.GetBoundingBox().GetWidth())
+    dx = {'left': -w / 2, 'right': w / 2, 'centre': 0.0}[side]
+    tx.SetPosition(K.VECTOR2I(MM(OX + x + dx), MM(OY + y)))
+    return tx
+
+
+def triangle(x, y, point, layer=K.F_SilkS, s=0.3):
+    """A filled silkscreen triangle, centred at (x, y), its tip pointing 'left', 'right', 'up' or 'down' at pin 1."""
+    ux, uy = {'right': (1, 0), 'left': (-1, 0), 'down': (0, 1), 'up': (0, -1)}[point]
+    pts = [(x + ux * s, y + uy * s), (x - ux * s + uy * s, y - uy * s + ux * s),
+           (x - ux * s - uy * s, y - uy * s - ux * s)]
+    sh = K.PCB_SHAPE(board)
+    sh.SetShape(K.SHAPE_T_POLY)
+    sh.SetPolyPoints([K.VECTOR2I(MM(OX + px), MM(OY + py)) for px, py in pts])
+    sh.SetFilled(True)
+    sh.SetWidth(MM(0.1))
+    sh.SetLayer(layer)
+    board.Add(sh)
+
+
+# The test points on L4, each named beside it on the bottom silkscreen (spec.TP_TEMPLATE)
+tps = {}
+for ref, (x, y, name, side) in spec.TP_TEMPLATE.items():
+    put(ref, x, y, 0)
+    fps[ref].SetLayerAndFlip(K.B_Cu)
+    put(ref, x, y, 0)
+    tps[ref] = polyset(fps[ref].GetCourtyard(K.B_CrtYd))
+    lx, ly = {'left': (x - 0.95, y), 'right': (x + 0.95, y), 'below': (x, y)}[side]    # past the 0.76 mm ring
+    tx = silk(name, lx, ly, K.B_SilkS, side='centre' if side == 'below' else side)
+    if side == 'below':                         # the name's box starts 0.95 mm below the pad's centre
+        top = K.ToMM(tx.GetBoundingBox().GetTop()) - OY
+        tx.SetPosition(K.VECTOR2I(tx.GetPosition().x, tx.GetPosition().y + MM(y + 0.95 - top)))
+report.append(f'{len(tps)} test points on L4: ' + ', '.join(tps))
+# Each connector's name and a pin-1 triangle (spec.CONNECTOR_SILK), and the board's name (spec.BOARD_TEXT)
+for ref, c in spec.CONNECTOR_SILK.items():
+    p1 = next(p for p in fps[ref].Pads() if p.GetNumber() == '1').GetPosition()
+    px, py = K.ToMM(p1.x) - OX, K.ToMM(p1.y) - OY
+    silk(c['text'], px + c['at'][0], py + c['at'][1], K.F_SilkS, side=c['side'])
+    triangle(px + c['mark'][0], py + c['mark'][1], c['point'])
+bt = spec.BOARD_TEXT
+silk(bt['text'], bt['left'], bt['y'], K.F_SilkS, size=bt['size'], side='right')
+left = [r for r in fps if r not in placed and r not in tps]
+print('test points and silkscreen added; still not placed:', left or 'none')
 FIXED = {r for r in placed if r.startswith('J') or r in {f'U{n}01' for n in (1, 2, 3)}}
 
 
