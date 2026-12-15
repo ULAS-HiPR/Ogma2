@@ -7241,3 +7241,22 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   (the differential impedance loads a ground-referred input too, Fable 3/5, a bench reading settles it); "3. Oui":
   every part pinned at its place in the spec, in its own commit before the silkscreen pass, so a later schematic
   change can't move a routed part.
+
+## 15 December 2026: Churro, every routed part pinned
+
+- Seán, "3. Oui": every top-side part is pinned where the routed board has it, so a later schematic change can't move
+  a routed part through the greedy placement. `layout/pinned.py` holds the 103 places (board mm and degrees, to the
+  nanometre), read from `Churro.kicad_pcb` at 27b564c; `spec.PINNED` loads it (it held U504 alone before). In
+  `place_board.py` a pinned part skips the greedy search, and after every pass each pinned part goes back to its row;
+  the test points stay with `spec.TP_TEMPLATE`, and a part with no row is placed by the passes as before.
+- Rebuilt from the scripts: every footprint position equal to the committed board's, tracks, vias, pads and zone
+  fills equal; DRC no errors, 0 unconnected; 0 misses in 109 distances. The passes alone put 10 parts elsewhere, the
+  ones the courtyard separation used to nudge 0.01 mm (C102, C104, C107 and their copies in blocks 2 and 3, and R501);
+  their rows hold the nudged places, so the separation now moves nothing.
+- Proof on a planted row: C111's x moved 0.5 mm in a copy of the table; the placer put C111 there and listed it among
+  the parts the passes had put elsewhere.
+- Seán, "1. Garder", "2. Garder": the table in its own file, and a part with no row placed by the passes as before;
+  "3. Oui": the silkscreen pass after this commit. Then the order he approved ("1. Oui"): silkscreen, the docs'
+  stale lines in their own commit, the pre-order pass (JLC stock and drop-ins, the Murata inductor's land pattern,
+  the fab files), and ("2. Oui") a cold read of the whole board by a fresh agent after the silkscreen pass, before
+  the fab files.

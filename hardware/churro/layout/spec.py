@@ -114,9 +114,14 @@ BOARD_TEXT = dict(text='CHURRO\nR1.0', left=4.8, y=41.0, size=1.0)   # Burrito's
 PULLUP_TEMPLATE = {'R506': (4, -1.9575), 'R507': (5, -3.9075), 'R508': (6, -1.9575), 'R509': (7, -3.9075),
                    'R510': (8, -1.9575), 'R511': (9, -3.9075)}
 
-# U504 pinned where the greedy pass put it (15 Dec): its TS inputs now reach only the series resistors, placed after
-# that pass, so the pass would move it.
-PINNED = {'U504': (23.155531, 14.863052, 0)}
+# Every top-side part pinned where the routed board has it (Seán, 15 Dec, "3. Oui"; first U504 alone, whose TS inputs
+# reach only the series resistors placed after the greedy pass): pinned.py, read from the board at 27b564c.
+import importlib.util as _ilu                                                            # noqa: E402
+from pathlib import Path as _Path                                                        # noqa: E402
+_pin = _ilu.spec_from_file_location('pinned', _Path(__file__).with_name('pinned.py'))
+_pinned = _ilu.module_from_spec(_pin)
+_pin.loader.exec_module(_pinned)
+PINNED = _pinned.PINNED
 # The TS series resistors (Seán, 15 Dec, "1. oui"), placed after the greedy pass so no other part moves: R518 (AV)
 # upright in the gap west of U504, its pad 2 level with pin 4; R519 (ACT) and R520 (CATS) flat in the pocket above
 # U504, between J604's and J602's pins, each where its line passes. ref: (centre x, y, the side pad 1 (TS) faces).

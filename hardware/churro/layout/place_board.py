@@ -433,6 +433,24 @@ for ref, (x, y, side) in spec.TS_SERIES_TEMPLATE.items():
     pp[ref] = padpolys(ref)
     print(f'{ref} at ({x:.2f}, {y:.2f}) {rot} deg, pad 1 at ({p["1"][0]:.4f}, {p["1"][1]:.4f})')
 
+# Every part listed in spec.PINNED goes back to its pinned place, whichever pass put it down, so a schematic change
+# moves no routed part; the passes above still place any part the table doesn't list.
+moved = []
+for ref, (x, y, rot) in spec.PINNED.items():
+    if ref not in placed:
+        continue
+    pos = fps[ref].GetPosition()
+    if (abs(K.ToMM(pos.x) - OX - x) > 1e-6 or abs(K.ToMM(pos.y) - OY - y) > 1e-6
+            or abs((fps[ref].GetOrientationDegrees() - rot + 180) % 360 - 180) > 1e-6):
+        moved.append(ref)
+    put(ref, x, y, rot)
+    fps[ref].SetPosition(K.VECTOR2I(round((OX + x) * 1e6), round((OY + y) * 1e6)))     # to the nm, as read
+    fps[ref].BuildCourtyardCaches()
+    placed[ref] = crt(ref)
+    pp[ref] = padpolys(ref)
+print(f'pinned: {sum(r in placed for r in spec.PINNED)} parts; the passes had put {len(moved)} elsewhere',
+      moved[:12] or '')
+
 FIXED = {r for r in placed if r.startswith('J') or r in {f'U{n}01' for n in (1, 2, 3)}}
 
 
