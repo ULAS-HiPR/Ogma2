@@ -458,6 +458,19 @@ LED_COPPER = [
     *[dict(net=n + 'A', layer='F.Cu', w=0.15, path=[(x, 44.0), (x, 46.937), (x + 0.2, 47.137), (xl, 47.137)])
       for n, x, xl in ((_LG, 35.5, 36.69), (_LW, 38.9, 40.1), (_LA, 42.3, 43.51))],
 ]
+# The VBUS divider (stage 3 e), 0.15 mm: its top, R504, sits at charger 2's VBUS capacitor C201 and takes 5 V from
+# its pad; its bottom, R505, sits at U504's pin 7. The half-voltage node runs on L4 from a via in R504's pad, up the
+# gap west of charger 2 east of the I2C trunk, to a via under R505, and on L1 round the inside of pin 6 to pin 7.
+_VH = '/Monitor/VBUS_HALF'
+DIVIDER_COPPER = [
+    dict(net='/VBUS_5V', layer='F.Cu', w=0.15, path=[(25.31, 31.825), (26.3, 31.825)]),
+    dict(net=_VH, via=(24.29, 31.825), **_SV),
+    dict(net=_VH, layer='B.Cu', w=0.15, path=[(24.29, 31.825), (23.2, 30.735), (23.2, 19.496), (24.846, 17.85)]),
+    dict(net=_VH, via=(24.846, 17.85), **_SV),
+    dict(net=_VH, layer='F.Cu', w=0.15, path=[(24.846, 17.85), (24.846, 17.113)]),
+    dict(net=_VH, layer='F.Cu', w=0.15, path=[(24.846, 17.113), (23.95, 17.113), (23.75, 16.913), (23.75, 15.563),
+         (23.95, 15.363), (25.356, 15.363)]),
+]
 BETWEEN_COPPER = [
     *[dict(net=n, layer='F.Cu', w=0.15, path=[(x, _YP[k]), (16.2075, _YP[k])]) for k, n, x in (
         (4, '/STAT_AV', _XA), (5, '/PG_AV', _XB), (6, '/STAT_ACT', _XA), (7, '/PG_ACT', _XB), (8, '/STAT_CATS', _XA),
@@ -483,6 +496,7 @@ BETWEEN_COPPER = [
     *KELVIN_COPPER,
     *I2C_COPPER,
     *LED_COPPER,
+    *DIVIDER_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
 # Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from

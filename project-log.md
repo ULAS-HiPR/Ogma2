@@ -7131,3 +7131,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   junctions.py, tees.py and dupvia.py: 0 over 354 segments and 185 vias. Distance rows: 0 misses in 106.
 - Seán, "1. Oui": the LED gates on L3 under J605 and the anodes on L3 east of charger 2; "2. Continue": stage (e), the
   VBUS divider, next.
+
+## 15 December 2026: Churro routing, stage 3 (e), the VBUS divider
+
+- The divider that lets U504 read the 5 V input is routed (`spec.DIVIDER_COPPER`), 0.15 mm. Its top, R504, sits at
+  charger 2's VBUS capacitor C201 and takes 5 V straight from C201's pad; its bottom, R505, sits at U504's pin 7. The
+  half-voltage node runs on L4 from a via in R504's pad, up the gap west of charger 2 east of the I²C trunk, to a via
+  under R505, then on L1 round the inside of pin 6 to pin 7.
+- Checks: DRC no errors, parity clean; 25 unconnected (28 before), all GND, for stage (f). Burrito's weird.py,
+  junctions.py, tees.py and dupvia.py: 0 over 364 segments and 187 vias. Distance rows: 0 misses in 106.
+- Seán, "1. Oui": the divider's half-voltage node on L4 west of charger 2 and round the inside of U504's pin 6;
+  "Continue": stage (f), the last ground connections, next.
