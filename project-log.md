@@ -7205,3 +7205,39 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   EXT_3V3).
 - Seán, "1. oui": a series resistor of about 100 kΩ from each TS node to its ADS1115 input, in the schematic;
   "2. oui": the silkscreen pass after that fix.
+
+## 15 December 2026: Churro, a series resistor on each TS input (D-15Dec.2)
+
+- Seán, "1. oui": R518, R519 and R520, 100 kΩ 1 % 0402, between TS_AV, TS_ACT, TS_CATS and U504's AIN0 to AIN2,
+  on new nets TS_AV_ADC, TS_ACT_ADC, TS_CATS_ADC (`tools/build_monitor_sheet.py`, c03 regenerated). ERC 0; the
+  netlist gives each TS net its connector pin, charger pin, divider and resistor pad 1, and each ADC net its
+  resistor pad 2 and U504 pin.
+- Effect, calculated from the data sheets' values, not measured: with Burrito on, a pack at the cold limit moves
+  its TS node about 6 mV (1.6 µA into the clamp at most); with no pack, about 34 mV (7.6 µA). With Burrito off, the
+  clamp at about 0.5 V draws about 23 µA from a pack at 25 °C and moves TS about 70 mV, about 2 °C near 25 °C;
+  without the resistor that clamp would hold TS near 0.5 V, below the charger's hot limit, if EXT_3V3 sits near 0 V
+  with Burrito off (inferred). Cost: against the ADS1115's input (±4.096 V range, data sheet 5.5: 6 MΩ common-mode,
+  15 MΩ differential, typical; a ground-referred input sees both) each reading is 1.6 to 2.3 % low, 1 to 1.5 °C at
+  25 °C; TI advises input resistors under 1 kΩ for this reason (9.2.2.6).
+  REGN's own spread (±4.6 %) moves the reading more, since the ADC sees TS in volts and not as a share of REGN
+  (inferred).
+- Placement (`spec.TS_SERIES_TEMPLATE`, after the greedy pass): R518 upright in the gap west of U504, a via in its
+  pad 1 joining J601's line and charger 1's on L4, its pad 2 straight to pin 4 on L1; R519 and R520 flat in the free
+  pocket above U504 between J604's and J602's pins. ACT: pin 5's via climbs on L3 to R519's pad 2, and pad 1's via
+  runs on L3 to J602's pin 3. CATS: pin 6's via runs north on L4 to R520's pad 2, and pad 1's via joins the L4 line
+  to J603's pin 3. U504 is pinned where the greedy pass had put it (`spec.PINNED`), since its TS pins now reach only
+  the resistors, placed later; no other part moved (every position compared with the last board).
+- Each resistor has a distance row to its U504 pin, 5 mm [J]: the protection works anywhere on the line; near the
+  input keeps the 100 kΩ node short.
+- Checks: DRC no errors, parity clean, 0 unconnected; the 15 silkscreen-to-edge and 3 silkscreen-overlap warnings
+  unchanged. Burrito's weird.py, junctions.py, tees.py and dupvia.py: 0 over 395 segments and 212 vias. Distance
+  rows: 0 misses in 109, the planted miss caught. Tightest new copper: 0.206 mm from pin 5's via to R518's pad 2, and
+  pin 6's via 0.2 mm from the VBUS_HALF track as before, against JLC's 0.1 mm.
+- Fable's read (switched into this session, so not a cold read): the fix holds. The ADS1115 reads nothing above its
+  3.3 V supply, and TS passes 3.3 V with the pack below about 7 to 17 °C (by REGN, 4.7 to 5.15 V; 103AT B 3435), so
+  Burrito sees full scale there; the chargers keep their own cold cut-off. With Burrito off, the 70 mV shift reads the
+  pack about 2 °C warm, so the charger's cold cut-off falls about 2 °C lower; bench check. Seán, "1. Accepter et
+  committer": the full-scale limit stands, noted for Anav (D-15Dec.2); "2. Oui": the gain cost written as 1.6 to 2.3 %
+  (the differential impedance loads a ground-referred input too, Fable 3/5, a bench reading settles it); "3. Oui":
+  every part pinned at its place in the spec, in its own commit before the silkscreen pass, so a later schematic
+  change can't move a routed part.

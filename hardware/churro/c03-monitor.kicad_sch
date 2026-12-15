@@ -1939,6 +1939,153 @@
     )
   )
   (symbol
+    (lib_id "Device:R")
+    (at 22.86 111.76 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a5a019a3-c79d-516d-b455-bbb6f5facf98")
+    (property "Reference" "R18"
+      (at 26.67 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100k 1%"
+      (at 26.67 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 22.86 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 22.86 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Limits the current from TS_AV into U4's input clamp"
+      (at 22.86 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "df595fd3-c46e-5e63-94b7-e3b1141ff334"))
+    (pin "2"
+      (uuid "db8605c0-cb04-538e-9f37-6da54f55c869"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/05a9dfef-6337-5849-9025-1bb3a3338c45"
+          (reference "R518")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 35.56 111.76 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5864b299-84fc-54f6-85a4-f3a8a166ab32")
+    (property "Reference" "R19"
+      (at 39.37 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100k 1%"
+      (at 39.37 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 35.56 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 35.56 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Limits the current from TS_ACT into U4's input clamp"
+      (at 35.56 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "5e7624e8-b85d-5e7b-8d4f-958ea5aaff95"))
+    (pin "2"
+      (uuid "9e302bff-ae5e-5b84-8b80-2f5be54b2d7d"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/05a9dfef-6337-5849-9025-1bb3a3338c45"
+          (reference "R519")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 48.26 111.76 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3072ec2a-0e95-5575-842b-618f0ede1acc")
+    (property "Reference" "R20"
+      (at 52.07 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100k 1%"
+      (at 52.07 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 48.26 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 48.26 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Limits the current from TS_CATS into U4's input clamp"
+      (at 48.26 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "18851f1c-f8a3-56ef-958b-ebb612ca088c"))
+    (pin "2"
+      (uuid "0e633403-539f-5ae4-9c16-3b3a9583a8dd"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/05a9dfef-6337-5849-9025-1bb3a3338c45"
+          (reference "R520")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
     (lib_id "Ogma2:TCA9535PWR")
     (at 160.02 144.78 0)
     (unit 1)
@@ -3217,30 +3364,27 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "bd0da9ed-d0ac-55f5-9bc0-f0b617900057"))
-  (hierarchical_label "TS_AV"
-    (shape input)
+  (label "TS_AV_ADC"
     (at 48.26 137.16 180)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "21757ce8-59c1-5673-abf4-79579680f957"))
-  (hierarchical_label "TS_ACT"
-    (shape input)
+      (justify right bottom))
+    (uuid "d75623bb-d5b3-5d15-a7c9-f64b55e2e80c"))
+  (label "TS_ACT_ADC"
     (at 48.26 139.7 180)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "b99591cc-92db-5e83-b543-37fb91b51537"))
-  (hierarchical_label "TS_CATS"
-    (shape input)
+      (justify right bottom))
+    (uuid "1099e30a-fb19-5da9-8817-93d9601fa873"))
+  (label "TS_CATS_ADC"
     (at 48.26 142.24 180)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "be78ae0d-723b-5878-b508-9bebc96fd4a6"))
+      (justify right bottom))
+    (uuid "233d3ce6-beb6-5521-8cf6-83a4e1f86973"))
   (label "VBUS_HALF"
     (at 48.26 144.78 180)
     (effects
@@ -3337,6 +3481,51 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "4008d363-7e4c-56bf-8046-0639e0c41e6c"))
+  (hierarchical_label "TS_AV"
+    (shape input)
+    (at 22.86 107.95 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2a46cdb4-6f7b-5a8e-9783-474f3e967c49"))
+  (label "TS_AV_ADC"
+    (at 22.86 115.57 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "b5e82dc4-d00c-5df9-b2dc-94723b27d444"))
+  (hierarchical_label "TS_ACT"
+    (shape input)
+    (at 35.56 107.95 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5822af18-f3b2-519e-93c9-554331f55d1d"))
+  (label "TS_ACT_ADC"
+    (at 35.56 115.57 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "df6f64e1-d28a-5784-bcc3-e21f4d2ae019"))
+  (hierarchical_label "TS_CATS"
+    (shape input)
+    (at 48.26 107.95 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "3b5839c6-d565-5fbe-bdbd-c8a53c64fd42"))
+  (label "TS_CATS_ADC"
+    (at 48.26 115.57 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "3582b968-b1b1-5ace-b3bb-e276c826312a"))
   (hierarchical_label "EXT_3V3"
     (shape input)
     (at 147.32 127 180)
@@ -3817,12 +4006,40 @@
         (size 1.8 1.8))
       (justify left top))
     (uuid "9e05d754-40d9-524d-959b-e39f59b02323"))
-  (text "D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT's key; neither job is left, so it is not drawn."
+  (text "R518-R520 (100k) sit between each TS node and U504: a node can reach 85 % of REGN, above U504's VDD + 0.3 V."
     (at 25.4 190.5 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "add035ad-a016-5b37-a6ac-1ada74ef8061"))
+  (text "They hold the input clamp's current to tens of uA; against U504's input (6 MOhm common-mode, 15 MOhm differential,"
+    (at 25.4 195.58 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "acf0538f-6445-5d4f-a834-4a2a5b046258"))
+  (text "TI 5.5) they cost 1.6 to 2.3 % gain. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale; the chargers' own"
+    (at 25.4 200.66 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "e8722950-3ca4-5039-9d89-13f108451daa"))
+  (text "cold cut-off is unaffected."
+    (at 25.4 205.74 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "cde9d507-01bd-5a46-ad04-17435de938e7"))
+  (text "D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT's key; neither job is left, so it is not drawn."
+    (at 25.4 210.82 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "e0bc5fc0-3fa2-5b5f-b408-81a5d82eba61"))
   (embedded_fonts no)
 )

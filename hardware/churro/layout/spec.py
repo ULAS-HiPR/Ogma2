@@ -114,6 +114,14 @@ BOARD_TEXT = dict(text='CHURRO\nR1.0', left=4.8, y=41.0, size=1.0)   # Burrito's
 PULLUP_TEMPLATE = {'R506': (4, -1.9575), 'R507': (5, -3.9075), 'R508': (6, -1.9575), 'R509': (7, -3.9075),
                    'R510': (8, -1.9575), 'R511': (9, -3.9075)}
 
+# U504 pinned where the greedy pass put it (15 Dec): its TS inputs now reach only the series resistors, placed after
+# that pass, so the pass would move it.
+PINNED = {'U504': (23.155531, 14.863052, 0)}
+# The TS series resistors (Seán, 15 Dec, "1. oui"), placed after the greedy pass so no other part moves: R518 (AV)
+# upright in the gap west of U504, its pad 2 level with pin 4; R519 (ACT) and R520 (CATS) flat in the pocket above
+# U504, between J604's and J602's pins, each where its line passes. ref: (centre x, y, the side pad 1 (TS) faces).
+TS_SERIES_TEMPLATE = {'R518': (19.3, 14.8531, 'top'), 'R519': (22.11, 12.5, 'right'), 'R520': (23.69, 11.4, 'left')}
+
 _BQ = 'TI BQ25886 11.1'
 NEAR = []
 for n in (1, 2, 3):
@@ -169,6 +177,9 @@ for n in (1, 2, 3):
 NEAR += [
     dict(rule='part_to_pins', part='C504', ic='U504', pin=8, mm=2.0, src='TI ADS1115 11.1: VDD bypass, no via between; 2 mm [J]'),
     dict(rule='part_to_pins', part='R505', ic='U504', pin=7, mm=3.0, src='the divider bottom at AIN3 (D-24Nov.4 rule 4); 3 mm [J]'),
+    *[dict(rule='part_to_pins', part=f'R5{18 + k}', ic='U504', pin=4 + k, mm=5.0,
+           src='the TS series resistor near its input, so the 100k node stays short (Seán, 15 Dec, "1. oui"); 5 mm [J]')
+      for k in range(3)],
     dict(rule='part_to_pins', part='R504', ic='C401', mm=5.0,
          src='the divider top at the VBUS_5V rail, measured to its bulk capacitor (D-24Nov.4 rule 4); 5 mm [J]'),
     dict(rule='part_to_pins', part='C505', ic='U505', pin=24, mm=2.0, src='TI TCA9535 7.4.1: VCC bypass; 2 mm [J]'),
@@ -303,26 +314,39 @@ CHARGER_SUB = [
 # and west under the TCA9535 in pin order, so nothing crosses. Corners have 0.2 mm legs.
 _YP = {k: 41.875 + 0.65 * (k - 4) for k in range(4, 10)}          # U505 pins 4-9, centre at x 16.2075
 _XA, _XB = 14.76, 12.81                                            # signal pads of the two pull-up columns
-# TS (stage 3 a): each pack NTC's line joins its connector's pin 3, its charger's TS via and its ADS1115 input. The
-# runs between blocks are on L4, the far layer, DC lines kept off the chargers' switching areas: AV down the gap west
-# of charger 2, ACT down the gap east of it, CATS down the right of charger 3. Each line's taps are a pad or a via: AV
-# at the via beside U504 pin 4, ACT and CATS at their connector pins. U504 has pins 5 (ACT) and 6 (CATS) on opposite
-# sides and both lines go east, so ACT crosses on L3 above the chip, and CATS leaves pin 6 under the body and runs
-# north of J602's pin 3, between its rows, out of ACT's way. Nothing runs between U504 and U502 (x 26.1 to 26.8), the
-# I2C gap for stage (c).
+# TS (stage 3 a; the series resistors added 15 Dec). Each pack NTC's line joins its connector's pin 3, its charger's
+# TS pin and pad 1 of its 100k series resistor; pad 2 feeds the ADS1115 input. The runs between blocks are on L4, the
+# far layer, DC lines kept off the chargers' switching areas: AV down the gap west of charger 2, ACT down the gap east
+# of it, CATS down the right of charger 3. Each line's taps are a pad or a via. AV: R518 stands in the gap west of
+# U504, a via in its pad 1 joins J601's line and charger 1's, its pad 2 runs straight to pin 4. ACT: pin 5's via
+# climbs west of U504 on L3 to R519 in the pocket above the chip, between J604's and J602's pins, and pad 1's via runs
+# on L3 to J602's pin 3. CATS: pin 6 leaves under the body to a via, north on L4 to R520 beside R519, and pad 1's via
+# joins the L4 line to J603's pin 3. Nothing runs between U504 and U502 (x 26.1 to 26.8), the I2C gap for stage (c).
 _TP4, _TP5, _TP6 = (20.9555, 15.3631), (20.9555, 15.8631), (25.3555, 15.8631)      # U504 pins 4, 5, 6
-_TV4, _TV5, _TV6 = (19.3, 15.3631), (19.85, 15.8631), (24.2, 15.8631)
+_TV5, _TV6 = (19.85, 15.8631), (24.2, 15.8631)
 _TJ1, _TJ2, _TJ3 = (8.12, 12.068), (27.76, 12.068), (42.36, 12.068)               # J601, J602, J603 pin 3
+_TR = {'AV': ((19.3, 14.3431), (19.3, 15.3631)), 'ACT': ((22.62, 12.5), (21.6, 12.5)),
+       'CATS': ((23.18, 11.4), (24.2, 11.4))}                                     # R518-R520: pad 1 (TS), pad 2 (ADC)
+_TA = {k: f'/Monitor/TS_{k}_ADC' for k in _TR}
 TS_COPPER = [
-    *[dict(net=n, layer='F.Cu', w=0.15, path=[p, v]) for n, p, v in (
-        ('/TS_AV', _TP4, _TV4), ('/TS_ACT', _TP5, _TV5), ('/TS_CATS', _TP6, _TV6))],
-    *[dict(net=n, via=v, **_SV) for n, v in (('/TS_AV', _TV4), ('/TS_ACT', _TV5), ('/TS_CATS', _TV6))],
-    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TJ1, (_TJ1[0] + _TV4[1] - _TJ1[1], _TV4[1]), _TV4]),
-    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TV4, (19.3, 33.895), (19.1, 34.095), (15.36, 34.095)]),
-    dict(net='/TS_ACT', layer='In2.Cu', w=0.15, path=[_TV5, (19.85, 13.2), (20.05, 13.0), (_TJ2[0] - 0.932, 13.0), _TJ2]),
+    dict(net=_TA['AV'], layer='F.Cu', w=0.15, path=[_TR['AV'][1], _TP4]),
+    dict(net='/TS_AV', via=_TR['AV'][0], **_SV),
+    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TJ1, (_TJ1[0] + _TR['AV'][0][1] - _TJ1[1], _TR['AV'][0][1]),
+                                                   _TR['AV'][0]]),
+    dict(net='/TS_AV', layer='B.Cu', w=0.15, path=[_TR['AV'][0], (19.3, 33.895), (19.1, 34.095), (15.36, 34.095)]),
+    dict(net=_TA['ACT'], layer='F.Cu', w=0.15, path=[_TP5, _TV5]),
+    *[dict(net=_TA['ACT'], via=v, **_SV) for v in (_TV5, _TR['ACT'][1])],
+    dict(net=_TA['ACT'], layer='In2.Cu', w=0.15, path=[_TV5, (19.85, 13.2), (20.05, 13.0), (21.1, 13.0), _TR['ACT'][1]]),
+    dict(net='/TS_ACT', via=_TR['ACT'][0], **_SV),
+    dict(net='/TS_ACT', layer='In2.Cu', w=0.15, path=[_TR['ACT'][0], (_TJ2[0] - 0.432, 12.5), _TJ2]),
     dict(net='/TS_ACT', layer='B.Cu', w=0.15, path=[_TJ2, (_TJ2[0] + 1.082, 13.15), (35.4, 13.15), (35.6, 13.35),
          (35.6, 30.795), (35.4, 30.995), (32.52, 30.995)]),
-    dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TV6, (24.2, 10.768), (24.4, 10.568), (_TJ3[0] - 1.5, 10.568), _TJ3]),
+    dict(net=_TA['CATS'], layer='F.Cu', w=0.15, path=[_TP6, _TV6]),
+    *[dict(net=_TA['CATS'], via=v, **_SV) for v in (_TV6, _TR['CATS'][1])],
+    dict(net=_TA['CATS'], layer='B.Cu', w=0.15, path=[_TV6, _TR['CATS'][1]]),
+    dict(net='/TS_CATS', via=_TR['CATS'][0], **_SV),
+    dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TR['CATS'][0], (23.18, 10.768), (23.38, 10.568),
+                                                     (_TJ3[0] - 1.5, 10.568), _TJ3]),
     dict(net='/TS_CATS', layer='B.Cu', w=0.15, path=[_TJ3, (_TJ3[0] + 1.082, 13.15), (50.0, 13.15), (50.2, 13.35),
          (50.2, 30.795), (50.0, 30.995), (47.12, 30.995)]),
 ]

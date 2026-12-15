@@ -329,6 +329,15 @@ for ref, kw in order:
             net_pts.setdefault(net, []).append((px, py))
         report.append(f'{ref} at ({x:.2f}, {LENGTH - up:.2f}) {rot} deg (band template)')
         continue
+    if ref in spec.PINNED:
+        x, y, rot = spec.PINNED[ref]
+        put(ref, x, y, rot)
+        placed[ref] = crt(ref)
+        pp[ref] = padpolys(ref)
+        for net, px, py in centres(ref):
+            net_pts.setdefault(net, []).append((px, py))
+        report.append(f'{ref} at ({x:.2f}, {y:.2f}) {rot} deg (pinned)')
+        continue
     b = place_free(ref, **kw)
     if b is None and not kw:
         b = place_free(ref, wide=True)
@@ -339,7 +348,8 @@ for ref, kw in order:
 print('\n'.join(report))
 if failed:
     print('NO ROOM:', failed)
-left = [r for r in fps if r not in placed and r not in spec.TP_TEMPLATE]    # test points go on L4 below
+left = [r for r in fps if r not in placed and r not in spec.TP_TEMPLATE      # test points go on L4 below
+        and r not in spec.TS_SERIES_TEMPLATE]                               # and the TS resistors after the pull-ups
 if left:
     print('not placed:', left)
 
@@ -396,7 +406,7 @@ for ref, c in spec.CONNECTOR_SILK.items():
     triangle(px + c['mark'][0], py + c['mark'][1], c['point'])
 bt = spec.BOARD_TEXT
 silk(bt['text'], bt['left'], bt['y'], K.F_SilkS, size=bt['size'], side='right')
-left = [r for r in fps if r not in placed and r not in tps]
+left = [r for r in fps if r not in placed and r not in tps and r not in spec.TS_SERIES_TEMPLATE]
 print('test points and silkscreen added; still not placed:', left or 'none')
 # The STAT and PG pull-ups beside the TCA9535's pins (spec.PULLUP_TEMPLATE). Moved after the greedy pass, so no
 # other part's place changes; their old places are left empty.
@@ -407,6 +417,21 @@ for ref, (pin, dx) in spec.PULLUP_TEMPLATE.items():
     sig, top = (next(q for q in fps[ref].Pads() if q.GetNumber() == n).GetPosition() for n in ('2', '1'))
     assert sig.x > top.x and abs(K.ToMM(sig.y) - K.ToMM(pp1.y)) < 0.01, ref      # signal pad towards the pin
 report.append('pull-ups beside the TCA9535: ' + ', '.join(spec.PULLUP_TEMPLATE))
+# The TS series resistors (spec.TS_SERIES_TEMPLATE), after the greedy pass so no other part's place changes; each
+# turned so its pad 1 (the TS side) faces the named side.
+FACE = {'top': lambda a, b: a[1] < b[1] - 0.5, 'left': lambda a, b: a[0] < b[0] - 0.5,
+        'right': lambda a, b: a[0] > b[0] + 0.5}
+for ref, (x, y, side) in spec.TS_SERIES_TEMPLATE.items():
+    for rot in (0, 90, 180, 270):
+        put(ref, x, y, rot)
+        p = {q.GetNumber(): (K.ToMM(q.GetPosition().x) - OX, K.ToMM(q.GetPosition().y) - OY) for q in fps[ref].Pads()}
+        if FACE[side](p['1'], p['2']):
+            break
+    else:
+        raise SystemExit(f'{ref}: no turn puts pad 1 {side}')
+    placed[ref] = crt(ref)
+    pp[ref] = padpolys(ref)
+    print(f'{ref} at ({x:.2f}, {y:.2f}) {rot} deg, pad 1 at ({p["1"][0]:.4f}, {p["1"][1]:.4f})')
 
 FIXED = {r for r in placed if r.startswith('J') or r in {f'U{n}01' for n in (1, 2, 3)}}
 

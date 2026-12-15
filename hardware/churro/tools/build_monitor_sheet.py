@@ -28,12 +28,17 @@ for k, (ch, a1, a0, addr, rs, rfp, why) in enumerate(INA):
 # ADS1115 on the TS nodes and the bus
 PARTS += [
     ('U4', 'Ogma2:ADS1115IDGSR', 'ADS1115IDGSR', 'Ogma2:ADS1115IDGSR', 58.42, 139.7,
-     {'4': 'TS_AV', '5': 'TS_ACT', '6': 'TS_CATS', '7': 'VBUS_HALF', '8': V3, '3': G, '2': 'NC', '10': 'SCL',
+     {'4': 'TS_AV_ADC', '5': 'TS_ACT_ADC', '6': 'TS_CATS_ADC', '7': 'VBUS_HALF', '8': V3, '3': G, '2': 'NC', '10': 'SCL',
       '9': 'SDA', '1': G}, {'Address': '0x48', 'Note': 'Pack temperatures from the chargers\' TS nodes, only while REGN is up (umbilical in)'}),
     ('C4', 'Device:C', '100n 16V X7R', 'Capacitor_SMD:C_0402_1005Metric', 33.02, 165.1, {'1': V3, '2': G}, {}),
     ('R4', 'Device:R', '100k 1%', 'Resistor_SMD:R_0402_1005Metric', 86.36, 129.54, {'1': 'VBUS_5V', '2': 'VBUS_HALF'}, {}),
     ('R5', 'Device:R', '100k 1%', 'Resistor_SMD:R_0402_1005Metric', 86.36, 149.86, {'1': 'VBUS_HALF', '2': G}, {}),
 ]
+# A series resistor from each TS node to its input (Seán, 15 Dec, "1. oui"): the node rides on its charger's REGN and
+# can sit above U4's VDD + 0.3 V limit, and with Burrito off it would feed EXT_3V3 through the input's clamp.
+PARTS += [(f'R{18 + k}', 'Device:R', '100k 1%', 'Resistor_SMD:R_0402_1005Metric', 22.86 + 12.7 * k, 111.76,
+           {'1': f'TS_{ch}', '2': f'TS_{ch}_ADC'}, {'Note': f'Limits the current from TS_{ch} into U4\'s input clamp'})
+          for k, ch in enumerate(('AV', 'ACT', 'CATS'))]
 # TCA9535: STAT and PG in, three LED gates out
 tca = {'24': V3, '23': 'SDA', '22': 'SCL', '1': 'NC', '21': G, '2': G, '3': G, '12': G,
        '4': 'STAT_AV', '5': 'PG_AV', '6': 'STAT_ACT', '7': 'PG_ACT', '8': 'STAT_CATS', '9': 'PG_CATS',
@@ -63,6 +68,10 @@ HIER.update({'SCL': 'input', 'SDA': 'bidirectional'})
 NOTES = ['I2C4 addresses: INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20. Burrito\'s U7101 is 0x40.',
          'Pull-ups for SCL and SDA are on Burrito (R7005, R7006 to EXT_3V3); none here.',
          'The ADS1115 reads the TS nodes, so temperatures exist only while the chargers\' REGN is up, i.e. with the umbilical in.',
+         'R518-R520 (100k) sit between each TS node and U504: a node can reach 85 % of REGN, above U504\'s VDD + 0.3 V.',
+         'They hold the input clamp\'s current to tens of uA; against U504\'s input (6 MOhm common-mode, 15 MOhm differential,',
+         'TI 5.5) they cost 1.6 to 2.3 % gain. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale; the chargers\' own',
+         'cold cut-off is unaffected.',
          'D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT\'s key; neither job is left, so it is not drawn.']
 
 if __name__ == '__main__':
