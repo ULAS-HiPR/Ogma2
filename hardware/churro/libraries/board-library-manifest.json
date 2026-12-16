@@ -355,8 +355,95 @@
     "libraries/TestPoint.pretty/TestPoint_Loop_D2.50mm_Drill1.0mm.kicad_mod": "3090fbf88ecbe9bf2953c6eb3934ffa4c6bd29393832aaa568967b738fbb9442",
     "libraries/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod": "f880d5795689693b57a201ea07dcbf1ddb35efa90ffd121e2cc1d4e2425d0250",
     "libraries/Transistor_FET.kicad_sym": "271b8de6aefdc8439c47072dff35b7de19f54525a862a2c90255f5eb61b162f8",
-    "libraries/power.kicad_sym": "0fb7aa46f140b400eb79e21b07681eef31d7dcaaa786a29c796d3be275d55536"
+    "libraries/power.kicad_sym": "0fb7aa46f140b400eb79e21b07681eef31d7dcaaa786a29c796d3be275d55536",
+    "libraries/3d/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step": "c2a2efc3a0562b25c21f2b732dd2d6f0c3ff67148e12d40edff0e8fbdf71989b",
+    "libraries/3d/Capacitor_SMD.3dshapes/C_0402_1005Metric.step": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
+    "libraries/3d/Capacitor_SMD.3dshapes/C_0805_2012Metric.step": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+    "libraries/3d/Capacitor_SMD.3dshapes/C_1206_3216Metric.step": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a",
+    "libraries/3d/LED_SMD.3dshapes/LED_0603_1608Metric.step": "98343205ec260ec165026ba2d44329a23096779ac36c553ea84aa7b370242e6d",
+    "libraries/3d/Resistor_SMD.3dshapes/R_0402_1005Metric.step": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+    "libraries/3d/Resistor_SMD.3dshapes/R_0805_2012Metric.step": "ded342cdb394fb45395227beaaa75cc390613cf2581b29cd6d22c12abd6103b2",
+    "libraries/3d/Connector_JST.3dshapes/JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal.step": "34ab88598f0e201dadfc72ee0492aa279ab0d4931a92da70a2536d69804cb5d3",
+    "libraries/3d/Inductor_SMD.3dshapes/L_1008_2520Metric.step": "668211b41c20173a79370d5022674ffbcde71227caefcb073f67734f4f34ba90",
+    "libraries/3d/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step": "a646c6d12cb755388a0f8117cb2db6477affd8d99505d30498acc9e2276266c2",
+    "libraries/3d/Fuse.3dshapes/Fuse_Littelfuse-NANO2-451_453.step": "84dd8954b74cc3f51e164b6c18b7b71276352ef166e92f7c6af1076f325e8e76",
+    "libraries/MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod": "a3414ba87499199e7e57688cd0854e85dad1f8988680dc394a2d634ebfecef30"
   },
-  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete.",
-  "symbol_count_definition": "Distinct symbol library IDs used by physical components in the native XML; excludes ERC flags."
+  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3).",
+  "symbol_count_definition": "Distinct symbol library IDs used by physical components in the native XML; excludes ERC flags.",
+  "models_added_2026-12-15": [
+    {
+      "file": "3d/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step",
+      "sha256": "c2a2efc3a0562b25c21f2b732dd2d6f0c3ff67148e12d40edff0e8fbdf71989b",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+      "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+      "sha256": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "sha256": "98343205ec260ec165026ba2d44329a23096779ac36c553ea84aa7b370242e6d",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+      "sha256": "ded342cdb394fb45395227beaaa75cc390613cf2581b29cd6d22c12abd6103b2",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Connector_JST.3dshapes/JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal.step",
+      "sha256": "34ab88598f0e201dadfc72ee0492aa279ab0d4931a92da70a2536d69804cb5d3",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Connector_JST.3dshapes/JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Inductor_SMD.3dshapes/L_1008_2520Metric.step",
+      "sha256": "668211b41c20173a79370d5022674ffbcde71227caefcb073f67734f4f34ba90",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Inductor_SMD.3dshapes/L_1008_2520Metric.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step",
+      "sha256": "a646c6d12cb755388a0f8117cb2db6477affd8d99505d30498acc9e2276266c2",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    },
+    {
+      "file": "3d/Fuse.3dshapes/Fuse_Littelfuse-NANO2-451_453.step",
+      "sha256": "84dd8954b74cc3f51e164b6c18b7b71276352ef166e92f7c6af1076f325e8e76",
+      "source": "tools/make_fuse_model.py: a plain 6.10 x 2.69 x 2.69 mm box from the Littelfuse 451/453 drawing (height inferred), no maker model"
+    }
+  ],
+  "footprints_added_2026-12-15": [
+    {
+      "file": "MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod",
+      "sha256": "a3414ba87499199e7e57688cd0854e85dad1f8988680dc394a2d634ebfecef30",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-footprints/master/MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod (KiCad 5-era file), saved by KiCad 9.0.8 with the board-only attribute",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    }
+  ]
 }
