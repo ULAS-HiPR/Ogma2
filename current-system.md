@@ -244,7 +244,9 @@ Target vehicles, as said at the 14 October requirements meeting:
 Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5). Churro, the power board, is worked at 60 mm wide,
 its length from placement (D-10Dec.2); Salsa and Fajita are 80 mm wide (D-21Nov.6). In Ériú's av-bay (D-14Dec.1) Burrito and the CATS Vega face
 outwards on opposite sides, and Churro and Salsa slide into rails inside one printed structure: 4 mm of bare PCB
-along both short edges, every connector horizontal on a long edge, no mounting holes (D-14Dec.3). The bay fit
+along both short edges, every connector horizontal on a long edge. Churro also has two plated M3 holes with GND
+rings, top right and bottom left, inboard of the rail bands (D-15Dec.3, replacing D-14Dec.3's none); H1, top right,
+takes no washer (D-16Dec.2). Its back carries Burrito-style art over its capped vias (D-16Dec.1). The bay fit
 (321 mm, D-24Nov.19) is still to check. Burrito's six mounting holes
 have GND rings; the sled mounts it on insulating standoffs or washers
 (D-22Nov.11, D-1Dec.1).

@@ -7282,3 +7282,98 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán, "1. Accepteer": the 8 `lib_footprint_mismatch` warnings stand (silk-only edits, never updated from the
   library); "2 garder": a footprint's own lines are checked against the edge and other parts' silk only, as on
   Burrito.
+
+## 15 December 2026: Churro's 3D models in the repo, and waves on the silkscreen
+
+- A 3D render of the board (KiCad 9's raytracer) showed eleven model files the board called that weren't in the repo
+  (Churro's rule: every active dependency in the repo), two of them through `${KISYS3DMOD}`, outside it. Seán, "1. Oui
+  maintenant": ten from KiCad's library (the GitHub mirror `KiCad/kicad-packages3D`, master) now sit in
+  `libraries/3d/` (0402, 0805, 1206 and the electrolytic capacitors, 0402 and 0805 resistors, the 0603 LED, the GH
+  connector, the 1008 inductor, and TSSOP-24 for the TCA9535, whose footprint had no model); the GH connector's and
+  the inductor's footprints now point there. "Oui maintenant" to the fuse: KiCad has no model for the NANO2 451/453,
+  and Littelfuse's site is out of this session's reach, so F401 gets a plain 6.10 × 2.69 × 2.69 mm box
+  (`tools/make_fuse_model.py`; length and width from the data sheet's drawing, which the footprint's fab outline
+  matches, height inferred from the drawing's other 2.69 mm figure). Hashes and sources in
+  `board-library-manifest.json`. Every model on the board now resolves inside the repo.
+- Seán, "Pourrais-tu dessiner sur la carte? Des ondes?": three sine waves under the board's name, one per charge
+  channel, a third of a period apart, 0.15 mm lines in the free patch below "CHURRO R1.0" (`spec.BOARD_WAVES`).
+  `silkcheck.py` now joins the board's touching lines into one mark, so a wave is one item.
+- Checks: silkscreen 0 misses in 329 items (the planted pair caught); DRC no errors, parity clean, 0 unconnected,
+  the same 8 accepted `lib_footprint_mismatch`; tracks, vias, pads and fills equal to the last build; 0 misses in
+  109 distances.
+
+## 15 December 2026: Churro, mounting holes and test points on the top (D-15Dec.3)
+
+- Seán asked for the silkscreen filled as on Burrito, plated mounting holes with copper round them, the test points on
+  the top, and a legend and the name on the back. Asked first whether that reopened D-14Dec.3 (no holes), he circled
+  two corners on a render: "Tu peux mettre les trous ici." The back's art, "Oui exactement !", is the next stage.
+- Holes (D-15Dec.3, replacing D-14Dec.3): H1 at (53.0, 6.5) mm beside J603, H2 at (7.0, 42.6) mm, KiCad's ISO 14580 M3
+  footprint (5.5 mm GND ring both sides, courtyard 3.0 mm), vendored and converted to KiCad 9's format; board-only, so
+  the schematic has no symbol. A search over both corners found the spots free of parts, tracks and vias; Burrito's
+  6.4 mm ring would have reached 0.085 mm into the right rail band.
+- Test points, Seán's "3. Les autres numéroter": on the top, numbered TP1 to TP8 as on Burrito (the sheet builder maps
+  TP101, 201, 301, 401 and 601 to 604 onto them; c01, c02 and c04 regenerated, ERC 0). TP1 to TP3 sit in each charger
+  block's SYS pour on L1; TP5 to TP7 (3V3, SCL, SDA) in a column in the gap west of charger 2, each fed by an L1 stub
+  from a via on its L4 trunk line; TP4 (5V) and TP8 (GND) as a pair under charger 1, each on a via in its pad, to the
+  L4 VBUS_5V pour and the L2 plane. The bottom-side copper they used goes: the three SYS vias, TP8's old via, 3V3's
+  via under J605, SCL's tail to its old pad and SDA's L4 run to TP7's old pad. Each number sits beside its pad,
+  placed by the box silkcheck.py measures.
+- The front's "CHURRO R1.0" and its waves move to the free strip right of U503, under CATS, since H2 took their place.
+- Checks: DRC no errors, parity clean, 0 unconnected, the 8 accepted `lib_footprint_mismatch`; silkscreen 0 misses in
+  329 items; Burrito's weird, junctions, tees and dupvia 0 over 394 segments and 211 vias; distance rows 0 misses in
+  109, the planted miss caught.
+- Seán, "1. Oui": the 5.5 mm ring; "2. Garder": all eight test points numbered, the legend on the back.
+- Seán, "Les trois images comme le readme de Ogma2": Churro's front and back renders and its copper plot (the four
+  copper layers and the front silk, pours hidden), cropped to the board like Burrito's, at about 64 px/mm with 700 px
+  previews, in `docs/assets/churro-*`, and a "Churro, laid out" section in the README; its intro no longer says
+  Churro's CAD is the 8 September draft.
+
+## 16 December 2026: Churro's back silkscreen
+
+- Seán, 15 Dec: "Oú est le sérigraphie à l'arrière?" The back's art, approved on 15 Dec ("Oui exactement !"), was the
+  stage after the holes and test points; now drawn.
+- `hardware/churro/layout/art_back.py` lays it out from `spec.BACK_ART` with `tools/layout/engine/art.py` unchanged,
+  the font and logo from `hardware/burrito/layout/art`; `churro_art.py` draws the churro. Burrito's top-to-bottom
+  scan has no room on a 60 x 48 mm back, so each block goes to the spot nearest its anchor that clears, on a 0.1 mm
+  raster, largest form first: IF FOUND in one line along the top edge above the connectors' pins; CHURRO (TeX Gyre
+  Heros Bold, 5.5 mm caps) over "OGMA 2 POWER BOARD R1.0 2026-12", right of centre; a churro rocket (chocolate
+  nose, ridges, sugar, a grin, fins, flame), 23 mm, standing up the left beside the name; the ULAS HiPR logo, 26 mm,
+  under the name, with HOUSTON, WE HAVE A CHURRO beside it; THIS BOARD (the parts) under that; TEST POINTS across the
+  bottom in three columns (chargers' SYS, the rails, the bus), TP1 to TP8 with their nets; waves over the rest,
+  breaking into dashes and dots near ink and copper as on Burrito.
+- Kept out: the rail bands (D-14Dec.1) and 0.3 mm of the edge; each hole's 4 mm washer (D-4Dec.13, 3); the exposed
+  pads (the connectors' pins, the holes' rings) by Burrito's 0.55 mm, the chargers' thermal pads under mask by
+  0.2 mm. Silk to silk 0.15 mm: text rows are spaced on KiCad's own text outline (commas included), the churro's
+  pieces touch or keep 0.15 mm, and of the waves' dashes and dots 105 that came closer than that went. The logo's
+  trace at 26 mm draws the rocket in 0.05 to 0.1 mm strokes, under JLC's 0.15 mm, and cuts U from L and the H in
+  0.10 to 0.12 mm: the rocket is filled solid and the three cuts widened to 0.175 mm.
+- Vias, open for Seán: the 0.1 mm silk-to-via rule (D-4Dec.13, 10) leaves no room for the name, legend, parts list
+  or churro (the board's 211 vias are spread over the back). Burrito's back art crosses its vias: about 720 of its
+  4,643 back items lie within 0.1 mm of 481 of its 1,088 vias (counted from the board file). The board here is built
+  that way (`--over-vias`): 127 back items within 0.1 mm of 119 vias, all filled and capped and tented, which KiCad's
+  DRC does not flag. The silk check lists them as its only misses.
+- `silkcheck.py` now also checks the washers and the rail bands (all silk but the hole's own), proven on two more
+  planted misses. It found two from the hole stage (15 Dec): the front's "CHURRO R1.0" 0.15 mm into the right rail
+  band (now 0.2 mm left, `BOARD_TEXT` left 49.8 mm), and J603's outline 0.1 mm inside H1's washer (`tidy_silk` now cuts
+  footprint silk out of the washers). J603's courtyard is 3.54 mm from H1's centre, inside the 4 mm: the 15 Dec search
+  checked the ring, not the washer. No spot on that edge clears both J603 and the rail band. Open for Seán.
+- The copper pass fills zones under the project files beside its output; writing to another name filled with
+  KiCad's 0.2 mm default and opened four connections. DRC caught it; the build writes beside the project again.
+- Checks: DRC no errors, parity clean, 0 unconnected, the 8 accepted `lib_footprint_mismatch`; tracks, vias, pads,
+  zones and fills equal to 15 Dec's board; silkscreen 858 items, 127 misses, all back art near vias (the planted
+  edge, pad, washer and rail misses caught).
+- README: the three Churro images rendered again from this board (the back now carries its art; the front's name and
+  J603's outline moved), same size and crop; the caption says what the back carries.
+
+## 16 December 2026: Seán's answers on Churro's back
+
+- "1: oui": the back's art crosses the filled, capped vias, as Burrito's does. D-16Dec.1, in standing-rules.md (rule
+  10 of D-4Dec.13 marked as amended) and decisions.md. `spec.BACK_ART['over_vias']` is now the default in
+  `art_back.py`; `silkcheck.py` skips the via test for the board's back silk only, and its `--plant` run adds a line
+  over a via on the front, which it catches.
+- "2. L'exception": H1 takes no washer; J603's courtyard stays 3.54 mm from H1's centre. D-16Dec.2 in decisions.md,
+  current-system.md updated.
+- "3 garder": the logo keeps its solid rocket and widened cuts.
+- Seán, on the render: "Je l'adore: Encroyable !!"
+- Rebuilt from the netlist with no flags: silk, tracks, vias, pads, zones and fills equal to the board shown; the silk
+  check 858 items, 0 misses; with `--plant` 6 misses from the 5 planted lines (the via line also crosses a pad).

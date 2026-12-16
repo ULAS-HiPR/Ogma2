@@ -445,6 +445,7 @@ The candidates listed above on 4 Dec, approved by Seán and logged in Claude's w
    credit for courtyard contact; courtyards may touch, never overlap; the pyro channels move as one.
 10. **Silk text clears pads and other text by 0.15 mm and vias by 0.1 mm; LED labels are 1.0 mm text with a 0.15 mm
     line.**
+    *Amended by D-16Dec.1 (16 Dec): a board's back art may cross its filled, capped vias.*
 11. **An LGA keep-out covers the rectangle between the pad rows; GND leaves each LGA pad outward by a stub the same as
     its neighbour's.**
 12. **TN0018's 2 mm from a screw hole is counted from the hole's 6.4 mm pad, not the drill.**
@@ -565,3 +566,20 @@ The answer to whether Seán or Claude routes Churro's connections between blocks
 the pack connector and the ADS1115, then the Kelvin lines, I²C and LEDs). *Supersedes D-4Dec.7 in part* ("nothing
 global. i will attack that"): the rest of that rule holds, one subcircuit or connection at a time, each looked at as
 it is solved.
+
+## D-16Dec.1 (16 Dec 2026): a board's back art may cross its capped vias
+
+Asked by Claude (Opus) when Churro's back art found no room under D-4Dec.13 rule 10; Seán's answer. The wording is
+Claude's.
+
+> "1. L'art du dos passe-t-il sur les vias bouchés, comme sur Burrito ? [...] Défaut : oui."
+>
+> "1: oui"
+
+1. **The back's art (the board's name and texts on the back, its drawings, logo and waves) may cross filled, capped
+   and tented vias.** D-4Dec.13 rule 10's 0.1 mm from vias still holds for every other silk text and mark, on both
+   sides; pads and exposed copper stay clear as before.
+   - **Today:** under rule 10 Churro's back had no room for its name, test point legend, parts list or churro: its
+     211 vias are spread over the back. Burrito's back already crosses about 480 of its 1,088 vias. Churro's back art
+     comes within 0.1 mm of 119 vias; KiCad's DRC doesn't flag silk over tented vias. `silkcheck.py` skips the via
+     test for the board's back silk only.

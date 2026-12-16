@@ -85,19 +85,26 @@ LENGTH = 48.0
 # "1. Défaut"), 1 mm text, 0.15 mm line (D-4Dec.10). Their meaning is Burrito's to set. Each sits level with its
 # LED's upper pad (the silkscreen pass, 15 Dec: lower down, W and A sat on the LED gate vias).
 LED_LABELS = {'D501': 'G', 'D502': 'W', 'D503': 'A'}
-# Bench test points (Seán, 15 Dec: "1. oui", Fable's default): 1.0 mm pads on L4, each named on the bottom silkscreen
-# beside it ('left' or 'right' of the pad, or 'below' it). SYS sits under each charger block's SYS pour, between the
-# 1206s' ground vias, joined by a via in the pad; VBUS_5V on the L4 bus; EXT_3V3, SCL, SDA and GND under J605 in its
-# pin order, 3.5 mm apart so their names stand apart. A name clears the pad's own silk ring (0.76 mm) by 0.15 mm; a
-# fifth field sets a 'below' name's top further down (the silkscreen pass, 15 Dec: J605's names clear its pin vias).
+# Bench test points (Seán, 15 Dec: "1. oui", Fable's default), 1.0 mm pads; on the top since 15 Dec ("Mets les points
+# de touches sur le « front »"), numbered TP1 to TP8 as on Burrito ("3. Les autres numéroter"), each number beside its
+# pad ('left', 'right', 'above' or 'below'; 'up' reads upwards on the right) and the list on the back. SYS sits in each
+# charger block's SYS pour on L1, which joins it; EXT_3V3, SCL and SDA, in J605's pin order, in a column in the gap
+# west of charger 2, each fed by an L1 stub from a via on its L4 trunk line, its number clear of charger 2's pads and
+# R505's via; 5V and GND as a pair under charger 1, 5V on a via in the pad to the L4 VBUS_5V pour,
+# GND on one to the L2 plane. ref: (x, y, label, side[, gap]); a gap counts from the pad's centre to the label's box.
+_TPX = 22.1                                     # the I2C column's x; its trunk lines run at x 20.6, 21.0 and 21.4 on L4
 TP_TEMPLATE = {
-    **{f'TP{k}01': (13.1 + FLOOR[k]['block_left'] - FLOOR[1]['block_left'],
-                    21.6 + FLOOR[k]['block_top'] - FLOOR[1]['block_top'], f'SYS\n{ch}', 'below')
-       for k, ch in ((1, 'AV'), (2, 'ACT'), (3, 'CATS'))},
-    'TP401': (34.0, 35.0, '5V', 'right'),
-    **{f'TP60{k}': (25.0 + 3.5 * (k - 1), 40.5, name, 'below', 1.55)
-       for k, name in enumerate(('3V3', 'SCL', 'SDA', 'GND'), 1)},
+    **{f'TP{k}': (13.1 + FLOOR[k]['block_left'] - FLOOR[1]['block_left'],
+                  26.5 + FLOOR[k]['block_top'] - FLOOR[1]['block_top'], f'TP{k}', 'left') for k in (1, 2, 3)},
+    'TP4': (15.2, 37.3, 'TP4', 'left'),
+    **{f'TP{k}': (_TPX, 18.8 + 2.2 * (k - 5), f'TP{k}', 'right') for k in (5, 6, 7)},
+    'TP8': (17.4, 37.3, 'TP8', 'right'),
 }
+# Two plated M3 holes (Seán, 15 Dec, on the render: "Tu peux mettre les trous ici"; D-15Dec.3, replacing D-14Dec.3):
+# top right beside J603 and bottom left, each where its 5.5 mm GND ring (an ISO 14580 M3 head) stays out of the
+# 4 mm rail bands and clear of every part and track. Board-only footprints, on GND.
+MOUNTING_HOLES = {'H1': (53.0, 6.5), 'H2': (7.0, 42.6)}
+WASHER = 4.0                     # D-4Dec.13, 3: outer-layer signal copper, courtyards and silk keep out of this radius
 # Connector silkscreen (Seán, 15 Dec: "2. oui", Fable's default): each connector's name, 1 mm, and a filled triangle
 # pointing at pin 1. Offsets from pin 1's pad centre, board mm; a label's edge sits there ('left': text ends at it,
 # 'right': text starts at it, 'centre'). AV's name sits left of its pins (AV OUT is on their right); ACT's and CATS's
@@ -115,7 +122,26 @@ CONNECTOR_SILK = {
 # the connectors' outlines stop short of the edge their faces sit on; where two parts' lines come closer than 0.15 mm
 # (KiCad's silk clearance), the later reference's line goes (the charger dividers' R n01 and R n04, side by side).
 SILK_EDGE, SILK_GAP = 0.3, 0.15
-BOARD_TEXT = dict(text='CHURRO\nR1.0', left=4.8, y=41.0, size=1.0)   # Burrito's form, "BURRITO R1.0", in two lines
+BOARD_TEXT = dict(text='CHURRO\nR1.0', left=49.8, y=16.5, size=1.0)  # Burrito's form, "BURRITO R1.0", in two lines
+# Waves under the board's name (Seán, 15 Dec: "Pourrais-tu dessiner sur la carte? Des ondes?"): three sine waves, one
+# per charge channel, a third of a period apart like three phases. Name and waves sit in the free strip right of U503,
+# under CATS (x 49.75 to 55.5); H2 took their first place, bottom left. Board mm; 0.15 mm line (D-4Dec.10).
+BOARD_WAVES = dict(left=50.0, periods=2.5, wavelength=2.0, amplitude=0.4, rows=(19.1, 20.3, 21.5), width=0.15,
+                   step=0.05)
+# The back's silkscreen, in Burrito's form (Seán, 15 Dec: "remplisse la sérigraphie comme sur Burrito ... et ajoutes un
+# « legend » et texte graphique comme CHURRO et au « back »", and "Oui exactement !" to the list): the name in TeX Gyre
+# Heros Bold over its subtitle, IF FOUND, HOUSTON, the ULAS HiPR logo, the test point legend, the parts list, a churro
+# drawn here, and waves over the rest. Laid out by layout/art_back.py; the font and logo are Burrito's
+# (hardware/burrito/layout/art). The parts are the schematic's (D-14Dec.9, D-14Dec.11, D-14Dec.12).
+BACK_ART = dict(
+    name='CHURRO',
+    lines=['OGMA 2 POWER BOARD   R1.0   2026-12', 'ULAS HiPR'],
+    found=['IF FOUND IN A FIELD, IT IS OURS:', 'ULAS HiPR, UNIVERSITY OF LIMERICK'],
+    houston='HOUSTON, WE HAVE A CHURRO',
+    specs=['CHARGE  3x BQ25886, 2S boost', 'MONITOR  3x INA237, ADS1115', 'STATUS  TCA9535, 3 LEDs',
+           'INPUT  5 V, 5 A fuse, SMBJ6.0A', 'PCB  4 LAYERS, 1.6 mm, 60 x 48 mm'],
+    title_font='fonts/texgyreheros-bold.otf', logo='ulas-hipr-logo.png',
+    over_vias=True)                  # D-16Dec.1: the back's art crosses the filled, capped vias, as on Burrito
 # The STAT and PG pull-ups beside the TCA9535's pins (15 Dec, for routing stage 3; they carry no distance row, NO_ROW):
 # each 0402 level with its pin, signal pad (2) towards it, in two staggered columns so the second column's traces pass
 # between the first's parts. ref: (U505 pin, x offset of the resistor's centre from the pin's centre), at 0 degrees.
@@ -275,7 +301,6 @@ CHARGER_COPPER = [
     dict(net='VBUS', via=(9.375, 34.87), d=0.6, drill=0.3),
     dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.42), (10.2, 33.595)]),
     dict(net='VBUS', layer='B.Cu', w=1.0, path=[(9.375, 34.87), (10.6, 36.095), (10.6, 37.6)]),
-    dict(net='SYS', via=(13.1, 21.6), **_GV),             # in TP n01's pad, on L4 under the SYS pour
 ]
 # Routing stage 2, the charger block's subcircuits (Seán, 15 Dec: "1. allez !": block 1 alone first, then a stop
 # before copying them to blocks 2 and 3; "nothing global", so STAT, PG and TS end at their own via, where the routes
@@ -392,20 +417,19 @@ KELVIN_COPPER = [
 # (TI ADS1115 11.1) and takes U502's A1 strap; each INA237's VS pin joins its address strap under its body.
 _IV, _IS, _IC = '/EXT_3V3', '/SDA', '/SCL'
 I2C_COPPER = [
-    # Bottom: J605, U505, C601, C505, the test points (TP601 and TP602 by a via in the pad, TP603 on L4).
+    # Bottom: J605, U505, C601, C505.
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(25.875, 43.05), (25.875, 41.625), (25.0, 40.75), (24.05, 40.75),
          (23.85, 40.55), (23.85, 39.8)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 39.925), (23.85, 39.925)]),
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 38.905), (21.933, 39.925)]),
-    dict(net=_IC, layer='F.Cu', w=0.15, path=[(27.125, 43.05), (27.125, 41.375), (28.0, 40.5), (28.5, 40.5)]),
+    dict(net=_IC, layer='F.Cu', w=0.15, path=[(27.125, 43.05), (27.125, 41.85)]),
     dict(net=_IS, layer='F.Cu', w=0.15, path=[(28.375, 43.05), (28.375, 41.35)]),
     dict(net=_IS, layer='F.Cu', w=0.15, path=[(21.933, 40.575), (23.05, 40.575)]),
     dict(net=_IC, layer='F.Cu', w=0.15, path=[(21.933, 41.225), (23.05, 41.225)]),
     *[dict(net=n, via=v, **_SV) for n, v in (
-        (_IV, (25.0, 40.75)), (_IC, (28.5, 40.5)), (_IC, (27.125, 41.85)), (_IS, (28.375, 41.35)),
+        (_IC, (27.125, 41.85)), (_IS, (28.375, 41.35)),
         (_IV, (23.05, 39.925)), (_IS, (23.05, 40.575)), (_IC, (23.05, 41.225)))],
-    dict(net=_IS, layer='B.Cu', w=0.15, path=[(32.0, 40.5), (31.15, 41.35), (28.375, 41.35), (23.825, 41.35),
-         (23.05, 40.575)]),
+    dict(net=_IS, layer='B.Cu', w=0.15, path=[(28.375, 41.35), (23.825, 41.35), (23.05, 40.575)]),
     dict(net=_IC, layer='B.Cu', w=0.15, path=[(27.125, 41.85), (23.675, 41.85), (23.05, 41.225)]),
     # The pull-ups' 3V3 pads.
     dict(net=_IV, layer='F.Cu', w=0.15, path=[(21.933, 38.905), (13.94, 38.905), (13.74, 39.105), (13.74, 41.875)]),
@@ -617,5 +641,12 @@ _SW_KEEP = [(10.5, 29.1), (15.24, 29.1), (15.24, 31.4), (10.5, 31.4)]
 RULE_AREAS += [dict(name=f'No L4 track or pour under charger {k}\'s L3 SW link', layers=('B.Cu',), tracks_only=True,
                     poly=[(x + BLOCK_SHIFT[k][0], y + BLOCK_SHIFT[k][1]) for x, y in _SW_KEEP]) for k in CHANNEL]
 SOLID_PADS = ('U101', 'U201', 'U301')
-TEST_COPPER = [dict(net='GND', via=TP_TEMPLATE['TP604'][:2], **_GV)]     # TP604's pad to the L2 plane
+# The test points' copper (TP_TEMPLATE): TP4 and TP8 by a via in the pad; TP5 to TP7 by a via on their L4 trunk line
+# and an L1 stub to the pad. TP1 to TP3 sit in their SYS pours.
+TEST_COPPER = [dict(net='/VBUS_5V', via=TP_TEMPLATE['TP4'][:2], **_SV),
+               dict(net='GND', via=TP_TEMPLATE['TP8'][:2], **_GV),
+               *[e for k, (net, tx) in {5: (_IV, 20.6), 6: (_IC, 21.4), 7: (_IS, 21.0)}.items()
+                 for e in (dict(net=net, via=(tx, TP_TEMPLATE[f'TP{k}'][1]), **_SV),
+                           dict(net=net, layer='F.Cu', w=0.15, path=[(tx, TP_TEMPLATE[f'TP{k}'][1]),
+                                                                      TP_TEMPLATE[f'TP{k}'][:2]]))]]
     # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)

@@ -102,6 +102,12 @@ def prop(k, v, x, y, hide=True):
           (size 1.27 1.27)){h}))\n'''
 
 
+# The test points are numbered TP1 to TP8 across the sheets, as on Burrito (Seán, 15 Dec: "3. Les autres numéroter"),
+# not by sheet like every other part: (instance number, reference in its sheet) -> board reference.
+TP_REFS = {(1, 'TP1'): 'TP1', (2, 'TP1'): 'TP2', (3, 'TP1'): 'TP3', (4, 'TP1'): 'TP4',
+           (6, 'TP1'): 'TP5', (6, 'TP2'): 'TP6', (6, 'TP3'): 'TP7', (6, 'TP4'): 'TP8'}
+
+
 def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, title=None, comment=None):
     """sheet_paths: list of (instance path, reference prefix number), e.g. ('/root/sheet', 1)."""
     PARTS_ = parts or PARTS
@@ -150,6 +156,7 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
         body += '    (instances\n      (project "Churro"\n'
         for path, n in sheet_paths:
             r = re.sub(r'\d+$', '', ref) + f'{n}{int(re.sub(r"^#?[A-Z]+", "", ref)):02d}'
+            r = TP_REFS.get((n, ref), r)
             body += f'        (path "{path}"\n          (reference "{r}")\n          (unit 1))\n'
         body += '      )\n    )\n  )\n'
         out.append(body)

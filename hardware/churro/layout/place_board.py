@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pcbnew as K
 from shapely.affinity import translate as _tr
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
@@ -349,7 +349,7 @@ for ref, kw in order:
 print('\n'.join(report))
 if failed:
     print('NO ROOM:', failed)
-left = [r for r in fps if r not in placed and r not in spec.TP_TEMPLATE      # test points go on L4 below
+left = [r for r in fps if r not in placed and r not in spec.TP_TEMPLATE      # test points go on below
         and r not in spec.TS_SERIES_TEMPLATE]                               # and the TS resistors after the pull-ups
 if left:
     print('not placed:', left)
@@ -386,20 +386,38 @@ def triangle(x, y, point, layer=K.F_SilkS, s=0.3):
     board.Add(sh)
 
 
-# The test points on L4, each named beside it on the bottom silkscreen (spec.TP_TEMPLATE)
+# The test points on the top, each numbered beside it (spec.TP_TEMPLATE)
 tps = {}
 for ref, (x, y, name, side, *gap) in spec.TP_TEMPLATE.items():
     gap = gap[0] if gap else 0.95
     put(ref, x, y, 0)
-    fps[ref].SetLayerAndFlip(K.B_Cu)
-    put(ref, x, y, 0)
-    tps[ref] = polyset(fps[ref].GetCourtyard(K.B_CrtYd))
-    lx, ly = {'left': (x - 0.95, y), 'right': (x + 0.95, y), 'below': (x, y)}[side]    # past the 0.76 mm ring
-    tx = silk(name, lx, ly, K.B_SilkS, side='centre' if side == 'below' else side)
-    if side == 'below':                         # the name's box starts 0.95 mm (or gap) below the pad's centre
-        top = K.ToMM(tx.GetBoundingBox().GetTop()) - OY
-        tx.SetPosition(K.VECTOR2I(tx.GetPosition().x, tx.GetPosition().y + MM(y + gap - top)))
-report.append(f'{len(tps)} test points on L4: ' + ', '.join(tps))
+    tps[ref] = polyset(fps[ref].GetCourtyard(K.F_CrtYd))
+    lx, ly = {'left': (x - 0.95, y), 'right': (x + 0.95, y)}.get(side, (x, y))     # past the 0.76 mm ring
+    tx = silk(name, lx, ly, K.F_SilkS, side=side if side in ('left', 'right') else 'centre')
+    if side == 'up':
+        tx.SetTextAngleDegrees(90)
+    ps = K.SHAPE_POLY_SET()                     # the box silkcheck.py measures
+    tx.TransformShapeToPolygon(ps, K.F_SilkS, 0, MM(0.002), K.ERROR_INSIDE)
+    bb = ps.BBox()
+    l, t, r, btm = (K.ToMM(bb.GetLeft()) - OX, K.ToMM(bb.GetTop()) - OY, K.ToMM(bb.GetRight()) - OX,
+                    K.ToMM(bb.GetBottom()) - OY)
+    dx, dy = {'below': (0, y + gap - t), 'above': (0, y - gap - btm), 'up': (x + gap - l, y - (t + btm) / 2),
+              'left': (x - gap - r, 0), 'right': (x + gap - l, 0)}.get(side, (0, 0))
+    # the box starts 0.95 mm (or gap) from the pad's centre, past the 0.76 mm ring
+    tx.SetPosition(K.VECTOR2I(tx.GetPosition().x + MM(dx), tx.GetPosition().y + MM(dy)))
+# The mounting holes (spec.MOUNTING_HOLES): board-only footprints, their pad on GND
+gnd = board.FindNet('GND')
+for ref, (x, y) in spec.MOUNTING_HOLES.items():
+    h = K.FootprintLoad(f'{LIBS}/MountingHole.pretty', 'MountingHole_3.2mm_M3_ISO14580_Pad')
+    h.SetReference(ref)
+    h.Reference().SetVisible(False)
+    board.Add(h)
+    h.SetPosition(K.VECTOR2I(MM(OX + x), MM(OY + y)))
+    for q in h.Pads():
+        q.SetNet(gnd)
+    fps[ref] = h
+    placed[ref] = polyset(h.GetCourtyard(K.F_CrtYd))
+report.append(f'{len(tps)} test points on the top: ' + ', '.join(tps) + '; holes ' + ', '.join(spec.MOUNTING_HOLES))
 # Each connector's name and a pin-1 triangle (spec.CONNECTOR_SILK), and the board's name (spec.BOARD_TEXT)
 for ref, c in spec.CONNECTOR_SILK.items():
     p1 = next(p for p in fps[ref].Pads() if p.GetNumber() == '1').GetPosition()
@@ -408,6 +426,20 @@ for ref, c in spec.CONNECTOR_SILK.items():
     triangle(px + c['mark'][0], py + c['mark'][1], c['point'])
 bt = spec.BOARD_TEXT
 silk(bt['text'], bt['left'], bt['y'], K.F_SilkS, size=bt['size'], side='right')
+wv = spec.BOARD_WAVES                             # three sine waves, 120 degrees apart, as short straight lines
+n = round(wv['periods'] * wv['wavelength'] / wv['step'])
+for k, yc in enumerate(wv['rows']):
+    pts = [(wv['left'] + i * wv['step'],
+            yc - wv['amplitude'] * math.sin(2 * math.pi * (i * wv['step'] / wv['wavelength'] - k / 3)))
+           for i in range(n + 1)]
+    for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+        sh = K.PCB_SHAPE(board)
+        sh.SetShape(K.SHAPE_T_SEGMENT)
+        sh.SetStart(K.VECTOR2I(MM(OX + xa), MM(OY + ya)))
+        sh.SetEnd(K.VECTOR2I(MM(OX + xb), MM(OY + yb)))
+        sh.SetWidth(MM(wv['width']))
+        sh.SetLayer(K.F_SilkS)
+        board.Add(sh)
 left = [r for r in fps if r not in placed and r not in tps and r not in spec.TS_SERIES_TEMPLATE]
 print('test points and silkscreen added; still not placed:', left or 'none')
 # The STAT and PG pull-ups beside the TCA9535's pins (spec.PULLUP_TEMPLATE). Moved after the greedy pass, so no
@@ -488,11 +520,12 @@ for a in placed:
 
 
 def tidy_silk():
-    """Footprint silk lines (spec.SILK_EDGE, SILK_GAP): each line is cut to stay SILK_EDGE inside the board edge,
-    its round ends included, and dropped if nothing is left; then, of two parts' lines closer than SILK_GAP, the later
-    reference's goes. Prints what it changed."""
+    """Footprint silk lines (spec.SILK_EDGE, SILK_GAP, WASHER): each line is cut to stay SILK_EDGE inside the board
+    edge and out of each mounting hole's washer circle, its round ends included, and dropped if nothing is left; then,
+    of two parts' lines closer than SILK_GAP, the later reference's goes. Prints what it changed."""
+    washers = unary_union([Point(c).buffer(spec.WASHER, 64) for c in spec.MOUNTING_HOLES.values()])
     inner = lambda w: box(spec.SILK_EDGE + w / 2, spec.SILK_EDGE + w / 2, W - spec.SILK_EDGE - w / 2,
-                          LENGTH - spec.SILK_EDGE - w / 2)
+                          LENGTH - spec.SILK_EDGE - w / 2).difference(washers.buffer(w / 2 + 0.001, 64))
     cut, gone = [], []
     lines = []
     for f in sorted(fps.values(), key=lambda f: f.GetReference()):
@@ -509,13 +542,19 @@ def tidy_silk():
                 gone.append(f.GetReference())
                 continue
             if keep.length < seg.length - 1e-6:
-                (x0, y0), (x1, y1) = keep.coords[0], keep.coords[-1]
-                d.SetStart(K.VECTOR2I(round((OX + x0) * 1e6), round((OY + y0) * 1e6)))
-                d.SetEnd(K.VECTOR2I(round((OX + x1) * 1e6), round((OY + y1) * 1e6)))
+                parts = [p for p in getattr(keep, 'geoms', [keep]) if p.geom_type == 'LineString' and p.length > 1e-6]
+                for k, p in enumerate(parts):         # a line the washer splits goes on as two
+                    dd = d if k == 0 else d.Duplicate().Cast()
+                    (x0, y0), (x1, y1) = p.coords[0], p.coords[-1]
+                    dd.SetStart(K.VECTOR2I(round((OX + x0) * 1e6), round((OY + y0) * 1e6)))
+                    dd.SetEnd(K.VECTOR2I(round((OX + x1) * 1e6), round((OY + y1) * 1e6)))
+                    if k:
+                        f.Add(dd)
+                    lines.append((f.GetReference(), dd, dd.GetLayer(), p.buffer(w / 2)))
                 cut.append(f.GetReference())
-                seg = keep
+                continue
             lines.append((f.GetReference(), d, d.GetLayer(), seg.buffer(w / 2)))
-    print(f'silk at the edge: {len(cut)} lines cut, {len(gone)} dropped, on', sorted(set(cut + gone)) or 'none')
+    print(f'silk at the edge and the washers: {len(cut)} lines cut, {len(gone)} dropped, on', sorted(set(cut + gone)) or 'none')
     drop = {}
     for i, (ra, da, la, ga) in enumerate(lines):
         for rb, db, lb_, gb in lines[i + 1:]:
