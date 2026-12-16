@@ -127,8 +127,9 @@ switched by Burrito's own enable loop (D-14Dec.8). Charging is on board, through
 umbilical: a 5 V charge bus and one standalone BQ25886 boost charger per 2S pack, set
 by resistors, with the pack and its load on the charger's BAT pin (D-14Dec.9,
 [14 Dec pass](docs/briefs/churro-2s-pass.md)). The chargers hold full packs on the
-rail; they do not balance them. The input is protected by a fuse and a TVS
-(D-14Dec.11). Three status LEDs (green, white, amber) sit on the TCA9535, the one
+rail; they do not balance them. Each charger's input limit is 1.01 A, so the three draw 3.0 A of
+the 5 A fuse (D-16Dec.5); each stops charging below 0 °C and above 60 °C by its own TS window
+(D-16Dec.3). The input is protected by a fuse and a TVS (D-14Dec.11). Three status LEDs (green, white, amber) sit on the TCA9535, the one
 thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER0064
 (5–8.4 V) straight off 2S, PROP fused at 20 A and ACT at 25 A at the pack (D-14Dec.13).
 
@@ -155,7 +156,7 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 
 | Interface | Contract |
 | --- | --- |
-| Croí ↔ Foinse | J101 takes Churro's AV feed, the same lead as a pack (D-27Nov.3). J102 is a 6-pin JST GH external port (D-27Nov.3, D-1Dec.5): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault from Churro), 6 `EXT_IO1` (power hold to Churro); an I²C sensor can plug in instead. Was the Samtec MPT/MPS-08 pair. |
+| Croí ↔ Foinse | J101 takes Churro's AV feed, the same lead as a pack (D-27Nov.3). J102 is a 6-pin JST GH external port (D-27Nov.3, D-1Dec.5): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT: read 0x20, D-16Dec.4), 6 `EXT_IO1` (power hold to Churro); an I²C sensor can plug in instead. Was the Samtec MPT/MPS-08 pair. |
 | Pack or Churro, J101 | Molex Nano-Fit 1053111102; footprint from Molex drawing SD-105311-100 (capture step 15) |
 | Pyro arm J6101 | The one arm for all three channels (D-1Dec.10), behind F6101: Molex Mini-Fit Jr. 39281023, 2-way, to an external maintained switch (D-21Nov.12). Must not mate the PROP or ACT harness connectors (no longer on Churro, D-14Dec.10) or the enable loops (D-19Nov.5) |
 | Outputs J6601 | Micro-Fit 430450600: 1/2/3 high sides, 4/5/6 returns through each channel's low side |

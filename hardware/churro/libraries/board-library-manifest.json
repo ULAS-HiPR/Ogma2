@@ -367,9 +367,11 @@
     "libraries/3d/Inductor_SMD.3dshapes/L_1008_2520Metric.step": "668211b41c20173a79370d5022674ffbcde71227caefcb073f67734f4f34ba90",
     "libraries/3d/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step": "a646c6d12cb755388a0f8117cb2db6477affd8d99505d30498acc9e2276266c2",
     "libraries/3d/Fuse.3dshapes/Fuse_Littelfuse-NANO2-451_453.step": "84dd8954b74cc3f51e164b6c18b7b71276352ef166e92f7c6af1076f325e8e76",
-    "libraries/MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod": "a3414ba87499199e7e57688cd0854e85dad1f8988680dc394a2d634ebfecef30"
+    "libraries/MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod": "a3414ba87499199e7e57688cd0854e85dad1f8988680dc394a2d634ebfecef30",
+    "Capacitor_Tantalum_SMD.pretty/CP_EIA-3528-21_Kemet-B.kicad_mod": "f723534713293d9b414a29d8539e46d5150f9ebe6c336e03c5089b077ab14c0d",
+    "3d/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step": "dfe18bc321e2772dd597027a289d8e13b7b6f0320cfdd8f41c4492bdfe9f7f0c"
   },
-  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3).",
+  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3). 2026-12-16: CP_EIA-3528-21_Kemet-B and its model for C602, the AV pack's DNP damping capacitor (D-16Dec.7).",
   "symbol_count_definition": "Distinct symbol library IDs used by physical components in the native XML; excludes ERC flags.",
   "models_added_2026-12-15": [
     {
@@ -443,6 +445,22 @@
       "file": "MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod",
       "sha256": "a3414ba87499199e7e57688cd0854e85dad1f8988680dc394a2d634ebfecef30",
       "source": "https://raw.githubusercontent.com/KiCad/kicad-footprints/master/MountingHole.pretty/MountingHole_3.2mm_M3_ISO14580_Pad.kicad_mod (KiCad 5-era file), saved by KiCad 9.0.8 with the board-only attribute",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    }
+  ],
+  "footprints_added_2026-12-16": [
+    {
+      "file": "Capacitor_Tantalum_SMD.pretty/CP_EIA-3528-21_Kemet-B.kicad_mod",
+      "sha256": "f723534713293d9b414a29d8539e46d5150f9ebe6c336e03c5089b077ab14c0d",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-footprints/master/Capacitor_Tantalum_SMD.pretty/CP_EIA-3528-21_Kemet-B.kicad_mod (KiCad 5-era file), saved by KiCad 9.0.8, model pointed inside the repo",
+      "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    }
+  ],
+  "models_added_2026-12-16": [
+    {
+      "file": "3d/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step",
+      "sha256": "dfe18bc321e2772dd597027a289d8e13b7b6f0320cfdd8f41c4492bdfe9f7f0c",
+      "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step",
       "licence": "KiCad libraries (KICAD-LICENSE.md)"
     }
   ]

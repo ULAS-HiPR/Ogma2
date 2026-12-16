@@ -113,7 +113,7 @@ CONNECTOR_SILK = {
     'J601': dict(text='AV', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
     'J602': dict(text='ACT', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
     'J603': dict(text='CATS', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
-    'J604': dict(text='AV OUT', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
+    'J604': dict(text='AV\nOUT', at=(-1.0, 2.95), side='left', mark=(-1.25, 0.0), point='right', spacing=0.85),  # beside its own pins, clear of J601 (cold read)
     'J401': dict(text='5V IN', at=(1.0, -4.0), side='right', mark=(1.25, 0.0), point='left'),
     'J605': dict(text='I2C', at=(6.125, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
 }
@@ -155,7 +155,11 @@ from pathlib import Path as _Path                                               
 _pin = _ilu.spec_from_file_location('pinned', _Path(__file__).with_name('pinned.py'))
 _pinned = _ilu.module_from_spec(_pin)
 _pin.loader.exec_module(_pinned)
-PINNED = _pinned.PINNED
+PINNED = dict(_pinned.PINNED)
+# The cold read's new parts (16 Dec 2026): R521, the one pull-down for U505's seven unused inputs, left of pin 11 with its
+# pad 1 towards the pin; C602, the AV pack's damping footprint (DNP, D-16Dec.7), in the PACK_AV pour under J601, the
+# one free spot on the AV pack's node, its + pad towards R501.
+PINNED.update({'R521': (14.2, 46.425, 180), 'C602': (7.0, 15.25, 180)})
 # The TS series resistors (Seán, 15 Dec, "1. oui"), placed after the greedy pass so no other part moves: R518 (AV)
 # upright in the gap west of U504, its pad 2 level with pin 4; R519 (ACT) and R520 (CATS) flat in the pocket above
 # U504, between J604's and J602's pins, each where its line passes. ref: (centre x, y, the side pad 1 (TS) faces).
@@ -238,10 +242,12 @@ NEAR += [
     dict(rule='part_to_pins', part='F401', ic='J401', mm=5.0, src='the fuse on the line from the connector; 5 mm [J]'),
     dict(rule='part_to_pins', part='C401', ic='D401', mm=10.0, src='bulk by the TVS against the cable; 10 mm [J]'),
     dict(rule='part_to_pins', part='C601', ic='J605', pin=1, mm=3.0, src='bulk where Burrito\'s 3.3 V arrives; 3 mm [J]'),
+    dict(rule='part_to_pins', part='C602', ic='J601', pin=1, mm=5.0,
+         src='the AV pack\'s damping at its connector, against the lead\'s inductance (D-16Dec.7); 5 mm [J]'),
 ]
 # Parts with no distance row, and why (Seán, 14 Dec: the pull-ups carry none; LEDs and MOSFETs are not passives
 # serving a chip's pin): R506-R511 (STAT and PG pull-ups, slow DC).
-NO_ROW = ('R506', 'R507', 'R508', 'R509', 'R510', 'R511')
+NO_ROW = ('R506', 'R507', 'R508', 'R509', 'R510', 'R511', 'R521')    # R521: the unused inputs' pull-down, DC
 
 # ---------------------------------------------------------------------------------------------------------------
 # Hard copper, routing stage 1 (Seán, 15 Dec 2026: "2. Oui" to routing band by band, the hard copper first; the
@@ -296,10 +302,12 @@ CHARGER_COPPER = [
         (9.375, 36.42))],                                    # Cn01
     # VBUS: pin 23 is boxed in by Cn02 and pin 24, so it leaves through a via beside the pin (0.35/0.2) and meets
     # Cn01 and the L4 bus there; Cn01 takes a via in its pad. Up to 1.22 A per charger (ILIM, D-14Dec.9).
-    dict(net='VBUS', layer='F.Cu', w=0.25, path=[(10.812, 33.595), (10.2, 33.595)]),
-    dict(net='VBUS', via=(10.2, 33.595), d=0.35, drill=0.2),
+    dict(net='VBUS', layer='F.Cu', w=0.25, path=[(10.812, 33.595), (10.22, 33.595)]),
+    # 0.45/0.25, not 0.35/0.2 (cold read, 16 Dec): the whole input current passes this one barrel; C n02's pad, 0.31 mm
+    # away, leaves no room for a second via or a wider one
+    dict(net='VBUS', via=(10.22, 33.595), d=0.45, drill=0.25),
     dict(net='VBUS', via=(9.375, 34.87), d=0.6, drill=0.3),
-    dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.42), (10.2, 33.595)]),
+    dict(net='VBUS', layer='B.Cu', w=0.6, path=[(9.375, 34.87), (9.375, 34.44), (10.22, 33.595)]),
     dict(net='VBUS', layer='B.Cu', w=1.0, path=[(9.375, 34.87), (10.6, 36.095), (10.6, 37.6)]),
 ]
 # Routing stage 2, the charger block's subcircuits (Seán, 15 Dec: "1. allez !": block 1 alone first, then a stop
@@ -558,7 +566,7 @@ GND_COPPER = [
     dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 40.575), (15.05, 40.575)]),
     dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 41.875), (23.05, 41.875)]),              # U505 A0
     dict(net=_G, layer='F.Cu', w=0.15, path=[(16.207, 47.075), (15.05, 47.075)]),              # U505 GND
-    dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 37.945), (21.5, 37.945), (21.3, 38.145), (21.3, 38.3)]),  # C505
+    dict(net=_G, layer='F.Cu', w=0.15, path=[(21.933, 37.945), (21.655, 37.945), (21.3, 38.3)]),  # C505
     dict(net=_G, layer='F.Cu', w=0.15, path=[(29.625, 43.05), (29.625, 41.95)]),               # J605 pin 4
     dict(net=_G, layer='F.Cu', w=0.15, path=[(38.4, 40.493), (38.4, 41.1)]),                   # R515
     dict(net=_G, layer='F.Cu', w=0.15, path=[(44.96, 45.502), (44.96, 46.3)]),                 # R517
@@ -640,7 +648,9 @@ STACKUP = [('F.Cu', 'copper', 0.041, None), ('dielectric 1', 'prepreg', 0.2, '76
 _SW_KEEP = [(10.5, 29.1), (15.24, 29.1), (15.24, 31.4), (10.5, 31.4)]
 RULE_AREAS += [dict(name=f'No L4 track or pour under charger {k}\'s L3 SW link', layers=('B.Cu',), tracks_only=True,
                     poly=[(x + BLOCK_SHIFT[k][0], y + BLOCK_SHIFT[k][1]) for x, y in _SW_KEEP]) for k in CHANNEL]
-SOLID_PADS = ('U101', 'U201', 'U301')
+SOLID_PADS = ('U101', 'U201', 'U301', 'J601', 'J604', 'J401')
+# J601, J604 and J401's GND pins join the L2 plane solid, not by thermal spokes (cold read, 16 Dec): Burrito's return,
+# about 6 A, and the 5 V bus's pass through them, and no outer-layer GND copper reaches them.
 # The test points' copper (TP_TEMPLATE): TP4 and TP8 by a via in the pad; TP5 to TP7 by a via on their L4 trunk line
 # and an L1 stub to the pad. TP1 to TP3 sit in their SYS pours.
 TEST_COPPER = [dict(net='/VBUS_5V', via=TP_TEMPLATE['TP4'][:2], **_SV),
@@ -650,3 +660,22 @@ TEST_COPPER = [dict(net='/VBUS_5V', via=TP_TEMPLATE['TP4'][:2], **_SV),
                            dict(net=net, layer='F.Cu', w=0.15, path=[(tx, TP_TEMPLATE[f'TP{k}'][1]),
                                                                       TP_TEMPLATE[f'TP{k}'][:2]]))]]
     # the chargers' thermal pads join the L2 plane solid (TI 11.1 item 6)
+
+# The cold read's copper (16 Dec 2026), drawn after the test points. INT (D-16Dec.4): from U505 pin 1 under the chip's
+# body on L1, a via, L4 under the I2C lines' end, a via, L1 into J605 pin 5's end (routed by a grid search, then
+# rounded to the pads). The unused inputs: a bar on the inner ends of pins 16 to 20, under the body to pin 10's inner end,
+# a bar to pin 11, and from pin 11's outer end to R521; R521's ground by its own via. C602's ground: a via in its pad.
+_IO2, _UN = '/EXT_IO2', '/Monitor/TCA_UNUSED'
+FIX_COPPER = [
+    dict(net=_IO2, layer='F.Cu', w=0.15, path=[(16.2075, 39.925), (20.85, 39.925)]),
+    dict(net=_IO2, via=(20.85, 39.925), **_SV),
+    dict(net=_IO2, layer='B.Cu', w=0.15, path=[(20.85, 39.925), (22.43, 39.925), (22.88, 39.475), (24.63, 39.475), (26.105, 40.95)]),
+    dict(net=_IO2, via=(26.105, 40.95), **_SV),
+    dict(net=_IO2, layer='F.Cu', w=0.15, path=[(26.105, 40.95), (29.25, 40.95), (30.875, 42.575), (30.875, 43.05)]),
+    dict(net=_UN, layer='F.Cu', w=0.15, path=[(21.28, 42.525), (21.28, 45.125)]),
+    dict(net=_UN, layer='F.Cu', w=0.15, path=[(21.28, 45.125), (20.63, 45.775), (16.86, 45.775), (16.86, 46.425)]),
+    dict(net=_UN, layer='F.Cu', w=0.15, path=[(14.71, 46.425), (16.2075, 46.425)]),
+    dict(net='GND', layer='F.Cu', w=0.15, path=[(13.69, 46.425), (12.95, 46.425)]),
+    dict(net='GND', via=(12.95, 46.425), **_GV),
+    dict(net='GND', via=(5.4625, 15.25), **_GV),
+]

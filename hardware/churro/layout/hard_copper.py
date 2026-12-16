@@ -112,6 +112,7 @@ print('channels:', draw(spec.CHANNEL_COPPER))
 print('between blocks:', draw(spec.BETWEEN_COPPER))
 print('input:', draw(spec.INPUT_COPPER))
 print('test points:', draw(spec.TEST_COPPER))
+print('cold read fixes:', draw(spec.FIX_COPPER))
 print('planes:', draw(spec.PLANES, tag='plane '))
 for ra in spec.RULE_AREAS:
     z = K.ZONE(b)

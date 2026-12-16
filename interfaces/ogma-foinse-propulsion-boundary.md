@@ -129,7 +129,7 @@ production third node and doesn't bridge the vehicle bus to GSE.
   | 1 | `EXT_3V3` (protected auxiliary 3.3 V, U7001) |
   | 2 / 3 | SCL / SDA |
   | 4 | GND |
-  | 5 | `EXT_IO2`: nFAULT from Churro (pin 5 since D-1Dec.5) |
+  | 5 | `EXT_IO2`: Churro's TCA9535 INT, low when a charger status changed; read 0x20 (pin 5 since D-1Dec.5; D-16Dec.4) |
   | 6 | `EXT_IO1`: power hold to Churro (D-6.3; pin 6 since D-1Dec.5) |
 
   Each ground path must carry the full alternate fault return on its own. No

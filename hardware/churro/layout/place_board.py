@@ -59,6 +59,7 @@ for c in t.iter('comp'):
     fp.Reference().SetVisible(False)            # D-14Dec.16
     fp.SetValue(c.find('value').text)
     fp.SetPath(K.KIID_PATH(c.find('sheetpath').get('tstamps') + c.find('tstamps').text.strip()))
+    fp.SetDNP(any(q.get('name') == 'dnp' for q in c.iter('property')))   # the attribute follows the symbol (C602)
     for p in fp.Pads():
         if (ref, p.GetNumber()) in pad_net:
             p.SetNet(pad_net[(ref, p.GetNumber())])
@@ -356,10 +357,11 @@ if left:
 
 
 
-def silk(text, x, y, layer, size=1.0, side='centre'):
+def silk(text, x, y, layer, size=1.0, side='centre', spacing=1.0):
     """Silkscreen text whose edge (side 'left': its right end; 'right': its left end) or centre sits at x."""
     tx = K.PCB_TEXT(board)
     tx.SetText(text)
+    tx.SetLineSpacing(spacing)
     tx.SetLayer(layer)
     tx.SetTextSize(K.VECTOR2I(MM(size), MM(size)))
     tx.SetTextThickness(MM(0.15 if size <= 1.0 else 0.18))
@@ -422,7 +424,7 @@ report.append(f'{len(tps)} test points on the top: ' + ', '.join(tps) + '; holes
 for ref, c in spec.CONNECTOR_SILK.items():
     p1 = next(p for p in fps[ref].Pads() if p.GetNumber() == '1').GetPosition()
     px, py = K.ToMM(p1.x) - OX, K.ToMM(p1.y) - OY
-    silk(c['text'], px + c['at'][0], py + c['at'][1], K.F_SilkS, side=c['side'])
+    silk(c['text'], px + c['at'][0], py + c['at'][1], K.F_SilkS, side=c['side'], spacing=c.get('spacing', 1.0))
     triangle(px + c['mark'][0], py + c['mark'][1], c['point'])
 bt = spec.BOARD_TEXT
 silk(bt['text'], bt['left'], bt['y'], K.F_SilkS, size=bt['size'], side='right')
@@ -471,7 +473,7 @@ for ref, (x, y, side) in spec.TS_SERIES_TEMPLATE.items():
 # moves no routed part; the passes above still place any part the table doesn't list.
 moved = []
 for ref, (x, y, rot) in spec.PINNED.items():
-    if ref not in placed:
+    if ref not in fps:                                  # a pinned part the passes left out is put down here too
         continue
     pos = fps[ref].GetPosition()
     if (abs(K.ToMM(pos.x) - OX - x) > 1e-6 or abs(K.ToMM(pos.y) - OY - y) > 1e-6

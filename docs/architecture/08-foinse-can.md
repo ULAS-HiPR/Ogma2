@@ -74,7 +74,7 @@ Fajita converts locally"]
   no Churro change reaches Burrito (B-36).
 
 Burrito J101 (Nano-Fit): VBAT, GND, the same lead as a pack. Burrito J102 (6-pin
-JST GH): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault from Churro), 6
+JST GH): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT, D-16Dec.4), 6
 `EXT_IO1` (power hold to Churro) (D-27Nov.3, D-1Dec.5); an I²C sensor can plug in
 instead of Churro. Each ground contact must carry the full fault return, and
 the CAN reference must never become the propulsion power return: Burrito puts a

@@ -11,7 +11,7 @@ circuit detail. No target firmware exists yet. Anav owns the firmware.
 **Decided 1 December 2026, in the sheets since 2 December:** channel 3 is a plain third channel on the recovery arm, so
 the staging latch, its gate and their pins go: `NEW_FLIGHT_CLEAR_REQUEST` (PD7), `STAGE_INHIBIT_LATCHED` (PE0)
 and `STAGING_ARM_SENSE` (PD6) (D-1Dec.10). Two CAN "peer heard" LEDs on PE3 (pad 2) and PC1 (pad 16; PE8 until D-4Dec.2)
-(D-1Dec.6). The external port's fault input `EXT_IO2` is on its own flight pin, PC0 (pad 15), and I²C4 (PB8 / PB9) is `EXT_SCL` / `EXT_SDA` (D-1Dec.3). Comms PC2 (`CC_BAT_VALID`) is freed; comms reads only the VBUS divider on PA1 (D-1Dec.3, D-1Dec.9).
+(D-1Dec.6). The external port's input `EXT_IO2` is on its own flight pin, PC0 (pad 15); from Churro it is the TCA9535's INT, low until the port at 0x20 is read (D-16Dec.4), and I²C4 (PB8 / PB9) is `EXT_SCL` / `EXT_SDA` (D-1Dec.3). Comms PC2 (`CC_BAT_VALID`) is freed; comms reads only the VBUS divider on PA1 (D-1Dec.3, D-1Dec.9).
 `FLIGHT_COMMS_EN` is pulled up, so comms stays on through a flight reset: drive it open-drain, low to shed
 or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carries data only (D-1Dec.9).
 

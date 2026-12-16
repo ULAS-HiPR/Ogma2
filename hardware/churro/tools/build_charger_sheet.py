@@ -72,8 +72,8 @@ PARTS = [
     ('C12', 'Device:C', '22u 25V X6S', 'Capacitor_SMD:C_1206_3216Metric', 355.6, 63.5, {'1': 'BAT', '2': GND}, X6S),
     ('C7', 'Device:C', '4.7u 10V X7R', 'Capacitor_SMD:C_0603_1608Metric', 203.2, 139.7, {'1': 'REGN', '2': GND}, {}),
     ('C8', 'Device:C', '47n 25V X7R', 'Capacitor_SMD:C_0402_1005Metric', 177.8, 63.5, {'1': 'BTST', '2': 'SW'}, {}),
-    ('R1', 'Device:R', '909 1%', 'Resistor_SMD:R_0402_1005Metric', 50.8, 139.7, {'1': 'ILIM', '2': GND},
-     {'Note': 'IINMAX = 1110 / R = 1.22 A'}),
+    ('R1', 'Device:R', '1.10k 1%', 'Resistor_SMD:R_0402_1005Metric', 50.8, 139.7, {'1': 'ILIM', '2': GND},
+     {'Note': 'IINMAX = 1110 / R = 1.01 A; three channels 3.0 A, 61 % of F401 (D-16Dec.5)'}),
     ('R2', 'Device:R', '2.26k 1%', 'Resistor_SMD:R_0402_1005Metric', 76.2, 139.7, {'1': 'ICHGSET', '2': GND},
      {'Note': 'ICHG = R / 3810 = 0.59 A'}),
     ('R3', 'Device:R', '1M', 'Resistor_SMD:R_0402_1005Metric', 101.6, 139.7, {'1': 'VSET', '2': GND},
@@ -81,10 +81,11 @@ PARTS = [
     ('R4', 'Device:R', '5.23k 1%', 'Resistor_SMD:R_0402_1005Metric', 228.6, 139.7, {'1': 'REGN', '2': 'TS'},
      {'Note': 'RT1, TI value for 103AT, 0-60 C'}),
     ('R5', 'Device:R', '30.1k 1%', 'Resistor_SMD:R_0402_1005Metric', 254.0, 139.7, {'1': 'TS', '2': GND},
-     {'Note': 'RT2'}),    # Bench test points, 1.0 mm pads on L4 (Seán, 15 Dec: "1. oui"): SYS here; VBUS_5V on the input sheet; EXT_3V3,
+     {'Note': 'RT2. TI window: no charge below 0 C or above 60 C, 8.0 V above 45 C; the P45B charges 0 to 60 C (D-16Dec.3)'}),
+    # Bench test points, 1.0 mm pads on the front (D-15Dec.3): SYS here; VBUS_5V on the input sheet; EXT_3V3,
     # SCL, SDA and GND on the connector sheet. BAT and the pack ends are probed at the connector pins.
     ('TP1', 'Connector:TestPoint', 'SYS', 'TestPoint:TestPoint_Pad_D1.0mm', 381.0, 63.5, {'1': 'SYS'},
-     {'Note': 'Boost output, probed from the bottom'}),
+     {'Note': 'Boost output, a test point on the front (D-15Dec.3)'}),
 ]
 HIER = {'VBUS': 'input', 'BAT': 'bidirectional', 'TS': 'passive', 'STAT': 'output', 'PG': 'output'}
 
@@ -141,7 +142,7 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
     (exclude_from_sim no)
     (in_bom {'no' if lib_id == 'Connector:TestPoint' else 'yes'})
     (on_board yes)
-    (dnp no)
+    (dnp {'yes' if extra.get('DNP') == 'yes' else 'no'})
     (uuid "{u}")
 '''
         dx = 3.81 if lib_id.startswith('Device') else 0
@@ -149,7 +150,8 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
         body += prop('Reference', ref, x + dx, y - 1.27 + dy, False) + prop('Value', val, x + dx, y + 1.27 + dy, False)
         body += prop('Footprint', fp, x, y) + prop('Datasheet', '~', x, y)
         for k, v in extra.items():
-            body += prop(k, v, x, y)
+            if k != 'DNP':
+                body += prop(k, v, x, y)
         pp = pins(lib_id)
         for num in pp:
             body += f'    (pin "{num}"\n      (uuid "{uid(sid, ref, "pin", num)}"))\n'

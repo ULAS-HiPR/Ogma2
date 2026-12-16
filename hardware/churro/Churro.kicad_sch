@@ -362,7 +362,7 @@
     (uuid "1f916920-bb69-592f-a7f6-10609bb1289a"))
   (sheet
     (at 127.0 101.6)
-    (size 45.72 101.60)
+    (size 45.72 106.68)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
@@ -381,7 +381,7 @@
           (size 1.27 1.27))
         (justify left bottom)))
     (property "Sheetfile" "c03-monitor.kicad_sch"
-      (at 127.0 204.20 0)
+      (at 127.0 209.28 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -414,106 +414,113 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (pin "PACK_ACT" bidirectional
+    (pin "EXT_IO2" output
       (at 127.0 127.0 180)
+      (uuid "1118d801-41a4-50a9-b2ba-679769fc62f1")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_ACT" bidirectional
+      (at 127.0 132.08 180)
       (uuid "b98a97fb-35c8-5a3a-b246-76f0fcca32b5")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PACK_AV" bidirectional
-      (at 127.0 132.08 180)
+      (at 127.0 137.16 180)
       (uuid "77e64588-2d2e-524e-95cf-95805c9ec43b")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PACK_CATS" bidirectional
-      (at 127.0 137.16 180)
+      (at 127.0 142.24 180)
       (uuid "8a26fd99-ab18-5c19-93f6-d5902845757c")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PG_ACT" input
-      (at 127.0 142.24 180)
+      (at 127.0 147.32 180)
       (uuid "1127f283-ca95-5f02-9494-ecebc52f1876")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PG_AV" input
-      (at 127.0 147.32 180)
+      (at 127.0 152.4 180)
       (uuid "95f57261-3922-5f9a-9f31-f2e21aec2588")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PG_CATS" input
-      (at 127.0 152.4 180)
+      (at 127.0 157.48 180)
       (uuid "90d5d27b-d01d-5e2a-83d5-8e2f15893718")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "SCL" input
-      (at 127.0 157.48 180)
+      (at 127.0 162.56 180)
       (uuid "a1a4eee6-262e-5f0c-8f7f-862199792510")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "SDA" bidirectional
-      (at 127.0 162.56 180)
+      (at 127.0 167.64 180)
       (uuid "00c74abf-816b-5e15-bc4d-a245a47e3999")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "STAT_ACT" input
-      (at 127.0 167.64 180)
+      (at 127.0 172.72 180)
       (uuid "177d0523-8271-5a8a-baee-a5af8384ed62")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "STAT_AV" input
-      (at 127.0 172.72 180)
+      (at 127.0 177.8 180)
       (uuid "85863c80-21b5-5f79-9b45-73aa0292731c")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "STAT_CATS" input
-      (at 127.0 177.8 180)
+      (at 127.0 182.88 180)
       (uuid "6633a42d-f58e-5f89-98ef-7bacfa46051b")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_ACT" input
-      (at 127.0 182.88 180)
+      (at 127.0 187.96 180)
       (uuid "bcdb9d00-33c5-5f92-8acb-4b8a36cbde1b")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_AV" input
-      (at 127.0 187.96 180)
+      (at 127.0 193.04 180)
       (uuid "5db4fdfb-8f2d-5409-a1ee-2a1209a9689f")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_CATS" input
-      (at 127.0 193.04 180)
+      (at 127.0 198.12 180)
       (uuid "263db3d9-dccd-5713-b037-758e9eed0cd4")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "VBUS_5V" input
-      (at 127.0 198.12 180)
+      (at 127.0 203.2 180)
       (uuid "d2f0e0f2-f9c8-529f-a36b-bd06411e149a")
       (effects
         (font
@@ -552,106 +559,113 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "a1b91fd2-8fa1-599c-92e9-75c94b9b1b09"))
-  (label "PACK_ACT"
+  (label "EXT_IO2"
     (at 127.0 127.0 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "5729d0ec-8b36-5b89-a71c-c5158e51a179"))
+  (label "PACK_ACT"
+    (at 127.0 132.08 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "0ff3a84c-1dda-576c-86cd-563c7de907e3"))
   (label "PACK_AV"
-    (at 127.0 132.08 180)
+    (at 127.0 137.16 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "b210118a-3a9a-57c2-8bb5-db24b3802937"))
   (label "PACK_CATS"
-    (at 127.0 137.16 180)
+    (at 127.0 142.24 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "d8ef2061-d707-5ec1-8a52-79748cdc106b"))
   (label "PG_ACT"
-    (at 127.0 142.24 180)
+    (at 127.0 147.32 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "1526b723-3fd2-5fb4-8db4-497e20ef342d"))
   (label "PG_AV"
-    (at 127.0 147.32 180)
+    (at 127.0 152.4 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "ffc787f8-f631-5fd0-b98d-6b66791bfc3b"))
   (label "PG_CATS"
-    (at 127.0 152.4 180)
+    (at 127.0 157.48 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "7678bd91-0f3f-5bae-b3f1-46b330000891"))
   (label "SCL"
-    (at 127.0 157.48 180)
+    (at 127.0 162.56 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "fd491673-0e96-5e1f-9f57-4d5e6a69fed7"))
   (label "SDA"
-    (at 127.0 162.56 180)
+    (at 127.0 167.64 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "ade30570-023e-56bf-8808-a337e327980d"))
   (label "STAT_ACT"
-    (at 127.0 167.64 180)
+    (at 127.0 172.72 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "46f77b8e-4543-5a53-b255-77683881b414"))
   (label "STAT_AV"
-    (at 127.0 172.72 180)
+    (at 127.0 177.8 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "e748330e-736f-5250-a231-9aacee43b99a"))
   (label "STAT_CATS"
-    (at 127.0 177.8 180)
+    (at 127.0 182.88 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "ee1d13ee-5bcf-5dcd-9f82-a60ce8550fc0"))
   (label "TS_ACT"
-    (at 127.0 182.88 180)
+    (at 127.0 187.96 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "15c54660-8af6-5bf2-acb0-b68e6cbdcca6"))
   (label "TS_AV"
-    (at 127.0 187.96 180)
+    (at 127.0 193.04 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "e9c4b9db-8937-5883-a350-38801a752ca1"))
   (label "TS_CATS"
-    (at 127.0 193.04 180)
+    (at 127.0 198.12 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "69bba244-863a-534a-ad28-a426207a7858"))
   (label "VBUS_5V"
-    (at 127.0 198.12 180)
+    (at 127.0 203.2 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -659,7 +673,7 @@
     (uuid "9057e699-b35f-553f-842a-f0eb8a3e1a23"))
   (sheet
     (at 228.6 101.6)
-    (size 45.72 55.88)
+    (size 45.72 60.96)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
@@ -678,7 +692,7 @@
           (size 1.27 1.27))
         (justify left bottom)))
     (property "Sheetfile" "c04-connectors.kicad_sch"
-      (at 228.6 158.48 0)
+      (at 228.6 163.56 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -697,57 +711,64 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (pin "PACK_ACT" bidirectional
+    (pin "EXT_IO2" input
       (at 228.6 116.84 180)
+      (uuid "f998b337-12cb-51f9-9647-cb71c33fc238")
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (pin "PACK_ACT" bidirectional
+      (at 228.6 121.92 180)
       (uuid "92f310a7-93b1-50bd-8b55-3e70a909b856")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PACK_AV" bidirectional
-      (at 228.6 121.92 180)
+      (at 228.6 127.0 180)
       (uuid "8a73ef32-b0b8-5e20-80aa-09b9d6781782")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "PACK_CATS" bidirectional
-      (at 228.6 127.0 180)
+      (at 228.6 132.08 180)
       (uuid "a70640bd-b26f-5b21-9812-2d368e615ff9")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "SCL" output
-      (at 228.6 132.08 180)
+      (at 228.6 137.16 180)
       (uuid "13213d7a-11de-518a-800b-f3c2ccf71711")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "SDA" bidirectional
-      (at 228.6 137.16 180)
+      (at 228.6 142.24 180)
       (uuid "e9ee3bff-315e-5341-981a-f9e1fd91c744")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_ACT" passive
-      (at 228.6 142.24 180)
+      (at 228.6 147.32 180)
       (uuid "f3d8892b-f224-5087-8a1e-d62bca5d39f0")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_AV" passive
-      (at 228.6 147.32 180)
+      (at 228.6 152.4 180)
       (uuid "59db0745-293b-551b-9d70-9b2861ef380c")
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (pin "TS_CATS" passive
-      (at 228.6 152.4 180)
+      (at 228.6 157.48 180)
       (uuid "b7deb319-48e9-5786-bd52-4afd6d14510c")
       (effects
         (font
@@ -772,57 +793,64 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "b7609554-ca3a-52b3-86f1-01dae7e86485"))
-  (label "PACK_ACT"
+  (label "EXT_IO2"
     (at 228.6 116.84 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "527ea593-58fa-5bb2-af47-8e3f9c2abef5"))
+  (label "PACK_ACT"
+    (at 228.6 121.92 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "8656058e-cfe3-510d-8728-23a4febaadee"))
   (label "PACK_AV"
-    (at 228.6 121.92 180)
+    (at 228.6 127.0 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "12743bc3-5d8a-5e4c-8e16-97f7b480b3ef"))
   (label "PACK_CATS"
-    (at 228.6 127.0 180)
+    (at 228.6 132.08 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "a60fb886-ac94-5708-8b22-49dc2b6fbc13"))
   (label "SCL"
-    (at 228.6 132.08 180)
+    (at 228.6 137.16 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "ef043a22-86e9-5acf-8e12-49088a1492e1"))
   (label "SDA"
-    (at 228.6 137.16 180)
+    (at 228.6 142.24 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "f7152569-3612-519f-b15c-ab52fabd3d58"))
   (label "TS_ACT"
-    (at 228.6 142.24 180)
+    (at 228.6 147.32 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "ca18bd36-4a15-5d30-9f7b-f196b85d144e"))
   (label "TS_AV"
-    (at 228.6 147.32 180)
+    (at 228.6 152.4 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "9a7e44da-110d-5895-af78-450bf17a62c4"))
   (label "TS_CATS"
-    (at 228.6 152.4 180)
+    (at 228.6 157.48 180)
     (effects
       (font
         (size 1.27 1.27))

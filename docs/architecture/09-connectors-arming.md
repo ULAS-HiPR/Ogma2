@@ -60,7 +60,7 @@ continuity values close.
 | Ref | Part | Job | Status |
 | --- | --- | --- | --- |
 | J101 | Molex Nano-Fit 1053111102 | The 2S pack or Churro's AV feed (D-27Nov.3) | Footprint drawn from the Molex drawing (capture step 15) |
-| J102 | JST GH BM06B-GHS-TBT (D-27Nov.3; was Samtec MPT-08) | External port: Churro or an I²C sensor | 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold), in D-1Dec.5's order. Churro's battery feed is on J101 |
+| J102 | JST GH BM06B-GHS-TBT (D-27Nov.3; was Samtec MPT-08) | External port: Churro or an I²C sensor | 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT, D-16Dec.4), 6 `EXT_IO1` (hold), in D-1Dec.5's order. Churro's battery feed is on J101 |
 | J103 | Molex Micro-Fit 3.0 43650-0215 (D-22Nov.18; was JST GH) | FC battery enable | Drawn (capture step 14) |
 | J6101 | Molex Mini-Fit Jr. 39281023 (D-21Nov.12) | Arm switch, all three channels | Connector drawn; the switch part open |
 | J6102 | Removed | Was the staging arm | D-1Dec.10 |

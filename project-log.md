@@ -7377,3 +7377,36 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán, on the render: "Je l'adore: Encroyable !!"
 - Rebuilt from the netlist with no flags: silk, tracks, vias, pads, zones and fills equal to the board shown; the silk
   check 858 items, 0 misses; with `--plant` 6 misses from the 5 planted lines (the via line also crosses a pad).
+
+## 16 December 2026: Churro's cold read, and its fixes
+
+- A fresh agent read the whole board cold (Seán's "2. Oui" of 15 Dec). No DRC or fab blocker; seven findings for a
+  fix or a decision, and nits. Claude re-checked the main ones against the netlist and the board before relaying them.
+  Fable then gave a verdict on each decision. Seán, 16 Dec: "1. Défaut svp. 2. Je n'ai pas la cellule, recherche sur
+  le gh 3. Défaut svp. 4. Défaut svp. 5. Accepter 6. Défaut svp."
+- D-16Dec.3: the pack cell named in the repository is the Molicel INR21700-P45B; its data sheet allows charging from
+  0 to 60 °C, so C-12 is met by the BQ25886's own window and stays as drawn. C-12 rewritten.
+- D-16Dec.4: U505's INT drives J605 pin 5 (`EXT_IO2`), meaning "read 0x20", not "fault"; IR-2, the boundary's J102
+  table, current-system, the firmware interface and two architecture chapters say so.
+- D-16Dec.5: no ground supply is named anywhere, so F401 stays 5 A and each ILIM resistor goes from 909 Ω to 1.10 kΩ:
+  1.01 A each, 3.0 A in all.
+- D-16Dec.6: the pack-side ceramics stay, no fuse on Churro.
+- D-16Dec.7: C602, a DNP EIA 3528 footprint for a polymer capacitor on the AV pack's node. No spot on CHG_AV clears
+  the courtyards, so it sits on PACK_AV under J601, on the pack side of the 5 mΩ shunt. Footprint and model from
+  KiCad's library, in the manifest.
+- Fixes with no decision: R521, one 10 kΩ pull-down for U505's seven unused inputs, joined under the chip's body
+  (the TCA9535 has no pull-ups; with all seven inputs, one resistor does the job of seven); each charger's VBUS via
+  goes from 0.35/0.2 to 0.45/0.25 (C n02's pad leaves room for neither a second via nor a bigger one at 0.2 mm
+  drill); J601, J604 and J401's GND pins join the L2 plane solid; "AV OUT" in two lines beside J604's own pins; the
+  0.155 mm jog at C505 gone; stale sheet notes (F1, U1 to U4, "probed from the bottom", "on L4") put right.
+- Pipeline: a part listed in spec.PINNED that the passes leave out is now put down by the pin loop; the placer copies
+  the DNP flag onto the footprint, so parity holds for C602. The INT route was found by a small grid router
+  (0.05 mm, three layers) and written into spec.FIX_COPPER by hand.
+- Decision 1 (connectors that take each other's leads) is not done. Fable's default, J601 with six circuits, assumes
+  a Micro-Fit plug can't enter a larger Micro-Fit header; neither Molex's text nor KiCad says so, and the drawings
+  are images. Open for Seán.
+- Checks: ERC 0; DRC no errors, parity clean, 0 unconnected (the 8 accepted `lib_footprint_mismatch`); distance rows
+  110 in 94, 0 misses; silkscreen 863 items, 0 misses (planted misses caught); weird 0, junctions 0, tees none,
+  dupvia 0 over 407 segments and 215 vias. Board: 405 pads, 215 vias, 68 nets.
+- Seán, 16 Dec, on decision 1: "1.a": the connector question waits for a test with real Micro-Fit 2, 4 and 6 circuit
+  parts, every wrong plug in every wrong header; the board's connectors stay as they are until then.

@@ -11,19 +11,19 @@ PARTS = [
      50.8, 101.6, {'1': 'VIN_RAW', '2': GND},
      {'Note': 'J801, umbilical charge pair: keyed, latching, horizontal on a long edge (D-14Dec.1). Part with the vehicle owner'}),
     ('F1', 'Device:Fuse', '5A fast', 'Fuse:Fuse_Littelfuse-NANO2-451_453', 101.6, 88.9, {'1': 'VIN_RAW', '2': 'VBUS_5V'},
-     {'MPN': 'Littelfuse 0451005.MRL', 'Note': 'Three channels draw 3.7 A at most (ILIM 1.22 A each)'}),
+     {'MPN': 'Littelfuse 0451005.MRL', 'Note': 'Three channels draw 3.0 A at most (ILIM 1.01 A each), 61 % of the rating (D-16Dec.5)'}),
     ('D1', 'Device:D_Zener', 'SMBJ6.0A', 'Diode_SMD:D_SMB', 152.4, 101.6, {'1': 'VBUS_5V', '2': GND},
-     {'Note': 'TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high or reversed, so F1 opens (D-14Dec.11)'}),
+     {'Note': 'TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high or reversed, so F401 opens (D-14Dec.11)'}),
     ('C1', 'Device:C_Polarized', '100u 16V', 'Capacitor_SMD:CP_Elec_6.3x7.7', 177.8, 101.6, {'1': 'VBUS_5V', '2': GND},
      {'Note': 'Bulk against the cable inductance on a hot plug'}),
     ('TP1', 'Connector:TestPoint', 'VBUS_5V', 'TestPoint:TestPoint_Pad_D1.0mm', 228.6, 101.6, {'1': 'VBUS_5V'},
-     {'Note': 'Bench test point on L4, after F1 (Seán, 15 Dec)'}),
+     {'Note': 'Bench test point on the front, after F401 (D-15Dec.3)'}),
     ('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', 127.0, 81.28, {'1': 'VBUS_5V'}, {}),
     ('#FLG2', 'power:PWR_FLAG', 'PWR_FLAG', '', 127.0, 121.92, {'1': GND}, {}),
 ]
 HIER = {'VBUS_5V': 'output'}
 NOTES = ['The umbilical carries the 5 V charge pair only (D-14Dec.7); a pulled umbilical shows as PG high on every charger.',
-         'Above about 7 V, or reversed, D1 conducts and F1 opens before the chargers see 20 V (D-14Dec.11).',
+         'Above about 7 V, or reversed, D401 conducts and F401 opens before the chargers see 20 V (D-14Dec.11).',
          'Every pack charges from VBUS_5V through its own BQ25886, which blocks reverse current (inferred, bench test).']
 
 if __name__ == '__main__':

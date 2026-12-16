@@ -1339,7 +1339,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "AV shunt, Kelvin to U1 pins 10 and 9"
+    (property "Note" "AV shunt, Kelvin to U501 pins 10 and 9"
       (at 38.1 45.72 0)
       (effects
         (font
@@ -1508,7 +1508,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "ACT shunt, Kelvin to U2 pins 10 and 9"
+    (property "Note" "ACT shunt, Kelvin to U502 pins 10 and 9"
       (at 101.6 45.72 0)
       (effects
         (font
@@ -1677,7 +1677,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "CATS shunt, Kelvin to U3 pins 10 and 9"
+    (property "Note" "CATS shunt, Kelvin to U503 pins 10 and 9"
       (at 165.1 45.72 0)
       (effects
         (font
@@ -1969,7 +1969,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_AV into U4's input clamp"
+    (property "Note" "Limits the current from TS_AV into U504's input clamp"
       (at 22.86 111.76 0)
       (effects
         (font
@@ -2018,7 +2018,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_ACT into U4's input clamp"
+    (property "Note" "Limits the current from TS_ACT into U504's input clamp"
       (at 35.56 111.76 0)
       (effects
         (font
@@ -2067,7 +2067,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_CATS into U4's input clamp"
+    (property "Note" "Limits the current from TS_CATS into U504's input clamp"
       (at 48.26 111.76 0)
       (effects
         (font
@@ -2122,7 +2122,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "P00-P05 inputs; P10-P12 the only outputs Burrito writes (IR-7, D-14Dec.12)"
+    (property "Note" "P00-P05 inputs; P10-P12 the only outputs Burrito writes (IR-7, D-14Dec.12). INT drives EXT_IO2 to Burrito: an input changed, read the port (IR-2, D-16Dec.4)"
       (at 160.02 144.78 0)
       (effects
         (font
@@ -2481,6 +2481,55 @@
       (project "Churro"
         (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/05a9dfef-6337-5849-9025-1bb3a3338c45"
           (reference "R511")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 152.4 180.34 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2abbd01b-675b-5b56-804d-1f85836ba9b5")
+    (property "Reference" "R21"
+      (at 156.21 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 156.21 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 152.4 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 152.4 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Holds the unused inputs P06, P07 and P13-P17 low"
+      (at 152.4 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "2a63751a-5a44-50cb-89aa-db8e1dafa065"))
+    (pin "2"
+      (uuid "e191acec-2dca-5097-b0a9-440d9755c2bd"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/05a9dfef-6337-5849-9025-1bb3a3338c45"
+          (reference "R521")
           (unit 1))
       )
     )
@@ -3550,9 +3599,14 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "8dbf2c0d-b4d7-5004-aceb-eee7bdf44bad"))
-  (no_connect
-    (at 147.32 134.62)
-    (uuid "de37669c-ea93-566e-8c20-c79920ca866e"))
+  (hierarchical_label "EXT_IO2"
+    (shape output)
+    (at 147.32 134.62 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "33cbe41c-3540-55fb-9e4e-7502ae5ef69c"))
   (global_label "GND"
     (shape passive)
     (at 147.32 137.16 180)
@@ -3625,12 +3679,20 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "75d5e590-ece1-535b-8838-25bde39801b7"))
-  (no_connect
-    (at 172.72 140.97)
-    (uuid "20e8483e-0194-531b-ba65-1ff999d64239"))
-  (no_connect
-    (at 172.72 143.51)
-    (uuid "2900e9a7-89f3-5a2d-9c52-0a9680055ec0"))
+  (label "TCA_UNUSED"
+    (at 172.72 140.97 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "69e7db3b-1f76-51a0-83e4-7522ebde4299"))
+  (label "TCA_UNUSED"
+    (at 172.72 143.51 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "7a54ae63-c1be-5b3e-8ec0-f1ddefe82631"))
   (label "LED_G_GATE"
     (at 172.72 146.05 0)
     (effects
@@ -3652,21 +3714,41 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid "7dd9c88a-3628-5ba8-9ade-832711c7e975"))
-  (no_connect
-    (at 172.72 153.67)
-    (uuid "b4dc64ad-e989-587b-836b-e08e2c7fa111"))
-  (no_connect
-    (at 172.72 156.21)
-    (uuid "857831d2-ce60-5d95-ace1-36313d0ecdaa"))
-  (no_connect
-    (at 172.72 158.75)
-    (uuid "1acfd11e-76a5-5c79-9ac7-a95797bc1228"))
-  (no_connect
-    (at 172.72 161.29)
-    (uuid "a8237427-2e53-5878-b279-715a1bf288b3"))
-  (no_connect
-    (at 172.72 163.83)
-    (uuid "9f6236b8-15de-56f8-bebf-f4100703a048"))
+  (label "TCA_UNUSED"
+    (at 172.72 153.67 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "31827725-0cd2-59b4-826a-596915b8213a"))
+  (label "TCA_UNUSED"
+    (at 172.72 156.21 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "a3e86ad5-15f1-5662-95fd-f7e31bbb1a38"))
+  (label "TCA_UNUSED"
+    (at 172.72 158.75 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "5c5995bf-82e6-509d-be81-cce55bc30476"))
+  (label "TCA_UNUSED"
+    (at 172.72 161.29 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "82c1c328-7efa-5f30-99c0-46d2408a673e"))
+  (label "TCA_UNUSED"
+    (at 172.72 163.83 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "bced6dd7-bcfb-5ad9-939c-92ed81b6ed1f"))
   (global_label "GND"
     (shape passive)
     (at 160.02 170.18 270)
@@ -3787,6 +3869,21 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "ffaa915d-613e-5a25-bad9-a25bdda3fe69"))
+  (label "TCA_UNUSED"
+    (at 152.4 176.53 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "9441cf62-9ea8-5c9a-8295-d61cf58fe947"))
+  (global_label "GND"
+    (shape passive)
+    (at 152.4 184.15 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a89273a0-576e-5897-8ceb-1346a26d3c79"))
   (hierarchical_label "CHG_ACT"
     (shape bidirectional)
     (at 279.4 46.99 90)
@@ -4041,5 +4138,12 @@
         (size 1.8 1.8))
       (justify left top))
     (uuid "e0bc5fc0-3fa2-5b5f-b408-81a5d82eba61"))
+  (text "Firmware: clear Output Port 1 before setting P10-P12 as outputs, or all three LEDs flash (the register starts at 1s)."
+    (at 25.4 215.9 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "f152ab42-c5c7-5285-9f90-419fe1122717"))
   (embedded_fonts no)
 )

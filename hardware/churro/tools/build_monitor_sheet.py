@@ -22,7 +22,7 @@ for k, (ch, a1, a0, addr, rs, rfp, why) in enumerate(INA):
                    '4': 'SDA', '5': 'SCL', '3': 'NC'},
                   {'LCSC': 'C2864837', 'Address': addr, 'Note': why + '; same pins as the INA228 (D-9Dec.5)'}))
     PARTS.append((f'R{k+1}', 'Device:R', rs, rfp, x, 45.72, {'1': f'PACK_{ch}', '2': f'CHG_{ch}'},
-                  {'Note': f'{ch} shunt, Kelvin to U{k+1} pins 10 and 9'}))
+                  {'Note': f'{ch} shunt, Kelvin to U50{k+1} pins 10 and 9'}))
     PARTS.append((f'C{k+1}', 'Device:C', '100n 16V X7R', 'Capacitor_SMD:C_0402_1005Metric', x + 5.08, 81.28,
                   {'1': V3, '2': G}, {}))
 # ADS1115 on the TS nodes and the bus
@@ -37,18 +37,26 @@ PARTS += [
 # A series resistor from each TS node to its input (Seán, 15 Dec, "1. oui"): the node rides on its charger's REGN and
 # can sit above U4's VDD + 0.3 V limit, and with Burrito off it would feed EXT_3V3 through the input's clamp.
 PARTS += [(f'R{18 + k}', 'Device:R', '100k 1%', 'Resistor_SMD:R_0402_1005Metric', 22.86 + 12.7 * k, 111.76,
-           {'1': f'TS_{ch}', '2': f'TS_{ch}_ADC'}, {'Note': f'Limits the current from TS_{ch} into U4\'s input clamp'})
+           {'1': f'TS_{ch}', '2': f'TS_{ch}_ADC'}, {'Note': f'Limits the current from TS_{ch} into U504\'s input clamp'})
           for k, ch in enumerate(('AV', 'ACT', 'CATS'))]
 # TCA9535: STAT and PG in, three LED gates out
-tca = {'24': V3, '23': 'SDA', '22': 'SCL', '1': 'NC', '21': G, '2': G, '3': G, '12': G,
+tca = {'24': V3, '23': 'SDA', '22': 'SCL', '1': 'EXT_IO2', '21': G, '2': G, '3': G, '12': G,
        '4': 'STAT_AV', '5': 'PG_AV', '6': 'STAT_ACT', '7': 'PG_ACT', '8': 'STAT_CATS', '9': 'PG_CATS',
        '13': 'LED_G_GATE', '14': 'LED_W_GATE', '15': 'LED_A_GATE'}
 PARTS += [('U5', 'Ogma2:TCA9535PWR', 'TCA9535PWR', 'Ogma2:TCA9535PWR', 160.02, 144.78, tca,
-           {'Address': '0x20', 'Note': 'P00-P05 inputs; P10-P12 the only outputs Burrito writes (IR-7, D-14Dec.12)'}),
+           {'Address': '0x20', 'Note': 'P00-P05 inputs; P10-P12 the only outputs Burrito writes (IR-7, D-14Dec.12). INT drives '
+                                       'EXT_IO2 to Burrito: an input changed, read the port (IR-2, D-16Dec.4)'}),
           ('C5', 'Device:C', '100n 16V X7R', 'Capacitor_SMD:C_0402_1005Metric', 203.2, 165.1, {'1': V3, '2': G}, {})]
 for k, net in enumerate(['STAT_AV', 'PG_AV', 'STAT_ACT', 'PG_ACT', 'STAT_CATS', 'PG_CATS']):
     PARTS.append((f'R{6+k}', 'Device:R', '10k', 'Resistor_SMD:R_0402_1005Metric', 210.82 + k * 7.62, 119.38,
                   {'1': V3, '2': net}, {}))
+# The seven unused ports held low (cold read, 16 Dec): the TCA9535 has no pull-ups, and an input left floating toggles
+# INT and draws current (TI SCPS201). Pulled down, not tied: the output register starts at all ones. All seven share
+# one 10k: they are inputs (only P10-P12 are ever written, D-14Dec.12), joined under the chip's body.
+for pin in ('10', '11', '16', '17', '18', '19', '20'):
+    tca[pin] = 'TCA_UNUSED'
+PARTS.append(('R21', 'Device:R', '10k', 'Resistor_SMD:R_0402_1005Metric', 152.4, 180.34, {'1': 'TCA_UNUSED', '2': G},
+              {'Note': 'Holds the unused inputs P06, P07 and P13-P17 low'}))
 # LEDs, lit from the actuator pack through a MOSFET each
 for k, (col, name) in enumerate([('G', 'green'), ('W', 'white'), ('A', 'amber')]):
     x = 279.4 + k * 25.4
@@ -64,7 +72,7 @@ for k, (col, name) in enumerate([('G', 'green'), ('W', 'white'), ('A', 'amber')]
 HIER = {n: 'bidirectional' for n in ['PACK_AV', 'CHG_AV', 'PACK_ACT', 'CHG_ACT', 'PACK_CATS', 'CHG_CATS']}
 HIER.update({n: 'input' for n in ['TS_AV', 'TS_ACT', 'TS_CATS', 'VBUS_5V', 'STAT_AV', 'PG_AV', 'STAT_ACT', 'PG_ACT',
                                   'STAT_CATS', 'PG_CATS', V3]})
-HIER.update({'SCL': 'input', 'SDA': 'bidirectional'})
+HIER.update({'SCL': 'input', 'SDA': 'bidirectional', 'EXT_IO2': 'output'})
 NOTES = ['I2C4 addresses: INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20. Burrito\'s U7101 is 0x40.',
          'Pull-ups for SCL and SDA are on Burrito (R7005, R7006 to EXT_3V3); none here.',
          'The ADS1115 reads the TS nodes, so temperatures exist only while the chargers\' REGN is up, i.e. with the umbilical in.',
@@ -72,7 +80,8 @@ NOTES = ['I2C4 addresses: INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS111
          'They hold the input clamp\'s current to tens of uA; against U504\'s input (6 MOhm common-mode, 15 MOhm differential,',
          'TI 5.5) they cost 1.6 to 2.3 % gain. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale; the chargers\' own',
          'cold cut-off is unaffected.',
-         'D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT\'s key; neither job is left, so it is not drawn.']
+         'D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT\'s key; neither job is left, so it is not drawn.',
+         'Firmware: clear Output Port 1 before setting P10-P12 as outputs, or all three LEDs flash (the register starts at 1s).']
 
 if __name__ == '__main__':
     import sys
