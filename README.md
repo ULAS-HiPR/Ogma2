@@ -3,8 +3,8 @@
 HiPR's workhorse flight computer: **Burrito** (Croí2), the flight board, and
 **Churro** (Foinse2), an MCU-less power board. **Fajita** is the separate
 propulsion controller. Burrito is captured (21 November) and laid out: 60 × 126.95 mm,
-six layers, routed, with KiCad 10 DRC and ERC at 0 errors (8 December). Churro's CAD
-still holds the 8 September draft. Nothing is built or flown yet.
+six layers, routed, with KiCad 10 DRC and ERC at 0 errors (8 December). Churro is placed and
+routed, 60 × 48 mm on four layers (15 December). Nothing is built or flown yet.
 
 **Start here:** [system tour](docs/architecture/system-tour.md) →
 [decisions](decisions.md) → the chapter for your block.
@@ -28,6 +28,27 @@ still holds the 8 September draft. Nothing is built or flown yet.
 (10 December 2026, `main`, with the review's Rev A changes). Renders by `kicad-cli pcb render`; the copper view is a `kicad-cli pcb export svg` plot
 of all six copper layers and the front silk, pours hidden (10 December). Click an image for the full-resolution copy, about
 64 pixels per millimetre, to zoom in.
+
+## Churro, laid out
+
+<table>
+<tr>
+<td align="center"><a href="docs/assets/churro-top-full.png"><img src="docs/assets/churro-top.png" width="260" alt="Churro, front, 3D render"></a></td>
+<td align="center"><a href="docs/assets/churro-bottom-full.png"><img src="docs/assets/churro-bottom.png" width="260" alt="Churro, back, 3D render"></a></td>
+<td align="center"><a href="docs/assets/churro-copper-full.png"><img src="docs/assets/churro-kicad.jpg" width="260" alt="Churro's four copper layers and front silk, plotted by KiCad"></a></td>
+</tr>
+<tr>
+<td align="center">Front</td>
+<td align="center">Back</td>
+<td align="center">Copper, all four layers</td>
+</tr>
+</table>
+
+60 × 48 mm, four layers, 401 pads, 211 vias, 75 nets, none unrouted; KiCad 9 DRC 0 errors with schematic parity
+(16 December 2026). The back carries its name, test point legend and parts list, as Burrito's does, and a churro
+drawn for it. Renders by `kicad-cli pcb render`; the copper view is a
+`kicad-cli pcb export svg` plot of the four copper layers and the front silk, pours hidden. Click an image for the
+full-resolution copy, about 64 pixels per millimetre.
 
 ## Read in this order
 
