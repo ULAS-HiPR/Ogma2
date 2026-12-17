@@ -11,7 +11,7 @@ PARTS = [
      50.8, 101.6, {'1': 'VIN_RAW', '2': GND},
      {'Note': 'J801, umbilical charge pair: keyed, latching, horizontal on a long edge (D-14Dec.1). Part with the vehicle owner'}),
     ('F1', 'Device:Fuse', '5A fast', 'Fuse:Fuse_Littelfuse-NANO2-451_453', 101.6, 88.9, {'1': 'VIN_RAW', '2': 'VBUS_5V'},
-     {'MPN': 'Littelfuse 0451005.MRL', 'Note': 'Three channels draw 3.0 A at most (ILIM 1.01 A each), 61 % of the rating (D-16Dec.5)'}),
+     {'Note': 'Three channels draw 3.0 A at most (ILIM 1.01 A each), 61 % of the rating (D-16Dec.5)'}),
     ('D1', 'Device:D_Zener', 'SMBJ6.0A', 'Diode_SMD:D_SMB', 152.4, 101.6, {'1': 'VBUS_5V', '2': GND},
      {'Note': 'TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high or reversed, so F401 opens (D-14Dec.11)'}),
     ('C1', 'Device:C_Polarized', '100u 16V', 'Capacitor_SMD:CP_Elec_6.3x7.7', 177.8, 101.6, {'1': 'VBUS_5V', '2': GND},

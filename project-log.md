@@ -7410,3 +7410,53 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   dupvia 0 over 407 segments and 215 vias. Board: 405 pads, 215 vias, 68 nets.
 - Seán, 16 Dec, on decision 1: "1.a": the connector question waits for a test with real Micro-Fit 2, 4 and 6 circuit
   parts, every wrong plug in every wrong header; the board's connectors stay as they are until then.
+
+## 17 December 2026: pre-order pass, steps 1 to 4 (D-17Dec.1 to D-17Dec.4)
+
+- Pre-order pass, step 1. Seán's call first: "30 en stock jlc conf 3/5". The jlcparts copy of JLC's parts library
+  (deployed 17 Dec 10:26 UTC) holds all 33 fitted lines (104 parts; C602 is DNP and the test points are off the BOM).
+  None needs Global Sourcing; the lowest stock is 3,141, the Littelfuse SMBJ6.0A. Burrito's `match_lcsc.py` matched
+  27 lines; the rest were looked up by MPN or picked.
+- Picks, approved by Seán on 17 Dec ("1. Oui 2. Little fuse 3. Oui 4. Oui"): the ACT and CATS shunts become a metal
+  film Yageo instead of the ±800 ppm/K thick film the value match found; D401 is Littelfuse's; C401 is a 35 V can
+  with a stated ESR; the green and amber LEDs are Burrito's XINGLIGHT parts, the white one their sibling.
+- `tools/bom_fields.py` holds the 33 lines; the sheet generator writes LCSC, MPN and Manufacturer onto every fitted
+  symbol, and the placer copies them onto the footprints (hidden, F.Fab). The rebuilt board matches the committed one
+  item for item apart from those fields (one zone-fill vertex moves 0.04 mm).
+- Checks: ERC 0; DRC no errors, parity clean, 0 unconnected (the 8 accepted `lib_footprint_mismatch`); silkscreen
+  863 items, 0 misses.
+- Step 2, the Murata DFE252012F land (D-17Dec.2): neither this session nor Seán's Mac could reach Murata's or Mouser's
+  servers, so Seán chose to read the drawing himself ("1. B") and sent page 5 of Murata's reference specification
+  J(E)TE243A-0017D-01: lands 2.0 mm tall, 1.2 mm apart, 2.8 mm overall, so 0.8 × 2.0 mm each. KiCad's generic 1008
+  had 1.25 × 2.2 mm lands 0.9 mm apart. New footprint `Ogma2:L_Murata_DFE252012F` (KiCad's 1008 with Murata's lands,
+  rectangular, courtyard 0.25 mm round lands and body); the three inductors use it; the manifest records it.
+- The rebuilt board differs from the step 1 board only in the three inductor footprints: same centres and nets, the
+  PMID vias in pad 1 inside the new land, the PMID and SW pours and their fills unchanged.
+- Checks after both steps: ERC 0; DRC no errors, parity clean, 0 unconnected (the 8 accepted
+  `lib_footprint_mismatch`); distance rows 110 in 94, 0 misses (planted miss caught); silkscreen 863 items, 0 misses;
+  weird 0, junctions 0, tees none, dupvia 0 over 215 vias.
+- Step 3, the Micro-Fit numbering: Molex's and EasyEDA's servers refuse this session, and the drawings are images.
+  Churro's pads follow KiCad's numbering (1 and 2 in the row by the edge, 3 and 4 behind; on the two circuit part, 1
+  by the edge). Seán will send Molex's drawing ("1. Oui"); open until then.
+- Step 4, the BQ25886 thermal vias (D-17Dec.3): JLC's via-covering page says the via finish does not apply to pads, and
+  the nine 0.2 mm thermal holes were pads of the footprint. They are now 27 board vias in the same places (GND,
+  0.45/0.2 mm), so they get the filled-and-capped finish. The rebuilt board differs from step 2's only in the three
+  footprints and the 27 vias (and one fill vertex by under 0.02 mm). Burrito's U101 (TPS26630RGER) has the same nine
+  pad holes; flagged to Seán, not changed.
+- Checks after step 4: ERC 0; DRC no errors, parity clean, 0 unconnected (the 8 accepted `lib_footprint_mismatch`);
+  110 distances in 94 rows, 0 misses (planted miss caught); silkscreen 863 items, 0 misses; weird 0, junctions 0, tees
+  none, dupvia 0 over 242 vias. Board: 378 pads, 242 vias.
+- Burrito's U101 (D-17Dec.4): the TPS26630RGER footprint had the same nine plated thermal pads. Seán: "1. Corriger
+  burrito". `hardware/burrito/tools/pcb/u101_thermal_vias.py` replaces them on the committed board and in the library
+  with nine GND vias of the same size (0.6/0.3 mm) in the same places; a second run changes nothing. KiCad 9 can't open
+  the KiCad 10 board, so the zones are not refilled and DRC has not run: both wait for Seán in KiCad 10, with a fresh
+  fab export (`output/fab-2026-12-08` predates it). Burrito's dupvia (one old GND pair) and junctions read as before.
+- Step 5, the fab set (`hardware/churro/output/fab-2026-12-17`): Gerbers for the four copper layers, paste, silk,
+  mask and outline, Excellon drills with plated and unplated holes apart, the position file and DRC, all from KiCad
+  9.0.8; JLC's BOM and CPL from `tools/jlc_files.py`, a copy of Burrito's. JLC places 104 parts in 33 lines; C602
+  (DNP) stays off the CPL. The drill file names the 0.2, 0.25 and 0.3 mm holes `ViaDrill` (242) and the Micro-Fit
+  and M3 holes `ComponentDrill`, so the thermal vias reach JLC as vias.
+- Making the BOM file caught one line: C105 to C312 keep the schematic's Murata GRM31CC81E226KE11L (C521069, 5,289 in
+  stock), whose DC-bias curve the note quotes; the table had the Samsung part the value match found. The sheet
+  generators now name a part only through `tools/bom_fields.py`, and stop if a symbol names one any other way. The
+  board changed in those fields only.

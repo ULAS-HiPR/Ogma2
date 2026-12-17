@@ -371,7 +371,7 @@
     "Capacitor_Tantalum_SMD.pretty/CP_EIA-3528-21_Kemet-B.kicad_mod": "f723534713293d9b414a29d8539e46d5150f9ebe6c336e03c5089b077ab14c0d",
     "3d/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step": "dfe18bc321e2772dd597027a289d8e13b7b6f0320cfdd8f41c4492bdfe9f7f0c"
   },
-  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3). 2026-12-16: CP_EIA-3528-21_Kemet-B and its model for C602, the AV pack's DNP damping capacitor (D-16Dec.7).",
+  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3). 2026-12-16: CP_EIA-3528-21_Kemet-B and its model for C602, the AV pack's DNP damping capacitor (D-16Dec.7). 2026-12-17: L_Murata_DFE252012F for L101 to L301, Murata's land in place of the generic 1008 (D-17Dec.2); the 1008 file stays, unused. 2026-12-17: BQ25886RGER loses its nine thermal holes; they are board vias now, so JLC fills and caps them (D-17Dec.3).",
   "symbol_count_definition": "Distinct symbol library IDs used by physical components in the native XML; excludes ERC flags.",
   "models_added_2026-12-15": [
     {
@@ -462,6 +462,14 @@
       "sha256": "dfe18bc321e2772dd597027a289d8e13b7b6f0320cfdd8f41c4492bdfe9f7f0c",
       "source": "https://raw.githubusercontent.com/KiCad/kicad-packages3D/master/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step",
       "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    }
+  ],
+  "footprints_added_2026-12-17": [
+    {
+      "file": "Ogma2.pretty/L_Murata_DFE252012F.kicad_mod",
+      "sha256": "a3fa4a99423abc35e91bd5b4c969fa0fc2fec25e3515f4cb1937b200d6840fd8",
+      "source": "KiCad's Inductor_SMD:L_1008_2520Metric with Murata's recommended PCB pattern for the DFE252012F (reference specification J(E)TE243A-0017D-01, page 5: lands 0.8 x 2.0 mm, 1.2 mm apart, 2.8 mm overall), rectangular lands, courtyard 0.25 mm round the lands and the largest body; drawn with KiCad 9.0.8's pcbnew",
+      "licence": "KiCad libraries (KICAD-LICENSE.md) for the base footprint"
     }
   ]
 }

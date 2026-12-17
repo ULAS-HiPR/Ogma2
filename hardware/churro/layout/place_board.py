@@ -60,6 +60,11 @@ for c in t.iter('comp'):
     fp.SetValue(c.find('value').text)
     fp.SetPath(K.KIID_PATH(c.find('sheetpath').get('tstamps') + c.find('tstamps').text.strip()))
     fp.SetDNP(any(q.get('name') == 'dnp' for q in c.iter('property')))   # the attribute follows the symbol (C602)
+    for q in c.iter('property'):                # JLC's part, for the BOM and CPL files (D-17Dec.1), hidden
+        if q.get('name') in ('LCSC', 'MPN', 'Manufacturer'):
+            fp.SetField(q.get('name'), q.get('value'))
+            fp.GetFieldByName(q.get('name')).SetVisible(False)
+            fp.GetFieldByName(q.get('name')).SetLayer(K.F_Fab)
     for p in fp.Pads():
         if (ref, p.GetNumber()) in pad_net:
             p.SetNet(pad_net[(ref, p.GetNumber())])

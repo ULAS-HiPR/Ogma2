@@ -1,0 +1,190 @@
+(footprint "L_Murata_DFE252012F"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Murata DFE252012F power inductor, 2.5 x 2.0 x 1.2 mm, on Murata's recommended PCB pattern (reference specification J(E)TE243A-0017D-01, page 5): lands 0.8 x 2.0 mm, 1.2 mm apart, 2.8 mm overall. Courtyard 0.25 mm round the lands and the 2.7 x 2.2 mm largest body. Model: KiCad 1008")
+	(tags "inductor Murata DFE252012F 2520 1008")
+	(property "Reference" "REF**"
+		(at 0 -2.05 0)
+		(layer "F.SilkS")
+		(uuid "bacd73b4-f504-4462-98fa-4dc59064ac9c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Murata_DFE252012F"
+		(at 0 2.05 0)
+		(layer "F.Fab")
+		(uuid "df5c4d6a-f6ed-4084-9ba0-0bda186c0b50")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bc23f4b5-4fcc-49e1-8deb-8cd4f53b252d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bcb18bae-0e90-4657-abcd-4cd906f13de8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.261252 -1.11)
+		(end 0.261252 -1.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f97a14f1-6e57-46ce-9960-05edcdc6dbd3")
+	)
+	(fp_line
+		(start -0.261252 1.11)
+		(end 0.261252 1.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "10f3e83a-7528-4708-afcb-7aba0f08fdb4")
+	)
+	(fp_line
+		(start -1.65 -1.35)
+		(end 1.65 -1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "efbc58f7-3308-45b6-9bde-e6904a87dd5d")
+	)
+	(fp_line
+		(start -1.65 1.35)
+		(end -1.65 -1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "708f70b7-113d-429f-91a8-52bd72a00a62")
+	)
+	(fp_line
+		(start 1.65 -1.35)
+		(end 1.65 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f81fb349-e3fc-4180-9063-df0472d8b436")
+	)
+	(fp_line
+		(start 1.65 1.35)
+		(end -1.65 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2193aeb-f329-4aac-8f8e-d751502b4199")
+	)
+	(fp_line
+		(start -1.25 -1)
+		(end 1.25 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6251bd14-207d-44df-b57d-4e0fea24fd91")
+	)
+	(fp_line
+		(start -1.25 1)
+		(end -1.25 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "935dab27-30cb-4a78-b55c-6971aa4e64a4")
+	)
+	(fp_line
+		(start 1.25 -1)
+		(end 1.25 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5cff79ca-304b-49f0-855e-430ee5d452c1")
+	)
+	(fp_line
+		(start 1.25 1)
+		(end -1.25 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2beb205d-f38b-4091-9bd3-93459a8d617a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0ceda6c6-0652-4e79-90fc-7654217901d3")
+		(effects
+			(font
+				(size 0.62 0.62)
+				(thickness 0.09)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1 0)
+		(size 0.8 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "165c9247-a4d4-4042-9812-8727228dddcb")
+	)
+	(pad "2" smd rect
+		(at 1 0)
+		(size 0.8 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "860bcbce-e7e7-407b-8620-ad6441acdb98")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/libraries/3d/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

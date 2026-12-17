@@ -20,7 +20,7 @@ for k, (ch, a1, a0, addr, rs, rfp, why) in enumerate(INA):
     PARTS.append((f'U{k+1}', 'Ogma2:INA228AIDGSR', 'INA237AIDGSR', 'Ogma2:INA228AIDGSR', x + 20.32, 63.5,
                   {'10': f'PACK_{ch}', '9': f'CHG_{ch}', '8': f'CHG_{ch}', '6': V3, '7': G, '1': a1, '2': a0,
                    '4': 'SDA', '5': 'SCL', '3': 'NC'},
-                  {'LCSC': 'C2864837', 'Address': addr, 'Note': why + '; same pins as the INA228 (D-9Dec.5)'}))
+                  {'Address': addr, 'Note': why + '; same pins as the INA228 (D-9Dec.5)'}))
     PARTS.append((f'R{k+1}', 'Device:R', rs, rfp, x, 45.72, {'1': f'PACK_{ch}', '2': f'CHG_{ch}'},
                   {'Note': f'{ch} shunt, Kelvin to U50{k+1} pins 10 and 9'}))
     PARTS.append((f'C{k+1}', 'Device:C', '100n 16V X7R', 'Capacitor_SMD:C_0402_1005Metric', x + 5.08, 81.28,

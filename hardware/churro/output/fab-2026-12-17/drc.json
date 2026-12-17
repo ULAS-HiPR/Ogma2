@@ -1,0 +1,136 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T20:24:42+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "Churro.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint '430450400' does not match copy in library 'Ogma2'.",
+            "items": [
+                {
+                    "description": "Footprint J602",
+                    "pos": {
+                        "x": 127.76,
+                        "y": 109.068
+                    },
+                    "uuid": "085059f5-c8ab-45b5-87fd-d484065d74ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint '430450400' does not match copy in library 'Ogma2'.",
+            "items": [
+                {
+                    "description": "Footprint J603",
+                    "pos": {
+                        "x": 142.36,
+                        "y": 109.068
+                    },
+                    "uuid": "3c4c2f76-3833-4682-98b2-fd4a7feecace"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint R304",
+                    "pos": {
+                        "x": 148.635,
+                        "y": 131.044999
+                    },
+                    "uuid": "51ef6db5-6243-4bf5-a3e1-fb2cd01979db"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint '430450400' does not match copy in library 'Ogma2'.",
+            "items": [
+                {
+                    "description": "Footprint J601",
+                    "pos": {
+                        "x": 108.12,
+                        "y": 109.068
+                    },
+                    "uuid": "60a7b74a-2892-4f19-a11e-47a29ac51ec8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal' does not match copy in library 'Connector_Molex'.",
+            "items": [
+                {
+                    "description": "Footprint J604",
+                    "pos": {
+                        "x": 119.289999,
+                        "y": 109.068
+                    },
+                    "uuid": "93fa0124-9ff8-4111-9bdd-3dbe8806b3a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal' does not match copy in library 'Connector_Molex'.",
+            "items": [
+                {
+                    "description": "Footprint J401",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 138.93
+                    },
+                    "uuid": "a602d0cb-0e2d-4a0f-b992-3e1fd0d45b6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint R204",
+                    "pos": {
+                        "x": 134.035,
+                        "y": 131.044999
+                    },
+                    "uuid": "b6397cf3-449b-4cd8-ad81-0755f4710525"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint R104",
+                    "pos": {
+                        "x": 116.875,
+                        "y": 134.144999
+                    },
+                    "uuid": "bacc0822-a072-492c-bc02-5c8d737147de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

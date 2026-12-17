@@ -679,3 +679,9 @@ FIX_COPPER = [
     dict(net='GND', via=(12.95, 46.425), **_GV),
     dict(net='GND', via=(5.4625, 15.25), **_GV),
 ]
+
+# D-17Dec.3: each charger's nine thermal vias are board vias, no longer holes in the footprint, so that JLC fills and
+# caps them (JLC: "the via finish option does not apply to pads"). Same places as the old holes: a 1.1 mm grid on the
+# exposed pad, GND, joining the L2 plane solid.
+THERMAL_VIAS = [dict(net='GND', via=(round(x + dx, 4), round(y + dy, 4)), **_GV)
+                for x, y in (PINNED[f'U{k}01'][:2] for k in CHANNEL) for dx in (-1.1, 0, 1.1) for dy in (-1.1, 0, 1.1)]

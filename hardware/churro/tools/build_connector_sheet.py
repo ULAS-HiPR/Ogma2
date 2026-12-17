@@ -20,7 +20,7 @@ PARTS += [
      {'Note': 'AV lead to Burrito J101: Micro-Fit here, horizontal (D-14Dec.1); the lead ends in a Nano-Fit 105310 at Burrito (D-27Nov.3). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it'}),
     ('J5', 'Connector_Generic:Conn_01x06', 'GH 6-pin', 'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal',
      190.5, 127.0, {'1': 'EXT_3V3', '2': 'SCL', '3': 'SDA', '4': G, '5': 'EXT_IO2', '6': 'NC'},
-     {'MPN': 'JST SM06B-GHS-TB', 'Note': 'Mates Burrito J102 one to one: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 from U505 INT '
+     {'Note': 'Mates Burrito J102 one to one: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 from U505 INT '
                                          '(D-16Dec.4), 6 EXT_IO1 unused on Churro (D-27Nov.3, D-1Dec.5, D-14Dec.8)'}),
     ('C2', 'Device:C_Polarized', 'DNP polymer', 'Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B', 114.3, 152.4,
      {'1': 'PACK_AV', '2': G}, {'DNP': 'yes', 'Note': 'At J601, on the pack side of the 5 mOhm shunt: fitted only if a hot plug of '

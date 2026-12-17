@@ -7,6 +7,7 @@ Run: python3 hardware/churro/tools/build_charger_sheet.py
 """
 import re, uuid
 from pathlib import Path
+from bom_fields import fields as bom_fields
 
 HERE = Path(__file__).resolve().parent.parent
 LIB = HERE / 'libraries'
@@ -49,15 +50,15 @@ def pins(lib_id):
 
 # (ref, lib_id, value, footprint, x, y, {pin: net}, extra fields)
 GND = 'GND'
-X6S = {'MPN': 'GRM31CC81E226KE11L', 'LCSC': 'C521069', 'Note': 'about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)'}
+X6S = {'Note': 'about 9.8 uF at 8.4 V (Murata curve, ME11 of the same series)'}
 PARTS = [
     ('U1', 'Ogma2:BQ25886RGER', 'BQ25886RGER', 'Ogma2:BQ25886RGER', 120.65, 101.6,
      {'23': 'VBUS', '21': 'PMID', '22': 'PMID', '24': 'DPDM', '1': 'DPDM', '8': 'ILIM', '10': 'ICHGSET',
       '6': 'VSET', '3': GND, '5': GND, '7': 'TS', '17': 'SW', '18': 'SW', '12': 'BTST', '11': 'REGN',
       '15': 'SYS', '16': 'SYS', '13': 'BAT', '14': 'BAT', '2': 'STAT', '9': 'PG', '4': GND, '19': GND,
-      '20': GND, '25': GND}, {'LCSC': 'C2765094'}),
-    ('L1', 'Device:L', '1u Isat>=2.5A', 'Inductor_SMD:L_1008_2520Metric', 152.4, 63.5, {'1': 'PMID', '2': 'SW'},
-     {'MPN': 'DFE252012F-1R0M=P2', 'Note': 'PMID to SW, the boost inductor (TI SLUSD88A figure 20). Isat 4.7 A, Itemp 3.3 A (Murata). Land: KiCad generic 1008, not yet checked against Murata'}),
+      '20': GND, '25': GND}, {}),
+    ('L1', 'Device:L', '1u Isat>=2.5A', 'Ogma2:L_Murata_DFE252012F', 152.4, 63.5, {'1': 'PMID', '2': 'SW'},
+     {'Note': 'PMID to SW, the boost inductor (TI SLUSD88A figure 20). Isat 4.7 A, Itemp 3.3 A (Murata). Land: Murata\'s recommended pattern, 0.8 x 2.0 mm lands 1.2 mm apart (D-17Dec.2)'}),
     ('C1', 'Device:C', '1u 25V X7R', 'Capacitor_SMD:C_0603_1608Metric', 50.8, 63.5, {'1': 'VBUS', '2': GND}, {}),
     ('C2', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 76.2, 63.5, {'1': 'PMID', '2': GND}, {}),
     ('C3', 'Device:C', '22u 25V X5R', 'Capacitor_SMD:C_0805_2012Metric', 101.6, 63.5, {'1': 'PMID', '2': GND}, {}),
@@ -149,7 +150,9 @@ def build(root_uuid, sheet_paths, sid='c01', parts=None, hier=None, notes=None, 
         dy = 0 if lib_id.startswith('Device') else -16.51
         body += prop('Reference', ref, x + dx, y - 1.27 + dy, False) + prop('Value', val, x + dx, y + 1.27 + dy, False)
         body += prop('Footprint', fp, x, y) + prop('Datasheet', '~', x, y)
-        for k, v in extra.items():
+        assert not {'LCSC', 'MPN', 'Manufacturer'} & set(extra), (ref, 'the part comes from bom_fields.py alone')
+        bom = {} if extra.get('DNP') == 'yes' else bom_fields(val, fp)   # JLC's part (D-17Dec.1)
+        for k, v in {**bom, **extra}.items():
             if k != 'DNP':
                 body += prop(k, v, x, y)
         pp = pins(lib_id)
