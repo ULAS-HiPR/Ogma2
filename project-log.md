@@ -7460,3 +7460,100 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   stock), whose DC-bias curve the note quotes; the table had the Samsung part the value match found. The sheet
   generators now name a part only through `tools/bom_fields.py`, and stop if a symbol names one any other way. The
   board changed in those fields only.
+
+## 17 December 2026: Churro's docs brought up to Rev A
+
+- The docs cleanup approved with the cold read (Seán, 16 Dec, "3. Oui"). Churro's README, AGENTS and
+  schematic-status still described the 8 September Foinse2 draft; they now describe Rev A, and the draft's check
+  files stay as history.
+- The second ADS1115 at 0x49 (D-22Nov.4) was still listed in current-system.md, the firmware interface and both
+  interface files; neither of its jobs is left (D-14Dec.6, D-14Dec.10). Churro's I²C4 addresses everywhere: INA237
+  0x41 (AV), 0x44 (actuator), 0x45 (CATS), ADS1115 0x48, TCA9535 0x20. The firmware interface's TCA9535 bit map now
+  matches the capture (P00 to P05 the chargers' STAT and PG, P10 to P12 the LEDs) and names INT.
+- Requirements IR-1, C-15, C-20 and C-23 rewritten to Rev A: C-20 is the 60 × 48 mm outline on rails with two M3
+  holes (met in the layout); C-23 is the CATS Vega's 2S pack on its own charger channel (D-14Dec.6), read by the
+  INA237 at 0x45.
+- current-system.md: Churro's CAD row, its size, the known CAD gaps and the next steps now describe Rev A.
+- README renders and copper plot redone from the board as committed in e2f550e.
+
+## 17 December 2026: Churro's adversarial review and its fixes (D-17Dec.5 to D-17Dec.7)
+
+- Three lenses read e2f550e from [the brief](docs/briefs/churro-adversarial-review.md): A (power, charging,
+  protection), B (monitoring, link), C (manufacture, assembly). No S1; four S2: A-1, A-3/B-1 (found by two lenses
+  apart), C1, C2. Seán's calls, 17 Dec: "1-3 oui", "5. Oui", "6. Oui", "7. Oui"; on A-1 he asked why the input
+  should be sacrificial rather than something that resets.
+- D-17Dec.5, the board: R518–R520 at 1 MΩ; two rules in `Churro.kicad_dru` (outer pours 0.3 mm from through-hole
+  pins, unplated holes 0.25 mm from all copper). Proven on the old fill first: the committed board under the new
+  rules gave 6 clearance and 5 hole-clearance findings, all the review's. Board s24: DRC 0 errors, parity 0,
+  0 unconnected; the six pin-to-pour pairs within 1 mm at 0.304 mm, the six peg-to-copper pairs at 0.25 mm or more;
+  distances, silk and the copper checks unchanged at 0 misses. The PACK_AV pour keeps about 1 mm beside J601's
+  TS pin, as before.
+- D-17Dec.6, the docs: firmware's Monitoring section rewritten for Rev A with INA237 settings, the charger status
+  decode (TI: PG and STAT active low, STAT toggling at 1 Hz on a fault), the ADS1115's channels and calibration, and
+  a start-up order; IR-1 without the buffer; the September monitoring page marked superseded; the README's bench
+  list. Correction to the triage reply of the same day: 1 MΩ costs about 19 % of U504's reading at ±4.096 V, not
+  14 %.
+- D-17Dec.7, the order: [jlc-order.md](hardware/churro/jlc-order.md); ENIG in the stack-up (the job file said
+  `Finish: None`); JLC's BOM grouped by LCSC number with MPNs as comments, 31 lines; C401 and R501's values now
+  name the parts ordered; `tools/pin1_check.py` writes `jlc/Churro-pin1-check.csv`, which matches the reviewer's
+  on all 17 rows. Fab set re-exported over `output/fab-2026-12-17`.
+- A-1 stays open. BQ25886 VBUS is rated −0.3 V at least (TI); a reversed umbilical on a current-limited supply
+  holds it near −0.8 to −1 V through D401 and never opens F401. Candidate: a P-MOSFET in series (AONR21357,
+  −30 V, ±25 V gate, 12.3 mΩ at −4.5 V, AOS data sheet; 57,813 in JLC's stock), which needs room in the input block.
+
+## 19 December 2026: Churro, reverse protection on the umbilical input (D-19Dec.1)
+
+- Seán's yes to adding the series P-MOSFET now ("1. Oui", 19 Dec). The AONR21357 proposed on 17 Dec was dropped: AOS
+  publishes several DFN 3 × 3 land drawings and its data sheet names none of them. The Vishay Si7129DN uses KiCad's
+  PowerPAK 1212-8 footprint, whose lands match the figures in Vishay's 72597 (0.990 × 0.405 mm leads at 0.660 mm,
+  drain pad 1.725 × 2.235 mm). JLC stock in the 17 Dec scrape: 11,365.
+- Q401 sits in the empty corner north-east of J401, clear of the right rail band. J401 pin 1 reaches the drain pad by
+  an L4 pour and six vias in the pad; the source pins feed an L1 pour down the gap between F401 and J401's pins to F401
+  pin 1, where the J401-to-F401 pour was. R401 sits at the gate with its own ground via.
+- First build missed one distance row: F401 to J401 measured nothing once Q401 came between them. The row now measures
+  F401 to Q401. The L1 pour's first outline left a 1.3 mm neck by J401 pin 2; widened to 1.7 mm over 0.3 mm.
+- Board s25: ERC 0, DRC 0 errors, parity 0, 0 unconnected; 112 distances, 0 misses; silk 870 items, 0 misses; copper
+  checks 0. Fab set re-exported over `output/fab-2026-12-17`: JLC places 106 parts in 32 lines; the pin-1 check has
+  18 rows.
+
+## 19 December 2026: pre-order review and the basket sheet
+
+- Seán's plan for the order (his messages of 18 Dec): two more adversarial review cycles on both boards, then the
+  order sheet and an estimate for Jay. Two passes by Opus, not independent:
+  [docs/reviews/2026-12-19-pre-order.md](docs/reviews/2026-12-19-pre-order.md). No S1. Two S2, both Burrito's files:
+  the fab set predates D-17Dec.4, and three LCSC numbers were absent from the 17 Dec stock scrape.
+- [docs/orders/2026-12-19-jlc-basket.md](docs/orders/2026-12-19-jlc-basket.md): quantities, Burrito's settings, the
+  hand-fit carts and the estimate, about €2,300 with VAT (Seán's bet of 18 Dec: 2.3K, in his ledger).
+
+## 21 December 2026: live JLC stock, a corrected estimate, silkscreen lines proposed
+
+- No order before UL finance approves it. The aim is now to be ready to order the day it does, by about 15 January
+  (China's new year holiday runs 5 to 13 February).
+- All 135 LCSC numbers of both boards read live from JLC's parts library. At 0: U401 STM32H563RGT6, U3701 MMC5983MA,
+  and Churro's R502 and R503. Thin: J4401, U3304, Y201 and Y401, Q101. The swaps proposed on 19 Dec were wrong: they
+  rested on an incomplete scrape, U201 and U3604 are in stock, and the parts proposed for them were not. Candidate for
+  U401: STM32H562RGT6 (C19711662), same pins, without FDCAN2 and Ethernet. No swap is decided.
+- The estimate is now €2,358 with VAT and delivery (€2,200–2,700), built on JLC's 9 Dec checkout instead of its first
+  quote: [docs/orders/2026-12-19-jlc-basket.md](docs/orders/2026-12-19-jlc-basket.md).
+- Seán wants "In Claude we trust" on the back of both boards, and room for HiPR in-jokes. Places proposed on images,
+  over the wave pattern only; neither board has changed.
+
+## 21 December 2026, night: the swaps and the back silk, applied
+
+- Seán, 21 Dec: "1. Oui le changer. 2. Oui. 3 Oui 4. Avant Noël 5. Oui. Je poserai le question à Jay", to U401, R502 and
+  R503, U3701 by hand if needed, the KiCad 10 export before Christmas, and the silkscreen places (D-21Dec.1 to .4).
+- Burrito, as text edits to the KiCad 10 board: U401's fields on sheet 04 and the board, COMMS on the back's parts list,
+  and "In Claude we trust". `add_back_line.py` first redrew the untouched waves in that zone as a control (68.7 mm of
+  line against the board's 69.1 mm), then drew them round the text. Everything else on the board is byte for byte the same.
+- Refilling a KiCad 9 copy gave eight clearance errors, all in the copy from before today's edits too: D-17Dec.4's nine
+  vias at U101. Their rings go from 0.6 to 0.5 mm (D-21Dec.5). After it: DRC 0 errors, 0 unconnected, bridge scan 0
+  broken and 4 accepted; JLC's BOM differs from the 8 Dec set in U401's line only.
+- `hardware/burrito/tools/export_fab.sh` makes the KiCad 10 step one command. Its KiCad 10 options (`--refill-zones`,
+  `--save-board`) are from KiCad's manual; the rest ran here on KiCad 9.
+- Churro s26: R502 and R503's fields and the back silk are the only differences from s25 (parts, tracks, vias, zones and
+  front silk compared). ERC 0, DRC 0 errors, parity 0, 0 unconnected; 112 distances, 0 misses; silk 848 items, 0 misses;
+  copper checks 0. Fab set re-exported over `output/fab-2026-12-17`; the pin-1 list is unchanged.
+- The place first shown for Churro's line crossed U101's thermal pad, which the image left out because solder mask covers
+  it. The line moved 2.7 mm down and its letters went from 1.5 to 1.3 mm. The free places for HiPR's jokes shrink for the
+  same reason where U101 (Burrito) and U301 (Churro) have theirs.
+- Still to redo once the jokes are in: the README renders of both backs, and Churro's STEP (it predates Q401).

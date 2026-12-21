@@ -2,7 +2,7 @@
 
 9 December 2026, Claude (Opus), from the brief in `docs/briefs/burrito-shortfall-alternates-opus.md`. **Accepted the
 same evening as D-9Dec.4** ("i accept all"; 1 MB of flash: "1mb sholud be fine"), and written into the fields by
-`tools/jlc/apply_swaps.py`. U7101 became the INA237 at JLC and C1403 stays the Nichicon by hand (D-9Dec.5). J501 and J502 became the through-hole
+`tools/jlc/apply_swaps.py`. On 21 December U401 became the STM32H562RGT6, with JLC at 0 on both H563 versions (D-21Dec.1). U7101 became the INA237 at JLC and C1403 stays the Nichicon by hand (D-9Dec.5). J501 and J502 became the through-hole
 G125-MV10605M2P on a new footprint (D-9Dec.6), in stock, so the CAN connectors no longer miss the January target. Five boards are wanted complete by the end of January 2027,
 which J501 and J502 (Mouser, 2 Mar) miss.
 

@@ -12,7 +12,7 @@ V3 = 'EXT_3V3'
 PARTS = []
 x0 = 38.1
 # INA237s: (name, address straps A1, A0, shunt value, footprint)
-INA = [('AV', G, V3, '0x41', '5m 1% 2W', 'Resistor_SMD:R_2512_6332Metric', 'AV pack: Burrito\'s load and the charge current'),
+INA = [('AV', G, V3, '0x41', '5m 1% 3W', 'Resistor_SMD:R_2512_6332Metric', 'AV pack: Burrito\'s load and the charge current'),
        ('ACT', V3, G, '0x44', '50m 1%', 'Resistor_SMD:R_0805_2012Metric', 'Actuator pack: charge current only (D-14Dec.10)'),
        ('CATS', V3, V3, '0x45', '50m 1%', 'Resistor_SMD:R_0805_2012Metric', 'CATS pack: charge current only')]
 for k, (ch, a1, a0, addr, rs, rfp, why) in enumerate(INA):
@@ -36,8 +36,10 @@ PARTS += [
 ]
 # A series resistor from each TS node to its input (Seán, 15 Dec, "1. oui"): the node rides on its charger's REGN and
 # can sit above U4's VDD + 0.3 V limit, and with Burrito off it would feed EXT_3V3 through the input's clamp.
-PARTS += [(f'R{18 + k}', 'Device:R', '100k 1%', 'Resistor_SMD:R_0402_1005Metric', 22.86 + 12.7 * k, 111.76,
-           {'1': f'TS_{ch}', '2': f'TS_{ch}_ADC'}, {'Note': f'Limits the current from TS_{ch} into U504\'s input clamp'})
+# 1 MOhm, not 100k (adversarial review A-3/B-1, Seán 17 Dec "1-3 oui"): with Burrito off, 100k let the clamp pull the
+# node down enough to move the charger's cold cut-off 5 to 6 C below 0 C.
+PARTS += [(f'R{18 + k}', 'Device:R', '1M', 'Resistor_SMD:R_0402_1005Metric', 22.86 + 12.7 * k, 111.76,
+           {'1': f'TS_{ch}', '2': f'TS_{ch}_ADC'}, {'Note': f'Limits the current from TS_{ch} into U504\'s input clamp to about 3 uA'})
           for k, ch in enumerate(('AV', 'ACT', 'CATS'))]
 # TCA9535: STAT and PG in, three LED gates out
 tca = {'24': V3, '23': 'SDA', '22': 'SCL', '1': 'EXT_IO2', '21': G, '2': G, '3': G, '12': G,
@@ -76,10 +78,11 @@ HIER.update({'SCL': 'input', 'SDA': 'bidirectional', 'EXT_IO2': 'output'})
 NOTES = ['I2C4 addresses: INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20. Burrito\'s U7101 is 0x40.',
          'Pull-ups for SCL and SDA are on Burrito (R7005, R7006 to EXT_3V3); none here.',
          'The ADS1115 reads the TS nodes, so temperatures exist only while the chargers\' REGN is up, i.e. with the umbilical in.',
-         'R518-R520 (100k) sit between each TS node and U504: a node can reach 85 % of REGN, above U504\'s VDD + 0.3 V.',
-         'They hold the input clamp\'s current to tens of uA; against U504\'s input (6 MOhm common-mode, 15 MOhm differential,',
-         'TI 5.5) they cost 1.6 to 2.3 % gain. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale; the chargers\' own',
-         'cold cut-off is unaffected.',
+         'R518-R520 (1M) sit between each TS node and U504: a node can reach 85 % of REGN, above U504\'s VDD + 0.3 V.',
+         'With Burrito off (U504 unpowered) they hold the clamp\'s current to about 3 uA, which moves the chargers\' 0 C cut-off',
+         'about 0.5 C colder (100k moved it 5 to 6 C: review A-3/B-1, 17 Dec). Firmware keeps EXT_3V3 on while the umbilical is in.',
+         'Against U504\'s input (6 MOhm common-mode, 15 MOhm differential at +-4.096 V, TI 5.5) they cost about 19 % of gain,',
+         'so each board is calibrated. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale.',
          'D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT\'s key; neither job is left, so it is not drawn.',
          'Firmware: clear Output Port 1 before setting P10-P12 as outputs, or all three LEDs flash (the register starts at 1s).']
 

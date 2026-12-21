@@ -1334,7 +1334,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "5m 1% 2W"
+    (property "Value" "5m 1% 3W"
       (at 41.91 46.99 0)
       (effects
         (font
@@ -1568,19 +1568,19 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C858632"
+    (property "LCSC" "C844495"
       (at 101.6 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PE0805FRM470R05L"
+    (property "MPN" "WSLP0805R0500FEA"
       (at 101.6 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "YAGEO"
+    (property "Manufacturer" "Vishay"
       (at 101.6 45.72 0)
       (effects
         (font
@@ -1785,19 +1785,19 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C858632"
+    (property "LCSC" "C844495"
       (at 165.1 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PE0805FRM470R05L"
+    (property "MPN" "WSLP0805R0500FEA"
       (at 165.1 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "YAGEO"
+    (property "Manufacturer" "Vishay"
       (at 165.1 45.72 0)
       (effects
         (font
@@ -2168,7 +2168,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100k 1%"
+    (property "Value" "1M"
       (at 26.67 113.03 0)
       (effects
         (font
@@ -2185,13 +2185,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C25741"
+    (property "LCSC" "C26083"
       (at 22.86 111.76 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0402WGF1003TCE"
+    (property "MPN" "0402WGF1004TCE"
       (at 22.86 111.76 0)
       (effects
         (font
@@ -2203,7 +2203,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_AV into U504's input clamp"
+    (property "Note" "Limits the current from TS_AV into U504's input clamp to about 3 uA"
       (at 22.86 111.76 0)
       (effects
         (font
@@ -2235,7 +2235,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100k 1%"
+    (property "Value" "1M"
       (at 39.37 113.03 0)
       (effects
         (font
@@ -2252,13 +2252,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C25741"
+    (property "LCSC" "C26083"
       (at 35.56 111.76 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0402WGF1003TCE"
+    (property "MPN" "0402WGF1004TCE"
       (at 35.56 111.76 0)
       (effects
         (font
@@ -2270,7 +2270,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_ACT into U504's input clamp"
+    (property "Note" "Limits the current from TS_ACT into U504's input clamp to about 3 uA"
       (at 35.56 111.76 0)
       (effects
         (font
@@ -2302,7 +2302,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100k 1%"
+    (property "Value" "1M"
       (at 52.07 113.03 0)
       (effects
         (font
@@ -2319,13 +2319,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C25741"
+    (property "LCSC" "C26083"
       (at 48.26 111.76 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0402WGF1003TCE"
+    (property "MPN" "0402WGF1004TCE"
       (at 48.26 111.76 0)
       (effects
         (font
@@ -2337,7 +2337,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "Limits the current from TS_CATS into U504's input clamp"
+    (property "Note" "Limits the current from TS_CATS into U504's input clamp to about 3 uA"
       (at 48.26 111.76 0)
       (effects
         (font
@@ -4751,47 +4751,54 @@
         (size 1.8 1.8))
       (justify left top))
     (uuid "9e05d754-40d9-524d-959b-e39f59b02323"))
-  (text "R518-R520 (100k) sit between each TS node and U504: a node can reach 85 % of REGN, above U504's VDD + 0.3 V."
+  (text "R518-R520 (1M) sit between each TS node and U504: a node can reach 85 % of REGN, above U504's VDD + 0.3 V."
     (at 25.4 190.5 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "add035ad-a016-5b37-a6ac-1ada74ef8061"))
-  (text "They hold the input clamp's current to tens of uA; against U504's input (6 MOhm common-mode, 15 MOhm differential,"
+  (text "With Burrito off (U504 unpowered) they hold the clamp's current to about 3 uA, which moves the chargers' 0 C cut-off"
     (at 25.4 195.58 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "acf0538f-6445-5d4f-a834-4a2a5b046258"))
-  (text "TI 5.5) they cost 1.6 to 2.3 % gain. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale; the chargers' own"
+  (text "about 0.5 C colder (100k moved it 5 to 6 C: review A-3/B-1, 17 Dec). Firmware keeps EXT_3V3 on while the umbilical is in."
     (at 25.4 200.66 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "e8722950-3ca4-5039-9d89-13f108451daa"))
-  (text "cold cut-off is unaffected."
+  (text "Against U504's input (6 MOhm common-mode, 15 MOhm differential at +-4.096 V, TI 5.5) they cost about 19 % of gain,"
     (at 25.4 205.74 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "cde9d507-01bd-5a46-ad04-17435de938e7"))
-  (text "D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT's key; neither job is left, so it is not drawn."
+  (text "so each board is calibrated. Above 3.3 V (a pack below about 7 to 17 C) U504 reads full scale."
     (at 25.4 210.82 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "e0bc5fc0-3fa2-5b5f-b408-81a5d82eba61"))
-  (text "Firmware: clear Output Port 1 before setting P10-P12 as outputs, or all three LEDs flash (the register starts at 1s)."
+  (text "D-22Nov.4 had a second ADS1115 at 0x49 for the CATS cell and ACT's key; neither job is left, so it is not drawn."
     (at 25.4 215.9 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "f152ab42-c5c7-5285-9f90-419fe1122717"))
+  (text "Firmware: clear Output Port 1 before setting P10-P12 as outputs, or all three LEDs flash (the register starts at 1s)."
+    (at 25.4 220.98 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "083091b3-694e-5789-b06d-ec9cd9acc017"))
   (embedded_fonts no)
 )

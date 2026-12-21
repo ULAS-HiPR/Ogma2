@@ -1,4 +1,4 @@
-"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4, D-9Dec.5, D-10Dec.1. Write the same-footprint swaps into Burrito's schematic symbols and PCB
+"""apply_swaps.py : D-8Dec.3, D-9Dec.1, D-9Dec.2, D-9Dec.4, D-9Dec.5, D-10Dec.1, D-21Dec.1. Write the same-footprint swaps into Burrito's schematic symbols and PCB
 footprints, and mark the parts fitted by hand after delivery (Assembly field), so jlc_files.py leaves them
 out of JLC's BOM and position file while our own BOM keeps them. No footprint, pad or net changes.
 Run from hardware/burrito; the board and sheets stay in KiCad 10 format. Idempotent.
@@ -43,9 +43,11 @@ SWAPS = {
     'U201': {'Value': 'STM32H563VGT6', 'MPN': 'STM32H563VGT6', 'Manufacturer': 'STMicroelectronics', 'LCSC': 'C18221950',
              'Library_Check': 'D-9Dec.4: ST open pin data, STM32H563VGTx against STM32H563VITx: same die (DIE484), all '
                               '100 pins, names, types and signals identical; 1 MB flash instead of 2 MB.'},
-    'U401': {'Value': 'STM32H563RGT6', 'MPN': 'STM32H563RGT6', 'Manufacturer': 'STMicroelectronics', 'LCSC': 'C22470894',
-             'Library_Check': 'D-9Dec.4: ST open pin data, STM32H563RGTx against STM32H563RITx: same die (DIE484), all '
-                              '64 pins, names, types and signals identical; 1 MB flash instead of 2 MB.'},
+    # D-21Dec.1: JLC had no STM32H563RGT6 or RIT6 on 21 Dec; the H562 is the same die less Ethernet and FDCAN2
+    'U401': {'Value': 'STM32H562RGT6', 'MPN': 'STM32H562RGT6', 'Manufacturer': 'STMicroelectronics', 'LCSC': 'C19711662',
+             'Library_Check': 'D-21Dec.1: ST open pin data, STM32H562RGTx against STM32H563RITx: same die (DIE484), all '
+                              '64 pins, names and types identical; signals identical less Ethernet and FDCAN2, unused '
+                              'here; 640 KB RAM, 1 MB flash instead of 2 MB.'},
     'U6304': TPS1H100A, 'U6404': TPS1H100A, 'U6504': TPS1H100A,
     'Q101': {'Value': 'CSD18532Q5B', 'MPN': 'CSD18532Q5B', 'Manufacturer': 'Texas Instruments', 'LCSC': 'C882766',
              'Library_Check': 'D-9Dec.4: TI SLPS322E against SLPS488B (CSD18540Q5B): both DNK0008A, S 1-3, G 4, D 5-8. '

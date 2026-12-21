@@ -2,6 +2,12 @@
 
 Proposed additions for capture, 22 September 2026, updated for D-6.3 and
 D-2Nov.7. Not built.
+
+> **Superseded for Rev A (17 Dec 2026).** This page records the September design: eFuse stages, a 6S PROP
+> branch, INA228s, two ADS1115s and probe front ends. None of that was built. D-14Dec.5 to D-14Dec.12 made
+> Churro three BQ25886 charge channels with INA237s at 0x41, 0x44 and 0x45, one ADS1115 at 0x48 on the TS
+> nodes and a TCA9535 at 0x20. Firmware works from [Monitoring](../../firmware-interface.md#monitoring) and the
+> [Churro README](../../../hardware/churro/README.md), not from this page (adversarial review B-4).
 See the [Churro chapter](../08-foinse-can.md).
 
 ## Keep the power companion small
@@ -124,6 +130,8 @@ C6202 is 1 µF, inside the output range. ADG7421F Rev 0 p. 30 names the exact
 CP-10-16 package; use that drawing for the land pattern.
 
 ## Other measurements and observability
+
+*September design; for Rev A see the note at the top.*
 
 - AV INA228 on Burrito at 0x40, PROP INA228 on Churro at 0x41, ADS1115 at 0x48.
   I2C4 starts at 100 kHz.

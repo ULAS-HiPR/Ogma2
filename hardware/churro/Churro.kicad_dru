@@ -23,3 +23,11 @@
 (rule "JLC: plated hole's ring 0.15 mm (D-23Nov.17)"
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
   (constraint annular_width (min 0.15mm)))
+# Adversarial review, 17 Dec 2026 (Seán: "1-3 oui"). Later rules win over earlier ones.
+(rule "Outer pours clear through-hole pins by 0.3 mm: a hand-soldered pin bridges less (review A-2)"
+  (layer outer)
+  (condition "(A.Type == 'Zone' && B.Pad_Type == 'Through-hole') || (B.Type == 'Zone' && A.Pad_Type == 'Through-hole')")
+  (constraint clearance (min 0.3mm)))
+(rule "Unplated holes clear all copper by 0.25 mm, above JLC's 0.2 mm (review C4)"
+  (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_clearance (min 0.25mm)))

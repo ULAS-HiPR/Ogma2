@@ -19,7 +19,7 @@ BOM = {
     ('100n 16V X7R', 'Capacitor_SMD:C_0402_1005Metric'): ('C307331', 'CL05B104KB54PNC', 'Samsung'),
     ('1u 16V X7R', 'Capacitor_SMD:C_0603_1608Metric'): ('C59302', '0603B105K250NT', 'Fenghua'),
     # pick: 35 V, ESR 0.6 ohm at 100 kHz stated, same 6.3 x 7.7 can
-    ('100u 16V', 'Capacitor_SMD:CP_Elec_6.3x7.7'): ('C2836437', 'RVE100UF35V67RV0072', 'KNSCHA'),
+    ('100u 35V', 'Capacitor_SMD:CP_Elec_6.3x7.7'): ('C2836437', 'RVE100UF35V67RV0072', 'KNSCHA'),
     # diodes and LEDs (picks; the green and amber are Burrito's)
     ('SMBJ6.0A', 'Diode_SMD:D_SMB'): ('C83270', 'SMBJ6.0A', 'Littelfuse'),
     ('LED green', 'LED_SMD:LED_0603_1608Metric'): ('C965804', 'XL-1608UGC-04', 'XINGLIGHT'),
@@ -35,15 +35,16 @@ BOM = {
     # inductor, transistor
     ('1u Isat>=2.5A', 'Ogma2:L_Murata_DFE252012F'): ('C435392', 'DFE252012F-1R0M=P2', 'Murata'),
     ('2N7002', 'Package_TO_SOT_SMD:SOT-23'): ('C8545', '2N7002', 'Changjing'),
+    ('Si7129DN', 'Package_SO:Vishay_PowerPAK_1212-8_Single'): ('C727679', 'SI7129DN-T1-GE3', 'Vishay'),
     # resistors
     ('1.10k 1%', 'Resistor_SMD:R_0402_1005Metric'): ('C2909306', 'FRC0402F1101TS', 'FOJAN'),
     ('2.26k 1%', 'Resistor_SMD:R_0402_1005Metric'): ('C2998174', 'FRC0402F2261TS', 'FOJAN'),
     ('1M', 'Resistor_SMD:R_0402_1005Metric'): ('C26083', '0402WGF1004TCE', 'UNI-ROYAL'),
     ('5.23k 1%', 'Resistor_SMD:R_0402_1005Metric'): ('C2933105', 'FRC0402F5231TS', 'FOJAN'),
     ('30.1k 1%', 'Resistor_SMD:R_0402_1005Metric'): ('C2998131', 'FRC0402F3012TS', 'FOJAN'),
-    ('5m 1% 2W', 'Resistor_SMD:R_2512_6332Metric'): ('C154688', 'LR2512-23R005F4', 'RALEC'),
-    # pick: metal film, 75 ppm/K, 0.5 W, over the 800 ppm/K thick film the value match found
-    ('50m 1%', 'Resistor_SMD:R_0805_2012Metric'): ('C858632', 'PE0805FRM470R05L', 'YAGEO'),
+    ('5m 1% 3W', 'Resistor_SMD:R_2512_6332Metric'): ('C154688', 'LR2512-23R005F4', 'RALEC'),
+    # pick: metal strip, 75 ppm/K, 0.5 W (D-21Dec.2; Yageo's PE0805FRM470R05L, the first pick, was at 0 on 21 Dec)
+    ('50m 1%', 'Resistor_SMD:R_0805_2012Metric'): ('C844495', 'WSLP0805R0500FEA', 'Vishay'),
     ('100k 1%', 'Resistor_SMD:R_0402_1005Metric'): ('C25741', '0402WGF1003TCE', 'UNI-ROYAL'),
     ('10k', 'Resistor_SMD:R_0402_1005Metric'): ('C25744', '0402WGF1002TCE', 'UNI-ROYAL'),
     ('560', 'Resistor_SMD:R_0603_1608Metric'): ('C23204', '0603WAF5600T5E', 'UNI-ROYAL'),

@@ -1,5 +1,13 @@
 # Burrito (Croí2): JLC stock
 
+## 21 December 2026: live stock before the order
+
+All of Burrito's and Churro's LCSC numbers, read live from JLC's parts library about 22:10 UTC; the thin lines and their
+ways out are in [the basket sheet](../../docs/orders/2026-12-19-jlc-basket.md). **U401 is now the STM32H562RGT6
+(C19711662, 1,727)**: the STM32H563RGT6 was at 0 (D-21Dec.1). **U3701 (MMC5983MA, C404329) was at 0:** if it still is on
+the day, it is bought from Mouser or DigiKey and fitted by hand with flux and hot air (D-21Dec.3). U201 (1,587) and
+U3604 (744) are in stock.
+
 ## 9 December 2026, evening: the order as set up (D-9Dec.7)
 
 JLC places **402 of the 412 fitted parts in 129 lines** (R2312 joined with D-10Dec.1); 10 are fitted by hand. On the order: six layers

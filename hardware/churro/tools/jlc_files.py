@@ -42,15 +42,25 @@ def key(r):
     return (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r) or 0))
 
 os.makedirs(os.path.join(out, 'jlc'), exist_ok=True)
+# One line per LCSC number, its MPN as the comment, so JLC's check reads the part it orders (adversarial review C5,
+# 17 Dec): two values that map to one part share a line. Ogma2's own footprints are named for a part number, so
+# the line carries the package instead (the INA237s sit on the INA228's VSSOP-10).
+PACKAGE = {'INA228AIDGSR': 'VSSOP-10', 'ADS1115IDGSR': 'VSSOP-10', 'BQ25886RGER': 'VQFN-24 4x4',
+           'TCA9535PWR': 'TSSOP-24', 'L_Murata_DFE252012F': '2520 (1008)'}
 lines = OrderedDict()
 for r in sorted(placed, key=key):
     p = placed[r]
-    lines.setdefault((p['value'], p['fp'], p['lcsc']), []).append(r)
+    lines.setdefault(p['lcsc'], dict(mpn=set(), fp=set(), refs=[]))
+    lines[p['lcsc']]['mpn'].add(p['mpn'] or p['value']); lines[p['lcsc']]['fp'].add(PACKAGE.get(p['fp'], p['fp']))
+    lines[p['lcsc']]['refs'].append(r)
+odd = {lc: l for lc, l in lines.items() if len(l['mpn']) > 1 or len(l['fp']) > 1}
+if odd:
+    sys.exit('one LCSC number with two MPNs or footprints: %s' % odd)
 with open(os.path.join(out, 'jlc', 'Churro-BOM-JLC.csv'), 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
-    for (v, fp, lc), refs in lines.items():
-        w.writerow([v, ','.join(refs), fp, lc])
+    for lc, l in lines.items():
+        w.writerow([l['mpn'].pop(), ','.join(l['refs']), l['fp'].pop(), lc])
 with open(os.path.join(out, 'jlc', 'Churro-CPL-JLC.csv'), 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])

@@ -384,6 +384,36 @@ if 'found' not in where:                     # no room along the edge: two lines
     misses.remove('found')
     place('found', [((2, wf), (lambda wf=wf: found_block(2, wf))) for wf in (0.95, 0.9)], (W / 2, 30.0))
 
+# --- the line Seán put on both boards (D-21Dec.4), at a fixed place, so the blocks above don't move
+def line_texts(t, du=0.0, dv=0.0):
+    """Its rows as text items and their ink, each row centred on its ink, moved by (du, dv)."""
+    out = []
+    for i, ln in enumerate(t['text']):
+        for u in (0.0, None):                                # first where KiCad puts it, then centred on the ink
+            it, g = B.text_shape(du + (shift if u is None else 0.0), dv + t['pitch'] * i, ln, t['h'], justify='center')
+            it.SetTextThickness(MM(t['stroke']))
+            ps = K.SHAPE_POLY_SET()
+            it.TransformTextToPolySet(ps, 0, MM(0.004), K.ERROR_INSIDE)
+            g = A.uv_geom(ps, B.UV)
+            shift = du - (g.bounds[0] + g.bounds[2]) / 2
+        out.append((it, g))
+    return out
+
+
+if ART.get('line'):
+    t = ART['line']
+    x0, y0, x1, y1 = unary_union([g for _, g in line_texts(t)]).bounds
+    rows = line_texts(t, t['at'][0] - (x0 + x1) / 2, t['at'][1] - (y0 + y1) / 2)
+    ink = unary_union([g for _, g in rows])
+    near = ink.distance(unary_union(placed))             # copper is already grown by its own gaps
+    assert near >= 2 * SILK and not ink.intersects(copper) and ROOM.contains(ink), f'the line: {near:.2f} mm to ink'
+    for it, g in rows:
+        B.put(it, g)
+        B.bridges.append(g.envelope.buffer(0.15))
+    placed.append(ink)
+    where['line'] = {'centre': list(t['at']), 'box': [round(q, 2) for q in ink.bounds], 'to_ink_mm': round(near, 2),
+                     'to_pads_mm': round(ink.distance(unary_union(exposed + masked)), 2)}
+
 # --- the waves over the rest
 if '--no-waves' not in sys.argv:
     n0 = B.cuts

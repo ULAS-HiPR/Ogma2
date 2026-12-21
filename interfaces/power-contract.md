@@ -162,9 +162,9 @@ actuators are the active board's, powered through Foinse's ACT branch
 **Current sensing** (7 September, [revision](../docs/archive/sensing-indication-time-review-2026-09-07.md)):
 
 - Croí owns the protected AV discharge shunt and INA228 0x40, standalone too.
-  Foinse keeps propulsion INA228 0x41 and ADS1115 0x48, and adds ACT INA237
-  0x44, ADS1115 0x49 and charger-status TCA9535 0x20, all only read by Croí
-  (D-22Nov.4, D-22Nov.5).
+  Churro (Foinse) carries INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20, all only read by
+  Croí (D-22Nov.4, D-22Nov.5, D-14Dec.11, D-14Dec.12); the propulsion INA228 and the second ADS1115 are gone
+  (D-14Dec.10).
 - Power authority is unchanged. The Samtec pair is gone: J101 carries the AV feed
   and J102 (6-pin GH) the bus, the hold and the fault (D-27Nov.3, D-1Dec.5).
 - `CHURRO_RETURN_EN` must also enable Croí-local monitoring when Foinse isn't

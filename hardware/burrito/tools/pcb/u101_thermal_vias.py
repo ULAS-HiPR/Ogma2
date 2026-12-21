@@ -2,8 +2,9 @@
 
 JLC's via-covering page: "Vias are treated differently from pads (through-holes where components are installed),
 and the via finish option does not apply to pads." The TPS26630RGER footprint carried its nine 0.3 mm thermal holes
-as plated pads "25"; this replaces them, on the board and in the library footprint, with nine GND vias of the same
-size (0.6/0.3 mm) in the same places. Text edits only, since the board is a KiCad 10 file; refill the zones and run
+as plated pads "25"; this replaces them, on the board and in the library footprint, with nine GND vias in the same
+places with the same 0.3 mm hole. Their ring is 0.5 mm, not the pads' 0.6 mm (D-21Dec.5): as vias they owe U101's own
+pads the GND netclass's 0.2 mm, and at 0.6 mm eight of them came to 0.157-0.183 mm. Text edits only, since the board is a KiCad 10 file; refill the zones and run
 DRC in KiCad 10 afterwards. Idempotent: a second run changes nothing.
 
     python3 tools/pcb/u101_thermal_vias.py Burrito.kicad_pcb libraries/Ogma2.pretty/TPS26630RGER.kicad_mod
@@ -31,12 +32,22 @@ if holes:
     for k, (dx, dy) in enumerate(holes):
         assert '(net "GND")' in pad.search(blk).group(0)
         u = uuid.uuid5(NS, f'U101 thermal via {k}')
-        vias += (f'\t(via\n\t\t(at {round(fx + dx, 4):g} {round(fy + dy, 4):g})\n\t\t(size 0.6)\n\t\t(drill 0.3)\n'
+        vias += (f'\t(via\n\t\t(at {round(fx + dx, 4):g} {round(fy + dy, 4):g})\n\t\t(size 0.5)\n\t\t(drill 0.3)\n'
                  f'\t\t(layers "F.Cu" "B.Cu")\n\t\t(net "GND")\n\t\t(uuid "{u}")\n\t)\n')
     s = s[:i] + pad.sub('', blk) + s[j:]
     v = s.index('\n\t(via\n') + 1
     s = s[:v] + vias + s[v:]
     open(BOARD, 'w').write(s)
+shrunk = 0
+for k in range(9):                                            # D-21Dec.5, on a board that has the 0.6 mm vias
+    m = re.search(r'\n\t\(via\n(?:\t\t[^\n]*\n)*?\t\t\(uuid "%s"\)' % uuid.uuid5(NS, f'U101 thermal via {k}'), s)
+    assert m, f'thermal via {k} not found'
+    if '(size 0.6)' in m.group(0):
+        s = s[:m.start()] + m.group(0).replace('(size 0.6)', '(size 0.5)') + s[m.end():]
+        shrunk += 1
+if shrunk:
+    open(BOARD, 'w').write(s)
+print(f'board: {shrunk} thermal vias from 0.6 to 0.5 mm')
 print(f'board: {len(holes)} thermal pads replaced by vias at U101 ({fx}, {fy})')
 
 f = open(LIBFP).read()

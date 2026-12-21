@@ -137,7 +137,10 @@ PC5, PB2 and PE8 are now no-connect, set to analog.
 ## Build target
 
 Both MCUs are STM32H563: Cortex-M33, single-precision FPU, 2 MiB flash,
-640 KiB RAM. Build with `-mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard`.
+640 KiB RAM. On the Rev A boards flash is 1 MB each, and comms is an STM32H562RGT6
+(D-21Dec.1): build its image for the H562xG (`STM32H562xx`), the flight image for the
+H563xG (`STM32H563xx`). The H562 has no Ethernet and no FDCAN2; its pins, RAM and the
+rest are the H563's. Build with `-mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard`.
 Start at 128 MHz with legal 64 MHz peripheral kernels; each MCU has its own
 16 MHz HSE, flight alone has the 32.768 kHz LSE for its RTC, and HSI48 with CRS
 is the candidate USB clock on comms. A compiled clock tree still has to prove
@@ -163,7 +166,7 @@ the kernel mux sources, VOS and flash wait states.
 
 ## Flight MCU pins
 
-STM32H563VIT6, LQFP100; the Rev A boards carry the pin-identical STM32H563VGT6 (D-9Dec.4: build for the H563xG target, 1 MB of flash; the comms STM32H563RGT6 likewise) (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
+STM32H563VIT6, LQFP100; the Rev A boards carry the pin-identical STM32H563VGT6 (D-9Dec.4: build for the H563xG target, 1 MB of flash) (as captured: [flight map](../hardware/burrito/libraries/inputs/flight-pinout.csv)). Pads in brackets. Every output below is off at reset
 and power-off: pulled down externally, or open drain and released. Pins not
 listed are supplies, ground, VCAP or unused.
 
@@ -219,7 +222,7 @@ Check every AF number against ST DS14258 when the clock tree is built.
 | CAN bus 1, to Fajita | FDCAN1: PD1 TX, PD0 RX (AF9); PD15 standby, shared with bus 2 | Classical CAN, 500 kbit/s; TCAN3413 |
 | CAN bus 2, to the active board | FDCAN2: PA10 TX, PB5 RX (AF9, checked against ST's open pin data on 21 Nov); PD15 standby, shared | Classical CAN, 500 kbit/s; second TCAN3413 (D-5Nov.3) |
 | Spare test pads | PA9, PA11, PA12 (`TP_PA9`, `TP_PA11`, `TP_PA12`) | Inputs with pull-downs. The ROM bootloader drives these pins, so they carry a pad and nothing else (D-19Nov.3, D-22Nov.25). PA9 may run USART1 TX as firmware's debug log on TP4 (D-10Dec.3) |
-| Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí; INA237 on the Rev A boards, D-9Dec.5), 0x41 (Churro PROP); INA237 0x44 (Churro ACT); ADS1115 0x48, 0x49; TCA9535 0x20 (Churro charger status) |
+| Monitor bus | I²C4: PB8 SCL, PB9 SDA (AF6) | 100 kHz; INA228 0x40 (Croí; INA237 on the Rev A boards, D-9Dec.5), Churro: INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20 (charger status, LEDs) (D-14Dec.11, D-14Dec.12) |
 | Watchdog | PE4 `SUPERVISOR_WDI` | One falling edge per earned heartbeat, only on essential progress (the TPS3430 counts falling edges only). Off while the flight debug cable is plugged in (J2301 pin 6 strapped to pin 1 through 1 kΩ drives SET0 high, D-10Dec.1) |
 | Readiness lamp | PB12 | Low or reset = red, high = green |
 | Sounder | PD5 through Q9001 | Magnetic transducer, PUI SMT-1028-T-2-R (D-21Nov.20): drive a 2.83 kHz square wave, its rated frequency; ground only, silent in flight |
@@ -243,7 +246,7 @@ against the reference manual's source-impedance table); the rail dividers have
 
 ## Comms MCU pins
 
-STM32H563RIT6, LQFP64 ([64-pad map](architecture/proposed-comms-pinout.csv); as captured: [comms map](../hardware/burrito/libraries/inputs/comms-pinout.csv)).
+STM32H563RIT6, LQFP64; the Rev A boards carry the STM32H562RGT6 on the same pads (D-21Dec.1) ([64-pad map](architecture/proposed-comms-pinout.csv); as captured: [comms map](../hardware/burrito/libraries/inputs/comms-pinout.csv)).
 
 | Function | Pins |
 | --- | --- |
@@ -403,33 +406,72 @@ Event rules: [Recovery logic](architecture/10-recovery-logic.md). Format:
 
 ## Monitoring
 
-- **INA228** (Croí 0x40, Churro PROP 0x41): one parameterised driver; check
-  identity and read back configuration. 5 mΩ shunts; ADCRANGE = 0; current LSB
-  100 µA; `SHUNT_CAL` = 6554. Continuous shunt and bus conversions, 150 µs,
-  averaging 16. Read current at 100 Hz. Sign-extend the 20-bit values
-  correctly. The Croí INA's bus voltage is `BAT_EFUSE_IN`. Churro PROP's INA228
-  moves onto its LM5069 stage's 2.5 mΩ shunt (D-22Nov.4): `SHUNT_CAL` = 3277 at
-  the same LSB.
-- **Rev A boards (D-9Dec.5):** Croí's 0x40 is an INA237, not an INA228. 16-bit, no ENERGY or CHARGE
-  registers: integrate POWER (W = 0.2 × CURRENT_LSB × POWER) in firmware. CURRENT_LSB 200 µA (±6.55 A; U101
-  limits at about 6 A), `SHUNT_CAL` = 819 for the 5 mΩ shunt (TI SBOSA20A eq. 1: 819.2 × 10⁶ × CURRENT_LSB ×
-  R_SHUNT); ADCRANGE = 0.
-- **INA237** (Churro ACT 0x44, D-22Nov.4): the same 2.5 mΩ stage shunt. Its
-  configuration is written at Churro's capture, from its datasheet.
-- **TCA9535** (0x20 on Churro, D-22Nov.5): read the two input-port registers
-  only, except the three status-LED outputs (green, white, amber, D-14Dec.12):
-  configure and write those three pins and never the others (IR-7). Guard I2C4
-  with time-outs and a nine-clock bus clear: U7101 shares it with J102. Bits: each charger's STAT1, STAT2 and PG, each temperature
-  gate, the branch faults; the map is fixed at capture.
-- **ADS1115** (0x48 and 0x49 on Churro; 0x49 reads the CATS cell and ACT's key
-  state, D-22Nov.4): ±4.096 V, 128 SPS single-shot. Voltages at 10 Hz,
-  temperatures at 2 Hz; wait 100 ms after the probe bias starts. The AV voltage
-  channel now reads the AV pack (D-2Nov.7). The source is the umbilical when the
-  Croí bus voltage sits clearly above the AV pack; set the threshold on the
-  bench and report "unclear" when the two are close.
-- Monitoring can vanish (external port off, bus stuck): it degrades evidence, never
-  flight. No retry loop may stall the essential loop. Probe and conversion
-  details: [Churro monitoring](architecture/justifications/churro-monitoring.md).
+Rewritten for Churro Rev A on 17 Dec 2026, after the adversarial review (B-4, B-5; Seán: "7. Oui"). The
+monitor bus is I²C4 at 100 kHz, shared by U7101 and everything on Churro through J102 (IR-1, D-14Dec.12).
+
+- **U7101 on Burrito** (0x40; an INA237 on the Rev A boards, D-9Dec.5): 5 mΩ shunt; ADCRANGE = 0;
+  CURRENT_LSB 200 µA (±6.55 A; U101 limits at about 6 A); `SHUNT_CAL` = 819 (TI SBOSA20A eq. 1: 819.2 × 10⁶ ×
+  CURRENT_LSB × R_SHUNT). 16-bit, no ENERGY or CHARGE registers: integrate POWER (W = 0.2 × CURRENT_LSB ×
+  POWER) in firmware. Its bus voltage is `BAT_EFUSE_IN`. Current at 100 Hz. A later build that fits the INA228
+  instead takes the same driver with 20-bit values sign-extended and `SHUNT_CAL` = 6554 at a 100 µA LSB.
+- **Churro's INA237s** (D-14Dec.10, D-15Dec.2). IN+ is the pack side and VBUS the charger side of each shunt,
+  so current out of the pack reads positive, charge current negative, and the bus voltage is the pack less the
+  shunt's drop. All three: ADCRANGE = 0 (the ADC clips at ±163.84 mV), continuous shunt and bus conversions,
+  averaging 16.
+
+  | Channel | Address | Shunt | CURRENT_LSB | Register range | `SHUNT_CAL` | What flows | Rate |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | AV | 0x41 | R501, 5 mΩ | 500 µA | ±16.4 A | 2048 | Burrito's whole load through J604, pyro and servo pulses included, less the charge current | 100 Hz |
+  | Actuator | 0x44 | R502, 50 mΩ | 100 µA | ±3.28 A | 4096 | the actuator pack's charge current only (PROP and ACT leave the pack in the harness) | 2 Hz |
+  | CATS | 0x45 | R503, 50 mΩ | 100 µA | ±3.28 A | 4096 | the CATS pack's charge current only | 2 Hz |
+
+  The AV LSB is at least 400 µA so a pyro or servo pulse doesn't wrap the register (review B-5).
+- **TCA9535** (0x20 on Churro, D-14Dec.12, D-16Dec.4): read the two input ports; write only the three LED
+  outputs and never the other pins (IR-7). Bits: P00 and P01 the AV charger's STAT and PG, P02 and P03 the
+  actuator's, P04 and P05 the CATS charger's; P10, P11 and P12 the green, white and amber LEDs, lit when high.
+  INT on J102 pin 5 (`EXT_IO2`) goes low when an input changes and releases when Burrito reads the input ports.
+- **Decoding a charger** (BQ25886, TI data sheet: both pins open drain, active low):
+
+  | PG | STAT | Means |
+  | --- | --- | --- |
+  | high | any | no good input: umbilical out, or VBUS outside its window (below UVLO, above 6.2–6.6 V, or failing the poor-source test) |
+  | low | low | charging |
+  | low | high | charge complete, or charge disabled |
+  | low | toggling at 1 Hz | fault, charge suspended: input over-voltage, TS outside 0–60 °C, safety timer, or battery over-voltage |
+
+  Tell the 1 Hz toggle from a change of state by counting STAT edges through INT: two or more in 2 s is a fault.
+- **ADS1115** (0x48 on Churro, D-15Dec.2): AIN0, AIN1 and AIN2 read the AV, actuator and CATS TS nodes through
+  R518–R520 (1 MΩ each, review A-3/B-1); AIN3 reads `VBUS_HALF`, the 5 V bus through 100 kΩ / 100 kΩ.
+  ±4.096 V, 128 SPS, single-shot: the bus at 10 Hz, temperatures at 2 Hz. The second ADS1115 at 0x49 of
+  D-22Nov.4 is gone; neither of its jobs is left.
+  - The umbilical is in when 2 × AIN3 is above 4.3 V and the chargers' PG is low; trust PG when they disagree.
+  - A TS node is a fraction of its charger's REGN (4.7–5.15 V, TI), so temperatures exist only while REGN is up,
+    that is with the umbilical in. Each board is calibrated at bring-up, per channel: REGN on a meter, and the
+    ADS reading against a meter at the TS node (R518–R520 read about 19 % low against U504's input impedance).
+    Then r = V_TS / REGN; R_bottom = 5.23 kΩ × r / (1 − r); R_NTC = 1 / (1 / R_bottom − 1 / 30.1 kΩ);
+    T = 1 / (1 / 298.15 K + ln(R_NTC / 10 kΩ) / 3435) − 273.15.
+  - At or above 3.3 V on a TS input (a cold pack, about 7–17 °C and below) U504 reads full scale: report "cold",
+    not a number. The charger's own 0 °C cut-off (73.25 % of REGN) is above that, so the ADS can't see it.
+- **EXT_3V3 stays on while any charger shows PG low** (review B-1): with U504 unpowered, its input clamps pull
+  each TS node down through R518–R520 and move the chargers' 0 °C cut-off about 0.5 °C colder. Burrito switched
+  off does the same, and the 1 MΩ resistors keep it that small (100 kΩ moved it 5–6 °C).
+- Monitoring can vanish (external port off, bus stuck): it degrades evidence, never flight. No retry loop may
+  stall the essential loop. Guard I²C4 with time-outs and a nine-clock bus clear.
+
+### Churro at start
+
+Burrito's MCU can reset while EXT_3V3, and so Churro, stays powered, so nothing on Churro is assumed to be at
+its power-on value (review B-5). Each time Burrito starts, or turns EXT_3V3 on:
+
+1. Ignore `EXT_IO2` while EXT_3V3 is off and for 10 ms after it comes on: the unpowered TCA9535 can hold it low.
+2. TCA9535: write Output Port 1 = 0x00 first, then Configuration Port 1 = 0xF8 (P10–P12 outputs), Configuration
+   Port 0 = 0xFF and both Polarity Inversion registers = 0x00. In the other order all three LEDs flash, since
+   Output Port 1 starts at 0xFF. Then read both input ports, which releases INT.
+3. INA237s: reset through CONFIG, check the manufacturer and device ID registers, write `SHUNT_CAL`, ADC_CONFIG
+   and CONFIG from the table, and read them back. A part that doesn't answer is reported missing, not retried
+   in a loop.
+4. ADS1115: nothing to set; each single-shot conversion carries its own configuration.
+5. Decode every charger from PG and STAT as above before lighting any LED.
 
 ## Budgets
 

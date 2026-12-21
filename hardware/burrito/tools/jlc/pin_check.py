@@ -6,7 +6,9 @@ Run from hardware/burrito:  python3 tools/jlc/pin_check.py [ST_XML_DIR]
 Two kinds of check:
 - ST parts: ST's open pin data for the fitted part and the alternate, compared
   pin by pin (name, type, every alternate-function signal). ST_XML_DIR holds
-  extra XMLs (default: libraries/inputs/st-open-pin-data).
+  extra XMLs (default: libraries/inputs/st-open-pin-data). A row may name the
+  peripherals the alternate lacks; the check then proves that nothing else is
+  missing and that no pad the board uses is mapped to one of them.
 - Other parts: the pin tables below, typed from the manufacturer's datasheet
   (document numbers given), compared against each pad's net on the board. A pin
   whose function differs between the two parts fails unless its pad is
@@ -14,6 +16,7 @@ Two kinds of check:
 
 Exit status 1 if any check fails.
 """
+import csv
 import os
 import re
 import sys
@@ -70,6 +73,7 @@ ST_CHECKS = [
     ('U201', 'STM32H563VITx', 'STM32H563VGTx'),
     ('U201', 'STM32H563VITx', 'STM32H573VITx'),
     ('U401', 'STM32H563RITx', 'STM32H563RGTx'),
+    ('U401', 'STM32H563RITx', 'STM32H562RGTx', ('ETH_', 'FDCAN2_'), 'libraries/inputs/comms-pinout.csv'),   # D-21Dec.1
 ]
 
 
@@ -142,17 +146,27 @@ def main():
                 print('     ' + line)
             if missing:
                 print('     table pins with no pad: ' + ', '.join(missing))
-    for ref, a, b in ST_CHECKS:
+    for ref, a, b, *less in ST_CHECKS:
         pa, pb = st_pins(a), st_pins(b)
         if pa is None or pb is None:
             print(f'SKIP {ref}: {a} or {b} XML not found')
             continue
+        note = ''
+        if less:                                  # peripherals the alternate lacks: none used, nothing else missing
+            gone, used = less
+            pa = {p: (n, t, tuple(s for s in sig if not s.startswith(gone))) for p, (n, t, sig) in pa.items()}
+            rows_ = list(csv.DictReader(open(used)))
+            hit = [r['pad'] for r in rows_ if any(g.rstrip('_') in (r['function'] + r['alternate_function']).upper() for g in gone)]
+            assert len(rows_) == len(pa), used
+            if hit:
+                print(f'FAIL {ref}: {b} lacks {gone}, used on pads {hit}'); failed = True; continue
+            note = f', less {"* and ".join(gone)}*, which none of its {len(rows_)} mapped pads uses'
         diff = [p for p in sorted(set(pa) | set(pb), key=lambda x: (len(x), x)) if pa.get(p) != pb.get(p)]
         rows = pads.get(ref, {})
         nopad = [p for p in pb if p not in rows]
         status = 'FAIL' if diff or nopad else 'PASS'
         failed |= status == 'FAIL'
-        print(f'{status} {ref}: {a} -> {b}: {len(pa)} pins, name/type/signals identical' if status == 'PASS'
+        print(f'{status} {ref}: {a} -> {b}: {len(pa)} pins, name/type/signals identical{note}' if status == 'PASS'
               else f'{status} {ref}: {a} -> {b}: {len(diff)} pins differ')
         for p in diff[:20]:
             print(f'     pin {p}: {pa.get(p)} -> {pb.get(p)}')

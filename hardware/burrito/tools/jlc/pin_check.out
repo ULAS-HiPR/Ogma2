@@ -17,3 +17,4 @@ PASS U7101: INA228AQDGSRQ1 -> INA237AIDGSR (pins only: loses ENERGY/CHARGE): 10 
 PASS U201: STM32H563VITx -> STM32H563VGTx: 100 pins, name/type/signals identical
 PASS U201: STM32H563VITx -> STM32H573VITx: 100 pins, name/type/signals identical
 PASS U401: STM32H563RITx -> STM32H563RGTx: 64 pins, name/type/signals identical
+PASS U401: STM32H563RITx -> STM32H562RGTx: 64 pins, name/type/signals identical, less ETH_* and FDCAN2_*, which none of its 64 mapped pads uses

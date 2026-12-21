@@ -1,16 +1,16 @@
 # Ogma 2 current system
 
-Updated 9 December 2026. Decisions live in [decisions.md](decisions.md); this
+Updated 21 December 2026. Decisions live in [decisions.md](decisions.md); this
 file states what is true now. Burrito's schematic is captured from the
 [capture specification](docs/architecture/schematic-capture-spec.md) (21 November;
 [status](hardware/burrito/schematic-status.md)), with the 1–4 December decisions in its sheets.
 Its board is placed island by island at 60 × 126.95 mm (D-3Dec.5) and routed one subcircuit
 at a time (D-4Dec.7): KiCad 10 DRC 0 errors and 0 unconnected on 9 December, ERC 0 errors
 on 7 December, on `main`. The Rev A order (five boards, JLC Standard PCBA) is set up but not
-placed: the boards carry stocked alternates of five parts (D-9Dec.2–5,
+placed: the boards carry stocked alternates of five parts (D-9Dec.2–5, D-21Dec.1,
 [alternates](hardware/burrito/alternates.md)) and through-hole CAN connectors (D-9Dec.6); JLC
-places 402 parts per board and 10 are fitted by hand (D-9Dec.7, D-10Dec.1). Churro's CAD is still the
-8 September draft. No firmware or flight release exists.
+places 402 parts per board and 10 are fitted by hand (D-9Dec.7, D-10Dec.1). Churro Rev A is captured, placed and
+routed (60 × 48 mm, four layers) and its fab set is exported, not ordered (D-17Dec.1–3, D-21Dec.2). No firmware or flight release exists.
 
 ## The system
 
@@ -137,7 +137,7 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 
 | Block | Selection |
 | --- | --- |
-| MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). The Rev A boards carry the pin-identical STM32H563VGT6 and STM32H563RGT6, 1 MB of flash each (D-9Dec.4). Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
+| MCUs | STM32H563VIT6 flight; STM32H563RIT6 comms (D1; fitted at capture step 7). The Rev A boards carry the pin-identical STM32H563VGT6 for flight (D-9Dec.4) and the STM32H562RGT6 for comms (D-21Dec.1: the same die and pins without Ethernet and FDCAN2), 1 MB of flash each. Pins: the maps in `hardware/burrito/libraries/inputs`, re-allocated for the placement (D-22Nov.25): no off-by-default output on a pin pulled up from reset or driven by the ROM bootloader, no fire or arm net on a bootloader pin, no fire-chain pin beside another or a supply |
 | Low-g IMUs | ST LSM6DSV32XTR (D-21Nov.16), TDK ICM-42688-P |
 | High-g | ADI ADXL375BCCZ, ±200 g nominal |
 | Pressure | Bosch BMP580 (D-8Dec.3; 300–1250 hPa: blind above about 9.2 km), TE MS560702BA03-50, separate buses |
@@ -146,9 +146,9 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 | Radio | Wio-LR2021 (Seeed 100058045), vertical SMA; the C&T RF adhesive blade, SMA male, 868/915 MHz (D-14Dec.18) |
 | GNSS | MAX-M10S-00B, external passive antenna via SMA (Taoglas TFX125.B, no U.FL in the path, D-14Dec.18); 80 km / 4 g / 500 m/s limits |
 | Supervision | TPS3808 supervisors, TPS3430 earned-heartbeat watchdog |
-| Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: three INA237s, one per pack, addresses set at capture; ADS1115 0x48 and 0x49; charger status and status LEDs on TCA9535 0x20 (D-14Dec.11, D-14Dec.12). The PROP INA228 and ACT INA237 went with D-14Dec.10 |
+| Current | Croí INA228 0x40 (logic path; the Rev A boards carry the INA237 at 0x40, D-9Dec.5); Churro: three INA237s, one per pack, 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48 (the three TS nodes, D-15Dec.2); charger status and status LEDs on TCA9535 0x20 (D-14Dec.11, D-14Dec.12). The PROP INA228 and ACT INA237 went with D-14Dec.10 |
 | Outputs | Per channel a TPS1H100 high side and a CSD17318 low side, three channels on the one recovery arm (D-1Dec.10); a stuck high side shows on the continuity reading (D-1Dec.11); no servo outputs (D-19Nov.2) |
-| Churro power | 5 V umbilical input: fuse, TVS (6.0 V stand-off) and bulk (D-14Dec.11); three BQ25886 charge channels (D-14Dec.9), each with an 0805 at the SYS and BAT pins and 22 µF 1206s behind, four on SYS and one on BAT (D-14Dec.19). The ideal-diode stages and both LM5069s are gone (D-14Dec.5, D-14Dec.7, D-14Dec.10) |
+| Churro power | 5 V umbilical input: a series P-MOSFET against a reversed supply (D-19Dec.1), fuse, TVS (6.0 V stand-off) and bulk (D-14Dec.11); three BQ25886 charge channels (D-14Dec.9), each with an 0805 at the SYS and BAT pins and 22 µF 1206s behind, four on SYS and one on BAT (D-14Dec.19). The ideal-diode stages and both LM5069s are gone (D-14Dec.5, D-14Dec.7, D-14Dec.10) |
 | CAN | Two TCAN3413 transceivers wired straight to the flight MCU (D-1Dec.3: their logic pins are high impedance unpowered): bus 1 on FDCAN1 (PD1 / PD0), bus 2 on FDCAN2 (PA10 TX, PB5 RX); one standby line on PD15 and the PD10 CAN limiter for both (D-5Nov.3, D-22Nov.25) |
 | Indication | Red/green readiness, comms amber, hardware power LED, magnetic sounder, PUI SMT-1028-T-2-R at 2.83 kHz (D-21Nov.20); a "peer heard" LED at each CAN connector (D-1Dec.6) |
 
@@ -242,8 +242,8 @@ Target vehicles, as said at the 14 October requirements meeting:
   switch and logging, and no wires to Ogma. The canard servos and their leads
   keep clear of its hot module.
 
-Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5). Churro, the power board, is worked at 60 mm wide,
-its length from placement (D-10Dec.2); Salsa and Fajita are 80 mm wide (D-21Nov.6). In Ériú's av-bay (D-14Dec.1) Burrito and the CATS Vega face
+Burrito is 60 × 126.95 mm, single-sided (D-1Dec.1, D-3Dec.5). Churro, the power board, is 60 × 48 mm, four
+layers on JLC7628, its length from placement (D-10Dec.2); Salsa and Fajita are 80 mm wide (D-21Nov.6). In Ériú's av-bay (D-14Dec.1) Burrito and the CATS Vega face
 outwards on opposite sides, and Churro and Salsa slide into rails inside one printed structure: 4 mm of bare PCB
 along both short edges, every connector horizontal on a long edge. Churro also has two plated M3 holes with GND
 rings, top right and bottom left, inboard of the rail bands (D-15Dec.3, replacing D-14Dec.3's none); H1, top right,
@@ -279,9 +279,9 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 | Item | State |
 | --- | --- |
 | Croí CAD | Schematic: 40 sheets, the 1 December decisions in (branch `apply-1dec`, merged) and D-4Dec.2–3 (capture steps 23–24); KiCad 10 ERC 0 errors, 25 warnings (22 the `Ogma2_Readable_Core` library-table path, 3 PWR_FLAG conflicts), 7 Dec. PCB: 447 footprints (R2312 added 10 Dec), 60 × 126.95 mm on six plated M3 holes, six layers on JLC06161H-3313 (D-22Nov.29), placed island by island (D-3Dec.5) and routed one subcircuit at a time (D-4Dec.7) under the layout rules in [standing-rules.md](standing-rules.md) (D-4Dec.13, D-7Dec.1–.5, .9); KiCad 10.0.7 DRC 0 errors, 0 unconnected (9 Dec), with the rules written for KiCad 10 (D-7Dec.10); front-silk pin-1 and cathode marks outside the part bodies (D-9Dec.7). 3D model: [`hardware/burrito/cad/Burrito.step`](hardware/burrito/cad/README.md) (D-7Dec.8). On `main`. Layout history: [project log](project-log.md). |
-| Rev A order | Set up 9 Dec, not placed (D-9Dec.7). JLC: five boards, six layers, ENIG, filled and capped vias, Standard PCBA on the top side, stencil openings for the unpopulated pads (the hand-fit pads arrive tinned), parts placement confirmed by JLC, DHL Express DDP. JLC places 402 parts per board in 129 lines; 10 are fitted by hand (BZ9001, C1403, J101, J102, J501, J502, U1301, U2302, U4302, U4606) from Mouser, DigiKey and Seeed. About €1.9k for five complete boards. Files: [output/fab-2026-12-08](hardware/burrito/output/fab-2026-12-08); sources: [jlc-stock.md](hardware/burrito/jlc-stock.md). Held for Churro, to go as one JLC order with it; the test stand's PCBs join only if ready within one to two weeks (D-10Dec.4). Target: five boards complete by about 15 January 2027. |
-| Foinse CAD | 12 pages, 113 parts, unrouted, 60 × 80 mm; ERC clean; DRC 24 + unrouted. The 8 September draft: none of D-21Nov.1, D-21Nov.2, D-22Nov.4–7 or D-27Nov.3 is drawn (Open: Churro Rev A) |
-| Known CAD gaps | Churro's Nano-Fit footprint (Burrito's J101 drawn in capture step 15); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)); Churro's capture |
+| Rev A order | Set up 9 Dec, not placed (D-9Dec.7). JLC: five boards, six layers, ENIG, filled and capped vias, Standard PCBA on the top side, stencil openings for the unpopulated pads (the hand-fit pads arrive tinned), parts placement confirmed by JLC, DHL Express DDP. JLC places 402 parts per board in 129 lines; 10 are fitted by hand (BZ9001, C1403, J101, J102, J501, J502, U1301, U2302, U4302, U4606) from Mouser, DigiKey and Seeed. About €1.9k for five complete boards; €2,358 with VAT and delivery for both boards ([basket sheet](docs/orders/2026-12-19-jlc-basket.md)). Files: [output/fab-2026-12-08](hardware/burrito/output/fab-2026-12-08) is out of date (D-17Dec.4, D-21Dec.1, .4, .5); `sh tools/export_fab.sh` makes the new set in KiCad 10; sources: [jlc-stock.md](hardware/burrito/jlc-stock.md). Held for Churro, to go as one JLC order with it; the test stand's PCBs join only if ready within one to two weeks (D-10Dec.4). No order before UL finance approves it (21 Dec); order by about 15 January to ship before China's new year holiday (5–13 February). |
+| Churro CAD | Rev A, 21 Dec: five generated sheets, 115 parts (106 placed by JLC, C602 DNP, eight test points), 60 × 48 mm, four layers, routed by script ([layout](hardware/churro/layout/)); ERC 0, DRC 0 errors, parity clean, 0 unconnected (eight accepted library warnings). Every BOM line in JLC's stock on 21 Dec (D-17Dec.1, D-21Dec.2); the adversarial review's fixes in (D-17Dec.5–7, D-19Dec.1); fab set in `hardware/churro/output/fab-2026-12-17`, order lines in [jlc-order.md](hardware/churro/jlc-order.md); STEP and envelope in `hardware/churro/cad` |
+| Known CAD gaps | Churro's Micro-Fit pin numbering against Molex's drawing (Open, 17 Dec); ten of Burrito's 3D models are drawn stand-ins and two are borrowed, several heights unverified ([list](hardware/burrito/libraries/3d/GENERATED.md)) |
 | Firmware | [Firmware interface](docs/firmware-interface.md); build-pipeline brief v0.1.0 (Anav); no target code yet |
 | Tests | Host checkpoint model only (12 tests); no hardware tests. Gates and campaigns in [11 Verification](docs/architecture/11-verification.md) |
 
@@ -291,10 +291,9 @@ have GND rings; the sled mounts it on insulating standoffs or washers
    ([prompts](docs/briefs/burrito-adversarial-review.md); the footprint, rating and assembly
    review before order, G1), ran on 9 Dec: no S1; Fable's pass and Seán's yes put eleven changes into Rev A before the order
    (D-10Dec.1, [brief](docs/briefs/burrito-revA-changes.md): all applied 10 Dec, checked on KiCad 9) ([reports and second check](docs/reviews/2026-12-09-burrito-revA/README.md)).
-   Refilled, DRC and exported in KiCad 10 on 10 Dec. Next, once Churro is ready (D-10Dec.4): the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`),
+   Refilled, DRC and exported in KiCad 10 on 10 Dec. Next: `sh tools/export_fab.sh` in KiCad 10 before Christmas (Seán, 21 Dec), then, once UL finance approves, the JLC order (pad 1 of each part checked in the preview against `pin1-check.csv`),
    the hand-fit orders and the flight debug cable (J2301 pin 6 to pin 1 through 1 kΩ). Burrito limits each CAN reference (B-39, D-21Nov.11).
-2. Churro: the power review was accepted on 22 Nov (D-22Nov.4–7). Next: its scope
-   and date (Seán, Open), then capture and layout, worked at 60 mm wide, length from placement (D-10Dec.2), rail bands and no holes (D-14Dec.1, D-14Dec.3), missing inputs provisional (D-14Dec.2), every pack 2S, charge-only umbilical, U1001 a fuse (D-14Dec.5–8); ready to order on 20 Dec (Seán's call, D-10Dec.4).
+2. Churro: captured, placed and routed (Rev A, 60 × 48 mm); the pre-order pass of 17 Dec checked JLC's stock, the inductor land and the thermal vias (D-17Dec.1–4), and the adversarial review's fixes followed (D-17Dec.5–7), then reverse protection on the umbilical input (D-19Dec.1) and new shunts for R502 and R503 (D-21Dec.2). Next: the Micro-Fit numbering against Molex's drawing (Open), the connector keying test with real parts (16 Dec, Open), then the JLC basket with Burrito (D-10Dec.5); ready to order on 20 Dec (Seán's call, D-10Dec.4).
 3. Anav: the recovery logic (D-6.11), his pyro-channel circuit against D-2Nov.1,
    and the barometer above 9 km (Open).
 4. Jay and James: the sled's fit in Ériú's 321 mm bay (D-24Nov.19) and the panel

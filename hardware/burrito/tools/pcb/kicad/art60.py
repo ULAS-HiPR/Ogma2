@@ -35,8 +35,8 @@ where, misses = {}, []
 
 LINES = ['OGMA 2 FLIGHT COMPUTER   R1.0   2026-12', 'ULAS HiPR']
 FOUND = ['IF FOUND IN A FIELD, IT IS OURS:', 'ULAS HiPR, UNIVERSITY OF LIMERICK']
-SPECS = [                                  # the Rev A parts (D-9Dec.2 to D-9Dec.5)
-         'FLIGHT  STM32H563VGT6', 'COMMS  STM32H563RGT6', 'IMU  LSM6DSV32X, ICM-42688-P', 'HIGH G  ADXL375',
+SPECS = [                                  # the Rev A parts (D-9Dec.2 to D-9Dec.5, D-21Dec.1)
+         'FLIGHT  STM32H563VGT6', 'COMMS  STM32H562RGT6', 'IMU  LSM6DSV32X, ICM-42688-P', 'HIGH G  ADXL375',
          'BARO  BMP580, MS5607', 'MAG  MMC5983MA', 'GNSS  u-blox MAX-M10S', 'RADIO  Wio-LR2021 LoRa',
          'LOG  W25Q01JV 1 Gbit NOR', 'CAN  2x TCAN3413', 'PYRO  3x TPS1H100 + CSD17318', 'MONITOR  INA237',
          'POWER  TPS26630 eFuse', '  > TPSM63603 buck, 4 V', '  > LM73100 hold', '  > 2x TPS7A91, 3.3 V',

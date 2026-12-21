@@ -138,6 +138,8 @@ BACK_ART = dict(
     lines=['OGMA 2 POWER BOARD   R1.0   2026-12', 'ULAS HiPR'],
     found=['IF FOUND IN A FIELD, IT IS OURS:', 'ULAS HiPR, UNIVERSITY OF LIMERICK'],
     houston='HOUSTON, WE HAVE A CHURRO',
+    # D-21Dec.4, the ink's centre seen from below: right of the parts list, under U101's thermal pad on the back
+    line=dict(text=['In Claude', 'we trust'], h=1.3, stroke=0.2, pitch=2.08, at=(50.6, 36.22)),
     specs=['CHARGE  3x BQ25886, 2S boost', 'MONITOR  3x INA237, ADS1115', 'STATUS  TCA9535, 3 LEDs',
            'INPUT  5 V, 5 A fuse, SMBJ6.0A', 'PCB  4 LAYERS, 1.6 mm, 60 x 48 mm'],
     title_font='fonts/texgyreheros-bold.otf', logo='ulas-hipr-logo.png',
@@ -239,7 +241,12 @@ NEAR += [
     dict(rule='part_to_pins', part='D401', ic='F401', pin=2, mm=5.0,
          src='the TVS where the bus enters, at the fuse\'s output: it sits on VBUS_5V, after F401, so it shares no '
              'net with J401 (the first row named J401 and measured nothing, found 15 Dec); 5 mm [J]'),
-    dict(rule='part_to_pins', part='F401', ic='J401', mm=5.0, src='the fuse on the line from the connector; 5 mm [J]'),
+    dict(rule='part_to_pins', part='F401', ic='Q401', mm=12.0,
+         src='the fuse on the line after Q401, nothing branching between them; was F401 to J401, 5 mm, until Q401 '
+             'came between them (D-19Dec.1); 12 mm [J]'),
+    dict(rule='part_to_pins', part='Q401', ic='J401', pin=1, mm=10.0,
+         src='the reverse-polarity FET on the line from the connector, before anything else sees it (D-19Dec.1); 10 mm [J]'),
+    dict(rule='part_to_pins', part='R401', ic='Q401', pin=4, mm=2.0, src='the gate pull-down at the gate; 2 mm [J]'),
     dict(rule='part_to_pins', part='C401', ic='D401', mm=10.0, src='bulk by the TVS against the cable; 10 mm [J]'),
     dict(rule='part_to_pins', part='C601', ic='J605', pin=1, mm=3.0, src='bulk where Burrito\'s 3.3 V arrives; 3 mm [J]'),
     dict(rule='part_to_pins', part='C602', ic='J601', pin=1, mm=5.0,
@@ -619,9 +626,19 @@ CHANNEL_COPPER = [
 ]
 # The 5 V input (plan section 2: 3 x 1.22 A, 3.7 A at most). J401 to F401 on L1; F401's output feeds D401, C301 and
 # six vias to the L4 bus, 1.5 mm wide (2.44 A) to C401 and charger 2, then 1.0 mm (1.22 A) to charger 1.
+# Q401, the reverse-polarity P-MOSFET (D-19Dec.1), sits in the free corner north-east of J401, inside the right rail
+# band's edge: J401 pin 1 reaches its drain pad on L4, through six vias in the pad; its source pins feed L1 down the
+# gap between F401 and J401's pins to F401 pin 1, where the old J401-to-F401 pour was. R401 holds the gate at ground.
 INPUT_COPPER = [
-    dict(zone='/Input/VIN_RAW', layer='F.Cu', prio=5, poly=[(42.0, 38.45), (51.0, 38.45), (51.0, 40.85),
-         (42.0, 40.85)]),
+    dict(zone='/Input/VIN_PROT', layer='F.Cu', prio=5, poly=[(49.35, 31.7), (53.15, 31.7), (53.15, 34.6),
+         (48.8, 34.6), (48.8, 40.85), (42.0, 40.85), (42.0, 38.45), (45.9, 38.45), (45.9, 33.4), (46.1, 33.4), (46.1, 32.9),
+         (49.35, 32.9)]),
+    dict(zone='/Input/VIN_RAW', layer='B.Cu', prio=5, poly=[(51.3, 29.3), (55.6, 29.3), (55.6, 40.2), (48.8, 40.2),
+         (48.8, 37.6), (51.3, 37.6)]),
+    *[dict(net='/Input/VIN_RAW', via=(x, y), d=0.6, drill=0.3) for x in (51.85, 52.6, 53.35) for y in (30.05, 30.85)],
+    dict(net='/Input/VIN_GATE', layer='F.Cu', w=0.2, path=[(53.59, 32.435), (55.1, 32.435)]),
+    dict(net='GND', layer='F.Cu', w=0.25, path=[(55.1, 31.415), (55.1, 30.7)]),
+    dict(net='GND', via=(55.1, 30.7), **_GV),
     dict(zone='/VBUS_5V', layer='F.Cu', prio=5, poly=[(36.75, 31.45), (41.65, 31.45), (41.65, 32.35), (39.25, 32.35),
          (39.25, 33.9), (45.42, 33.9), (45.42, 35.8), (36.75, 35.8)]),
     *[dict(net='/VBUS_5V', via=(x, y), d=0.6, drill=0.3) for x in (39.8, 40.6, 41.4) for y in (34.45, 35.25)],

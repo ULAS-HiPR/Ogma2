@@ -42,6 +42,7 @@ Coordinates are board-local mm: KiCad x − 103.75, y − 50, y down. Run every 
 | Views | `zoom.py`, `zoomL.py`, `rview.py`, `hl*.py`, `regprev*.py`, `fireview.py`, `silkview.py`, `bands_render.sh`, `b*prev.py`, `prev*.py` |
 | Rev A changes (9 Dec) | `swap_gecko_mv.py` (D-9Dec.6: draws `Ogma2:G125-MV10605M2P`, swaps J501 and J502, re-routes their CAN tracks), `clip_backsilk.py` (back art clear of the new through-hole pads), `check_clearance_local.py` (copper and hole clearance around a change), `add_pin1_marks.py` (D-9Dec.7: front-silk pin-1 and cathode marks outside the bodies; `--redo REF,...` re-plans) |
 | Rev A review changes (10 Dec, D-10Dec.1) | `revA_reroute.py` (the copper and SET0 changes, step by step, each asserting the copper it expects), `k10edit.py` (text edits that keep the board in KiCad 10 format), `route_one.py` (via sites and an A* path for one new net, from a KiCad 9 dump), `bridge_scan.py` (pad pairs one solder bridge could join to harm) |
+| Before the order (17–21 Dec) | `u101_thermal_vias.py` (D-17Dec.4, D-21Dec.5), `add_back_line.py` (D-21Dec.4: one line of text in the back's waves, the waves round it drawn again by `engine/art.py`'s rule), `../export_fab.sh` (refill, DRC and the fab set in KiCad 10) |
 | KiCad 9 helpers (`kicad/`) | `conv9.py`, `to9.py` (KiCad 10 board to 9), `fill.py` (pours), `kadj.py` (KiCad's own connections), `drcsum.py` |
 
 The JSON files are the stages' inputs and results: island and band solutions, plans, test-point maps, the hand-edit

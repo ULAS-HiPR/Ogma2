@@ -8,7 +8,7 @@ not yet placed. Not a flight release.
 
 The Rev A boards, as designed (10 December 2026).
 
-- Two processors (STM32H563 ×2)
+- Two processors (STM32H563 for flight, STM32H562 for comms)
   - Flight: sensors, state machine, logging, pyro and CAN. Finishes the mission with comms held in reset
   - Comms: GNSS, radio and USB. Flight can power-cycle it
 - Sensors
@@ -48,7 +48,8 @@ still owed are in [schematic-status.md](schematic-status.md).
 The PCB is updated from this schematic: 446 footprints, 60 × 126.95 mm on six plated M3 holes, six layers
 (JLC06161H-3313), placed island by island (D-3Dec.5) and routed one subcircuit at a time (D-4Dec.7) under the
 layout rules in [standing-rules.md](../../standing-rules.md). KiCad 10.0.7 DRC: 0 errors, 0 unconnected (9 December);
-the rules are written for KiCad 10's floors (D-7Dec.10). Refill zones in KiCad 10 (B) after any copper change. The
+the rules are written for KiCad 10's floors (D-7Dec.10). Refill zones in KiCad 10 (B) after any copper change;
+`sh tools/export_fab.sh` refills, runs DRC and writes the whole fab set. The
 copper scripts are in [tools/pcb](tools/pcb/README.md); the 3D model is [cad/Burrito.step](cad/README.md).
 [board-checks.json](board-checks.json), [native-identity-checks.json](native-identity-checks.json)
 and [placement-report.json](placement-report.json) describe the 8 September PCB and are history.

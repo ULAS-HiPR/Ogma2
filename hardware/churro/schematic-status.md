@@ -1,39 +1,26 @@
-# Foinse2 engineering status
+# Churro engineering status
 
-8 September 2026. Current draft; supersedes the historical counts below the
-[previous status](history/pre-readable-2026-09-08/schematic-status.md).
-That archived document retains earlier support-value rationale and open tests;
-its old GNSS/switch descriptions are superseded by the current change record.
+17 December 2026, Rev A. The 8 September Foinse2 status is in
+[history/pre-readable-2026-09-08](history/pre-readable-2026-09-08/schematic-status.md) and the git history.
 
-## Read and inspect
+## Where it stands
 
-12 pages explain circuit purpose, interfaces and local connections. The
-root index sets the reading order. 113 physical symbols / 112 footprints.
-Schematic-to-PCB paths, pad nets, values, DNP and original placements were
-checked independently against native KiCad exports.
+Captured to the decided design (D-14Dec.5 to D-14Dec.19, D-15Dec.2, D-16Dec.3 to D-16Dec.7, D-17Dec.5, D-19Dec.1):
+five generated sheets, 115 parts, of which JLC places 106; C602 is DNP and the eight test points are pads. Placed and routed by the
+scripts in `layout/`, 60 × 48 mm, four layers; the pre-order pass of 17 December checked JLC's stock, the
+inductor's land and the thermal vias (D-17Dec.1 to D-17Dec.3), the adversarial review's fixes followed
+(D-17Dec.5 to D-17Dec.7, D-19Dec.1), and the fab set is in `output/fab-2026-12-17`.
 
-306 schematic pins and 117 architecture assertions pass. Native ERC has no
-findings. PCB DRC retains 24 findings, with J101 the only missing-footprint
-parity finding.
+ERC 0; DRC no errors, parity clean, 0 unconnected, eight accepted `lib_footprint_mismatch` warnings; 112 distances,
+0 misses; silkscreen 0 misses.
 
-60 × 80 mm provisional canvas; four copper layers, 1.6 mm. Nine original groups;
-12 new parts staged outside the outline. 100 model instances resolve; missing
-models and the Nano-Fit reservation are not approved package geometry.
+## Before the order
 
-Both boards remain unrouted. Original locations, sides, angles and identities
-are retained; no original package is relocated.
-These checks do not establish routing capacity, vehicle fit, EMC, thermal
-performance, assembly quality or flight reliability.
+- The Micro-Fit pin numbering against Molex's drawing.
+- The connector keying test with real parts (16 Dec).
+- JLC's placement preview, part by part.
 
-## Electrical delta and next work
+## After the build
 
-Read [installation-change-record.md](installation-change-record.md). It defines
-external maintained source-enable contacts.
-Electronic OFF is not physical battery disconnection or energetic safing.
-Firmware remains Anav's responsibility; final placement and routing are Seán's.
-
-Review circuits together, integrate the staged parts, close footprint/rating/
-assembly issues before ordering, then test functional blocks on the first
-complete PCBA with current-limited supplies and inert loads. No separate
-mini-PCB gate was introduced. Earlier unresolved engineering details remain
-in the archived status and current architecture contracts.
+Bench tests with current-limited supplies and inert loads: each charger's states read over I²C4, the TS readings
+with Burrito off, the hot-plug ring on the AV pack (D-16Dec.7), the INA237 gains. Firmware is Anav's.

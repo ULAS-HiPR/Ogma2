@@ -9,7 +9,7 @@
     (date "2026-12-14")
     (rev "A-DRAFT")
     (company "HiPR")
-    (comment 1 "D-14Dec.7, D-14Dec.11")
+    (comment 1 "D-14Dec.7, D-14Dec.11, D-19Dec.1")
     (comment 2 "Built by tools/build_*_sheet.py; regenerate, do not hand-edit"))
   (lib_symbols
     (symbol "Connector:TestPoint"
@@ -481,6 +481,327 @@
               (font
                 (size 1.27 1.27))))))
       (embedded_fonts no))
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_FET:Si7129DN"
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (symbol "Si7129DN_0_1"
+        (polyline
+          (pts
+            (xy 0.254 1.905)
+            (xy 0.254 -1.905))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.254 0)
+            (xy -2.54 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 2.286)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 0.508)
+            (xy 0.762 -0.508))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.27)
+            (xy 0.762 -2.286))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.778)
+            (xy 3.302 -1.778)
+            (xy 3.302 1.778)
+            (xy 0.762 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 0)
+            (xy 1.27 0.381)
+            (xy 1.27 -0.381)
+            (xy 2.286 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (circle
+          (center 1.651 0)
+          (radius 2.794)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy 2.54 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.54 1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (circle
+          (center 2.54 -1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 2.54 0)
+            (xy 0.762 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.921 -0.254)
+            (xy 3.683 -0.254))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.302 -0.254)
+            (xy 2.921 0.381)
+            (xy 3.683 0.381)
+            (xy 3.302 -0.254))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Si7129DN_1_1"
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "G"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "D"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)
+      (property "Reference" "Q"
+        (at 5.08 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "Si7129DN"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single"
+        (at 5.08 -1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+            (italic yes))
+          (justify left)
+          (hide yes)))
+      (property "Datasheet" "https://www.vishay.com/docs/68966/si7129dn.pdf"
+        (at 5.08 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)
+          (hide yes)))
+      (property "Description" "P-channel 30 V MOSFET, PowerPAK 1212-8: pins 1-3 source, 4 gate, 5 (pad) drain"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "P-Channel MOSFET reverse polarity"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Vishay?PowerPAK?1212*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes))))
     (symbol "power:PWR_FLAG"
       (power)
       (pin_numbers
@@ -622,6 +943,146 @@
     )
   )
   (symbol
+    (lib_id "Transistor_FET:Si7129DN")
+    (at 76.2 76.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "520beb73-becb-5915-8942-e7c0431d135f")
+    (property "Reference" "Q1"
+      (at 76.2 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Si7129DN"
+      (at 76.2 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C727679"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "SI7129DN-T1-GE3"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Vishay"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Reverse polarity: off when the umbilical is reversed; on, 60 mV at 3.0 A (20 mOhm max at -4.5 V, Vishay). Gate rated +-20 V; D401 holds the source below 11 V"
+      (at 76.2 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "4"
+      (uuid "097b5125-061f-5253-a69e-eb9abb7a3c2c"))
+    (pin "1"
+      (uuid "64d552d0-619a-5c12-b524-3257e7290080"))
+    (pin "2"
+      (uuid "05268cde-ddfa-5609-8f26-f14adcc21c5f"))
+    (pin "3"
+      (uuid "bf2cec08-117d-5f33-9b75-ae30cedaec3d"))
+    (pin "5"
+      (uuid "152bd39c-661a-5e0d-85a5-2f406d962fb2"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/140873a2-1ee4-5bb8-84c1-60039d4f79d2"
+          (reference "Q401")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 50.8 63.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e8301ca7-8145-5f6e-a097-ea2a9d74e20a")
+    (property "Reference" "R1"
+      (at 54.61 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 54.61 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25744"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0402WGF1002TCE"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Note" "Holds Q401's gate at ground"
+      (at 50.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "d1c238b7-7e38-576c-9fd9-a76c95be55d4"))
+    (pin "2"
+      (uuid "b06db76f-267a-53b4-b1a7-7f05e298b3bc"))
+    (instances
+      (project "Churro"
+        (path "/1b849f32-9db7-5613-a6e0-f608200e78a3/140873a2-1ee4-5bb8-84c1-60039d4f79d2"
+          (reference "R401")
+          (unit 1))
+      )
+    )
+  )
+  (symbol
     (lib_id "Device:Fuse")
     (at 101.6 88.9 0)
     (unit 1)
@@ -737,7 +1198,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high or reversed, so F401 opens (D-14Dec.11)"
+    (property "Note" "TVS, 6.0 V stand-off, 6.67 V minimum breakdown: conducts on a supply set high, so F401 opens (D-14Dec.11). Q401 keeps a reversed supply from it"
       (at 152.4 101.6 0)
       (effects
         (font
@@ -769,7 +1230,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100u 16V"
+    (property "Value" "100u 35V"
       (at 181.61 102.87 0)
       (effects
         (font
@@ -966,7 +1427,43 @@
         (size 1.27 1.27))
       (justify right))
     (uuid "f025f148-4796-5bc5-b2d9-117a4b99c203"))
+  (label "VIN_GATE"
+    (at 71.12 76.2 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "803dfa64-69d7-52b8-9380-a52cff21408a"))
+  (label "VIN_PROT"
+    (at 78.74 71.12 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "592a9c84-1712-563d-ac07-f14228ba2f02"))
   (label "VIN_RAW"
+    (at 78.74 81.28 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a87d3b37-c136-57db-a639-f357702a680b"))
+  (label "VIN_GATE"
+    (at 50.8 59.69 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "5dc1b040-5db6-510d-9607-393c3ebda61a"))
+  (global_label "GND"
+    (shape passive)
+    (at 50.8 67.31 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8ab1e2fe-d410-5f33-ab86-0f03ddb7f856"))
+  (label "VIN_PROT"
     (at 101.6 85.09 90)
     (effects
       (font
@@ -1044,19 +1541,26 @@
         (size 1.8 1.8))
       (justify left top))
     (uuid "fe9e7180-5849-5f7c-8d85-f4efc3562678"))
-  (text "Above about 7 V, or reversed, D401 conducts and F401 opens before the chargers see 20 V (D-14Dec.11)."
+  (text "Above about 7 V D401 conducts and F401 opens before the chargers see 20 V (D-14Dec.11). Reversed, Q401 stays off and"
     (at 25.4 180.34 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "7093b01a-d2d5-5713-93cc-26af95eb0f26"))
-  (text "Every pack charges from VBUS_5V through its own BQ25886, which blocks reverse current (inferred, bench test)."
+  (text "nothing after it sees the reversal (review A-1, D-19Dec.1)."
     (at 25.4 185.42 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
     (uuid "bdf8fa70-abfb-5c9f-af39-34ae595c3656"))
+  (text "Every pack charges from VBUS_5V through its own BQ25886, which blocks reverse current (inferred, bench test)."
+    (at 25.4 190.5 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "d889c240-cd6f-5e1e-9b04-e64f6c415fc4"))
   (embedded_fonts no)
 )

@@ -135,7 +135,7 @@ for ref in spec.SOLID_PADS:
 
 K.SaveBoard(OUT, b)
 # The stack-up (spec.STACKUP), written into the board's setup as KiCad 9 writes it; masks and silk keep KiCad's
-# defaults.
+# defaults. Finish ENIG, as Burrito's (D-9Dec.7), so the Gerber job file states it (review C2, 17 Dec).
 _side = lambda s: [f'\t\t\t(layer "{s}.SilkS"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Silk Screen")\n\t\t\t)',
                    f'\t\t\t(layer "{s}.Paste"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Solder Paste")\n\t\t\t)',
                    f'\t\t\t(layer "{s}.Mask"\n\t\t\t\t(type "{"Top" if s == "F" else "Bottom"} Solder Mask")\n'
@@ -145,7 +145,7 @@ for name, kind, t, mat in spec.STACKUP:
     extra = f'\n\t\t\t\t(material "{mat}")\n\t\t\t\t(epsilon_r 4.5)\n\t\t\t\t(loss_tangent 0.02)' if mat else ''
     _mid.append(f'\t\t\t(layer "{name}"\n\t\t\t\t(type "{kind}")\n\t\t\t\t(thickness {t}){extra}\n\t\t\t)')
 _stack = '\t\t(stackup\n' + '\n'.join(_side('F') + _mid + _side('B')[::-1]) + \
-         '\n\t\t\t(copper_finish "None")\n\t\t\t(dielectric_constraints no)\n\t\t)\n'
+         '\n\t\t\t(copper_finish "ENIG")\n\t\t\t(dielectric_constraints no)\n\t\t)\n'
 _txt = Path(OUT).read_text()
 assert '(stackup' not in _txt and _txt.count('\n\t(setup\n') == 1
 Path(OUT).write_text(_txt.replace('\n\t(setup\n', '\n\t(setup\n' + _stack, 1))
