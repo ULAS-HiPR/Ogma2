@@ -8,6 +8,36 @@ Flight date: 15 August 2026
 
 Report date: 16 August 2026
 Corrected: 17 August 2026
+Correction added: 22 December 2026, in the section below. The rest of the report is as issued.
+
+## Correction, 22 December 2026: all four boards restarted
+
+The report below says that only Croí reset, for an unknown reason. The raw ground-station capture it was built from (SHA-256 `8a1cfa1a…4e7f9`, under Evidence and provenance) shows the whole stack restarting. Croí and Teachtaire restarted twice, about 0.3 s apart. Lámh and Foinse restarted at least once.
+
+| `raw.txt` line | Received | What it shows |
+| ---: | ---: | --- |
+| 13788–13790 | T+12.676 s | Uptimes: Croí, Lámh and Foinse all 203 s |
+| 13833–13837 | T+14.732 s | Teachtaire's packet counter 3255; Croí in DROGUE, its 16-bit millisecond clock at 2,722 |
+| 13838–13839 | T+14.976 s | Packet counter 0; Croí in CALIBRATING, clock 5 ms: first restart |
+| 13840–13841 | T+15.280 s | Packet counter 0 again; Croí's clock 4 ms: second restart |
+| 13842–13843 | T+15.381 s | Packet counter 1; Croí's clock 133 ms. Neither restarts again in the capture |
+| 13989–13991 | T+20.214 s | Uptimes: Croí 5 s, Lámh 5 s, Foinse 4 s |
+
+**Likeliest cause: the shared supply dropped out, twice.** This is an inference.
+
+- The stack connector carries 5 V logic, 5 V servo, CAN and ground. It has no reset line.
+- Separate watchdogs don't explain it. In the source, each board's watchdog takes about 4 s to expire (prescaler 64, reload 2,499), and none of the four boards' own code calls a software reset. The exact flown images can't be rebuilt, as noted under Firmware architecture.
+- The battery connector had powered the stack only when pressed that morning, and a contact that opens twice in a row fits the record.
+- Mu, on the same battery through its own branch, kept logging once a second with no gap over 1.011 s. So the battery probably held up, though one record a second can't rule out a short dip.
+
+**Not shown by the record:**
+
+- Where the supply was lost: the battery connector, the twisted joint, the Wago terminal or Foinse. A brief overload or regulator restart in Foinse would leave the same trace, and its voltage telemetry read zero.
+- How long each loss lasted. On Croí's own clock, the first one ended within about 0.15 s of the last flash record.
+- Whether Lámh and Foinse restarted once or twice.
+- Whether the 26.68 g event 1.042 s earlier caused it.
+
+The GNSS fix lost at the same moment isn't separate evidence: Teachtaire resets its receiver each time it boots.
 
 ## Result
 

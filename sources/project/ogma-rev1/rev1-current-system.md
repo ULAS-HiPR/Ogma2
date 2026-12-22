@@ -1,6 +1,7 @@
 # Ogma Current System
 
 Updated: 2026-08-17
+Correction added: 2026-12-22, at the end of Status
 
 Ogma is a modular avionics project for a university high-powered rocket targeting approximately 9 km altitude. Its five-board flight stack uses independent STM32 nodes and a 500 kbit/s CAN bus. Mu is a separate standalone science payload developed alongside the stack.
 
@@ -50,3 +51,12 @@ evidence.
 Rev 1 is closed as a flown prototype, not a qualified reusable platform. The
 canonical result, board findings and next-stack requirements are in
 [`ogma-rev1-flight-closure.md`](ogma-rev1-flight-closure.md).
+
+### Correction, 22 December 2026
+
+The second paragraph above says that Croí reset. The raw ground-station capture
+shows all four flown boards restarting: Croí and Teachtaire twice, about 0.3 s
+apart, and Lámh and Foinse at least once. The likeliest cause is the shared
+supply dropping out. The record doesn't show where, and Foinse isn't ruled out.
+The evidence and its limits are in the
+[closure report's correction](ogma-rev1-flight-closure.md#correction-22-december-2026-all-four-boards-restarted).
