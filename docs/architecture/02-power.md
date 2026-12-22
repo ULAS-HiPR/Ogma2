@@ -121,7 +121,8 @@ shed or retry the branch (D-1Dec.2, D-2Dec.1).
 | Comms MCU, branch or regulator fault | Flight, sensors, NOR, CAN, monitoring | GNSS, radio, USB |
 | CAN or external-port limiter trips | Flight, sensors, NOR, comms | That branch only; the flight MCU restarts it |
 | Flight MCU reset | Comms; committed records | Fresh flight state; flight-owned enables return to off |
-| Supply dip under ≈1 ms | Flight computation, NOR and CAN (all on `FLIGHT_3V3`, held by C1403, D-27Nov.2) | GNSS continuity |
+| Battery cut at J101 under ≈0.2 ms (calculated 22 Dec; was "supply dip under ≈1 ms") | Everything | Nothing |
+| Longer battery cut | The checkpoint in backup RAM, for seconds | Both MCUs restart: flight reset released ≈50 ms after the contact closes; GNSS cold start ([battery path](../reviews/2026-12-22-battery-path.md)) |
 | Source, buck or ground failure | Only independently powered systems | Everything on the board |
 
 ## What capture changed
@@ -164,7 +165,7 @@ must respect the peer-loss contract. Never reset flight to repair a branch.
 | Static margin / after 50 mV layout allowance | 116 mV / 66 mV |
 | Allocation flight (services folded in, D-27Nov.2) / comms | 400 / 300 mA |
 | 4 V power / ideal LDO dissipation | 2.8 W / 0.454 W |
-| Hold-up, 1000 µF from 4.0 to ≈3.55 V at 400 mA | ≈1.1 ms |
+| Hold-up of `CORE_HELD_4V` alone, 1000 µF from 4.0 to ≈3.55 V at 400 mA | ≈1.1 ms; it can't bridge a restart of U101 and the buck (≈28 ms) |
 
 Switch drops happen at the LDO inputs; check headroom there. Keep ≥10 µF
 effective capacitance at each LDO after derating. Every consumer must tolerate

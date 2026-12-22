@@ -7557,3 +7557,16 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   it. The line moved 2.7 mm down and its letters went from 1.5 to 1.3 mm. The free places for HiPR's jokes shrink for the
   same reason where U101 (Burrito) and U301 (Churro) have theirs.
 - Still to redo once the jokes are in: the README renders of both backs, and Churro's STEP (it predates Q401).
+
+## 22 December 2026: Burrito's battery path against Rev 1's in-flight power loss
+
+- The raw capture of 15 August shows all four Rev 1 boards restarting, Croí and Teachtaire twice, about 0.3 s apart. The
+  dated correction is in the Rev 1 record (dc6eb1e, Seán's "2. Oui").
+- Checked against Burrito before the order: [battery path](docs/reviews/2026-12-22-battery-path.md), with a
+  [model](docs/calculations/battery-cut.py). A cut at J101 over about 0.2 ms restarts both MCUs; the checkpoint survives
+  for seconds; flying again about 0.15 s after the contact closes, if firmware meets its 100 ms target. Calculated, not
+  measured.
+- `02-power.md` said a supply dip under about 1 ms is ridden through. That holds for C1403 alone, not for a cut at J101:
+  corrected there and in the power contract.
+- No change to either board or to the fab files. The bench test for the first board is in the same document.
+- Open: the re-fire rule after a cut in the middle of a pulse (EX-07), and the harness rule with Jay.

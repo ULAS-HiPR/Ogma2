@@ -26,7 +26,8 @@ amended 6 October:
 - Hold-up: C1403 1000 µF gives about 2 ms at 200 mA and about 1.1 ms at 400 mA
   (D-27Nov.2). It covers brief dips, not outages,
   and it isn't a test result. (The 7 September figure was about 1 ms at 204 mA
-  and 800 µF effective.)
+  and 800 µF effective.) For the battery at J101 the ride-through is about 0.2 ms,
+  because U101 and the buck restart ([battery path](../docs/reviews/2026-12-22-battery-path.md)).
 - USB carries data only (D-1Dec.9): VBUS reaches its ESD part and the comms
   MCU's sense divider and powers nothing. USB never powers pyro energy and never
   charges the battery.
