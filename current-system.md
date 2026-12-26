@@ -156,7 +156,7 @@ thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER
 
 | Interface | Contract |
 | --- | --- |
-| Croí ↔ Foinse | J101 takes Churro's AV feed, the same lead as a pack (D-27Nov.3). J102 is a 6-pin JST GH external port (D-27Nov.3, D-1Dec.5): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT: read 0x20, D-16Dec.4), 6 `EXT_IO1` (power hold to Churro); an I²C sensor can plug in instead. Was the Samtec MPT/MPS-08 pair. |
+| Croí ↔ Foinse | J101 takes Churro's AV feed, the same lead as a pack (D-27Nov.3). J102 is a 6-pin JST GH external port (D-27Nov.3, D-1Dec.5): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT: read 0x20, D-16Dec.4), 6 `EXT_IO1` (power hold to Churro); an I²C sensor can plug in instead. Was the Samtec MPT/MPS-08 pair. The two leads never share a bundle (D-26Dec.1). |
 | Pack or Churro, J101 | Molex Nano-Fit 1053111102; footprint from Molex drawing SD-105311-100 (capture step 15) |
 | Pyro arm J6101 | The one arm for all three channels (D-1Dec.10), behind F6101: Molex Mini-Fit Jr. 39281023, 2-way, to an external maintained switch (D-21Nov.12). Must not mate the PROP or ACT harness connectors (no longer on Churro, D-14Dec.10) or the enable loops (D-19Nov.5) |
 | Outputs J6601 | Micro-Fit 430450600: 1/2/3 high sides, 4/5/6 returns through each channel's low side |

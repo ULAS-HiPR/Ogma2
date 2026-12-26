@@ -81,6 +81,8 @@ The umbilical plug falls under the same EuRoC access rule as the arm switches.
 
 - **Two batteries:** J101 takes one source, the pack or Churro's lead; J102
   carries no battery since D-27Nov.3.
+- **J101 vs J102 leads:** never in one bundle (D-26Dec.1). If they chafe
+  together, the pack's 8.4 V can reach `FLIGHT_3V3` and destroy U7001.
 - **Servo vs output harness:** moot since D-19Nov.2; J6602 is gone.
 - **GNSS vs radio SMA:** identical; radio transmit into the GNSS input may
   damage it. Use a different connector type or gender for GNSS, or retained,

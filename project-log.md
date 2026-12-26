@@ -7570,3 +7570,19 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   corrected there and in the power contract.
 - No change to either board or to the fab files. The bench test for the first board is in the same document.
 - Open: the re-fire rule after a cut in the middle of a pulse (EX-07), and the harness rule with Jay.
+
+## 26 December 2026: the J101 and J102 leads never share a bundle (D-26Dec.1)
+
+- The question came from reviewing the servo-angle circuit in ULAS-HiPR/shared-circuits (PR #3). It feeds a sensor
+  through a TPS2553, as Burrito feeds J102, and the pack's 8.4 V could touch that 3.3 V wire.
+- U7001 (TPS2553-1) takes 3 to 7 ms to switch off when its output goes above its input (TI SLVS841, p. 7), and
+  `FLIGHT_3V3` sees the pack until then. That is the best case: 8.4 V is over U7001's 7 V limit, so it can fail for
+  good. Read from the data sheet, not measured.
+- On the boards as committed in 27e2fc2, J101 is at Burrito's aft edge on the left and J102 on its right edge, 61.6 mm
+  apart. On Churro, J604 and J605 sit on opposite edges. No change to either board or to the fab files: the harness
+  keeps the two leads apart.
+- D-27Nov.3 still said "Both connectors sit bottom-left", which misled Claude here. J102 has been on the right edge
+  since D-2Dec.3, and the row now says so.
+- Seán, 26 Dec: "the J101 and J102 leads never share a bundle"; "Yes to D-26Dec.1."
+- Open: Jay confirms the rule, together with tying each power lead to the sled
+  ([battery path](docs/reviews/2026-12-22-battery-path.md)).
