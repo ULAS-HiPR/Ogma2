@@ -182,6 +182,8 @@ Firmware: [firmware interface](docs/firmware-interface.md).
 - No external pyro board (D-19Nov.7). Paired e-matches, if Recovery wants two
   from Burrito, share one channel (D-19Nov.8).
 - The sounder beeps continuity and state at arming (D-19Nov.4).
+- Power leads are tied to the sled right beside J101, J601 and J604; no pressed,
+  glued or repaired contact flies (D-22Dec.1).
 - JST GH leaves the vehicle harness for Gecko (D-19Nov.5); Burrito's J103 is a
   Micro-Fit instead, since no 2-contact Gecko exists (D-22Nov.18). Batteries and
   connectors get particular attention: they are where student vehicles fail.

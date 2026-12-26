@@ -7586,3 +7586,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Seán, 26 Dec: "the J101 and J102 leads never share a bundle"; "Yes to D-26Dec.1."
 - Open: Jay confirms the rule, together with tying each power lead to the sled
   ([battery path](docs/reviews/2026-12-22-battery-path.md)).
+
+## 26 December 2026: power leads tied to the sled, and no repaired contact flies (D-22Dec.1)
+
+- Seán decided the rule on 22 December ("1. Oui"), after the [battery path](docs/reviews/2026-12-22-battery-path.md)
+  review. It goes in today, on his "Yes to D-22Dec.1".
+- Every power lead is tied to the sled right beside J101, J601 and J604, and no contact that was pressed, glued or
+  repaired ever flies.
+- Jay hasn't confirmed this rule or D-26Dec.1. Seán asks him about both on Monday 28 December. Until then the review's
+  row still waits for Jay; it now names both rules, and D-26Dec.1 names this one.
+- No change to either board or to the fab files. The harness drawing and the sled need a tie point beside each of the
+  three connectors.
