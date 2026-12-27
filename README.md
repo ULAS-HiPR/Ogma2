@@ -46,7 +46,7 @@ of all six copper layers and the front silk, pours hidden (10 December). Click a
 
 60 × 48 mm, four layers, 378 pads, 242 vias, 68 nets, none unrouted; KiCad 9 DRC 0 errors with schematic parity
 (17 December 2026, after the pre-order pass). The back carries its name, test point legend and parts list, as Burrito's does, and a churro
-drawn for it. Renders by `kicad-cli pcb render`; the copper view is a
+rocket drawn for it. Renders by `kicad-cli pcb render`; the copper view is a
 `kicad-cli pcb export svg` plot of the four copper layers and the front silk, pours hidden. Click an image for the
 full-resolution copy, about 64 pixels per millimetre.
 

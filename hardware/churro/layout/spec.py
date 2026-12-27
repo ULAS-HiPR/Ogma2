@@ -138,6 +138,7 @@ BACK_ART = dict(
     lines=['OGMA 2 POWER BOARD   R1.0   2026-12', 'ULAS HiPR'],
     found=['IF FOUND IN A FIELD, IT IS OURS:', 'ULAS HiPR, UNIVERSITY OF LIMERICK'],
     houston='HOUSTON, WE HAVE A CHURRO',
+    churro=(8.98, 22.34),            # D-27Dec.1: the rocket's centre seen from below, where the first drawing was
     # D-21Dec.4, the ink's centre seen from below: right of the parts list, under U101's thermal pad on the back
     line=dict(text=['In Claude', 'we trust'], h=1.3, stroke=0.2, pitch=2.08, at=(50.6, 36.22)),
     specs=['CHARGE  3x BQ25886, 2S boost', 'MONITOR  3x INA237, ADS1115', 'STATUS  TCA9535, 3 LEDs',

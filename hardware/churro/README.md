@@ -43,7 +43,8 @@ its name, the test point legend and the parts list (D-16Dec.1).
 ## Checks, 21 December 2026
 
 ERC 0. DRC: no errors, schematic parity clean, 0 unconnected; eight accepted `lib_footprint_mismatch` warnings.
-112 distances in 96 rows (each passive to its pin), 0 misses. Silkscreen: 848 items, 0 misses. All BOM lines in
+112 distances in 96 rows (each passive to its pin), 0 misses. Silkscreen: 804 items, 0 misses (27 December,
+D-27Dec.1; DRC run again, the same). All BOM lines in
 JLC's own stock on 21 December (D-17Dec.1, D-21Dec.2); the JLC BOM has 32 lines (two pairs that shared a part merged, review C5; Q401 added, D-19Dec.1). Two rules from the adversarial review are in [Churro.kicad_dru](Churro.kicad_dru):
 outer pours clear through-hole pins by 0.3 mm (9 pin-to-pour pairs within 1 mm since Q401, at least 0.304 mm; the review's six were
 0.104–0.134 mm), and unplated holes clear all copper by 0.25 mm (5 pairs within 1 mm, all at least 0.25 mm; the

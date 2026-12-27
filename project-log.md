@@ -7597,3 +7597,23 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   row still waits for Jay; it now names both rules, and D-26Dec.1 names this one.
 - No change to either board or to the fab files. The harness drawing and the sled need a tie point beside each of the
   three connectors.
+
+## 27 December 2026: a new rocket on Churro's back (D-27Dec.1)
+
+- At real size the first drawing (15 December) read as something else: a smooth straight tube, a round white cap, thin
+  lines below. On 22 December Seán chose one of three redraws ("j'aime c") and had its white caps taken off for flat
+  ends. On 27 December: "Oui, mets la fusée C à bouts plats sur Churro, en local et sans commit."
+- `layout/churro_art.py` draws it, 6.9 × 22.6 mm. Its place is fixed in `layout/spec.py`: the first drawing's centre,
+  8.98, 22.34 mm seen from the back. `art_back.py` stops if it comes within 0.8 mm of another block, meets a pad or
+  leaves the silk area; four wrong places tried, four stops.
+- The board: the back silk taken off the committed one and drawn again, so every other item keeps its UUID. 435 marks
+  went and 109 came, all within 14 × 27 mm round the drawing. No other block moved. A full rebuild from the scripts
+  gives the same items and the same copper.
+- DRC 0 errors, parity 0, 0 unconnected, the same eight accepted warnings. Silk: 804 items, 0 misses, planted marks
+  caught.
+- Fab set exported again over `output/fab-2026-12-17`. The same command on the committed board first gave back the
+  21 December set. Dates aside, only the back silkscreen Gerber differs; BOM, CPL, position file and pin-1 list are
+  identical.
+- README: Churro's back is rendered again. The front, the copper view and the figures beside them still date from
+  17 December, before Q401.
+- Open: HiPR's joke for the back waits for Jay; Churro's STEP still predates Q401.

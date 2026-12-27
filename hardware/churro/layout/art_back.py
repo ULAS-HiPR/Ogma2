@@ -15,8 +15,9 @@ top-to-bottom scan, so each block goes to the spot nearest its anchor where it c
     the filled, capped and tented vias, as Burrito's does (D-16Dec.1, Seán: "1: oui"). Under the via rule the name,
     legend, parts list and churro find no room;
   - the blocks already placed, by GAP.
-The churro and the waves are drawn through a pen that keeps them in the same room (and off the vias, without
---over-vias), so they need no free spot of their own.
+The churro rocket (D-27Dec.1) and the line Seán put on both boards (D-21Dec.4) sit at fixed places from
+spec.BACK_ART instead, and the build stops if either doesn't clear. The churro and the waves are drawn through a pen
+that keeps them in the same room (and off the vias, without --over-vias), so they need no free spot of their own.
 
 Bottom-view coordinates, as in art.py: u across from the left as seen from below (u = W - x), v down from the top edge.
 
@@ -43,7 +44,7 @@ from engine import art as A  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from churro_art import churro  # noqa: E402
+from churro_art import churro, rocket  # noqa: E402
 _s = importlib.util.spec_from_file_location('spec', HERE / 'spec.py')
 spec = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(spec)
@@ -335,47 +336,30 @@ for fp in b.GetFootprints():
 legend.sort(key=lambda rn: int(rn[0][2:]))
 where['legend_rows'] = legend
 
-def place_churro(anchor, tilts=(0, -5, 5, -10, 10), after=(), window=(0, 0, W, H)):
-    """The churro, as large as fits (scale, then tilt) nearest `anchor`, leaving room for the blocks in `after`
-    (each a smallest form and its anchor)."""
-    for s in np.arange(0.8, 0.35, -0.025):
-        for tilt in tilts:
-            at = fit(churro(None, 0.0, 0.0, float(s), tilt), anchor, window, gap=0.0)
-            if not at:
-                continue
-            placed.append(churro(None, at[0], at[1], float(s), tilt))
-            room = all(fit(make()[2], anc) for make, anc in after)
-            placed.pop()
-            if not room:
-                continue
-            cu, cv = at
-            n0 = B.cuts
-            B.protect = True
-            churro(B, cu, cv, float(s), tilt)
-            B.protect = False
-            placed.append(churro(None, cu, cv, float(s), tilt))
-            where['churro'] = {'scale': round(float(s), 3), 'tilt': tilt, 'centre': [cu, cv],
-                               'length_mm': round(49.0 * s, 1), 'box': [round(q, 2) for q in placed[-1].bounds],
-                               'clipped_items': B.cuts - n0}
-            return True
-    misses.append('churro')
-    return False
+def place_churro(at):
+    """The churro rocket at its fixed place, at its real size, so the blocks around it stay where they are."""
+    ink = affinity.translate(rocket(), *at)
+    near = ink.distance(unary_union(placed))
+    assert near >= GAP and not ink.intersects(copper) and ROOM.contains(ink), f'the churro: {near:.2f} mm to ink'
+    n0 = B.cuts
+    B.protect = True
+    placed.append(churro(B, *at))
+    B.protect = False
+    where['churro'] = {'centre': list(at), 'box': [round(q, 2) for q in ink.bounds], 'to_ink_mm': round(near, 2),
+                       'to_pads_mm': round(ink.distance(unary_union(exposed + masked)), 2), 'clipped_items': B.cuts - n0}
 
 
 # --- the layout, as seen from below: IF FOUND along the top edge, above the connectors' pins; the name and its
 # subtitle under the connectors, right of centre; the churro climbing up the left beside it; the test points across the
 # bottom in three columns (chargers, rails, bus); the parts list over them; the logo under the name, and HOUSTON
-# where it fits. Anchors are block centres (bottom view, mm); each block tries its largest form first, and the churro
-# leaves room for the blocks after it.
+# where it fits. Anchors are block centres (bottom view, mm); each block tries its largest form first.
 SPECS_AT, LOGO_AT, HOU_AT = (W * 0.55, 35.0), (W * 0.6, 26.0), (W * 0.6, 29.5)
 place('found', [((1, wf), (lambda wf=wf: found_block(1, wf))) for wf in (0.95, 0.9, 0.85)], (W / 2, 1.5), (0, 0, W, 3.0))
 place('title', [((cap, n), (lambda cap=cap, n=n: title_block(cap, n))) for n in (1, 2)
                 for cap in (5.5, 5.25, 5.0, 4.75, 4.5)], (W * 0.6, 18.5), (0, 15.0, W, 24.0))
 place('legend', [((nc, p, wf), (lambda nc=nc, p=p, wf=wf: legend_block(nc, p, wf)))
                  for nc in (3, 2) for wf in (0.95, 0.9) for p in (1.42, 1.38)], (W / 2, 44.0))
-place_churro((9.0, 22.0), tilts=(-90, -85, -95, -80, -100),
-             after=[(lambda: specs_block(1.38, 0.85), SPECS_AT), (lambda: logo_block(16.0), LOGO_AT),
-                    (lambda: houston_block(0.9), HOU_AT)])
+place_churro(ART['churro'])
 place('specs', [((p, wf), (lambda p=p, wf=wf: specs_block(p, wf))) for wf in (0.95, 0.9, 0.85) for p in (1.42, 1.38)],
       SPECS_AT)
 place('logo', [((lw,), (lambda lw=lw: logo_block(lw))) for lw in (26.0, 24.0, 22.0, 20.0, 18.0, 16.0)], LOGO_AT)

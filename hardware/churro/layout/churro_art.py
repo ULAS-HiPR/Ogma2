@@ -1,123 +1,103 @@
-"""The churro on Churro's back (15 Dec 2026): an original drawing, made here from code for layout/art_back.py.
+"""The churro rocket on Churro's back (D-27Dec.1): an original drawing, made here from code for layout/art_back.py.
 
-A ridged, sugared churro as a rocket, its nose dipped in chocolate, squinting with a grin, two fins and a flame,
-Burrito's burrito rocket's cousin (tools/layout/engine/art.py). Drawn about (0, 0), nose to +u; s = 1 is about
-49 x 15 mm. Positions scale with s, line widths do not (0.15 mm and up, D-4Dec.10). Its own pieces either touch (one
-mark) or keep SILK apart, the board's silk to silk clearance: the outline, chocolate, fins, flame and face are laid
-first; the ridges stop SILK short of the chocolate and the face; a sugar dot, flame dot, speed line or sparkle that
-would come closer than SILK to what is already drawn is left out. With pen=None it returns only its outline (grown
-0.6 mm), for fitting."""
+Three churros in a paper cone, each cut flat at the top, the middle one tallest. The cone wears the sunglasses, the
+grin and two fins, over one solid flame: a cousin for the rocket on Burrito's back (tools/layout/engine/art.py). It
+replaces the single churro of 15 December.
+
+Drawn upright at its real size, in mm, v down, about 6.9 x 22.6 mm. A churro is a star section of RIDGES ridges that
+turns as it goes, seen from the side, so its edge is scalloped and its furrows run round it. Pieces keep GAP apart,
+and clean() leaves no crumbs and no ink or gap thinner than 0.17 mm (the project's min_silk_clearance is 0.15 mm)."""
 import math
 
 import numpy as np
 from shapely import affinity
-from shapely.geometry import LineString, Point, Polygon, box as sbox
+from shapely.geometry import LineString, Polygon, box as sbox
 from shapely.ops import unary_union
 
-from engine import art as A
+GAP = 0.22                                         # bare board between two pieces
+R, RIDGES, DEPTH, PITCH = 1.12, 5, 0.36, 8.0       # a churro: radius, ridges, their depth (of R), mm per turn
+STICKS = ((-2.34, 1.8, 0.3), (0.0, 0.0, 0.0), (2.34, 3.2, 0.9))    # each one's centre u, flat top v, phase (rad)
+FOOT, CONE = 11.6, 16.4                            # where the churros end, inside the cone; the cone's foot
+FURROW, RIM = 0.27, 0.34                           # the furrows' width, and where they start below the flat top
 
-SILK = 0.15
+
+def smooth(pts, k=12):
+    """A Catmull-Rom curve through the points."""
+    p = np.array([pts[0], *pts, pts[-1]], float)
+    out = []
+    for i in range(1, len(p) - 2):
+        a, b, c, d = p[i - 1:i + 3]
+        out += [0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+                for t in np.linspace(0, 1, k, endpoint=False)]
+    return np.array(out + [p[-2]])
 
 
-def churro(pen, cu, cv, s=1.0, tilt=0.0):
-    T = lambda g: affinity.translate(affinity.rotate(affinity.scale(g, s, s, origin=(0, 0)), tilt, origin=(0, 0)), cu, cv)
-    r = 3.0
-    body = unary_union([A.capsule(0.0, 0.0, 22.0, r).difference(sbox(-20, -5, -11.0, 5)), sbox(-14.0, -r, -11.0, r)])
-    fins = [Polygon([(-13.4, -3.0), (-9.4, -3.0), (-14.2, -6.6), (-16.6, -6.6)]),
-            Polygon([(-13.4, 3.0), (-9.4, 3.0), (-14.2, 6.6), (-16.6, 6.6)])]
-    tongues = [A.tongue((-14.0, 0.0), (-30.0, 0.0), 3.4), A.tongue((-14.0, -1.7), (-25.5, -4.8), 1.8),
-               A.tongue((-14.0, 1.7), (-25.5, 4.8), 1.8)]
-    core = A.tongue((-14.0, 0.0), (-24.0, 0.0), 1.6).difference(body)
-    speed = [(-5.6, -31.5, -26.5), (5.6, -31.5, -26.5), (-7.8, -27.5, -22.5), (7.8, -27.5, -22.5)]
-    sparkles = [(15.6, -3.6, 0.9), (17.0, 0.6, 0.7), (15.2, 4.0, 0.8)]
-    outline = T(unary_union([body] + fins + tongues + [sbox(-31.8, -8.0, -21.2, 8.0),
-                             unary_union([Point(x, y).buffer(z) for x, y, z in sparkles])]).buffer(0.6))
-    if pen is None:
-        return outline
-    out, ink = [], []                                  # what to draw: ('poly', g) | ('line', pts, w) | ('dot', u, v, d)
+def stick(u, top, phase):
+    """One churro from its flat top to FOOT: (silhouette, silhouette without the furrows that face us)."""
+    s = np.linspace(0, FOOT - top, 500)
+    turn = phase + 2 * math.pi * s / PITCH
+    th = np.linspace(0, 2 * math.pi, 720, endpoint=False)
+    star = 1 - DEPTH * (0.5 - 0.5 * np.cos(RIDGES * th)) ** 0.8
+    x = R * star * np.sin(th + turn[:, None])
+    v = top + s
+    body = Polygon(np.vstack([np.c_[u - x.max(1), v], np.c_[u - x.min(1), v][::-1]])).buffer(0)
+    furrows = []
+    for j in range(RIDGES):
+        a = turn + 2 * math.pi * (j + 0.5) / RIDGES
+        seen = np.flatnonzero((np.cos(a) > math.sqrt(1 - 0.93 ** 2)) & (s >= RIM))
+        for run in np.split(seen, np.flatnonzero(np.diff(seen) > 1) + 1):
+            if len(run) > 6:
+                furrows.append(LineString(np.c_[u - np.sin(a[run]) * R * (1 - DEPTH), v[run]]).buffer(FURROW / 2))
+    return body, body.difference(unary_union(furrows))
 
-    def lay(kind, *a):
-        out.append((kind,) + a)
-        ink.append(a[0] if kind == 'poly' else LineString(a[0]).buffer(a[1] / 2) if kind == 'line'
-                   else Point(a[0], a[1]).buffer(a[2] / 2))
 
-    def wline(g, w, min_len=0.3):
-        for part in getattr(g, 'geoms', [g]):
-            if part.geom_type in ('LineString', 'LinearRing') and part.length >= min_len:
-                lay('line', list(part.coords), w)
-            elif hasattr(part, 'geoms'):
-                wline(part, w, min_len)
+def flame(w, h, side):
+    """One solid flame, its base centred on (0, 0): three tongues in one piece, with a bare core."""
+    def tongue(cx, bend, w, h):
+        tip = (cx + bend, h)
+        left = smooth([(cx - w / 2, 0), (cx - w * 0.62, h * 0.26), (cx - w * 0.30 + bend / 2, h * 0.62), tip])
+        right = smooth([tip, (cx + w * 0.34 + bend / 2, h * 0.62), (cx + w * 0.62, h * 0.26), (cx + w / 2, 0)])
+        return Polygon(np.vstack([left, right])).buffer(0)
+    tongues = [tongue(0, 0, w * 0.62, h)] + [tongue(k * w * 0.27, k * w * 0.16, w * 0.46, h * side) for k in (-1, 1)]
+    return unary_union(tongues).difference(affinity.translate(tongue(0, 0, w * 0.26, h * 0.46), 0, h * 0.10))
 
-    def clear(g):
-        return g.distance(unary_union(ink)) >= SILK + 1e-3
 
-    # the chocolate on the nose, two drips running back, and a shine
-    ys = np.linspace(-r - 0.2, r + 0.2, 61)
-    edge = [(7.0 - 2.2 * math.exp(-((y + 1.1) / 0.42) ** 2) - 3.0 * math.exp(-((y - 1.3) / 0.5) ** 2), y) for y in ys]
-    choc = T(body.intersection(Polygon(edge + [(20.0, r + 0.2), (20.0, -r - 0.2)])))
-    shine = T(LineString([(11.6 + 2.4 * math.cos(math.radians(a)), 0.6 + 2.4 * math.sin(math.radians(a)))
-                          for a in range(205, 252, 5)])).buffer(0.16)
-    lay('poly', choc.difference(shine))
-    wline(T(body.exterior), 0.26)
-    wline(T(LineString([(-11.0, -r), (-11.0, r)])), 0.2)       # the cut end
-    for f in fins:
-        lay('poly', T(f))
-    for t in tongues:                                  # the flame: three tongues from the nozzle, a solid core
-        g = T(t.difference(body))
-        wline(g.exterior if g.geom_type == 'Polygon' else g.convex_hull.exterior, 0.2)
-    lay('poly', T(core))
-    # the face, on the sugar behind the chocolate: squinting eyes and a grin, upright when the churro stands up
-    fc = T(Point(1.3, 0.0))
-    up = abs(tilt) >= 45
-    k = max(s, 0.5)                                    # the face stays readable on a small churro
-    F = lambda g: affinity.translate(affinity.rotate(affinity.scale(g, k, k, origin=(0, 0)), 0.0 if up else tilt,
-                                                     origin=(0, 0)), fc.x, fc.y)
-    face = []
-    for e in (-1.05, 1.05):
-        g = F(LineString([(e - 0.6, -0.45), (e, -1.15), (e + 0.6, -0.45)]))
-        lay('line', list(g.coords), 0.24)
-        face.append(g.buffer(0.12))
-    arc = [(1.3 * math.cos(math.radians(a)), 0.25 + 1.1 * math.sin(math.radians(a))) for a in range(12, 172, 8)]
-    g = F(Polygon(arc + [arc[0]]))
-    lay('poly', g)
-    face = unary_union(face + [g])
-    # two ridges, the star nozzle's edges, from the cut end to SILK short of the chocolate and the face
-    keep = unary_union([choc, face]).buffer(SILK + 0.09 + 0.01)
-    for y in (-1.0, 1.0):
-        wline(T(LineString([(-11.0, y), (9.0, y)])).difference(keep), 0.18)
-    # sugar in the three grooves, denser on the shaded side
-    for y, step in ((-2.0, 2.2), (0.0, 1.6), (2.0, 1.15)):
-        x = -10.2 + (0.5 * step if y > 0 else 0.0)
-        while x < 8.0:
-            q = T(Point(x, y))
-            g = q.buffer(0.13)
-            if clear(g):
-                lay('dot', q.x, q.y, 0.26)
-            x += step
-    # the flame's glow: dots shrinking away from the nozzle, wherever they clear the lines
-    nozzle = T(Point(-14.0, 0.0))
-    dots = []
+def face(s):
+    """Sunglasses and a grin, centred on (0, 0), 2.9 mm wide at s = 1."""
+    lenses = [Polygon([(u - 0.62, -0.42), (u + 0.62, -0.42), (u + 0.48, 0.28), (u - 0.42, 0.28)]).buffer(0.10)
+              for u in (-0.80, 0.80)]
+    grin = LineString([(0.72 * math.cos(math.radians(a)), 0.62 + 0.50 * math.sin(math.radians(a)))
+                       for a in range(15, 166, 10)]).buffer(0.12)
+    return affinity.scale(unary_union(lenses + [sbox(-1.45, -0.52, 1.45, -0.30), grin]), s, s, origin=(0, 0))
 
-    class Collect:
-        dot = staticmethod(lambda u, v, d: dots.append((u, v, d)))
-    plume = T(unary_union(tongues).difference(body))
-    A.halftone(Collect, plume.difference(T(core)), lambda u, v: 0.9 - 0.7 * min(1.0, Point(u, v).distance(nozzle) / (14.0 * s)),
-               pitch=0.62, angle=15.0, dmax=0.44)
-    for u, v, d in dots:
-        if clear(Point(u, v).buffer(d / 2)):
-            lay('dot', u, v, d)
-    for y0, x0, x1 in speed:
-        wline(T(LineString([(x0, y0), (x1, y0)])).difference(unary_union(ink).buffer(SILK + 0.11 + 0.01)), 0.22)
-    for sx, sy, sz in sparkles:                        # sugar sparkles off the nose
-        cross = [T(LineString([(sx - sz, sy), (sx + sz, sy)])), T(LineString([(sx, sy - sz), (sx, sy + sz)]))]
-        if clear(unary_union(cross).buffer(0.09)):
-            for g in cross:
-                lay('line', list(g.coords), 0.18)
-    for o in out:
-        if o[0] == 'poly':
-            pen.polygon(o[1])
-        elif o[0] == 'line':
-            pen.line(o[1], o[2])
-        else:
-            pen.dot(o[1], o[2], o[3])
-    return outline
+
+def clean(g, r=0.085):
+    """No ink and no gap thinner than 2r, no bare spot under 0.16 mm2 and no crumb under 0.22 mm2."""
+    g = g.buffer(-r).buffer(2 * r).buffer(-2 * r).buffer(r)
+    return unary_union([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area > 0.16])
+                        for p in getattr(g, 'geoms', [g]) if p.area > 0.22])
+
+
+def rocket():
+    """The whole drawing's ink, centred on (0, 0)."""
+    left, middle, right = (stick(*q) for q in STICKS)
+    # the paper cone: a zigzag edge at the top, the face cut out of it
+    zigzag = [(-3.46 + 0.865 * i, 11.0 if i % 2 else 11.55) for i in range(9)]
+    cone = Polygon([(-3.46, 10.7), (3.46, 10.7), (1.95, CONE), (-1.95, CONE)]).difference(
+        Polygon([(-3.8, 9.0), (-3.8, 11.0)] + zigzag + [(3.8, 11.0), (3.8, 9.0)]))
+    fire = affinity.translate(flame(3.9, 6.2, 0.66), 0, CONE + GAP)
+    fin = [(2.0, -2.9), (3.46, -0.6), (3.46, 1.7), (1.8, 0.2)]
+    fins = unary_union([Polygon([(k * u, CONE + v) for u, v in fin]) for k in (-1, 1)]).difference(
+        unary_union([cone, fire]).buffer(GAP))
+    churros = unary_union([middle[1], unary_union([left[1], right[1]]).difference(middle[0].buffer(GAP))]).difference(
+        unary_union([cone, sbox(-4, 12, 4, 17)]).buffer(GAP))
+    g = clean(unary_union([churros, cone.difference(affinity.translate(face(1.42), 0, 13.15)), fire, fins]))
+    x0, y0, x1, y1 = g.bounds
+    return affinity.translate(g, -(x0 + x1) / 2, -(y0 + y1) / 2).simplify(0.002)
+
+
+def churro(pen, cu, cv):
+    """Draw the rocket with its ink centred on (cu, cv); returns its outline, grown 0.6 mm, for spacing the rest."""
+    g = affinity.translate(rocket(), cu, cv)
+    pen.polygon(g)
+    return g.buffer(0.6)
