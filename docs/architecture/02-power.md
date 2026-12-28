@@ -7,9 +7,9 @@ One 2S Li-ion pack (21700 cells by default, [D-2Nov.6](../../decisions.md))
 feeds two things: the logic chain and the pyro outputs (no servos, D-19Nov.2). Logic goes
 through the Croí eFuse U101, a 4.0 V buck and two LDO domains (D-27Nov.2). Pyro
 energy leaves before U101 through its own fuse, so an output fault can't pull
-down the flight computer (D-6.1). On the rail, Churro feeds Burrito from the
-ground umbilical instead of the pack (D-2Nov.7), on the same J101 lead
-(D-27Nov.3); Burrito sees the same input either way. USB powers nothing
+down the flight computer (D-6.1). With Churro, the same pack reaches J101 through
+Churro's shunt (D-27Nov.3, D-14Dec.14), and on the rail the umbilical only charges it
+(D-14Dec.7); Burrito sees the same input either way. USB powers nothing
 (D-1Dec.9).
 
 ## Battery to everything
@@ -43,8 +43,6 @@ open = off"] -.-> U101
   HOLD["PE14 FC_POWER_HOLD
 launch detect to LANDED
 RC carries it ≈1 s"] -.-> U101
-  HOLD -.-> CHU["Churro AV eFuse U1001
-via J102 pin 6, EXT_IO1"]
 ```
 
 - **Thresholds (U101):** start 6.63 V, stop 6.20 V, over-voltage 8.99 V, all
@@ -53,13 +51,14 @@ via J102 pin 6, EXT_IO1"]
   live. It is not a disarm. C1006 on the enable is 4.7 µF, which rides J103's
   loop through chatter before launch detect (D-1Dec.5).
 - **Enable hold (D-6.3, D-2Nov.4, D-2Nov.18):** after launch detect, PE14 holds
-  `BAT_SHDN_N` and, over J102 pin 6 (`EXT_IO1`), Churro's AV enable high, so a broken
-  enable wire or plug can't switch the computer off in flight. An RC (330 Ω,
-  470 µF, with the hold line's 1 MΩ pull-down) keeps both above 2 V for about 1 s after
+  `BAT_SHDN_N` high, so a broken
+  enable wire or plug can't switch the computer off in flight. J102 pin 6 (`EXT_IO1`)
+  carries the same hold, which Churro no longer uses (D-14Dec.8). An RC (330 Ω,
+  470 µF, with the hold line's 1 MΩ pull-down) keeps it above 2 V for about 1 s after
   PE14 lets go (≥0.75 s worst case), longer than Burrito's worst-case 550 ms
   restart; firmware re-asserts within 50 ms of a reset when the checkpoint says
   in flight. Released at LANDED plus a delay, or at a maximum flight time.
-- **Auto-retry (D-6.3):** U101 and Churro U1001 restart after an over-current
+- **Auto-retry (D-6.3):** U101 restarts after an over-current
   instead of latching off for the rest of the flight.
 - **Energy tap (D-6.1, D-2Nov.5):** after Q101, confirmed, with 100 nF and 10 µF
   at Q101's drain (D-2Nov.15). When U101 shuts down it turns Q101 off too, but
@@ -137,7 +136,7 @@ shed or retry the branch (D-1Dec.2, D-2Dec.1).
 | Comms branch enable | `FLIGHT_COMMS_EN` from the `4V_PRE` divider straight to U1501 (D-1Dec.2, D-2Dec.1); `COMMS_BRANCH_EN`'s selection logic is gone |
 | Buck input | U1301 on `VBAT_PROTECTED`, no mux (D-1Dec.9) |
 | Hold-up | C1403 = Nichicon PCW0J102MCO1GS, 1000 µF / 6.3 V (the AISHI SVZ of D-8Dec.3 went with D-9Dec.2) |
-| U101, U1001 | MODE to GND (auto-retry) |
+| U101 | MODE to GND (auto-retry) |
 | Enable bypass | C1006 4.7 µF (D-1Dec.5) |
 | Enable hold | 330 Ω + 470 µF ≥6.3 V, `FC_POWER_HOLD` (PE14) pull-down 1 MΩ: SHDN above 2 V for about 1 s (≥0.75 s worst case) with both 22.1 kΩ pull-downs (D-2Nov.4, D-2Nov.18) |
 | Energy tap | 100 nF + 10 µF ≥16 V at Q101's drain (D-2Nov.15) |
@@ -198,7 +197,7 @@ Workhorse: 2S Li-ion in metal-can cylindrical cells, 21700 by default; no LiPo
 (EuRoC LV-0300, D-2Nov.6). The pack alone must last ≥6 h on the rail (LV-0320)
 plus the flight and recovery. At the ≤150 mA pad-mode target that's ≈0.9 Ah for
 the six hours, well inside one 21700 per series cell; measure the real pad
-current on the first PCBA (D-6.8). The umbilical carries the pad load when it's
+current on the first PCBA (D-6.8). The umbilical holds the pack up when it's
 plugged in, but it's margin, not the budget. Kármán overlay: 2S 8 Ah reference,
 ≥30 Wh usable at installed temperature, load and UVLO; 8 h active plus 4 h
 recovery needs 29.69 Wh with assumed losses and 0.10 W overhead. The 65%

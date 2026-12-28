@@ -1,11 +1,10 @@
 # Ogma 2 power contract
 
-**Status, 6 October 2026, amended 2, 18 and 20 November: controlling contract.** Electrical
-detail describes the 8 September CAD. Decided changes are in
-[decisions.md](../decisions.md) and the
-[capture specification](../docs/architecture/schematic-capture-spec.md). Capture
-waits for Seán's go-ahead. No hardware has run, no part has been bought and
-nothing is released for flight.
+**Status, 6 October 2026, amended 2, 18 and 20 November and 28 December (Churro Rev A):
+controlling contract.** Burrito's electrical detail describes the 8 September CAD, with the
+decided changes in [decisions.md](../decisions.md) and the
+[capture specification](../docs/architecture/schematic-capture-spec.md). No hardware
+has run, no part has been bought and nothing is released for flight.
 
 This is a contract, not a finished schematic or a qualification result. See
 also the [current system](../current-system.md), the
@@ -40,23 +39,22 @@ amended 6 October:
 
 Foinse (Churro):
 
-- Autonomous TPS26630 / CSD18540 source protection, a protected auxiliary
-  monitor return, INA228 and ADS1115 monitoring.
-- One protected Croí feed with a provisional 6 A aggregate ceiling.
-- Liquid propulsion has its own 6S pack and domain. It is not a load on Croí's
-  logic rail.
-- Charging is on board, through the umbilical: one standalone charger per pack
-  voltage, at maintenance rate, temperature-gated; no charge/arm interlock, shown
-  safe by fault analysis and test (D-20Nov.1, D-21Nov.2).
-- On the rail, a ground umbilical feeds both branches through per-source ideal
-  diodes ahead of the eFuses; pulling it hands each branch to its pack. The diodes
-  carry load only; each pack charges through its own charger (D-21Nov.2).
+- Three 2S packs, AV, actuator and the CATS Vega's, each feeding its own load all the
+  time (D-14Dec.5, D-14Dec.7).
 - Three feeds: AV (logic and pyro), PROP (Fajita) and ACT (the active board,
-  through its arm key). PROP and ACT leave one 2S actuator pack, each through its
-  own fuse in the harness, not through Churro (D-14Dec.5, D-14Dec.10). ACT's
-  connector carries 40 A and its fuse is 25 A, time-delay (D-28Dec.1). The
-  CATS Vega has its own cell, charged through its own lead (D-18Nov.2,
-  D-21Nov.2). Nothing takes actuator power from Croí.
+  through its arm key). PROP and ACT leave the actuator pack, each through its
+  own time-delay fuse in the harness, 20 A and 25 A, not through Churro (D-14Dec.10,
+  D-14Dec.13). ACT's connector carries 40 A (D-28Dec.1). Neither is a load on
+  Croí's logic rail, and nothing takes actuator power from Croí.
+- AV reaches Croí through Churro's shunt, with no fuse or eFuse on Churro: the fuse at
+  the pack end protects the lead (D-14Dec.14), and U101 keeps its provisional 6 A
+  limit.
+- The umbilical carries 5 V and only charges: one standalone charger per pack, set by
+  resistors, temperature-gated (D-14Dec.9, D-16Dec.3). Pulling it switches nothing over.
+  No charge/arm interlock, shown safe by fault analysis and test (D-20Nov.1,
+  D-21Nov.2). The CATS Vega's pack charges through its own lead (D-14Dec.6).
+- A protected auxiliary return from Croí powers the monitors: an INA237 per pack, an
+  ADS1115 and a TCA9535 (D-14Dec.11, D-14Dec.12).
 - *(Dropped by D-27Nov.3: the Samtec pair is gone. J102's single GH GND pin is not rated for the 6 A return if J101's GND contact opens; accepted.)* Each Samtec ground path must carry the full 6 A as an alternate fault return.
 
 All branch limits, energy estimates and rail-sequencing requirements in the
@@ -97,38 +95,31 @@ containment requirement doesn't prove a given regulator, fuse, switch or battery
 protection meets it. The common source, the core conversion chain and the PCB
 remain common failure points.
 
-## Source enables (J103 and J104)
+## Source enable (J103)
 
-Installed in the 8 September native CAD
-([change record](../docs/archive/installation-change-record-2026-09-08.md)).
-Battery limits, autonomous protection, source exclusion, MCU pins and physical
-arming requirements are unchanged by it.
+Croí's J103 is the only one. It switches Croí whether a pack or Churro feeds J101.
+Churro's two enables went with its eFuses, and nothing on Churro switches PROP or ACT
+(D-14Dec.8, D-14Dec.10).
 
 | Board / connector | Pin 1 | Pin 2 | Operation |
 | --- | --- | --- | --- |
-| Standalone Croí J103 | Bounded 3.0 V source bias | `BAT_SHDN_N` | Close a maintained external contact to enable |
-| Foinse J103 | Avionics bounded 3.0 V bias | `AV_SHDN_N` | Close the avionics pole to enable |
-| Foinse J104 | Propulsion bounded 3.0 V bias | `PROP_SHDN_N` | Close the separate propulsion pole to enable |
+| Croí J103 | Bounded 3.0 V source bias | `BAT_SHDN_N` | Close a maintained external contact to enable |
 
-**Hardware.** Vertical JST GH `BM02B-GHS-TBT(LF)(SN)` with `GHR-02V-S` and a
-crimp matched to the real wire gauge. Control current only. A Foinse-fed Croí
-uses a deliberate retained closed plug in Croí J103. One maintained two-pole
-switch can run Foinse; the two positive bias wires stay separate. The thermistor
-connector is a different four-contact harness.
+**Hardware.** Molex Micro-Fit 3.0 43650-0215, single row, two circuits (D-22Nov.18), with a
+crimp matched to the real wire gauge. Control current only.
 
-**Circuit.** Each source feeds its own BAS116 → 4.7 k + 4.7 k → LM4040 3.0 V
-shunt, so the bias is clamped before the cable. SHDN has 22.1 k to GND and
-100 nF. An open contact or unplugged lead means OFF, with no MCU, I²C or AUX
-power needed. Croí R1006 and Foinse R1006 / R2006 become those 22.1 k
-pull-downs. The MODE, UVLO, OVP, limit and slew networks are otherwise unchanged.
+**Circuit.** The source feeds a BAS116 → 4.7 k + 4.7 k → LM4040 3.0 V
+shunt, so the bias is clamped before the cable. SHDN has 22.1 k to GND (R1006) and
+4.7 µF (C1006, D-1Dec.5). An open contact or unplugged lead means OFF, with no MCU, I²C
+or AUX power needed.
 
 **What OFF means.**
 
 - OFF does not disconnect the pack. Entry, bias and sensing stay live; USB runs
   nothing on Croí (D-1Dec.9).
-- Bias alone draws about 0.5 mA at nominal 2S and 2.3 mA at nominal 6S, plus
+- Bias alone draws about 0.5 mA at nominal 2S, plus
   existing leakage, sensing and shutdown currents. These are upstream of the
-  discharge shunts, so they aren't measured. Unplug packs for storage.
+  discharge shunt, so they aren't measured. Unplug packs for storage.
 - Power indication and the source enable never prove the vehicle is disarmed.
 
 **What it isn't.** The source enable is not an energy break. Pyro energy is
@@ -138,28 +129,28 @@ semiconductor fault isn't contained by this circuit.
 
 **Still to test.** Diode headroom with a cold or minimum pack; assembled thermal
 and surge response; cable ESD; open-wire leakage; retained-contact vibration and
-bounce. The 100 nF filter doesn't guarantee debounce.
+bounce.
 
 **Enable hold (D-6.3, D-2Nov.4, D-2Nov.18).** Cycling SHDN resets a latched
 eFuse fault and can cause repeated board resets. So from 6 October, firmware
-holds SHDN high in flight through `FC_POWER_HOLD`: Croí directly, Churro AV over
-J102 pin 6 (`EXT_IO1`, D-27Nov.3, D-1Dec.5). U101 and U1001 auto-retry. The hold RC keeps SHDN above 2 V for
-about 1 s after the GPIO lets go (≥0.75 s worst case), sized with both 22.1 kΩ
-pull-downs; keep those values, or resize the RC. Firmware asserts the hold only
+holds SHDN high in flight through `FC_POWER_HOLD`. J102 pin 6 (`EXT_IO1`) carries the
+same hold, which Churro no longer uses (D-14Dec.8). U101 auto-retries. The hold RC
+keeps SHDN above 2 V for about 1 s after the GPIO lets go (≥0.75 s worst case), sized
+with two 22.1 kΩ pull-downs, Croí's and the one Churro had; keep the values, or resize
+the RC. Firmware asserts the hold only
 after launch detect, re-asserts it within 50 ms of a reset in flight, and
 releases it at LANDED plus a delay or at a maximum flight time counted from the
 checkpoint's launch time (D-1Dec.5). C1006 on SHDN is 4.7 µF (D-1Dec.5).
 
-**Limits.** The 6 A Croí / avionics and ≈3 A propulsion
-starting limits are unchanged, provisional and not load-qualified. The switch
+**Limits.** Croí's 6 A limit is provisional and not load-qualified. The switch
 doesn't widen the declared battery range or allow a depleted-pack boost.
 
 ## Servos and current sensing
 
 **Servos.** None on Burrito since 19 November (D-19Nov.2); F6801, U6802 and
 the servo bulk are gone, and so is the servo back-drive case. Closed-loop
-actuators are the active board's, powered through Foinse's ACT branch
-(D-21Nov.1, D-19Nov.6). History:
+actuators are the active board's, powered from the actuator pack's ACT feed
+(D-19Nov.6, D-14Dec.10). History:
 [servo revision](../docs/archive/connector-servo-readiness-revision-2026-09-07.md).
 
 **Current sensing** (7 September, [revision](../docs/archive/sensing-indication-time-review-2026-09-07.md)):
@@ -189,8 +180,8 @@ schematic release.
 flowchart TB
   SA["2S pack
 J101"] --> Q["Q101 reverse blocking"]
-  CH["Churro AV
-autonomous protection"] -->|"J101, the same lead"| Q
+  CH["The AV pack, through
+Churro's shunt"] -->|"J101, the same lead"| Q
   Q --> TAP(("ENERGY_TAP"))
   TAP --> U101["U101 eFuse"] --> LOGIC["Buck → two LDOs
 Ogma logic"]
@@ -201,8 +192,8 @@ not needed to start"| CL["Churro low-power
 devices"]
   LOGIC <-->|"CAN, two nodes"| FJ["Fajita
 self-governing"]
-  CP["Churro PROP
-6S actuator pack"] --> FJ
+  CP["2S actuator pack
+PROP feed, own fuse"] --> FJ
 ```
 
 Rules the drawing implies:
@@ -244,8 +235,8 @@ power and signal paths in every powered and unpowered combination.
 | Foinse source only | Same Ogma logic chain; source path doesn't depend on the returned auxiliary power | Device dependency drawing; absent-return test |
 | USB only | Retired by D-1Dec.9: USB powers nothing, so servicing needs the pack or a supply on J101 | — |
 | One vehicle source plus USB | Servicing works with no backfeed into VBUS and no charging | Backfeed tests |
-| Umbilical on the rail (Churro-fed) | The umbilical carries the load through its own ideal diode; the pack's diode stops it charging the pack. Pulling it hands each branch to its pack with no reset (D-2Nov.7) | Switchover transient, diode heating, source reporting threshold |
-| Charging | On board, from the umbilical, ending at Go (D-20Nov.1); design open | Charger design, charge/arm exclusion, thermal limits |
+| Umbilical on the rail (Churro-fed) | The umbilical only charges, and every pack feeds its load. Pulling it stops the charging, with no switchover and no reset (D-14Dec.7) | A 6 h hold with the real loads; the umbilical-in threshold |
+| Charging | On board, one BQ25886 per pack, from the umbilical, ending at Go (D-20Nov.1, D-14Dec.9) | Pack current with the bus shorted; the hot and cold cut-offs |
 | Standalone battery and Foinse together | Not allowed. Physically exclude it, or review and protect it explicitly first | Exact connector and source arrangement |
 | Source removed or interrupted | Carry on only within proven hold-up; otherwise a defined reset or unavailable outcome | Interruption envelope; EX-03 retention classes |
 | Auxiliary or comms rail off while its interfaces stay connected | No damaging injection, half-powered running or defeated isolation | Exact pin limits, pull-ups, discharge, bus ownership |

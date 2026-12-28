@@ -130,8 +130,8 @@ reasons above. They were never deleted from the CAD.
 ## Firmware rules
 
 - The flight MCU alone commands outputs. Radio, USB and CAN cannot.
-- Fire one channel at a time (D-2Dec.2). With Churro feeding the board, its ≈6.0 A AV
-  eFuse also carries logic (≈0.6 A); there are no servos (D-19Nov.2).
+- Fire one channel at a time (D-2Dec.2). The AV pack's fuse and, with Churro, its shunt
+  carry the pulse and the logic (≈0.6 A) together (D-14Dec.14); there are no servos (D-19Nov.2).
 - Bound each firing pulse in the per-flight configuration.
 - No channel ignites a motor (D-1Dec.10).
 - After an in-flight reset, pyro resumes only through the phase-specific path

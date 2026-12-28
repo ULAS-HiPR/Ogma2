@@ -45,7 +45,7 @@ keeps its own local control. A mechanism that moves the vehicle in a closed
 loop (roll control, grid fins) goes on the active board under D-2Nov.8: its own
 processor and fast sensors, a neutral path that survives hung firmware, acting
 only on a fresh Active from Burrito (D-5Nov.2), on its own CAN bus (D-5Nov.3)
-powered through Churro's ACT branch (D-21Nov.1; D-18Nov.1's own pack is replaced). The 200 Hz traffic example doesn't create that
+powered from the actuator pack's ACT feed (D-14Dec.10). The 200 Hz traffic example doesn't create that
 architecture.
 
 Sources: [TI TPS1H100-Q1 Rev D](https://www.ti.com/lit/ds/symlink/tps1h100-q1.pdf)
@@ -78,8 +78,8 @@ Bus 2 (D-5Nov.3) copies bus 1's circuit on FDCAN2.
 | Assembly | Fit | Physically absent |
 | --- | --- | --- |
 | Standalone Burrito | J101 battery, J103 external FC enable | J102 source connector |
-| Churro-fed Burrito | J102, with the closed J103 enable plug kept | J101 battery connector |
-| Churro | Separate AV and PROP source connectors, maintained source controls | Any link joining the pack positives |
+| Churro-fed Burrito | J101 from Churro's J604, J102 to its J605, J103 external FC enable (D-27Nov.3) | A second source on J101 |
+| Churro | One connector per pack and the umbilical's 5 V (D-14Dec.7) | Any link joining the pack positives |
 
 - Keep the schematic pin assignments. Record the variants in the BOM and
   assembly drawing.
@@ -102,10 +102,9 @@ reservation is not a final footprint.
 [Micro-Fit and GH mating list](../../archive/connector-servo-readiness-revision-2026-09-07.md#connectors).
 
 - Servo housing 430251000: 1/2/3, 4/5/6 and 7/8/9 PWR/PWM/GND; 10 unwired.
-- Temperature housing GHR-04V-S: AV / GND / PROP / GND.
-- Pyro arms J6101 (recovery) and J6102 (staging): 2-contact each. They
-  must not mate each other, Churro J701 (Micro-Fit 430450200, raw 6S PROP) or the
-  GH enable loops. Parts chosen at capture.
+- Pyro arm J6101: 2-contact, Mini-Fit Jr. (D-21Nov.12, D-1Dec.10). It
+  must not mate the PROP or ACT connectors, Churro's Micro-Fits or the
+  enable loop.
 - Every drawing says whether it shows the board, the mating face or the wire
   entry. Contacts follow the actual wire gauge; a family name alone isn't a
   harness.

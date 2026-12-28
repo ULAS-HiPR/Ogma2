@@ -1,6 +1,6 @@
 # Access panel brief
 
-**Status, 19 November 2026, amended 20 and 21 November: requirements for the access-panel subproject.**
+**Status, 19 November 2026, amended 20 and 21 November and 28 December: requirements for the access-panel subproject.**
 Decided items cite their decision; the rest is proposed.
 
 One panel, low on the vehicle and opposite the rail, reachable from the ground
@@ -11,12 +11,12 @@ without a ladder: everything the pad crew touches (EuRoC LV-0260–0280, 0310,
 
 | Item | Requirement |
 | --- | --- |
-| Recovery and staging arm switches | Maintained, rated above their fuses at 8.4 V DC, operable from outside the airframe. Proposed: screw or key switches, not toggles, so vibration can't move them. Burrito reports each arm sense |
-| Their plugs at Burrito (J6101, J6102) | Decided D-21Nov.12: recovery Molex Mini-Fit Jr. 2-circuit (39281023 header), staging JST VH 2-pin (B2P-VH header), two families so they can't swap. Neither mates J701 (Micro-Fit, raw 6S), the GH enable loops or J101's Nano-Fit; confirm with real housings |
-| The active board's arm key | In Churro's ACT branch, in series (D-21Nov.1) |
+| The pyro arm switch, one for all three channels (D-1Dec.10) | Maintained, rated above its fuse at 8.4 V DC, operable from outside the airframe. Proposed: a screw or key switch, not a toggle, so vibration can't move it. Burrito reports its arm sense |
+| Its plug at Burrito (J6101) | Molex Mini-Fit Jr. 2-circuit (39281023 header, D-21Nov.12). It mates neither the PROP or ACT connectors, the enable loop nor J101's Nano-Fit; confirm with real housings |
+| The active board's arm key | In series in the ACT feed, after the actuator pack's 25 A fuse, not through Churro (D-14Dec.10). It carries at least 25 A (D-28Dec.1) |
 | The CATS Vega's switch, and its cell if batteries must be reachable | EuRoC LV-0310, 0470 |
-| Enable loops for Burrito and Churro (AV, PROP) | Gecko 2-contact (D-19Nov.5) |
-| The umbilical | A keyed positive-lock plug on Churro that can't take the 6S plug (proposed: Nano-Fit 4-way), and at the skin a pull-away that releases at Go (proposed: a magnetic breakaway or a lanyard-pulled power connector). Part chosen with propulsion once the pad currents and who pulls it are known (D-2Nov.7) |
+| Burrito's enable loop (J103) | Micro-Fit 3.0, two circuits (43650-0215, D-22Nov.18). Churro has none (D-14Dec.8, D-14Dec.10) |
+| The umbilical | Two contacts, 5 V at up to 3 A, for charging only (D-14Dec.7, D-16Dec.5). At the skin, a pull-away that releases at Go (proposed: a magnetic breakaway or a lanyard-pulled power connector); on Churro it lands on J401, a two-way Micro-Fit. Part chosen with the vehicle owner once who pulls it is known |
 | USB-C service | Not on the panel. The ports stay at the av-bay; nothing is flashed on the rail (D-21Nov.4) |
 | Cornstar's screw switch (IREC) | Not on our panel: it sits at the nose with its own access hole, and Cornstar has no wires to Ogma |
 | The COTS GPS tracker's switch (IREC) | Switched and powered on its own (IREC DTEG 4.2.3), unless the CATS Vega counts as the tracker |
@@ -39,4 +39,4 @@ without a ladder: everything the pad crew touches (EuRoC LV-0260–0280, 0310,
 ## Open
 
 Switch and plug parts; the panel's position and height; the downcomer route and
-harness length; how the umbilical is pulled; its charging contacts (D-21Nov.2).
+harness length; how the umbilical is pulled.

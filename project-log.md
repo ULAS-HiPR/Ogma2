@@ -7635,3 +7635,19 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Open, as a separate cleanup: the power contract's diagram, the propulsion boundary and chapter 04 still describe 6S
   branches on Churro.
 - No change to Burrito, Churro or their fab files.
+
+## 28 December 2026: the pages catch up with 14 December
+
+- Since 14 December every pack is 2S and feeds its own load all the time, the umbilical only charges, and PROP and ACT
+  leave the actuator pack in the harness, not through Churro (D-14Dec.5, D-14Dec.7, D-14Dec.10). current-system.md and
+  Churro's README said so. The two contracts, the chapters, the system tour and the access-panel brief still described
+  a 6S pack and protected branches on Churro.
+- Brought in line, with no new decision: the power contract, the propulsion boundary, chapters 02 to 05 and 08 to 11, the
+  system tour, the firmware interface, the access-panel brief and hardware/README.md. Chapter 08's half on Churro is
+  rewritten for Rev A, with a new diagram.
+- Pad telemetry has no "live source" to report any more, because every pack feeds its load whether the umbilical is in
+  or not. It reports whether the umbilical is in.
+- Marked as history: the capture specification's Churro changes, the September layout guide, the 21 November
+  behaviour map and the 22 November power review.
+- Open rows in decisions.md: two closed (PROP's eFuse, Churro Rev A), five reworded.
+- No change to a board, a schematic or a fab file.

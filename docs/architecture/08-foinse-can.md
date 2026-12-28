@@ -1,142 +1,93 @@
 # 08 Churro and the vehicle CAN link
 
-> **Decided 27 Nov–1 Dec:** the Samtec pair is gone. Churro feeds Burrito through J101 (Nano-Fit, VBAT / GND), and J102 is a 6-pin JST GH: 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (fault), 6 `EXT_IO1` (hold) (D-27Nov.3, D-1Dec.5). The TXU0304 boundaries in front of the CAN transceivers went (D-1Dec.3), and each CAN connector has a "peer heard" LED (D-1Dec.6); all of it is on Burrito's board (8 Dec). The drawings below show the J101 and J102 leads; Churro's own circuits are still the pre-review ones.
+Updated 28 December 2026 for Churro Rev A. The design this chapter described before, with a 6S pack, two protected
+branches and an umbilical that fed the loads, was replaced on 14 December (D-14Dec.5, D-14Dec.7, D-14Dec.10); it stays
+in this file's git history.
 
-**21 November:** Churro gains an ACT branch for Salsa beside PROP, both from one
-6S actuator pack (D-21Nov.1); a charger per pack (D-21Nov.2); and damping on
-each umbilical pair (D-21Nov.3). The circuits below predate them; the Churro
-power review redraws them.
-
-Churro (Foinse2) is a power board with no MCU: independently protected
-feeds, AV and PROP (and now ACT), each fed by its pack or, on the rail, by the ground
-umbilical; plus propulsion current, voltage and temperature monitoring that
-Burrito powers and reads. The CAN link to Fajita stays two-node Classical CAN
-at 500 kbit/s for Rev A.
+Churro (Foinse2) is a power board with no MCU. It charges the three 2S packs from the
+umbilical's 5 V, passes the AV pack to Burrito through a shunt, and carries the monitors
+Burrito powers and reads. [Its README](../../hardware/churro/README.md) lists the parts,
+files, checks and bench tests. The CAN link to Fajita stays two-node Classical CAN at
+500 kbit/s for Rev A.
 
 ## Power and monitoring
 
+Thick lines feed a load all the time. Thin lines only charge, on the rail.
+
 ```mermaid
 flowchart TB
-  AV["2S avionics pack · J101"] --> DA1["ideal diode"]
-  UM["Ground umbilical · J801
-AV 8.4 V · PROP set at review"] --> DA2["ideal diode"]
-  UM --> DP2["ideal diode"]
-  DA1 --> AP["U1001 TPS26630 + CSD18540
-≈6 A · auto-retry (D-6.3)"]
-  DA2 --> AP
-  AP --> J["AV lead
-to Burrito J101"]
-  PR["6S propulsion pack · J201"] --> DP1["ideal diode"]
-  DP1 --> PP["U2001 TPS26630 + CSD18540
-≈2.98 A · latch-off"]
-  DP2 --> PP
-  PP --> P["J701 · paired PROP power
-Fajita converts locally"]
-  X["J102 lead from Burrito
-6-pin GH"] -->|"EXT_3V3"| M["INA228 0x41 · ADS1115 0x48"]
-  M <-->|"I²C via TCA4307"| X
-  X -.->|"pin 6 EXT_IO1 power hold"| AP
-  EAV["J103 AV enable loop"] -.-> AP
-  EPR["J104 PROP enable loop"] -.-> PP
+  UM["Ground umbilical
+5 V, pulled at Go"] --> IN["J401 · reverse block
+5 A fuse · TVS"]
+  IN --> U1["U101
+charger"]
+  IN --> U2["U201
+charger"]
+  IN --> U3["U301
+charger"]
+  U1 -->|"J601"| AV["AV pack
+2S"]
+  U2 -->|"J602"| ACT["Actuator pack
+2S"]
+  U3 -->|"J603"| CP["CATS Vega's pack
+2S"]
+  AV ==>|"Churro's shunt
+and J604"| B["Burrito
+J101"]
+  ACT ==>|"PROP
+20 A fuse"| F["Fajita"]
+  ACT ==>|"ACT
+25 A fuse, arm key"| S["Salsa"]
+  CP ==> V["CATS Vega"]
 ```
 
-- The AV and PROP positives never join; the grounds are common.
-- **Rail power (D-2Nov.7).** On the rail the umbilical carries the load. When it
-  pulls away at Go, each feed switches to its pack with no dropout. Each source
-  has its own ideal diode (LM74700-Q1 class), ORed ahead of U1001 / U2001, so the
-  enables and protection work the same on either source and that path can't
-  charge a pack (charging: D-20Nov.1, below). The AV umbilical sits at 8.4 V at Churro, below every
-  over-voltage trip; PROP's is set at the Churro review (D-21Nov.1). Whichever
-  source is higher carries the load, so a pack fresher than the umbilical feeds
-  the vehicle until it drops to the umbilical's voltage. Fuse and TVS at the
-  umbilical connector. The diodes would also stop servo regeneration from Burrito (none since D-19Nov.2)
-  reaching a pack, so Burrito's bulk and logic load absorb it (D-2Nov.5).
-- **Which source is live.** Churro's AV divider moves to the pack side of its
-  diode, so the ADS1115 reads the pack while Burrito's INA228 reads the bus.
-  Bus well above pack means the umbilical is carrying it; the threshold is set
-  on the bench. The pack voltage is a go/no-go item before the umbilical is
-  pulled: while the umbilical carries the load, nothing else shows a missing or
-  flat pack. PROP's divider (R6111) moves to the pack side at the Churro review
-  (C-22), so a missing or flat actuator pack shows while the umbilical carries
-  the load.
-- Each protection circuit starts from its own pack. J102's `EXT_3V3` and I²C only
-  feed monitoring, so if Burrito or J102 is gone, protection still works and the
-  readings go unknown.
-- In flight Burrito holds the AV enable on over J102 pin 6, `EXT_IO1` (D-6.3,
-  D-27Nov.3). PROP is
-  not held: that's the propulsion owner's call, as is U2001's latch-off.
-- Burrito's INA228 (0x40) measures logic current; pyro current isn't measured
-  since 06c went (D-27Nov.2). Addresses 0x40, 0x41 and 0x48 don't clash.
-  Monitoring is on flight I²C4 (PB8/PB9, `EXT_SCL` / `EXT_SDA`) at 100 kHz.
-- No MCU, CAN endpoint or actuator-voltage converter: Fajita and Salsa convert
-  at the load (D-21Nov.1). Charging is on board: one standalone charger per pack
-  voltage (D-21Nov.2). Churro keeps the interface rules in its requirements, so
-  no Churro change reaches Burrito (B-36).
+- **Every pack feeds its own load all the time (D-14Dec.7).** The umbilical only
+  charges, so pulling it at Go stops the charging and switches nothing over.
+- **PROP and ACT don't pass through Churro (D-14Dec.10).** Each leaves the 2S actuator
+  pack through its own time-delay fuse at the pack, in the harness: PROP to Fajita, ACT
+  to Salsa through Salsa's arm key (D-14Dec.13). ACT's connector carries 40 A
+  (D-28Dec.1). Nothing on Churro switches either. A small fused lead brings that pack to
+  Churro for its charger and its voltage reading. The servos run straight off 2S, with
+  no converter at the load (D-14Dec.5).
+- **The AV path has no fuse or eFuse on Churro (D-14Dec.14).** The fuse at the pack end
+  protects the lead; Burrito's own U101 protects Burrito, and its J103 loop switches it.
+- **Charging (D-14Dec.9).** One standalone BQ25886 per pack, set by resistors, with no
+  I²C. Each takes at most 1.01 A, so the three draw 3.0 A of the 5 A fuse (D-16Dec.5),
+  and each stops below 0 °C and above 60 °C (D-16Dec.3). They hold full packs on the
+  rail; they don't balance them. The CATS Vega's pack is charged at its own lead, never
+  through the Vega (D-14Dec.6, LV-0430).
+- **Monitoring needs Burrito; power doesn't.** `EXT_3V3` on J102 powers an INA237 per
+  pack, an ADS1115 (the three pack temperatures and the 5 V bus) and a TCA9535 (each
+  charger's status, and three LEDs that Burrito writes, D-14Dec.12). If Burrito or J102
+  is gone, the packs still charge and feed their loads, and the readings go unknown.
+- Burrito's own monitor (0x40) measures logic current; pyro current isn't measured
+  since 06c went (D-27Nov.2). The bus is flight I²C4 (PB8/PB9, `EXT_SCL` / `EXT_SDA`)
+  at 100 kHz; the addresses don't clash (IR-1).
+- No MCU, CAN endpoint or converter. Churro keeps the interface rules in its
+  [requirements](../requirements/churro.md), so no Churro change reaches Burrito (B-36).
 
-Burrito J101 (Nano-Fit): VBAT, GND, the same lead as a pack. Burrito J102 (6-pin
-JST GH): 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (Churro's TCA9535 INT, D-16Dec.4), 6
-`EXT_IO1` (power hold to Churro) (D-27Nov.3, D-1Dec.5); an I²C sensor can plug in
-instead of Churro. Each ground contact must carry the full fault return, and
-the CAN reference must never become the propulsion power return: Burrito puts a
-series part in each reference (D-21Nov.11, B-39).
+Burrito's side: J101 (Nano-Fit) takes VBAT and GND, the same lead as a pack. J102 (6-pin
+JST GH) is 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 `EXT_IO2` (the TCA9535's INT, D-16Dec.4)
+and 6 `EXT_IO1` (the power hold, which Churro no longer uses, D-14Dec.8) (D-27Nov.3,
+D-1Dec.5); an I²C sensor can plug in instead of Churro. The CAN reference must never
+become the actuators' return: Burrito puts a series part in each reference (D-21Nov.11,
+B-39).
 
 | Block | Parts | Still to decide or measure |
 | --- | --- | --- |
-| AV entry | J101 Nano-Fit 1053111102; U1001 + CSD18540 | 3 A continuous ceiling, 5 A source fuse proposed; thermal and energy |
-| Umbilical entry (D-2Nov.7) | J801, four ideal-diode stages, fuse and TVS per pair | Connector and pull-away mechanism (vehicle owner); diode heating; switchover transient |
-| AV thresholds | Start/stop 6.63/6.20 V, OVP 8.99 V; 3 kΩ ILIM (≈6 A); MODE to GND | Tolerance and sag; 6 A is not a connector or wire rating |
-| PROP entry | J201 Micro-Fit 430450400; U2001 + CSD18540 | Was 2 A continuous, for coils; re-rated with ACT at the Churro review (D-21Nov.1) |
-| PROP thresholds | Start/stop 19.92/18.63 V, OVP 27.0 V; 6.04 kΩ ILIM (≈2.98 A) | Re-rated for the valve servos and the e-reg at the Churro review (D-21Nov.1) |
-| Transients | 22 nF dV/dt; SMBJ12A / SMBJ28A TVS to start | Fuse, TVS and eFuse coordination with real cables |
-| Enables | J103 AV, J104 PROP, Harwin Gecko 2-contact (D-19Nov.5; was JST GH), each biased from its own pack | External switch, retention, labelling |
-| PROP current | R2011 5 mΩ WSLP2512; INA228 U5001 | Kelvin routing; error over temperature |
-| PROP bus voltage | INA228 VBUS after the reverse blocker, before the eFuse | Doesn't prove the output is on |
-| Monitor bus | Burrito `EXT_3V3` on J102 → local rails; TCA4307 U3001 | Monitoring can vanish while both feeds stay live |
-| Voltages | ADS1115; TMUX1511 U6101 isolates dividers when off; AV 22.1k + 22.1k / 10k on the AV pack (moved from the protected output, D-2Nov.7), PROP 110k + 110k / 10k on the protected output (to the pack side, C-22) | Keep scaled readings separate from INA voltage |
-| Temperatures | J601 Gecko 4-contact (D-19Nov.5; was GH): AV probe, GND, PROP probe, GND | Dedicated probes, not charger-biased sensors |
-| PROP output | J701 Micro-Fit 430450200 | Harness current; conversion at Fajita |
-
-## Temperature inputs
-
-```mermaid
-flowchart TB
-  J["J601 · 2 × NTCLE305E4103SB probes"] --- TV["D6201/D6202 SMF33CA
-TVS to GND"]
-  J --- RS["R6211/R6212 2.2 kΩ 0.1%"]
-  RS --- SW["U6202 ADG7421F
-fault-protected switch"]
-  REF["U6201 REF3325 · 2.5 V"] --> PU["R6003/R6004 10 kΩ 0.1%"]
-  SW --- B["Protected bias nodes"]
-  PU --> B
-  B --> FIL["R6005/R6006 1 kΩ
-C6002/C6003 1 µF"]
-  FIL --> ADC["ADS1115 AIN0/AIN1"]
-```
-
-The TVS is a shunt at the connector. The 10 kΩ bias connects after the
-protected switch; the old connector-side pull-up would bypass it. Pin map,
-bypass, fault test point and diagnostic windows:
-[Churro justification](justifications/churro-monitoring.md#finish-the-two-temperature-inputs).
-
-## Two protection stages in series
-
-Keep both the Churro AV stage and Burrito's U101 so Burrito still runs
-standalone. With similar ≈6 A settings and thresholds, which one trips first
-isn't proven; Churro's output and interconnect drop appear at Burrito's input,
-so Burrito's UVLO can trip with the pack still above its own. Either stage can
-cut Burrito's power. Both now auto-retry.
-
-Proposed source fuses: Littelfuse 0287005.PXCN (5 A) in FHAC0001ZXJ holders,
-with the [wire and current assembly](justifications/churro-monitoring.md#keep-the-power-companion-small).
-Check prospective fault current and time-current coordination; a limited
-downstream fault may never clear the source fuse.
+| Umbilical input | J401 Micro-Fit 430450200; Q401 Si7129DN against a reversed supply (D-19Dec.1); F401 5 A; D401 SMBJ6.0A; C401 100 µF | The pull-away at the skin (vehicle owner); the ground supply |
+| Chargers | U101 AV, U201 actuator, U301 CATS, all BQ25886 | Pack current with the bus shorted; a 6 h hold with Burrito's load |
+| Pack leads | J601 AV, J602 actuator, J603 CATS, all Micro-Fit 430450400: pack +, GND, thermistor, GND | The fuse at each pack's end (Jay) |
+| Burrito's supply | R501, 5 mΩ; J604 Micro-Fit 430450200, to Burrito's J101 | The hot-plug ring; C602 is fitted only if it passes 11 V (D-16Dec.7) |
+| Monitors | INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20 | Gains and temperatures, calibrated per board |
+| Link to Burrito | J605 JST GH, six contacts, to J102 pin for pin | — |
 
 | Situation | What's true |
 | --- | --- |
-| Burrito or J102 absent, packs connected | Protection and enables work; no monitoring |
-| I²C stuck or sensor reset | Readings unknown or stale; protection unaffected |
-| Fault line high, monitor domain off | Not proof the sources are healthy |
-| PROP disabled | Source-side VBUS can still read present |
+| Burrito or J102 absent | The packs charge and feed their loads; no monitoring |
+| I²C stuck or a sensor reset | Readings unknown or stale; power unaffected |
+| Umbilical out | Charging has stopped; every pack keeps feeding its load |
+| `EXT_IO2` low | A charger's status changed, which isn't always a fault: read 0x20 (D-16Dec.4) |
 | Shared return damaged | CAN reference, USB or other returns can carry current |
 
 ## Vehicle CAN
@@ -163,7 +114,7 @@ same pinout"]
   J2 <--> H2["Linear twisted pair
 120 Ω at each end"]
   H2 <--> A["Active board
-own loop, ACT feed from Churro"]
+own loop, own ACT feed"]
   S["PD15 standby
 PD10 CAN limiter"] -.-> T
   S -.-> T2
@@ -192,22 +143,16 @@ no bulk traffic: 13.3% load, ≈0.77 ms worst wait before software. Not a
 deadline proof; under D-2Nov.9 no node streams commands at that rate anyway.
 
 Next: Fajita's FD support, the message and command-age contract, bus 2's frame
-layout and stale timeout, the longest real harness; Churro startup with J102
-absent and return-path checks.
+layout and stale timeout, the longest real harness, and return-path checks.
 
 ## Capture
 
-Capture the source and monitoring changes in the
-[capture specification](schematic-capture-spec.md#churro-changes). Draw
-the Nano-Fit and ADG7421F footprints from manufacturer drawings. Stored
-8 September results: zero ERC, 24 DRC findings, unrouted. Outline, mounting,
-copper and connector fit are still to do.
+Churro Rev A is captured, placed and routed (17 December), from
+[its own capture specification](../briefs/churro-capture-spec.md); its files and checks
+are in [its README](../../hardware/churro/README.md). Burrito's CAN circuits are on its
+board.
 
-Sources: [netlist](../../hardware/churro/output/full-netlist.xml) ·
-[schematic status](../../hardware/churro/schematic-status.md) ·
-[earlier circuit rationale](../../hardware/churro/history/pre-readable-2026-09-08/schematic-status.md) ·
-[TPS2663](https://www.ti.com/lit/ds/symlink/tps2663.pdf) ·
-[INA228](https://www.ti.com/lit/ds/symlink/ina228.pdf) ·
+Sources: [the 14 December pass](../briefs/churro-2s-pass.md) ·
 [ADS1115](https://www.ti.com/lit/ds/symlink/ads1115.pdf) ·
 [TCAN3413](https://www.ti.com/product/TCAN3413) ·
 [Foinse research](../archive/architecture/implementation-reference/08-foinse-can.md) ·

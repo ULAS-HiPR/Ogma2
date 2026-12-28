@@ -1,10 +1,10 @@
 # Ogma, Foinse and propulsion boundary
 
-**Status, 6 October 2026, amended 2, 18 and 20 November: controlling contract.** Electrical
-detail describes the 8 September CAD. Decided changes are in
+**Status, 6 October 2026, amended 2, 18 and 20 November and 28 December (Churro Rev A):
+controlling contract.** Decided changes are in
 [decisions.md](../decisions.md) and the
-[capture specification](../docs/architecture/schematic-capture-spec.md). Capture
-waits for Seán's go-ahead. The LTS copy in `lts-controls/interfaces/` points
+[capture specification](../docs/architecture/schematic-capture-spec.md). The LTS copy
+in `lts-controls/interfaces/` points
 here; if the two differ, this file wins.
 
 Authority: [current system](../current-system.md). This file sets the boundary
@@ -42,7 +42,7 @@ tested hardware override it where they conflict.
 | --- | --- | --- |
 | Ogma 2 | Vehicle mission state, high-level engine requests, bounded propulsion summaries, recovery, staged-flight energetic authority | Engine redlines, main-engine actuation, GSE, propulsion power distribution |
 | Propulsion controller | Engine-critical acquisition, local state and redlines, main-engine valves, ignition, local abort, local full-rate evidence | General GSE sequencing, research-only stand DAQ, vehicle recovery |
-| Foinse 2 | Vehicle source entry, protection and vehicle-specific power distribution, including the rail umbilical, on-board charging through it (D-20Nov.1, D-21Nov.2) and the actuator feeds to Fajita and the active board (D-21Nov.1) | Flight state, propulsion state, redlines, command decisions |
+| Foinse 2 | Vehicle packs and power distribution: on-board charging through the rail umbilical (D-20Nov.1, D-14Dec.7), the AV feed to Ogma, and the fused feeds to Fajita and the active board, which leave the actuator pack in the harness (D-14Dec.10) | Flight state, propulsion state, redlines, command decisions |
 
 The propulsion controller is a self-governing peer. It must carry out its own
 defined safe response while Ogma is in reset, CAN is missing or corrupt, and the
@@ -60,8 +60,8 @@ operator UI is disconnected.
   worst-case 550 ms restart; health; and commands the receiver drops to safe
   when they go stale. No sensor streams or control loops at loop rate.
 - The closed-loop actuator node (roll control, grid fins) is the active board,
-  on its own CAN bus from Ogma (D-5Nov.3), powered through Foinse's ACT branch
-  (D-21Nov.1). It never joins this link, so this link stays two-node.
+  on its own CAN bus from Ogma (D-5Nov.3), powered from the actuator pack's ACT feed
+  (D-14Dec.10). It never joins this link, so this link stays two-node.
 - Full-rate engine data stays in propulsion-local storage or goes over a bounded
   test-only path.
 - Croí: 500 kbit/s Classical CAN, TCAN3413DRBR, fixed 120 Ω end termination,
@@ -108,17 +108,17 @@ production third node and doesn't bridge the vehicle bus to GSE.
 
 ## Power interface
 
-- Foinse supplies protected, named vehicle branches with paired returns.
+- Each feed is named, fused at its pack and has a paired return: AV through Foinse,
+  PROP and ACT straight from the actuator pack (D-14Dec.10, D-14Dec.14).
 - Ogma makes and supervises its own internal rails from its defined input.
 - The propulsion controller makes and supervises its own logic and sensor rails
-  from its Foinse branch.
+  from its PROP feed.
 - Ogma's logic rail never powers propulsion logic, sensors or actuators.
 - Foinse may take only the bounded, protected low-power return accepted in the
   current architecture. It is not a general Ogma power bus.
-- Foinse's basic source and protection path must start and keep working without
-  that return and without Ogma software. If real devices can't manage that
-  cleanly, local Foinse regulation needs a recorded review before dependent
-  layout is frozen. It isn't chosen here.
+- Foinse's feeds and chargers must start and keep working without
+  that return and without Ogma software. On Rev A they do: the AV feed is a shunt, and
+  the chargers are set by resistors (D-14Dec.9, D-14Dec.14).
 - Croí takes one protected 2S feed, provisional 6 A aggregate, through J101
   (Molex Nano-Fit 1053111102, VBAT / return), the same connector a bench battery
   uses. D-27Nov.3 (decided 1 Dec); replaces the Samtec MPS/MPT-08 pair. Monitoring and
@@ -132,29 +132,25 @@ production third node and doesn't bridge the vehicle bus to GSE.
   | 5 | `EXT_IO2`: Churro's TCA9535 INT, low when a charger status changed; read 0x20 (pin 5 since D-1Dec.5; D-16Dec.4) |
   | 6 | `EXT_IO1`: power hold to Churro (D-6.3; pin 6 since D-1Dec.5) |
 
-  Each ground path must carry the full alternate fault return on its own. No
-  charger or propulsion current goes through Croí. The coplanar assembly needs a
-  retention bridge.
-- Foinse source protection is pack-powered TPS26630 / CSD18540. INA228 and
-  ADS1115 are bounded monitoring, never needed for boot or protection.
-- Liquid use adds a 6S actuator pack, planning range 18–25.2 V raw, feeding two
-  protected Foinse branches: PROP to Fajita and ACT to the active board
-  (D-21Nov.1). Fajita converts to its actuators' voltages itself. Jay (20 Nov,
+  J102's one GND pin isn't rated for the full 6 A return if J101's opens (accepted,
+  D-27Nov.3). No charger or propulsion current goes through Croí.
+- The fuse at each pack's end protects its lead. Foinse has no eFuse; its 5 V input has
+  a reverse block, a fuse and a TVS (D-14Dec.11, D-14Dec.14, D-19Dec.1). Its INA237s,
+  ADS1115 and TCA9535 are bounded monitoring, never needed for boot or protection.
+- The actuator pack is 2S, 6.0–8.4 V, with two feeds in the harness: PROP to
+  Fajita (20 A fuse) and ACT to the active board (25 A fuse, then its arm key)
+  (D-14Dec.5, D-14Dec.10, D-14Dec.13). The valve servos run straight off it. Jay (20 Nov,
   said): about nine valve servos, three per bank, angle sensors on all but the
-  main fuel valves, no propulsion solenoids. PROP's rating is set at the Churro
-  power review; each valve's unpowered state, and the vent's, are still to
-  define (ECU-06, LV-0190).
-- On the rail, a ground umbilical feeds both Foinse branches through per-source
-  ideal diodes ahead of the eFuses, so the enables and protection still apply
-  and the diodes can't charge a pack. Pulling it hands each branch to its pack (D-2Nov.7).
-  AV is set at 8.4 V; the PROP umbilical voltage is set at the Churro review
-  (D-21Nov.1), to suit the 6S charger and both actuator branches.
-- Charging is on board, through the umbilical: one standalone charger per pack
-  voltage, at maintenance rate, temperature-gated. There is no charge/arm
+  main fuel valves, no propulsion solenoids. Each valve's unpowered state, and the
+  vent's, are still to define (ECU-06, LV-0190).
+- On the rail, the ground umbilical carries 5 V and only charges. Every pack feeds its
+  own load all the time, so pulling the umbilical switches nothing over (D-14Dec.7).
+- Charging is on board: one standalone charger per pack, temperature-gated
+  (D-14Dec.9, D-16Dec.3). There is no charge/arm
   interlock; fault analysis and a bench test show no charger fault makes a
-  firing path (D-20Nov.1, D-21Nov.2). Independent recovery keeps its own cell
+  firing path (D-20Nov.1, D-21Nov.2). Independent recovery keeps its own pack
   and path; its charge lead is protected so no Foinse fault can drain or short
-  that cell (C-23).
+  that pack (C-23).
 - The e-reg is its own board on its own CAN link to Fajita, and never joins this
   link. Fajita protects against overpressure independently of it (D-21Nov.10).
 
@@ -164,13 +160,13 @@ From EuRoC SRD Issue 1.1 (traced 18 November). Fajita's owner answers and
 evidences these with propulsion (D-20Nov.2); listed here because each
 touches this boundary. None is decided.
 
-- **PROP pack (LV-0300, 0310, 0320):** no LiPo; Li-ion only in metal-can
-  cylindrical cells (Appendix C). 6S Li-ion keeps Foinse's 18–25.2 V planning
-  range; LiFePO4 would change its protection values. Reachable from the ground,
-  and good for 6 h on the rail with whatever Fajita draws there.
+- **Actuator pack (LV-0300, 0310, 0320):** no LiPo; Li-ion only in metal-can
+  cylindrical cells (Appendix C). It is 2S Li-ion (D-14Dec.5), charged in place through
+  the umbilical (D-20Nov.1), and must be good for 6 h on the rail with whatever Fajita
+  and the active board draw there.
 - **Valve power disconnect (Appendix E1, a "should"):** a manual, ground-level
   disconnect (pull-plug or key) in the valves' hot line, not the return. Where it
-  sits (the PROP harness, Foinse or Fajita) is to agree.
+  sits (the PROP harness or Fajita) is to agree.
 - **Remote vent after an abort (LV-0190):** once the umbilical is pulled at Go,
   which path carries the command: Fajita's own link, or Ogma's radio relayed over
   this link (firmware, not hardware).
@@ -195,14 +191,14 @@ To be done; none has run.
 - CAN removed, corrupt, bus-off and wrongly terminated.
 - Stale, replayed and illegal high-level requests.
 - Each source branch browned out, interrupted, shorted where safe, and restored.
-- Foinse cold start and continued source delivery with the auxiliary return
+- Foinse feeding Ogma and charging with the auxiliary return
   absent, then controlled auxiliary-branch faults.
 - Ogma's logic rail failing without unsafe propulsion output.
 - Full-rate local evidence and first-fault retention through all of the above.
 - Swapping production Ogma and the emulator without adding a CAN node.
 - Ogma held in reset with propulsion active.
-- Umbilical pulled under load: both branches move to their packs without
-  resetting Ogma or propulsion.
+- Umbilical pulled under load: the charging stops, and neither Ogma nor propulsion
+  resets.
 - Bus 2 faults (the active board unplugged, held in reset or babbling), with
   this link unaffected; then Croí's shared CAN standby stuck, with both links
   quiet and propulsion in its safe response.

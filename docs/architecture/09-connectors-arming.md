@@ -31,18 +31,18 @@ over USB and telemetry"]
 | Closed | Battery entry on |
 | Open or unplugged | Battery entry commanded off; upstream circuits stay live |
 | With USB | Nothing: USB carries data only and powers nothing (D-1Dec.9) |
-| Churro-fed | Keep a closed plug in Croí J103; switch at Churro |
+| Churro-fed | The same loop: J103 switches Burrito, and Churro has no enable (D-14Dec.8) |
 | In flight | Firmware holds the enable on from launch detect until after LANDED (D-6.3) |
 
 It carries control current, not board current. Unplugging the battery always
 powers down, even if firmware is holding the enable.
-[Contract](../../interfaces/power-contract.md#source-enables-j103-and-j104).
+[Contract](../../interfaces/power-contract.md#source-enable-j103).
 
 ## Pyro arm (J6101)
 
 | Item | Decision |
 | --- | --- |
-| Connector | Molex Mini-Fit Jr. 39281023, 2-way, rated above F6101, to an external maintained switch (D-21Nov.12). It must not mate Churro J701 (Micro-Fit 430450200, raw 6S PROP) or the enable loops, so a crossed harness can't put propulsion voltage on the pyro rail (D-19Nov.5) |
+| Connector | Molex Mini-Fit Jr. 39281023, 2-way, rated above F6101, to an external maintained switch (D-21Nov.12). It must not mate the PROP or ACT connectors, Churro's Micro-Fits or the enable loop, so a crossed harness can't put another feed on the pyro rail (D-19Nov.5, D-14Dec.10) |
 | Path | `ENERGY_TAP` → F6101 → J6101 → `RECOVERY_ARMED_VBAT` → channels 1, 2 and 3 (D-1Dec.10) |
 | Open or unplugged | No energy at the output switches, whatever firmware does |
 | Servos | None on Burrito (D-19Nov.2) |
@@ -72,10 +72,11 @@ continuity values close.
 | J4501 / J4601 | Amphenol 132134 SMA | GNSS / radio | Identical; can be swapped |
 | J2301 / J4201 | TC2030-NL-FP | Flight / comms debug | Development only |
 
-Churro adds J101 (2S), J201 (6S), J103/J104 (enables), its end of the J101 and J102 leads, J601
-(temperature probes), J701 (PROP output) and J801 (ground umbilical, D-2Nov.7;
-part chosen with the vehicle owner); see [08](08-foinse-can.md#power-and-monitoring).
-The umbilical plug falls under the same EuRoC access rule as the arm switches.
+Churro Rev A adds J401 (the umbilical's 5 V), J601–J603 (the three packs), J604 (the lead to
+Burrito's J101) and J605 (to J102); see [08](08-foinse-can.md#power-and-monitoring). PROP and
+ACT connect Fajita and Salsa to the actuator pack in the harness (D-14Dec.10).
+The umbilical's pull-away at the skin is chosen with the vehicle owner and falls under the same
+EuRoC access rule as the arm switches.
 
 ## Mix-ups to design out
 
@@ -87,9 +88,11 @@ The umbilical plug falls under the same EuRoC access rule as the arm switches.
 - **GNSS vs radio SMA:** identical; radio transmit into the GNSS input may
   damage it. Use a different connector type or gender for GNSS, or retained,
   labelled leads.
-- **Enable loops vs arm:** Croí J103 and Churro J103 and J104 are 2-contact enable
-  loops (D-19Nov.5; Burrito's is a Micro-Fit 3.0 since D-22Nov.18); J6101 must
-  stay physically distinct from them and from Churro J701.
+- **Enable loop vs arm:** Croí J103 is a 2-contact enable
+  loop (a Micro-Fit 3.0, D-22Nov.18); J6101 must
+  stay physically distinct from it and from the PROP and ACT connectors.
+- **PROP vs ACT:** both carry the actuator pack, but only ACT's lead has Salsa's arm key in
+  it, so the two plugs shouldn't fit each other's board (proposed, shared circuit 02).
 
 For every external harness, release the mating part, cavity-numbered drawing,
 wire and contact, retention, strain relief and mounting together. Include
@@ -100,7 +103,7 @@ ground-return faults and USB-attached cases in the installed review.
 Burrito's connectors are captured and on the board: J101 from the
 [Nano-Fit drawing](justifications/interfaces-and-installation.md#source-variants-and-harness-construction)
 (capture step 15), J6101 and F6101 per the [capture delta](schematic-capture-spec.md#burrito-changes).
-Churro's J801 waits for its capture, per the [Churro changes](schematic-capture-spec.md#churro-changes).
+Churro's are on its Rev A board ([README](../../hardware/churro/README.md)).
 
 Sources: [netlist](../../hardware/burrito/output/full-netlist.xml) ·
 [connector revision](../archive/connector-servo-readiness-revision-2026-09-07.md#connectors) ·

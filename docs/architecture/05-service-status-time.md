@@ -41,7 +41,7 @@ red / green readiness"]
 | Acquisition and recording moving? | USB sample age, errors, committed sequence, drops | Show stalled ages explicitly |
 | CAN peer healthy? | USB peer identity, heartbeat age, sequence loss, error counters | Bus activity alone isn't health |
 | Armed? | USB and the 1 Hz pad telemetry: arm sense (U6103) and continuity class per channel (D-2Nov.10) | Lamps don't show arm state |
-| Running on the umbilical or the pack? | USB and pad telemetry: AV pack voltage, bus voltage, live source (D-2Nov.7) | Close voltages make the source ambiguous; it's reported as such |
+| Is the umbilical in and charging? | USB and pad telemetry: each pack's voltage, the 5 V bus, each charger's status (D-14Dec.7, D-14Dec.12) | A high PG can also be a bad 5 V supply, not only an unplugged umbilical |
 | Output diagnostics valid? | Separate USB fields with age | Unavailable stays unknown |
 
 Ground service: power → read both identities, builds and config → check live

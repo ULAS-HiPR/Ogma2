@@ -6,7 +6,8 @@ for the decisions, not a decision itself. Every number without a source is marke
 ## What Churro is now
 
 Three identical 2S charge channels and two protected actuator feeds. No MCU, no ORing, no 6S. Sections 5 and 6
-were rewritten the same day from the data sheets (D-14Dec.9).
+were rewritten the same day from the data sheets (D-14Dec.9). *(Later that day the two feeds left Churro for the
+harness, D-14Dec.10, and AV's fuse went, D-14Dec.14.)*
 
 | Channel | Pack | Charged from | Feeds |
 |---|---|---|---|

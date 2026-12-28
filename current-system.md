@@ -1,6 +1,6 @@
 # Ogma 2 current system
 
-Updated 21 December 2026. Decisions live in [decisions.md](decisions.md); this
+Updated 28 December 2026. Decisions live in [decisions.md](decisions.md); this
 file states what is true now. Burrito's schematic is captured from the
 [capture specification](docs/architecture/schematic-capture-spec.md) (21 November;
 [status](hardware/burrito/schematic-status.md)), with the 1–4 December decisions in its sheets.
@@ -64,8 +64,8 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   the pack, through its own arm key, never from Burrito or Churro (D-2Nov.8,
   D-14Dec.10). Unpowered, its surfaces sit
   neutral by mechanical centring (D-21Nov.7).
-- After launch detect, firmware holds the battery enable on (Croí and Churro
-  AV). An RC keeps it on for about 1 s (≥0.75 s worst case) if firmware lets go;
+- After launch detect, firmware holds Croí's battery enable on. An RC keeps it on for
+  about 1 s (≥0.75 s worst case) if firmware lets go;
   after any reset in flight firmware re-asserts it within 50 ms; it releases at
   LANDED plus a delay or at a maximum flight time counted from the checkpoint's
   launch time (D-6.3, D-2Nov.4, D-2Nov.18, D-1Dec.5). U101 auto-retries; Churro's
@@ -164,7 +164,7 @@ ACT's connector on Salsa carries 40 A, because the lab's solenoids take 80 W eac
 | Servos J6602 | Removed (D-19Nov.2) |
 | CAN J501, bus 1 | Harwin Gecko-SL G125-MV10605M2P, through-hole with 5 mm M2 board studs and nuts (D-18Nov.4, D-9Dec.6; was JST GH): 1 CAN H, 2 CAN L, 3 reference; no power. To Fajita, whose end has to match |
 | CAN bus 2 | Harwin Gecko-SL G125-MV10605M2P (J502), same pinout, to the active board; reference set at capture (D-5Nov.3) |
-| Umbilical J801 (Churro) | The 5 V charge pair only, 2 contacts, keyed and locking (D-14Dec.7, D-14Dec.9); the AV and actuator power pairs are gone (D-14Dec.7). Part and mechanism with the vehicle owner |
+| Umbilical J401 (Churro) | The 5 V charge pair only, on a two-way Micro-Fit 430450200 (D-14Dec.7, D-14Dec.9). The pull-away at the skin and its mechanism with the vehicle owner |
 | Inter-MCU | Framed UART, 2 Mbaud |
 | Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |
 
@@ -217,7 +217,7 @@ Target vehicles, as said at the 14 October requirements meeting:
   module, av-bay, recovery, nose and payload. Harness runs through a downcomer
   in the tanks, with no raceways; pad-touched items sit in the lowest ≈1.8 m
   (AER-18). The 14 October stack is history. Armed on the pad before filling; nobody within 600 m once anything is
-  pressurised; the umbilical powers the rocket until it disconnects remotely at
+  pressurised; the umbilical charges the packs (D-14Dec.7) until it disconnects remotely at
   Go. EuRoC SRD Issue 1.1: ≥6 h on the rail (LV-0320); no LiPo (0300); a CATS
   Vega in every stage (0430); fully redundant recovery electronics with their own
   power, one set COTS (0240, 0250); switches, connectors and batteries touched
@@ -312,8 +312,8 @@ have GND rings; the sled mounts it on insulating standoffs or washers
 5. The active board, with the build group from 19 November: its phase table
    and its requirements from Radion and Sim Systems (controls' plan, as
    reported: LQR on the RCS, two solenoids, four fin servos and a lock servo),
-   the IREC canards included (D-21Nov.7); its loads, which set the ACT branch
-   rating; what the magnetometer has to deliver.
+   the IREC canards included (D-21Nov.7); its loads, which settle ACT's fuse and
+   connector (25 A and 40 A now, D-28Dec.1); what the magnetometer has to deliver.
 6. Order (D-1Dec.8): JLC Standard PCBA, five assembled, by card, with the cost for Jay.
    Burrito's is set up (State, above); Churro's follows its capture and layout.
 7. First PCBA: functional blocks on inert loads, per

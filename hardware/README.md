@@ -2,10 +2,10 @@
 
 The native KiCad projects live in this repository:
 
-| Board | Project | State, 9 December 2026 |
+| Board | Project | State, 28 December 2026 |
 | --- | --- | --- |
 | Croí2 (Burrito) | `burrito/Burrito.kicad_pro` | Captured (40 sheets) and laid out: 446 footprints, 60 × 126.95 mm, six layers, routed; KiCad 10 DRC 0 errors, 0 unconnected; ERC 0 errors; Rev A order set up, not placed (D-9Dec.7) |
-| Foinse2 (Churro) | `churro/Churro.kicad_pro` | The 8 September draft: 12 pages, 113 symbols, 112 footprints, unrouted |
+| Foinse2 (Churro) | `churro/Churro.kicad_pro` | Rev A: five generated sheets, 115 parts, 60 × 48 mm, four layers, routed; ERC 0, KiCad 9 DRC 0 errors, 0 unconnected (21 Dec); fab set exported, not ordered |
 
 A normal clone has both projects with their local symbols, footprints, available
 3D models and check reports. No submodules, no second repository. Generated
@@ -13,10 +13,9 @@ scratch, backups and editor caches are left out.
 
 - [Burrito](burrito/README.md): its status, checks and [3D model](burrito/cad/README.md)
 - [Croí reading PDF](burrito/output/pdf/Burrito-readable.pdf)
-- [Foinse reading PDF](churro/output/Foinse2-readable.pdf)
+- [Churro](churro/README.md): its parts, files, checks and bench list. The
+  [Foinse reading PDF](churro/output/Foinse2-readable.pdf) is the 8 September draft
 - [Architecture](../docs/architecture/README.md)
-- Changes waiting for Churro's capture: [decisions](../decisions.md) and the
-  [capture specification](../docs/architecture/schematic-capture-spec.md)
 
 ## Rules for the CAD
 
@@ -25,7 +24,8 @@ scratch, backups and editor caches are left out.
   nothing global (D-4Dec.7). The layout rules are standing rules
   ([standing-rules.md](../standing-rules.md)); the copper scripts are in
   `burrito/tools/pcb/`.
-- Churro's CAD is on hold until its capture (Open: Churro Rev A).
+- Churro's sheets and board come from its scripts; regenerate them, don't hand-edit
+  ([churro/AGENTS.md](churro/AGENTS.md)).
 - Keep symbol UUIDs, sheet-instance paths, references, footprint assignments,
   pin nets and DNP / BOM attributes. That keeps schematic cross-selection linked
   to the PCB.
@@ -41,19 +41,18 @@ scratch, backups and editor caches are left out.
 
 | Item | Croí | Foinse |
 | --- | --- | --- |
-| Board | Six layers, JLC06161H-3313 (D-22Nov.29); 60 × 126.95 mm on six plated M3 holes (D-3Dec.5); routed | 4 layers, 1.6 mm, unrouted; 60 × 80 mm provisional canvas |
-| Placement | Island by island (D-3Dec.5, D-4Dec.4) | 9 groups |
-| 3D models | 414 in the [STEP](burrito/cad/README.md); drawn stand-ins and borrowed models listed in [GENERATED.md](burrito/libraries/3d/GENERATED.md) | 100 instances resolve |
-| Checks | `burrito/full-checks.json` (schematic, capture assertions) | 306 pin and 117 boundary checks |
-| ERC | KiCad 10: 0 errors, 25 warnings (7 Dec) | Clean |
-| DRC | KiCad 10.0.7: 0 errors, 0 unconnected (9 Dec) | 24 findings, plus unrouted |
+| Board | Six layers, JLC06161H-3313 (D-22Nov.29); 60 × 126.95 mm on six plated M3 holes (D-3Dec.5); routed | Four layers, JLC7628; 60 × 48 mm on two plated M3 holes (D-15Dec.3); routed |
+| Placement | Island by island (D-3Dec.5, D-4Dec.4) | By script, from `churro/layout/spec.py` |
+| 3D models | 414 in the [STEP](burrito/cad/README.md); drawn stand-ins and borrowed models listed in [GENERATED.md](burrito/libraries/3d/GENERATED.md) | The [STEP and envelope](churro/cad/README.md) |
+| Checks | `burrito/full-checks.json` (schematic, capture assertions) | 112 distances and 804 silk items, 0 misses |
+| ERC | KiCad 10: 0 errors, 25 warnings (7 Dec) | 0 |
+| DRC | KiCad 10.0.7: 0 errors, 0 unconnected (9 Dec) | KiCad 9: 0 errors, 0 unconnected, eight accepted library warnings (21 Dec) |
 
-- Burrito's J101 is drawn from Molex's drawing (capture step 15). Churro's
-  Nano-Fit footprint is still missing.
+- Burrito's J101 is drawn from Molex's drawing (capture step 15).
 - Check counts describe the drafts, not physical qualification.
 - Burrito's energy links R6310 / R6410 / R6510 and the energetic-setting DNPs
   stay. Don't connect initiators.
-- Foinse's counts were re-checked with KiCad 9.0.6 on 30 September
+- The 8 September Foinse draft was last audited on 30 September
   ([archived audit](../docs/archive/architecture/2026-09-30-repository-sanity.md)).
 
 Each board carries its used symbols, assigned footprints and available models in
@@ -81,5 +80,4 @@ firmware. Buying parts and releasing for flight are separate decisions.
 
 Burrito's layout follows the [standing rules](../standing-rules.md) and the
 December decisions; its history is in the [project log](../project-log.md). The
-September [layout guide](../docs/pcb-layout-guide.md) still applies to Churro
-where nothing newer says otherwise.
+September [layout guide](../docs/pcb-layout-guide.md) is history for both boards.

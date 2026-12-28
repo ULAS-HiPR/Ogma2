@@ -94,7 +94,7 @@ of it. At 1 Hz, from arming to launch detect:
 - arm sense;
 - continuity per channel, as the raw reading and its class (present, open, low
   side closed, high side leaking);
-- AV pack voltage, bus voltage and which source is live (umbilical or pack);
+- AV pack voltage, and whether the umbilical is in and charging (D-14Dec.7);
 - phase, fault flags and the configuration identity.
 
 The same frame goes to USB. It is evidence for the crew, never a command path.

@@ -6,11 +6,11 @@ three servos) and 2 November with D-2Nov.1–D-2Nov.11, D-2Nov.14, D-2Nov.15,
 D-2Nov.17, D-2Nov.18 and the acceptance of D1, D2, D3, D5 and D-7.2, and
 18 November with D-5Nov.3 (CAN bus 2 and its pin moves) and D-18Nov.4 (Gecko CAN
 connectors), and 21 November with D-21Nov.12–D-21Nov.20 (drawn at capture step 9), all in [decisions.md](../../decisions.md). D-6.12 (two processors),
-D-18Nov.3 (no I²C port) needs no capture change. D-18Nov.1's "no third Churro
-branch" is replaced: Churro gains the ACT branch (D-21Nov.1).
+D-18Nov.3 (no I²C port) needs no capture change.
 
 **Status, 8 December:** Burrito is captured (21 November to 4 December,
-[status](../../hardware/burrito/schematic-status.md)) and laid out; Churro's capture still waits (Open: Churro Rev A).
+[status](../../hardware/burrito/schematic-status.md)) and laid out. Churro Rev A was captured
+from [its own specification](../briefs/churro-capture-spec.md) (17 December).
 
 **Status, 21 November: Burrito's capture baseline.** Burrito's capture starts
 once its requirements and the Burrito–Churro interface are frozen (D-21Nov.9).
@@ -137,6 +137,10 @@ Also on the processors:
 
 ## Churro changes
 
+> **Superseded, 14–17 December 2026.** Kept as the plan of 2 to 22 November. Every pack is 2S, the umbilical only
+> charges, and PROP and ACT don't pass through Churro (D-14Dec.5, D-14Dec.7, D-14Dec.10): none of the parts below is on
+> Rev A. See [its capture specification](../briefs/churro-capture-spec.md) and [08](08-foinse-can.md).
+
 Keep: autonomous source protection, threshold networks, source controls, the
 Samtec pinout (pin 8 is now `BURRITO_POWER_HOLD`), TCA4307, INA228, ADS1115 and the
 voltage-input TMUX1511. Don't add an MCU, CAN endpoint or actuator-voltage converter (D-21Nov.1).
@@ -196,7 +200,7 @@ or firmware has shown them.
 | Boot and restart | Essential flight work starts on its own. Services are sequenced with PE8; one bounded service restart. Nothing waits for a NOR scan, GNSS or CAN |
 | Recording | 15 data pages + footer per 4 KiB sector. Full rate from launch detect with a RAM pre-trigger; erase-ahead only before launch detect (D-6.9). Magnetometer at 100 Hz adds ≈1.6 kB/s (D-2Nov.11). [Format](justifications/recording-and-service.md) |
 | CAN | 500 kbit/s Classical for commissioning. Moving to 500 kbit/s / 2 Mbit/s FD needs the other node's owner to agree. Permissions, mode, slow state, health and stale-safe commands only (D-2Nov.9) |
-| Pad and rail | The umbilical carries the pad load; the AV pack alone covers ≥6 h on the rail plus the flight (D-2Nov.6, D-2Nov.7). Pad-mode target ≤150 mA from the pack, to be measured. 1 Hz pad telemetry (D-2Nov.10) |
+| Pad and rail | The umbilical only charges (D-14Dec.7); the AV pack alone covers ≥6 h on the rail plus the flight (D-2Nov.6, D-2Nov.7). Pad-mode target ≤150 mA from the pack, to be measured. 1 Hz pad telemetry (D-2Nov.10) |
 | Monitoring | I2C4 at 100 kHz; addresses 0x40 / 0x41 / 0x48; probe curve, reference and diagnostic windows specified |
 | RF | Passive GNSS antenna; a same-variant Wio as the reference peer. Don't assume valid GNSS outside its envelope |
 | Observability | Status reports only connected, fresh evidence. No made-up power-good, branch identity or physical-arm state |

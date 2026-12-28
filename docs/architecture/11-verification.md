@@ -63,7 +63,7 @@ First PCBA, inert loads, current-limited supplies.
 | Power | Cold start with Churro's return absent; branch faults; break the enable loop during a simulated flight and reset the flight MCU: the board stays up; the hold releases at LANDED and at the time cap (the servo back-drive test went with the servos, D-19Nov.2) | [02 Power](02-power.md), [power contract](../../interfaces/power-contract.md#first-test-and-closure) |
 | Sensors | Short one sensor's supply: the flight rail stays in regulation and the other sensors keep running; the link's drop at each sensor's peak; dead-sensor pin parking | [07 Sensors](07-sensors-logging.md) |
 | Magnetometer | Noise and heading error in the assembled bay, with servos moving and current in the pyro and battery leads | [Layout guide C09a](../pcb-layout-guide.md#c09a-magnetometer) |
-| Churro | Umbilical pulled under load on every branch; no current into a pack except through its charger; 50 plug/pull cycles at full voltage with the real cable (D-21Nov.3); each charger charges, stops when hot and stops at Go (D-21Nov.2); the source report; startup with AUX absent | [08 Churro](08-foinse-can.md) |
+| Churro | Umbilical pulled with every pack under load; no current into a pack except through its charger, and none back into a shorted bus (D-14Dec.9); 50 plug/pull cycles at 5 V with the real cable (D-21Nov.3); each charger charges, stops when hot and stops at Go; the umbilical-in report; charging with AUX absent | [08 Churro](08-foinse-can.md) |
 | Recovery logic | Rev 1 replay; hardware-in-the-loop trajectories; reset injection in every phase; a six-hour pad hold with pressure drift; the ground-test mode; a false launch detect on the pad fires nothing | [10 Recovery logic](10-recovery-logic.md#tests) |
 | CAN boundary | Peer in reset, missing, corrupt, bus-off; stale and illegal requests | [Boundary contract](../../interfaces/ogma-foinse-propulsion-boundary.md#boundary-tests) |
 
@@ -75,15 +75,15 @@ From the EuRoC SRD. These feed G2 and G3 for a EuRoC flight.
 | --- | --- | --- |
 | LV-0510 | Thermally test the electronics to know their reliable operating range | Thermal-chamber run of the flight assembly, powered and logging the MCU, IMU and barometer temperatures; then six hours closed in sun on a rail, charging |
 | LV-0520 | Test every recovery mechanism successfully before EuRoC, with simulated triggers, recorded in a signed annex | Ground-test mode (D-2Nov.10): a vacuum chamber drives both barometers; inert loads first, then the procedure EuRoC accepts |
-| LV-0320 | At least six hours of battery life on the launch rail | Measured pad current × 6 h against cold pack capacity, then a six-hour powered hold on the bench without the umbilical; for every onboard pack: AV, the 6S actuator pack and the CATS Vega's cell |
-| LV-0300 | No LiPo or lithium primary cells on board | Inspection of every pack: AV, the 6S actuator pack and the CATS Vega's cell (Li-ion only in metal-can cylindrical cells, Appendix C) |
+| LV-0320 | At least six hours of battery life on the launch rail | Measured pad current × 6 h against cold pack capacity, then a six-hour powered hold on the bench without the umbilical; for every onboard pack: AV, the actuator pack and the CATS Vega's |
+| LV-0300 | No LiPo or lithium primary cells on board | Inspection of every pack: AV, actuator and the CATS Vega's, all 2S (D-14Dec.5; Li-ion only in metal-can cylindrical cells, Appendix C) |
 | LV-0260–0280, 0310, 0540–0550 | Manually operated switches, connectors, batteries and arming features on the airframe, reachable from the ground without ladders, opposite the rail | Bay mockup, then the integrated vehicle on a rail |
 | LV-0480–0500 | Safety-critical wiring: cable management, secure connections, cryogenic-rated insulation near the N₂O | Harness inspection |
 | LV-0530 | Energetics safed until the rocket is in launch position | Arming procedure; arm sense in the pad telemetry |
 | LV-0240, 0250, 0430 | Fully redundant recovery electronics with their own power, one set COTS; a CATS Vega in each stage | Vehicle review: the CATS Vega on its own cell beside Burrito, each with its own e-match per event, and no SRAD hardware between the Vega and its e-matches (D-18Nov.2, Appendix B1) |
 | LV-0440–0470 | The CATS Vega's call-sign, EuRoC's mandated firmware, the CATS ground station, and its switch reachable like ours | Every CATS link shown at the FRR; firmware version read back before the flight |
 | LV-0340–0380 | Dual deployment: drogue at or near apogee, 23–46 m/s; main at or below 450 m AGL, under 9 m/s | Recovery's sizing; the main-altitude limit checked at readback (D-18Nov.5) |
-| LV-0650–0700 | Active control: allowed uses, stable without it, fails safe, boost dormancy, electronics rules | The active board's review under D-2Nov.8 and D-5Nov.2, after the LV-0690 ruling: dormant until at least 1500 m AGL without flight history (Appendix F1), Safe on a stale message, its arm key in Churro's ACT branch (D-21Nov.1), neutral when unpowered (D-21Nov.7) |
+| LV-0650–0700 | Active control: allowed uses, stable without it, fails safe, boost dormancy, electronics rules | The active board's review under D-2Nov.8 and D-5Nov.2, after the LV-0690 ruling: dormant until at least 1500 m AGL without flight history (Appendix F1), Safe on a stale message, its arm key in the ACT feed (D-14Dec.10), neutral when unpowered (D-21Nov.7) |
 | LV-0780–0820 | RF windows: 360°, at least two calibres long, not carbon; antennas centred in them, away from wiring and metal; no radio outside the skin | Bay mockup, then the integrated vehicle |
 | LV-0030, 0190, Appendix E1, SE-0010–0030 | Remote igniter arming; remote vent after an abort; a manual disconnect for valve power; launch-control range, interlock and dead-man switches | Propulsion's evidence, listed in the [boundary contract](../../interfaces/ogma-foinse-propulsion-boundary.md#euroc-items-on-the-propulsion-side) |
 
@@ -112,8 +112,8 @@ population variant.
 10. R6310, R6410 and R6510 are DNP until the igniter values close.
 11. The comms MCU has no path to any pyro, servo or arm net.
 12. CAN, radio and USB nets have no path to an output enable.
-13. J6101 (Mini-Fit Jr.) and Churro's J701 can't mate one another, nor the
-    enable loops: different families (J6102 went with D-1Dec.10).
+13. J6101 (Mini-Fit Jr.) can't mate the PROP or ACT connectors, Churro's Micro-Fits or the
+    enable loop: different families (J6102 went with D-1Dec.10).
 14. `FC_POWER_HOLD` reaches `BAT_SHDN_N` and J102.6 (`EXT_IO1`) only through
     diodes, with the D-2Nov.4 RC values.
 15. Each of the five flight sensors is fed through its 47 Ω link and the
@@ -123,11 +123,11 @@ population variant.
     carries no battery.
 18. USB VBUS reaches only its connector's ESD diode (D4401), decoupling and the
     R1208 divider (D-1Dec.9): never a logic rail, an armed rail or a pack.
-19. Each TPS7A91 divider is 31.9 kΩ over 10 kΩ; U101 and U1001 MODE are tied to GND.
-20. Churro: every source has its own ideal-diode stage, and the only path from
+19. Each TPS7A91 divider is 31.9 kΩ over 10 kΩ; U101's MODE is tied to GND.
+20. Churro: the only path from
     the umbilical connector to a pack connector is through that pack's charger
-    (D-21Nov.2).
-21. Churro: R6101's top is on `AV_PACK`; R1006 stays 22.1 kΩ.
+    (D-14Dec.7, D-14Dec.9).
+21. Retired: Churro Rev A has neither part (D-14Dec.8, D-14Dec.11).
 22. Burrito: each CAN connector's reference contact reaches board GND only
     through its series parts (B-39).
 23. Burrito: each pyro output has its 1 nF C0G to GND at J6601, and each antenna

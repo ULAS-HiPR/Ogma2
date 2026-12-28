@@ -1,5 +1,8 @@
 # Churro power review (S2)
 
+> **Superseded on 14 December 2026** (D-14Dec.5 to D-14Dec.14): no 6S, no LM5069 stages, no ideal diodes, and PROP and
+> ACT don't pass through Churro. What Churro is now: [its README](../../hardware/churro/README.md).
+
 **Accepted 22 November 2026** (D-22Nov.4–7), with one correction recorded in
 D-22Nov.4: PROP keeps its INA228 at 0x41 (interface contract), so only ACT
 gets a new INA237, at 0x44; the tables below are corrected to match.

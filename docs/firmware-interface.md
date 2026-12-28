@@ -29,14 +29,14 @@ or retry (D-1Dec.2); its pull-up is on `FLIGHT_3V3` for now (open row). USB carr
 | Pad datum, ground-test mode, pad telemetry | D-2Nov.10, D-24Nov.18 | See [Recovery logic](architecture/10-recovery-logic.md); ground-test mode is stored and stays until the configurator ends it, shown by G1 |
 | No deployment below 100 m | D-2Nov.13 | Gate the drogue and main, primary and backup, on 100 m above the pad datum |
 | What CAN carries | D-2Nov.9 | Permissions, mode, slow state, health and stale-safe commands only |
-| Rail power from the umbilical | D-2Nov.7 | Report which source is live |
+| The umbilical only charges | D-14Dec.7 | Report whether it is in; every pack feeds its load either way (Monitoring, below) |
 | CAN bus 2 to the active board; pins moved | D-5Nov.3 | FDCAN2 on PA10 / PB5; one standby for both buses (PD15 since D-22Nov.25); channel 2's low side and the recovery arm sense moved |
 | Authority over the active board | D-5Nov.2 | Send Safe, Active or Abort at a fixed 10–20 Hz with a counter; Active only after the dormancy |
 | Main altitude limit at EuRoC | D-18Nov.5 | Readback checks the main altitude is at most 450 m above the pad |
 | No servos; freed pins; sounder at arming | D-19Nov.2–D-19Nov.4 | No servo timers or enable; a timing strobe, a reset memory read at boot step 1, three spare pads as inputs with pull-downs (pins since D-22Nov.25 below); the sounder beeps continuity and state at arming |
 | Board temperatures | B-30 (LV-0510) | Log the flight MCU die, one IMU and one barometer temperature at 1 Hz on the pad (in pad telemetry) and 10 Hz in flight; pad telemetry warns above [60] °C |
 | Charge state | D-21Nov.2, C-15 | Read each charger's state over I²C4: charging, done, temperature hold, fault. Cross-check against the pack-voltage trend. Burrito controls nothing in the charge path |
-| Pack voltages | C-17, C-22, C-23 | AV and actuator packs on their pack side (readable on the umbilical), the CATS cell, both NTCs; pad telemetry shows each, with the live source |
+| Pack voltages | C-17, C-23, D-14Dec.11 | The AV, actuator and CATS packs, each with its current and temperature; pad telemetry shows each, with the umbilical in or out |
 | No flashing on the rail | D-21Nov.4 | USB service at the av-bay only |
 | IREC radio behaviour | B-27 (proposed) | Transmit off by default; on once the recovery arm closes on the pad, or by a flag set over USB; channel set over USB |
 | Checkpoint first at launch detect; missed-launch catch in PAD | D-19Nov.1 | **Must, before first flight.** Write the in-flight checkpoint before anything else at launch detect. In PAD with an arm closed, run the missed-launch catch (proposed: 50 m above the datum for 2 s) into the armed row. A pad pressure transient can't make it fire the main |
@@ -188,7 +188,7 @@ PD6 (87) and PE0 (97) are no-connect since D-1Dec.10; PD7 (88) is `COMMS_RESET_R
 
 | Signal | Pin | Direction | Notes |
 | --- | --- | --- | --- |
-| `FC_POWER_HOLD` | PE14 (45) | Out | Holds Burrito's and Churro's battery enables on in flight |
+| `FC_POWER_HOLD` | PE14 (45) | Out | Holds Burrito's battery enable on in flight (Churro no longer uses it, D-14Dec.8) |
 | `CAN_POWER_EN` | PD10 (57) | Out | CAN local limiter |
 | `CHURRO_RETURN_EN` | PE12 (43) | Out | U7001, the external port's `EXT_3V3` on J102 (Churro's monitoring or an I²C sensor) |
 | `TP_STROBE` | PE10 (41) | Out | Timing strobe: toggle at loop start, at reset recovery and at each firing step (D-19Nov.3) |
@@ -331,7 +331,7 @@ channel at a time (D-2Dec.2), and no channel ignites a motor.
 ## Power hold
 
 - Drive `FC_POWER_HOLD` high at launch detect, never earlier. On the pad, J103
-  and Churro's enable must still switch the vehicle off.
+  must still switch Burrito off.
 - Release it by driving PE14 low (not high-Z), at LANDED plus the configured
   delay, or at the configured maximum flight time, whichever comes first. The
   maximum flight time counts from the checkpoint's launch time, so a reset loop
@@ -366,7 +366,7 @@ channel at a time (D-2Dec.2), and no channel ignites a motor.
   CRC, length, epoch and sequence; drop torn tails.
 - Pad telemetry at 1 Hz from arming to launch detect: the arm sense,
   continuity per channel (class and raw), AV pack voltage,
-  bus voltage, live source, phase, faults and configuration identity. The same
+  bus voltage, umbilical in or out, phase, faults and configuration identity. The same
   frame goes to USB.
 - At arming, the sounder beeps continuity and state, ground only and silent in
   flight, so the crew at the panel hears go or no-go (D-19Nov.4).

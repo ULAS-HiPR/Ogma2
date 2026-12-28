@@ -1,5 +1,10 @@
 # Ogma 2: mechanisms and behaviours
 
+> **A snapshot of 21 November 2026.** The power section changed on 14 December: every pack is 2S and feeds its own load
+> all the time, the umbilical only charges, and PROP and ACT leave the actuator pack in the harness, not through Churro
+> (D-14Dec.5, D-14Dec.7, D-14Dec.10). Burrito's size and USB's job changed on 1 December (D-1Dec.1, D-1Dec.9). What is
+> true now is in [current-system.md](../../current-system.md).
+
 **21 November 2026, after D-21Nov.1–D-21Nov.9.** Mechanisms and behaviours only, no part numbers. Each line traces to [Burrito's](../requirements/burrito.md) or [Churro's](../requirements/churro.md) requirements. Tick or strike each line; a strike becomes a decision row.
 
 Tags:
