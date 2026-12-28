@@ -7651,3 +7651,16 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   behaviour map and the 22 November power review.
 - Open rows in decisions.md: two closed (PROP's eFuse, Churro Rev A), five reworded.
 - No change to a board, a schematic or a fab file.
+
+## 28 December 2026: Salsa's key at the low panel, open
+
+- Found while bringing the access-panel brief in line. ACT's current goes through Salsa's arm key, and at EuRoC the key
+  is on the low panel (D-21Nov.5). The 14 December pass counted 0.5 m of harness to Salsa and not that run.
+- [actuator-2s.py](docs/calculations/actuator-2s.py) now adds it: about 6 m of 12 AWG, the length the 22 November review
+  inferred. With one of the lab's solenoids opening, Salsa sees 6.4 V at launch and 5.4 V late in a mission. With both,
+  5.1 V at launch, and late the feed collapses, because a boost draws more current as its input falls. The SER0064 needs
+  5.0 V.
+- Open in decisions.md for Salsa's owner and Jay: one solenoid at a time, and either a key that commands a switch beside
+  the pack or a harness sized for the run. EuRoC's SRD, read in Issue 1.0 (7 March 2025), doesn't say the key has to
+  carry the current itself; Issue 1.1 is still to check.
+- Model, not measurement: neither the run's length nor the wire is decided, and the four fins are counted as stalled.

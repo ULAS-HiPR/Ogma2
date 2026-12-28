@@ -13,6 +13,8 @@ Sourced:
 - The solenoids in the lab: 24 V, 80 W to open and 4 W to hold (their label). The RCS has two (D-19Nov.6).
 Not sourced (marked):
 - A boost on Salsa from 2S to 24 V: ASSUMED 90 % efficient.
+- Salsa's arm key on EuRoC's low panel (D-21Nov.5) adds a run down and back to ACT's positive lead: about 6 m, INFERRED
+  (docs/briefs/churro-power-review.md); no harness is designed.
 - Harness lengths: Salsa sits in the av-bay, Fajita in the propulsion bay. ASSUMED
   0.5 m and 2.5 m one way. Copper: 14 AWG 8.3 mOhm/m, 12 AWG 5.2 mOhm/m.
 - Board path (connectors, fuse, eFuse, shunt): ASSUMED 10 mOhm.
@@ -54,6 +56,7 @@ def at_servo(v, amps, cells_parallel, ohm_per_m, length):
 
 LAB_OPEN_W = 80.0
 BOOST = 0.9
+KEY_RUN = 6.0
 
 
 def act_lab(opening, v):
@@ -61,11 +64,17 @@ def act_lab(opening, v):
     return FINS * FIN_STALL_A[1] + opening * LAB_OPEN_W / BOOST / v
 
 
-def act_lab_sagging(opening, v_pack):
-    """The same with the pack's sag, 2S2P on 12 AWG: a boost draws more amps as its input falls."""
-    v = v_pack
-    for _ in range(50):
-        v = at_servo(v_pack, act_lab(opening, v), 2, AWG['12 AWG'], LEN['ACT (Salsa)'])
+def act_lab_sagging(opening, v_pack, key_run=0.0):
+    """The same with the pack's sag, 2S2P on 12 AWG, and key_run metres more of it in the positive lead.
+
+    A boost draws more amps as its input falls. Returns None when no voltage satisfies both: the feed collapses.
+    """
+    r = 2 * R_CELL / 2 + R_BOARD + (2 * LEN['ACT (Salsa)'] + key_run) * AWG['12 AWG']
+    b = v_pack - r * FINS * FIN_STALL_A[1]
+    d = b * b - 4 * r * opening * LAB_OPEN_W / BOOST
+    if d < 0:
+        return None
+    v = (b + d ** 0.5) / 2
     return act_lab(opening, v), v
 
 
@@ -101,3 +110,8 @@ if __name__ == '__main__':
         print(f'  {what}: {act_lab(n, 7.8):.1f} A at 7.8 V; with the sag '
               f'{go[0]:.1f} A at Go, {late[0]:.1f} A late ({go[1]:.1f} / {late[1]:.1f} V at the servo)')
     print(f'  The lock servo is not counted: {FIN_STALL_A[1]} A more if it stalls at the same moment.')
+    print(f"  With Salsa's key on EuRoC's low panel, {KEY_RUN:.0f} m more of 12 AWG:")
+    for n, what in ((1, 'one opening '), (2, 'both opening')):
+        at = [act_lab_sagging(n, v, KEY_RUN) for v in V_PACK.values()]
+        print(f'    {what}: ' + ', '.join(f'{x[1]:.1f} V at {x[0]:.0f} A {k}' if x else f'the feed collapses {k}'
+                                          for k, x in zip(V_PACK, at)) + ' (the SER0064 needs 5.0 V)')

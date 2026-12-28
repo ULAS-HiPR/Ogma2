@@ -13,7 +13,7 @@ without a ladder: everything the pad crew touches (EuRoC LV-0260–0280, 0310,
 | --- | --- |
 | The pyro arm switch, one for all three channels (D-1Dec.10) | Maintained, rated above its fuse at 8.4 V DC, operable from outside the airframe. Proposed: a screw or key switch, not a toggle, so vibration can't move it. Burrito reports its arm sense |
 | Its plug at Burrito (J6101) | Molex Mini-Fit Jr. 2-circuit (39281023 header, D-21Nov.12). It mates neither the PROP or ACT connectors, the enable loop nor J101's Nano-Fit; confirm with real housings |
-| The active board's arm key | In series in the ACT feed, after the actuator pack's 25 A fuse, not through Churro (D-14Dec.10). It carries at least 25 A (D-28Dec.1) |
+| The active board's arm key | In series in the ACT feed, after the actuator pack's 25 A fuse, not through Churro (D-14Dec.10). It carries at least 25 A (D-28Dec.1). At EuRoC that current runs down to the panel and back, which costs Salsa about a volt or more: open in [decisions.md](../../decisions.md) (28 December) |
 | The CATS Vega's switch, and its cell if batteries must be reachable | EuRoC LV-0310, 0470 |
 | Burrito's enable loop (J103) | Micro-Fit 3.0, two circuits (43650-0215, D-22Nov.18). Churro has none (D-14Dec.8, D-14Dec.10) |
 | The umbilical | Two contacts, 5 V at up to 3 A, for charging only (D-14Dec.7, D-16Dec.5). At the skin, a pull-away that releases at Go (proposed: a magnetic breakaway or a lanyard-pulled power connector); on Churro it lands on J401, a two-way Micro-Fit. Part chosen with the vehicle owner once who pulls it is known |
