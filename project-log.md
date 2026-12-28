@@ -7617,3 +7617,21 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - README: Churro's back is rendered again. The front, the copper view and the figures beside them still date from
   17 December, before Q401.
 - Open: HiPR's joke for the back waits for Jay; Churro's STEP still predates Q401.
+
+## 28 December 2026: ACT sized for the lab's solenoids (D-28Dec.1)
+
+- The solenoids in the lab are 24 V, 80 W to open and 4 W to hold, on their label, and the RCS has two (D-19Nov.6).
+  The ACT figures of D-14Dec.13 assumed 12 W each.
+- [actuator-2s.py](docs/calculations/actuator-2s.py) now counts them through a boost on Salsa, 90 % efficient
+  (assumed). With four fin servos stalled: 27 A with one solenoid opening and 38 A with both at 7.8 V; with the pack's
+  sag, up to 45 A late in a mission. Everything it printed before is unchanged.
+- The first figure given today, 27 A, was for one solenoid opening and didn't say so. Seán caught it against the
+  script.
+- Nothing stops both solenoids from opening at once: the pipes allow it, and Salsa has no schematic or firmware yet.
+  It is open on Salsa (O-7).
+- Seán: ACT's connector is sized for 40 A, and the 25 A time-delay fuse stays at the pack. Proposed to Salsa's owner:
+  a four-way Molex Mega-Fit on tinned 12 AWG wire.
+- The power contract's line on PROP and ACT still said 6S; it says 2S now (D-14Dec.5, D-14Dec.10).
+- Open, as a separate cleanup: the power contract's diagram, the propulsion boundary and chapter 04 still describe 6S
+  branches on Churro.
+- No change to Burrito, Churro or their fab files.

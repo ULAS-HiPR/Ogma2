@@ -51,8 +51,10 @@ Foinse (Churro):
 - On the rail, a ground umbilical feeds both branches through per-source ideal
   diodes ahead of the eFuses; pulling it hands each branch to its pack. The diodes
   carry load only; each pack charges through its own charger (D-21Nov.2).
-- Three branches: AV (logic and pyro), PROP (Fajita) and ACT (the active board,
-  through its arm key), PROP and ACT from one 6S actuator pack (D-21Nov.1). The
+- Three feeds: AV (logic and pyro), PROP (Fajita) and ACT (the active board,
+  through its arm key). PROP and ACT leave one 2S actuator pack, each through its
+  own fuse in the harness, not through Churro (D-14Dec.5, D-14Dec.10). ACT's
+  connector carries 40 A and its fuse is 25 A, time-delay (D-28Dec.1). The
   CATS Vega has its own cell, charged through its own lead (D-18Nov.2,
   D-21Nov.2). Nothing takes actuator power from Croí.
 - *(Dropped by D-27Nov.3: the Samtec pair is gone. J102's single GH GND pin is not rated for the 6 A return if J101's GND contact opens; accepted.)* Each Samtec ground path must carry the full 6 A as an alternate fault return.

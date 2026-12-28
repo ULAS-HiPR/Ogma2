@@ -10,7 +10,9 @@ Sourced:
 - Molicel INR21700-P45B: DC internal resistance 15 mOhm at 50% SOC; 45 A continuous;
   4.2 V charge, 2.5 V cut-off (Molicel P45B datasheet). Used as the default 21700.
 - HV servos are specified 6.0-8.4 V (Hitec, Savox data sheets cited in the 6S file).
+- The solenoids in the lab: 24 V, 80 W to open and 4 W to hold (their label). The RCS has two (D-19Nov.6).
 Not sourced (marked):
+- A boost on Salsa from 2S to 24 V: ASSUMED 90 % efficient.
 - Harness lengths: Salsa sits in the av-bay, Fajita in the propulsion bay. ASSUMED
   0.5 m and 2.5 m one way. Copper: 14 AWG 8.3 mOhm/m, 12 AWG 5.2 mOhm/m.
 - Board path (connectors, fuse, eFuse, shunt): ASSUMED 10 mOhm.
@@ -50,6 +52,23 @@ def at_servo(v, amps, cells_parallel, ohm_per_m, length):
     return v - amps * r
 
 
+LAB_OPEN_W = 80.0
+BOOST = 0.9
+
+
+def act_lab(opening, v):
+    """ACT with the four fin servos stalled and `opening` lab solenoids pulling in, v volts at Salsa."""
+    return FINS * FIN_STALL_A[1] + opening * LAB_OPEN_W / BOOST / v
+
+
+def act_lab_sagging(opening, v_pack):
+    """The same with the pack's sag, 2S2P on 12 AWG: a boost draws more amps as its input falls."""
+    v = v_pack
+    for _ in range(50):
+        v = at_servo(v_pack, act_lab(opening, v), 2, AWG['12 AWG'], LEN['ACT (Salsa)'])
+    return act_lab(opening, v), v
+
+
 if __name__ == '__main__':
     for name, fn in (('PROP (Fajita)', prop_amps), ('ACT (Salsa)', act_amps)):
         print(name, '- pack amps (low / central / high):')
@@ -75,3 +94,10 @@ if __name__ == '__main__':
         late = [at_servo(7.4, a[k], 2, AWG['12 AWG'], LEN[name]) for k in ('staggered', 'together')]
         print(f"  {name}: {a['staggered']:.1f} A staggered, {a['together']:.1f} A together; "
               f"late, 2S2P, 12 AWG: {late[0]:.1f} / {late[1]:.1f} V")
+    print()
+    print("With the lab's 24 V, 80 W solenoids through a boost (D-28Dec.1), four fin servos stalled:")
+    for n, what in ((1, 'one opening '), (2, 'both opening')):
+        go, late = (act_lab_sagging(n, v) for v in V_PACK.values())
+        print(f'  {what}: {act_lab(n, 7.8):.1f} A at 7.8 V; with the sag '
+              f'{go[0]:.1f} A at Go, {late[0]:.1f} A late ({go[1]:.1f} / {late[1]:.1f} V at the servo)')
+    print(f'  The lock servo is not counted: {FIN_STALL_A[1]} A more if it stalls at the same moment.')

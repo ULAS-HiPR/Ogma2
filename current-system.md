@@ -132,6 +132,7 @@ the 5 A fuse (D-16Dec.5); each stops charging below 0 °C and above 60 °C by it
 (D-16Dec.3). The input is protected by a fuse and a TVS (D-14Dec.11). Three status LEDs (green, white, amber) sit on the TCA9535, the one
 thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER0064
 (5–8.4 V) straight off 2S, PROP fused at 20 A and ACT at 25 A at the pack (D-14Dec.13).
+ACT's connector on Salsa carries 40 A, because the lab's solenoids take 80 W each to open (D-28Dec.1).
 
 ## Parts (8 Sep CAD, with decided changes)
 
