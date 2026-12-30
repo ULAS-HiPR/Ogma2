@@ -100,7 +100,7 @@ back.
 
 | Left | Fix | Where | Owner |
 | --- | --- | --- | --- |
-| A contact opens under shock | Tie each power lead to the sled beside J101, J601 and J604 so the crimps carry no load; check each latch; pull-test each crimp; never fly a contact that was squeezed, glued or repaired. The ties and the last rule are decided (D-22Dec.1) | Harness | Jay, to confirm, together with D-26Dec.1 |
+| A contact opens under shock | Tie each power lead to the sled beside J101, J601 and J604 so the crimps carry no load; check each latch; pull-test each crimp; never fly a contact that was squeezed, glued or repaired. The ties and the last rule are decided (D-22Dec.1), and so is keeping J101's and J102's leads apart (D-26Dec.1) | Harness | The av-bay repository, as [R-1 to R-3](https://github.com/ULAS-HiPR/avbay/blob/main/docs/requirements/README.md) |
 | Burrito restarts on any cut over about 0.2 ms | Checkpoint written first at launch detect, restored before anything else (D-19Nov.1, D-6.11); backup-RAM retention switched on in VBAT mode | Firmware | Anav |
 | Drogue pulse cut short | Decide the re-fire rule before the first flight | EX-07 | Anav, Seán |
 | The numbers are calculated | The test below | Bench | Seán |

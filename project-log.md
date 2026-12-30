@@ -7664,3 +7664,10 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   the pack or a harness sized for the run. EuRoC's SRD, read in Issue 1.0 (7 March 2025), doesn't say the key has to
   carry the current itself; Issue 1.1 is still to check.
 - Model, not measurement: neither the run's length nor the wire is decided, and the four fins are counted as stalled.
+
+## 30 December 2026: the two harness rules go to the av-bay repository
+
+- Seán: Jay isn't asked to confirm D-22Dec.1 and D-26Dec.1. They're decided, and they go into the requirements of the
+  [av-bay repository](https://github.com/ULAS-HiPR/avbay), which holds the av-bay, the access panel and every harness.
+- Both rows and the [battery path](docs/reviews/2026-12-22-battery-path.md) review point there now. The entries of
+  26 December that say Jay confirms them are history.
