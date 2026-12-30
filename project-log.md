@@ -7671,3 +7671,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   [av-bay repository](https://github.com/ULAS-HiPR/avbay), which holds the av-bay, the access panel and every harness.
 - Both rows and the [battery path](docs/reviews/2026-12-22-battery-path.md) review point there now. The entries of
   26 December that say Jay confirms them are history.
+
+## 30 December 2026: three choices for the shared circuits (D-30Dec.3 to D-30Dec.5)
+
+- Kione is drawing 01-mcu, 03-3v3 and 05-can. Her questions left three choices open: the through-hole CAN connector,
+  the watchdog inside the STM32, and VBAT straight to 3.3 V. Claude picked them in her sheet of answers, and Seán kept
+  all three.
+- Checked against what was already decided: none of them breaks a row. Two leave something for Salsa's owner. Its path
+  to neutral still has to work with the firmware hung (D-2Nov.8), and a dip of its 3.3 V clears its own Abort (D-5Nov.2).
+- D-30Dec.1 and .2 are free in this file. Fajita uses those numbers for its valve power and its chip, and the first
+  comes here once Fajita's pull request 1 merges.
+- No change to Burrito, Churro or their fab files.
