@@ -1,6 +1,6 @@
 # Churro
 
-Churro is Ogma2's power board, Rev A, 17 December 2026: no MCU, 60 × 48 mm, four layers on JLC7628. It charges
+Churro is Ogma2's power board, Rev A, 31 December 2026: no MCU, 60 × 48 mm, four layers on JLC7628. It charges
 the three 2S packs (AV, actuator and the CATS Vega's) from the umbilical's 5 V, and Burrito reads all of it over
 I²C. Captured, placed and routed; not yet ordered, built or tested, so not a flight release.
 
@@ -12,8 +12,8 @@ I²C. Captured, placed and routed; not yet ordered, built or tested, so not a fl
 | --- | --- |
 | 5 V input from the umbilical, reverse-blocked, fused and clamped (D-14Dec.11, D-16Dec.5, D-19Dec.1) | J401 (Micro-Fit, 2 circuits), Q401 Si7129DN P-MOSFET with R401 at its gate, F401 5 A fast fuse, D401 SMBJ6.0A, C401 100 µF |
 | One boost charger per 2S pack, set by resistors, no I²C (D-14Dec.9): 1.01 A input limit each (D-16Dec.5), charging only between 0 and 60 °C (D-16Dec.3) | U101 AV, U201 actuator, U301 CATS (BQ25886), L101–L301 |
-| Pack leads: pack +, GND, thermistor, GND | J601 AV, J602 actuator, J603 CATS (Micro-Fit, 4 circuits) |
-| Burrito's supply: the AV pack through the shunt R501, with no fuse on Churro (D-14Dec.14) | J604 (Micro-Fit, 2 circuits) to Burrito's J101 |
+| Pack leads: pack +, GND, thermistor, GND | J601 AV (Nano-Fit, 4 circuits, D-31Dec.2), J602 actuator, J603 CATS (Micro-Fit, 4 circuits) |
+| Burrito's supply: the AV pack through the shunt R501, with no fuse on Churro (D-14Dec.14) | J604 (Nano-Fit, 2 circuits, D-31Dec.2) to Burrito's J101, the same plug at both ends |
 | Monitoring on Burrito's I²C4 (IR-1) | INA237 U501 0x41 (AV), U502 0x44 (actuator), U503 0x45 (CATS); ADS1115 U504 0x48 (the three TS nodes and the 5 V bus, D-15Dec.2); TCA9535 U505 0x20 (each charger's STAT and PG) |
 | The link to Burrito: 3V3, SCL, SDA, GND and the TCA9535's INT (read 0x20, D-16Dec.4); pin 6 unused | J605 (JST GH, 6 circuits) to Burrito's J102, pin for pin |
 | Three status LEDs that Burrito writes, lit from the actuator pack (D-14Dec.12) | D501 green, D502 white, D503 amber, Q501–Q503 |
@@ -40,23 +40,30 @@ its name, the test point legend and the parts list (D-16Dec.1).
 - Libraries: every symbol, footprint and model is local, in [libraries](libraries/), with its
   [manifest](libraries/board-library-manifest.json).
 
-## Checks, 21 December 2026
+## Checks, 31 December 2026
 
 ERC 0. DRC: no errors, schematic parity clean, 0 unconnected; eight accepted `lib_footprint_mismatch` warnings.
-112 distances in 96 rows (each passive to its pin), 0 misses. Silkscreen: 804 items, 0 misses (27 December,
-D-27Dec.1; DRC run again, the same). All BOM lines in
-JLC's own stock on 21 December (D-17Dec.1, D-21Dec.2); the JLC BOM has 32 lines (two pairs that shared a part merged, review C5; Q401 added, D-19Dec.1). Two rules from the adversarial review are in [Churro.kicad_dru](Churro.kicad_dru):
-outer pours clear through-hole pins by 0.3 mm (9 pin-to-pour pairs within 1 mm since Q401, at least 0.304 mm; the review's six were
-0.104–0.134 mm), and unplated holes clear all copper by 0.25 mm (5 pairs within 1 mm, all at least 0.25 mm; the
+112 distances in 96 rows (each passive to its pin), 0 misses. Silkscreen: 828 items, 0 misses. Run again after
+J601 and J604 became Nano-Fits (D-31Dec.2); no other part, track or via moved. All BOM lines were in
+JLC's own stock on 21 December (D-17Dec.1, D-21Dec.2), and the two new ones in the parts list of 22 December (381 and
+35 pieces); the JLC BOM has 34 lines (two pairs that shared a part merged, review C5; Q401 added, D-19Dec.1; the two
+Nano-Fits, D-31Dec.2). Two rules from the adversarial review are in [Churro.kicad_dru](Churro.kicad_dru):
+outer pours clear through-hole pins by 0.3 mm (7 pin-to-pour pairs within 1 mm, all at least 0.3 mm; the review's six
+were 0.104–0.134 mm), and unplated holes clear all copper by 0.25 mm (3 pairs within 1 mm, all at least 0.25 mm; the
 In1 plane was 0.19 mm from five pegs). Passing these is not hardware qualification.
 
 ## Open
 
-- The Micro-Fit pin numbering and peg holes against Molex's own drawing (17 Dec; review C7).
-- The connector keying test with real Micro-Fit parts, every wrong plug in every wrong header (16 Dec).
+- Pin numbering against Molex's own drawings (17 Dec; review C7): which end is circuit 1 on J401, J602 and J603, and
+  on J601 and J604. The Micro-Fits' holes and pegs agree with the drawings' numbers (31 Dec).
+- J601's and J604's clip holes: Molex's table reads 3.14 and 8.14 mm apart, KiCad's footprint has 2.50 and 7.50, and the
+  slots take either. One look at the drawing's picture (SD-105313-100, first page) settles it and circuit 1 (D-31Dec.2).
+- The fab set, the STEP files and the pictures above still show Micro-Fits at J601 and J604. All are made again before
+  the order, with the last silkscreen pass.
 - JLC's placement preview, part by part, at order: [jlc-order.md](jlc-order.md).
-- The AV pack's fuse at the pack end (Jay): it must open before J604's contacts, R501 or the CHG_AV pour, so it
-  is sized against the Micro-Fit's rating with the harness wire (review A-6).
+- The AV pack's fuse at the pack end (Jay): it must open before J601's and J604's contacts, R501 or the CHG_AV pour, so
+  it is sized against the Nano-Fit's rating on 20 AWG wire, 7.5 A at four circuits and 8 A at two (Molex PS-105300-100)
+  (review A-6).
 
 ## Bench, on the first board
 

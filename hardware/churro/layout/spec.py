@@ -55,8 +55,8 @@ CHARGER_TEMPLATE = {
 # Each channel strip as place_strip.py placed it (15 Dec), relative to its pack connector's pin 1, the board edge at
 # y = 0 and the strip running inward: 0 misses in 3 distances each.
 STRIP_TEMPLATE = {
-    1: {'J601': (0.0, 9.068, 0), 'J604': (11.17, 9.068, 0), 'R501': (5.575, 15.238, 0), 'U501': (2.875, 18.938, 0),
-        'C501': (6.975, 17.638, 0)},
+    1: {'J601': (-1.87, 10.41, 90), 'J604': (10.08, 10.41, 90), 'R501': (5.575, 15.238, 0),      # Nano-Fit, D-31Dec.2
+        'U501': (2.875, 18.938, 0), 'C501': (6.975, 17.638, 0)},
     **{n: {f'J60{n}': (0.0, 9.068, 0), f'R50{n}': (6.13, 14.988, -90), f'U50{n}': (1.93, 15.088, 0),
            f'C50{n}': (4.63, 17.188, 0)} for n in (2, 3)},
 }
@@ -107,13 +107,14 @@ MOUNTING_HOLES = {'H1': (53.0, 6.5), 'H2': (7.0, 42.6)}
 WASHER = 4.0                     # D-4Dec.13, 3: outer-layer signal copper, courtyards and silk keep out of this radius
 # Connector silkscreen (Seán, 15 Dec: "2. oui", Fable's default): each connector's name, 1 mm, and a filled triangle
 # pointing at pin 1. Offsets from pin 1's pad centre, board mm; a label's edge sits there ('left': text ends at it,
-# 'right': text starts at it, 'centre'). AV's name sits left of its pins (AV OUT is on their right); ACT's and CATS's
-# right of their charge legs (C504 takes the left of J602's pins, and the legs cross the space beside them).
+# 'right': text starts at it, 'centre'). AV's and AV OUT's names sit under their own pins, in the row above R501 that
+# the Nano-Fits leave free (D-31Dec.2); ACT's and CATS's right of their charge legs (C504 takes the left of J602's
+# pins, and the legs cross the space beside them).
 CONNECTOR_SILK = {
-    'J601': dict(text='AV', at=(-1.0, 3.0), side='left', mark=(-1.25, 0.0), point='right'),
+    'J601': dict(text='AV', at=(3.75, 2.3), side='centre', mark=(-1.35, 0.0), point='right'),
     'J602': dict(text='ACT', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
     'J603': dict(text='CATS', at=(6.69, 3.0), side='right', mark=(-1.25, 0.0), point='right'),
-    'J604': dict(text='AV\nOUT', at=(-1.0, 2.95), side='left', mark=(-1.25, 0.0), point='right', spacing=0.85),  # beside its own pins, clear of J601 (cold read)
+    'J604': dict(text='AV OUT', at=(-1.2, 2.3), side='centre', mark=(-1.35, 0.0), point='right'),
     'J401': dict(text='5V IN', at=(1.0, -4.0), side='right', mark=(1.25, 0.0), point='left'),
     'J605': dict(text='I2C', at=(6.125, -1.7), side='centre', mark=(0.0, -1.35), point='down'),
 }
@@ -378,7 +379,7 @@ _XA, _XB = 14.76, 12.81                                            # signal pads
 # joins the L4 line to J603's pin 3. Nothing runs between U504 and U502 (x 26.1 to 26.8), the I2C gap for stage (c).
 _TP4, _TP5, _TP6 = (20.9555, 15.3631), (20.9555, 15.8631), (25.3555, 15.8631)      # U504 pins 4, 5, 6
 _TV5, _TV6 = (19.85, 15.8631), (24.2, 15.8631)
-_TJ1, _TJ2, _TJ3 = (8.12, 12.068), (27.76, 12.068), (42.36, 12.068)               # J601, J602, J603 pin 3
+_TJ1, _TJ2, _TJ3 = (11.25, 10.41), (27.76, 12.068), (42.36, 12.068)               # J601, J602, J603 pin 3
 _TR = {'AV': ((19.3, 14.3431), (19.3, 15.3631)), 'ACT': ((22.62, 12.5), (21.6, 12.5)),
        'CATS': ((23.18, 11.4), (24.2, 11.4))}                                     # R518-R520: pad 1 (TS), pad 2 (ADC)
 _TA = {k: f'/Monitor/TS_{k}_ADC' for k in _TR}
@@ -608,13 +609,15 @@ BETWEEN_COPPER = [
     *GND_COPPER,
 ]
 # Channel copper, board mm, full net names. AV: the pours both ways from R501 (D-14Dec.14), about 6 A (U101 on
-# Burrito); 3.2 mm round TS_AV's pin and 1.3 mm between pins 3 and 4, which IPC-2221 puts near 10 C. The BAT tap from
-# the CHG_AV node to C112 carries charge current only. ACT and CATS: the charge legs, 0.6 A, 0.4 mm [J, plan].
+# Burrito). J601's and J604's pins stand in one row (D-31Dec.2), so each pour leaves its pin whole and runs under the
+# others to R501, nowhere narrower than 2.6 mm (measured on the filled zones), which IPC-2221 puts near 13 C at 6 A.
+# The BAT tap from the CHG_AV node to C112 carries charge current only. ACT and CATS: the charge legs, 0.6 A, 0.4 mm
+# [J, plan].
 CHANNEL_COPPER = [
-    dict(zone='/PACK_AV', layer='F.Cu', prio=5, poly=[(4.0, 7.5), (10.25, 7.5), (10.25, 13.4), (11.45, 13.4),
+    dict(zone='/PACK_AV', layer='F.Cu', prio=5, poly=[(4.0, 8.9), (7.7, 8.9), (7.7, 11.7), (11.45, 11.7),
          (11.45, 17.05), (4.0, 17.05)]),
-    dict(zone='/CHG_AV', layer='F.Cu', prio=5, poly=[(12.0, 7.5), (21.0, 7.5), (21.0, 13.0), (18.6, 13.0),
-         (18.6, 17.05), (15.95, 17.05), (15.95, 13.3), (12.0, 13.3)]),
+    dict(zone='/CHG_AV', layer='F.Cu', prio=5, poly=[(14.8, 8.9), (19.6, 8.9), (19.6, 12.0), (18.6, 13.0),
+         (18.6, 17.05), (15.95, 17.05), (15.95, 13.3), (14.8, 12.15)]),
     dict(net='/CHG_AV', layer='F.Cu', w=0.4, path=[(17.0, 16.6), (17.0, 17.3), (17.9, 18.2), (17.9, 25.35),
          (17.35, 25.9), (17.35, 28.0)]),
     *[dict(net=f'/PACK_{c}', layer='F.Cu', w=0.4, path=[(27.76 + d, 9.068), (27.76 + d, 10.068), (28.26 + d, 10.568),

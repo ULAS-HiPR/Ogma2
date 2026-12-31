@@ -1,7 +1,8 @@
 """Every top-side part's place on the routed board of 15 Dec 2026 (commit 27b564c): board mm from the top-left
 corner, y down, and degrees, read from Churro.kicad_pcb. place_board.py puts each part here, so a later schematic
 change can't move a routed part (Seán, 15 Dec, "3. Oui"). The test points stay with spec.TP_TEMPLATE. Change a row
-only when a part is moved on purpose; a part not listed here is placed by the passes as before."""
+only when a part is moved on purpose; a part not listed here is placed by the passes as before. J601 and J604 are the
+Nano-Fit headers of D-31Dec.2 in their old places; no other row changed with them."""
 PINNED = {
     'C101': (9.375, 35.644999, -90), 'C102': (9.164999, 32.445, 90), 'C103': (7.175, 32.545, 90),
     'C104': (12.375, 29.235, 180), 'C105': (10.725, 24.295, 180), 'C106': (15.075, 27.245, 90),
@@ -19,8 +20,8 @@ PINNED = {
     'C503': (46.99, 17.188, 0), 'C504': (25.605531, 12.363052, 90), 'C505': (21.9325, 38.425, 90),
     'C601': (24.625, 39.799999, 0), 'D401': (38, 34.974999, -90), 'D501': (36.69, 46.35, -90),
     'D502': (40.099999, 46.35, -90), 'D503': (43.509999, 46.35, -90), 'F401': (43.75, 37.179999, 90),
-    'J401': (50, 38.93, 180), 'J601': (8.12, 9.068, 0), 'J602': (27.76, 9.068, 0), 'J603': (42.36, 9.068, 0),
-    'J604': (19.289999, 9.068, 0), 'J605': (29, 44.9, 0), 'L101': (8.675, 29.245, 0), 'L201': (25.835, 26.145, 0),
+    'J401': (50, 38.93, 180), 'J601': (6.25, 10.41, 90), 'J602': (27.76, 9.068, 0), 'J603': (42.36, 9.068, 0),
+    'J604': (18.2, 10.41, 90), 'J605': (29, 44.9, 0), 'L101': (8.675, 29.245, 0), 'L201': (25.835, 26.145, 0),
     'L301': (40.435, 26.145, 0), 'Q501': (36.69, 42.93, -90), 'Q502': (40.099999, 42.93, -90),
     'Q503': (43.509999, 42.93, -90), 'R101': (15.875, 34.144999, -90), 'R102': (16.475, 31.245, 0),
     'R103': (13.275, 35.945, 180), 'R104': (16.875, 34.144999, -90), 'R105': (15.975, 35.545, 0),

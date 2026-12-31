@@ -1,0 +1,222 @@
+(footprint "105313-1102"
+  (version 20241229)
+  (generator "make_nanofit.py")
+  (layer "F.Cu")
+  (descr "Molex Nano-Fit 105313-1102: right-angle header, single row, 2 circuits, 2.50 mm, solder clips; numbers from Molex drawing SD-105313-100 rev J1, arrangement as KiCad's Molex_Nano-Fit_105313-xx footprints; the clip slots take either reading of the clip spacing (tools/make_nanofit.py)")
+  (tags "connector Molex Nano-Fit right angle clip 105313")
+  (property "Reference" "REF**"
+    (at 6.15 -2.92 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "105313-1102"
+    (at 6.15 5.42 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr through_hole)
+  (fp_line
+    (start 1.92 -1.72)
+    (end 10.38 -1.72)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 10.38 -1.72)
+    (end 10.38 4.22)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 10.38 4.22)
+    (end 1.92 4.22)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 1.92 4.22)
+    (end 1.92 -1.72)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 1.92 -1.35)
+    (end 11.84 -1.35)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 11.84 -1.35)
+    (end 11.84 3.85)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 11.84 3.85)
+    (end 1.92 3.85)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 1.92 3.85)
+    (end 1.92 -1.35)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start -0.3 -1.53)
+    (end 0.3 -1.53)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 0.3 -1.53)
+    (end 0 -1.11)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 0 -1.11)
+    (end -0.3 -1.53)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_line
+    (start 1.81 -1.83)
+    (end 10.49 -1.83)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 10.49 -1.83)
+    (end 10.49 4.33)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 10.49 4.33)
+    (end 1.81 4.33)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 1.81 4.33)
+    (end 1.81 -1.83)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_line
+    (start 10.88 -2.22)
+    (end 10.88 4.72)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 10.88 4.72)
+    (end 1.42 4.72)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 1.42 4.72)
+    (end 1.42 3.85)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 1.42 3.85)
+    (end -1.6 3.85)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -1.6 3.85)
+    (end -1.6 -1.35)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -1.6 -1.35)
+    (end 1.42 -1.35)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 1.42 -1.35)
+    (end 1.42 -2.22)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 1.42 -2.22)
+    (end 10.88 -2.22)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 6.15 1.25 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 2.2 1.7)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no)
+    (roundrect_rratio 0.147059))
+  (pad "2" thru_hole oval
+    (at 0 2.5)
+    (size 2.2 1.7)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (pad "MP" thru_hole oval
+    (at 7.18 -0.16)
+    (size 2.25 2.57)
+    (drill oval 1.65 1.97)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (pad "MP" thru_hole oval
+    (at 7.18 2.66)
+    (size 2.25 2.57)
+    (drill oval 1.65 1.97)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (embedded_fonts no)
+  (model "${KIPRJMOD}/libraries/3d/Connector_Molex.3dshapes/Molex_Nano-Fit_105313-1102_1x02_P2.50mm_Horizontal.step"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 0))))

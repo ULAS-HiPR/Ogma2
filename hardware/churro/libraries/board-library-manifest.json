@@ -373,7 +373,7 @@
     "3d/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3528-21_Kemet-B.step": "dfe18bc321e2772dd597027a289d8e13b7b6f0320cfdd8f41c4492bdfe9f7f0c",
     "libraries/Package_SO.pretty/Vishay_PowerPAK_1212-8_Single.kicad_mod": "0312718bf200d12968121e9ea5c0e9f4cda5a26e4b24ba7b21f14ae3893ae455"
   },
-  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3). 2026-12-16: CP_EIA-3528-21_Kemet-B and its model for C602, the AV pack's DNP damping capacitor (D-16Dec.7). 2026-12-17: L_Murata_DFE252012F for L101 to L301, Murata's land in place of the generic 1008 (D-17Dec.2); the 1008 file stays, unused. 2026-12-17: BQ25886RGER loses its nine thermal holes; they are board vias now, so JLC fills and caps them (D-17Dec.3). 2026-12-19: Vishay_PowerPAK_1212-8_Single for Q401, the reverse-polarity P-MOSFET on the umbilical input (D-19Dec.1); no model.",
+  "revision_note": "2026-09-08: readable connected schematics, external master-enable loops; Croi external MAX-M10S GNSS. Existing CAD identity/placement preserved; new parts staged. Exact models are not complete. 2026-12-15: the eleven models Churro's board called but the repo lacked, ten from KiCad's library and a plain box for the NANO2 fuse; the GH connector and the 1008 inductor now point inside the repo, and the TCA9535 footprint has the TSSOP-24 model. 2026-12-15: MountingHole_3.2mm_M3_ISO14580_Pad for H1 and H2 (D-15Dec.3). 2026-12-16: CP_EIA-3528-21_Kemet-B and its model for C602, the AV pack's DNP damping capacitor (D-16Dec.7). 2026-12-17: L_Murata_DFE252012F for L101 to L301, Murata's land in place of the generic 1008 (D-17Dec.2); the 1008 file stays, unused. 2026-12-17: BQ25886RGER loses its nine thermal holes; they are board vias now, so JLC fills and caps them (D-17Dec.3). 2026-12-19: Vishay_PowerPAK_1212-8_Single for Q401, the reverse-polarity P-MOSFET on the umbilical input (D-19Dec.1); no model. 2026-12-31: 105313-1104 and 105313-1102, the Nano-Fit headers at J601 and J604 (D-31Dec.2), with plain stand-in models.",
   "symbol_count_definition": "Distinct symbol library IDs used by physical components in the native XML; excludes ERC flags.",
   "models_added_2026-12-15": [
     {
@@ -480,6 +480,34 @@
       "sha256": "0312718bf200d12968121e9ea5c0e9f4cda5a26e4b24ba7b21f14ae3893ae455",
       "source": "KiCad's library footprint Package_SO:Vishay_PowerPAK_1212-8_Single (GitHub mirror of kicad-footprints), which cites Vishay 71656 and 72597; its lands match 72597's figures (0.990 x 0.405 mm leads at 0.660 mm, drain pad 1.725 x 2.235 mm). Saved by KiCad 9.0.8's pcbnew with its 3D model reference removed",
       "licence": "KiCad libraries (KICAD-LICENSE.md)"
+    }
+  ],
+  "footprints_added_2026-12-31": [
+    {
+      "file": "Ogma2.pretty/105313-1102.kicad_mod",
+      "sha256": "37588a861185a73386697dc771faabb6aa7f7fc1fb3fe4b1a767ad6e4b556648",
+      "source": "tools/make_nanofit.py: numbers from Molex drawing SD-105313-100 rev J1, read as text on 31 Dec 2026; arrangement as KiCad's Connector_Molex:Molex_Nano-Fit_105313-xx footprints; the two clip slots take either reading of the clip spacing, to settle against the drawing's picture",
+      "licence": "ours"
+    },
+    {
+      "file": "Ogma2.pretty/105313-1104.kicad_mod",
+      "sha256": "9d8aadeefa66dfd7abbfcedc5e73b108d4889018351a55a79b75c690696a2aab",
+      "source": "tools/make_nanofit.py: numbers from Molex drawing SD-105313-100 rev J1, read as text on 31 Dec 2026; arrangement as KiCad's Connector_Molex:Molex_Nano-Fit_105313-xx footprints; the two clip slots take either reading of the clip spacing, to settle against the drawing's picture",
+      "licence": "ours"
+    }
+  ],
+  "models_added_2026-12-31": [
+    {
+      "file": "3d/Connector_Molex.3dshapes/Molex_Nano-Fit_105313-1102_1x02_P2.50mm_Horizontal.step",
+      "sha256": "c0116e6f19804e827aa99088a4c2d7b60daf13f566dbe48beaae5f269252f077",
+      "source": "tools/make_nanofit.py --models: plain bodies to the drawing's outline, no wells or keys; for room, not for fit",
+      "licence": "ours"
+    },
+    {
+      "file": "3d/Connector_Molex.3dshapes/Molex_Nano-Fit_105313-1104_1x04_P2.50mm_Horizontal.step",
+      "sha256": "8c6d25e8d255292cbf9ce7771f69925ca1e2a06212c4ed48ab9b8d2f03ad536d",
+      "source": "tools/make_nanofit.py --models: plain bodies to the drawing's outline, no wells or keys; for room, not for fit",
+      "licence": "ours"
     }
   ]
 }

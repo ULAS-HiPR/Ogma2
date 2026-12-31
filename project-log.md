@@ -7682,3 +7682,27 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - D-30Dec.1 and .2 are free in this file. Fajita uses those numbers for its valve power and its chip, and the first
   comes here once Fajita's pull request 1 merges.
 - No change to Burrito, Churro or their fab files.
+
+## 31 December 2026: Churro's plugs, and the avionics battery's path goes to Nano-Fit (D-31Dec.1, D-31Dec.2)
+
+- Seán cut the trial of the plugs before the order: "We don't need to test those. I've experience with that family
+  already." It leaves the lists that waited for it.
+- The idea of 16 December was still open: six contacts for J601 and a single row for J401. Asked that night whether it is
+  enough, Seán answered "Oui ça suffit." The question described Churro alone.
+- Checked the same night against both boards, it isn't enough. A six-way J601 takes the plug of Burrito's pyro outputs
+  (J6601), and theirs fits J601. A single-row J401 takes the plug of Burrito's on/off loop (J103), and the umbilical's
+  fits J103, 5 V straight on a 3.0 V reference. Six contacts also don't fit J601's place without moving J604, J602 and
+  the parts under them.
+- So the avionics battery's path goes to Nano-Fit from the pack to Burrito, J601 and J604, the family J101 already has.
+  J401 stays as it was. Seán, 31 Dec: "Oui. J'approuve".
+- The keys of the dual-row Micro-Fits were measured on 3D models: every two-, four- and six-way plug stops at the mouth
+  of every other size, in every position. The models are KiCad's, with the same key geometry as Molex's own model of
+  43650-0303. No part was tried.
+- Churro's schematic, parts list, layout and board follow. J601, J604, their two pours and one signal track change;
+  every other part, track and via is where it was. ERC 0; DRC 0 errors, 0 unconnected, parity 0; 112 distances and 828
+  silkscreen items, 0 misses.
+- Still to do before the order: circuit 1 and the clip holes against the picture in Molex's drawing, then the fab set,
+  the STEP files and the pictures again.
+- For the av-bay: the avionics battery's lead and Burrito's lead take other plugs, the umbilical's doesn't change, and
+  the two Nano-Fit latches stand 1.4 mm past Churro's edge.
+- No change to Burrito.

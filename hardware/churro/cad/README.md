@@ -29,5 +29,8 @@ Behind the board, the Micro-Fit pins and pegs reach z −1.53; nothing else is o
 outline: the Micro-Fit mating faces sit 0.11 mm inside the long edges, J605's 0.63 mm. The plugs (Molex 430250400
 and 430250200, JST GHR-06V-S) and their cables are in neither file; they mate from outside the long edges.
 
+**Out of date since 31 December (D-31Dec.2):** J601 and J604 are Nano-Fits now, 6.64 mm high instead of 8.83, their latches
+1.4 mm past the long edge. Q401 (D-19Dec.1) is missing too. Both files are exported again before the order.
+
 Re-export whenever the board or a connector changes: the same lines from `hardware/churro`, or from KiCad 10 on a
 Mac, File → Export → STEP with a user-defined origin of 100 × 148 mm.

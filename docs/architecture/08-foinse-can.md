@@ -77,8 +77,8 @@ B-39).
 | --- | --- | --- |
 | Umbilical input | J401 Micro-Fit 430450200; Q401 Si7129DN against a reversed supply (D-19Dec.1); F401 5 A; D401 SMBJ6.0A; C401 100 µF | The pull-away at the skin (vehicle owner); the ground supply |
 | Chargers | U101 AV, U201 actuator, U301 CATS, all BQ25886 | Pack current with the bus shorted; a 6 h hold with Burrito's load |
-| Pack leads | J601 AV, J602 actuator, J603 CATS, all Micro-Fit 430450400: pack +, GND, thermistor, GND | The fuse at each pack's end (Jay) |
-| Burrito's supply | R501, 5 mΩ; J604 Micro-Fit 430450200, to Burrito's J101 | The hot-plug ring; C602 is fitted only if it passes 11 V (D-16Dec.7) |
+| Pack leads | J601 AV, Nano-Fit 1053131104 (D-31Dec.2); J602 actuator and J603 CATS, Micro-Fit 430450400. All three: pack +, GND, thermistor, GND | The fuse at each pack's end (Jay) |
+| Burrito's supply | R501, 5 mΩ; J604 Nano-Fit 1053131102, to Burrito's J101, the same plug at both ends (D-31Dec.2) | The hot-plug ring; C602 is fitted only if it passes 11 V (D-16Dec.7) |
 | Monitors | INA237 0x41 (AV), 0x44 (actuator), 0x45 (CATS); ADS1115 0x48; TCA9535 0x20 | Gains and temperatures, calibrated per board |
 | Link to Burrito | J605 JST GH, six contacts, to J102 pin for pin | — |
 

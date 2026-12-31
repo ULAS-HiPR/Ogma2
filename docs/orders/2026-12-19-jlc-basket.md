@@ -29,15 +29,19 @@ builds the basket, checks it and pays; a model never orders. Reimbursement goes 
    17 Dec that leaves out lines JLC does stock. Live, U201's STM32H563VGT6 has 1,587 (1,552 free) and U3604's C5830874
    has 744 (743 free), so both stay; the parts proposed in their place had 0, 0 and 6.
 
-3. Churro's files: `hardware/churro/output/fab-2026-12-17` as committed. Its settings and the placement check are
-   in [hardware/churro/jlc-order.md](../../hardware/churro/jlc-order.md).
+3. **Churro's fab set is older than its board too.** J601 and J604 became Nano-Fits on 31 Dec (D-31Dec.2) and
+   `hardware/churro/output/fab-2026-12-17` still has Micro-Fits there. A new set is made before the order. Its two new
+   lines were not read live: the parts list of 22 Dec shows 381 of Molex 1053131104 (C561765) and 35 of 1053131102
+   (C564339), and five of each are needed. If one is at 0 on the day, it comes from DigiKey and is soldered by hand,
+   four pins or two. Settings and the placement check are in
+   [hardware/churro/jlc-order.md](../../hardware/churro/jlc-order.md).
 
 ## Quantities
 
 | Board | PCBs | Assembled | JLC places | Fitted by hand |
 | --- | --- | --- | --- | --- |
 | Burrito | 5 | 5 | 402 parts per board, 129 lines | 10 lines, from Mouser, DigiKey and Seeed |
-| Churro | 5 | 5 | 106 parts per board, 32 lines | none (C602 is DNP) |
+| Churro | 5 | 5 | 106 parts per board, 34 lines | none (C602 is DNP) |
 
 ## Burrito's settings (D-9Dec.7, D-22Nov.29, D-22Nov.2)
 
@@ -80,11 +84,12 @@ The order waits for UL finance's approval. China's new year holiday runs 5 to 13
 its 2027 dates; in 2026 it stopped production for four days around New Year's Day. Burrito's build was quoted at 11 to
 13 days on 9 Dec, so order by about 15 January; after about 22 January the boards may not ship until late February.
 
-1. Read JLC's live stock and price for all 135 lines again, the five above first, then U401's and R502's new parts.
+1. Read JLC's live stock and price for all 137 lines again, the five above first, then U401's and R502's new parts and
+   Churro's J601 and J604.
    The STM32H563 (U201) is short everywhere.
 2. Read the Mouser, DigiKey and Seeed carts again: U1301 first, then J501, J502, J102 and U4606. Order them with
    the basket.
-3. Burrito: the fab set from `tools/export_fab.sh` (step 1 at the top). Churro: `fab-2026-12-17`, unless the
-   board has changed since.
+3. Burrito: the fab set from `tools/export_fab.sh` (step 1 at the top). Churro: the set made
+   after D-31Dec.2, not `fab-2026-12-17`.
 4. JLC's cart: total, coupons, DHL DDP and taxes, exchange rate, and its new year notice. Above the approved ceiling, stop.
 5. The placement preview against both pin-1 lists before paying.

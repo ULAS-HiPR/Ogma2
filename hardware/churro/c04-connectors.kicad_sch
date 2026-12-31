@@ -178,6 +178,139 @@
               (font
                 (size 1.27 1.27))))))
       (embedded_fonts no))
+    (symbol "Connector_Generic:Conn_01x04"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x04"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Conn_01x04_1_1"
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Connector_Generic:Conn_01x06"
       (pin_names
         (offset 1.016)
@@ -732,7 +865,7 @@
       (embedded_fonts no))
   )
   (symbol
-    (lib_id "Ogma2:430450400")
+    (lib_id "Connector_Generic:Conn_01x04")
     (at 50.8 63.5 0)
     (unit 1)
     (exclude_from_sim no)
@@ -745,12 +878,12 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "43045-0400"
+    (property "Value" "105313-1104"
       (at 50.8 48.26 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Ogma2:430450400"
+    (property "Footprint" "Ogma2:105313-1104"
       (at 50.8 63.5 0)
       (effects
         (font
@@ -762,13 +895,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C122413"
+    (property "LCSC" "C561765"
       (at 50.8 63.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "430450400"
+    (property "MPN" "1053131104"
       (at 50.8 63.5 0)
       (effects
         (font
@@ -780,7 +913,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "AV pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout. A swapped lead charges safely but can put Burrito on the wrong pack: keying open (cold read, 16 Dec)"
+    (property "Note" "AV pack: 1 +, 2 and 4 -, 3 NTC (103AT to -); all three packs share this pinout. Horizontal on a long edge (D-14Dec.1). Nano-Fit, so no other pack's plug fits here and this one fits nowhere else (D-31Dec.2)"
       (at 50.8 63.5 0)
       (effects
         (font
@@ -851,7 +984,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "ACT pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout. A swapped lead charges safely but can put Burrito on the wrong pack: keying open (cold read, 16 Dec)"
+    (property "Note" "ACT pack: 1 +, 2 and 4 -, 3 NTC (103AT to -); all three packs share this pinout. Horizontal on a long edge (D-14Dec.1). Micro-Fit 3.0. ACT and CATS share one part: swapped, both still charge safely, but their readings swap and the LEDs draw from the CATS pack"
       (at 114.3 63.5 0)
       (effects
         (font
@@ -922,7 +1055,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "CATS pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); all three share one pinout. A swapped lead charges safely but can put Burrito on the wrong pack: keying open (cold read, 16 Dec)"
+    (property "Note" "CATS pack: 1 +, 2 and 4 -, 3 NTC (103AT to -); all three packs share this pinout. Horizontal on a long edge (D-14Dec.1). Micro-Fit 3.0. ACT and CATS share one part: swapped, both still charge safely, but their readings swap and the LEDs draw from the CATS pack"
       (at 177.8 63.5 0)
       (effects
         (font
@@ -958,12 +1091,12 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "43045-0200"
+    (property "Value" "105313-1102"
       (at 114.3 111.76 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
+    (property "Footprint" "Ogma2:105313-1102"
       (at 114.3 127 0)
       (effects
         (font
@@ -975,13 +1108,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC" "C122431"
+    (property "LCSC" "C564339"
       (at 114.3 127 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "430450200"
+    (property "MPN" "1053131102"
       (at 114.3 127 0)
       (effects
         (font
@@ -993,7 +1126,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Note" "AV lead to Burrito J101: Micro-Fit here, horizontal (D-14Dec.1); the lead ends in a Nano-Fit 105310 at Burrito (D-27Nov.3). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it"
+    (property "Note" "AV lead to Burrito J101 (D-27Nov.3): Nano-Fit, 2 circuits, the same plug at both ends, wired straight, so the umbilical's 5 V plug fits neither end (D-31Dec.2). Horizontal (D-14Dec.1). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it"
       (at 114.3 127 0)
       (effects
         (font
@@ -1427,7 +1560,7 @@
   )
   (hierarchical_label "PACK_AV"
     (shape bidirectional)
-    (at 35.56 59.69 180)
+    (at 45.72 60.96 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -1435,7 +1568,7 @@
     (uuid "fb8339bd-2890-5d4a-b7b3-dec78651853d"))
   (global_label "GND"
     (shape passive)
-    (at 35.56 62.23 180)
+    (at 45.72 63.5 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -1443,7 +1576,7 @@
     (uuid "30666dcc-adab-500d-a926-d434381e1aba"))
   (hierarchical_label "TS_AV"
     (shape passive)
-    (at 35.56 64.77 180)
+    (at 45.72 66.04 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -1451,7 +1584,7 @@
     (uuid "c3668be6-27d0-5e6e-87dc-46940258de55"))
   (global_label "GND"
     (shape passive)
-    (at 35.56 67.31 180)
+    (at 45.72 68.58 180)
     (effects
       (font
         (size 1.27 1.27))

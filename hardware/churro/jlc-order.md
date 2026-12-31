@@ -1,6 +1,7 @@
 # Churro Rev A: JLC order lines
 
-Written 17 December 2026 for the adversarial review's C1, C2, C3 and C5 (Seán: "6. Oui"). Churro goes in the same
+Written 17 December 2026 for the adversarial review's C1, C2, C3 and C5 (Seán: "6. Oui"). **The files named below still
+show J601 and J604 as Micro-Fits; they're made again before the order (D-31Dec.2).** Churro goes in the same
 JLC basket as Burrito (D-10Dec.5). Seán builds the basket and pays; a model never orders. Read each line back
 against the order page before paying.
 
@@ -32,11 +33,11 @@ The 48 mm edges slide into the av-bay rails (D-14Dec.1): if a V-cut ridge binds,
 
 | Setting | Value | Why |
 | --- | --- | --- |
-| Service | Standard PCBA, top side | Five through-hole Micro-Fits (J401, J601–J604) need JLC's hand soldering |
+| Service | Standard PCBA, top side | Five through-hole connectors need JLC's hand soldering: Micro-Fits J401, J602 and J603, Nano-Fits J601 and J604 (D-31Dec.2) |
 | Quantity | 5 | |
 | Tooling holes | Added by JLC, on the rails | |
 | Confirm parts placement | Yes | The CPL carries KiCad's rotations, uncorrected (review C1) |
-| BOM | 32 lines, 106 parts; one line per LCSC number, the MPN as its comment (review C5) | `tools/jlc_files.py` |
+| BOM | 34 lines, 106 parts; one line per LCSC number, the MPN as its comment (review C5) | `tools/jlc_files.py` |
 | Not placed | C602 (DNP, D-16Dec.7) | Left out of the BOM and CPL |
 
 Confirm each LCSC number on jlcpcb.com as the basket is built (D-17Dec.1).

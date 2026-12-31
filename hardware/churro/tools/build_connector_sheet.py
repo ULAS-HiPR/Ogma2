@@ -1,7 +1,8 @@
 """Build c04-connectors.kicad_sch: Churro's pack, Burrito and J102 connectors (D-14Dec.1, D-14Dec.7, D-14Dec.14).
 
-Three identical pack connectors (one 2S pack each: +, -, NTC), the AV lead to Burrito's J101 straight from the AV
-node (U1001 and then its fuse removed, D-14Dec.8, D-14Dec.14), and the GH lead that mates Burrito's J102 (I2C4 and EXT_3V3).
+One connector per 2S pack (+, -, NTC, -), the AV lead to Burrito's J101 straight from the AV node (U1001 and then its
+fuse removed, D-14Dec.8, D-14Dec.14), and the GH lead that mates Burrito's J102 (I2C4 and EXT_3V3). The avionics battery's
+path is Nano-Fit from the pack to Burrito, J601 and J604; every other power lead on Churro is Micro-Fit (D-31Dec.2).
 Run: python3 hardware/churro/tools/build_connector_sheet.py
 """
 from build_charger_sheet import build, uid, HERE
@@ -9,15 +10,19 @@ from build_charger_sheet import build, uid, HERE
 G = 'GND'
 PARTS = []
 for k, ch in enumerate(['AV', 'ACT', 'CATS']):
-    PARTS.append((f'J{k+1}', 'Ogma2:430450400', '43045-0400', 'Ogma2:430450400', 50.8 + k * 63.5, 63.5,
+    lib, value, fp = (('Connector_Generic:Conn_01x04', '105313-1104', 'Ogma2:105313-1104') if ch == 'AV' else
+                      ('Ogma2:430450400', '43045-0400', 'Ogma2:430450400'))
+    family = ('Nano-Fit, so no other pack\'s plug fits here and this one fits nowhere else (D-31Dec.2)' if ch == 'AV' else
+              'Micro-Fit 3.0. ACT and CATS share one part: swapped, both still charge safely, but their readings swap and the LEDs '
+              'draw from the CATS pack')
+    PARTS.append((f'J{k+1}', lib, value, fp, 50.8 + k * 63.5, 63.5,
                   {'1': f'PACK_{ch}', '2': G, '3': f'TS_{ch}', '4': G},
-                  {'Note': f'{ch} pack: 1 +, 2 and 4 -, 3 NTC (103AT to -). Micro-Fit 3.0, horizontal on a long edge (D-14Dec.1); '
-                           'all three share one pinout. A swapped lead charges safely but can put Burrito on the wrong pack: '
-                           'keying open (cold read, 16 Dec)'}))
+                  {'Note': f'{ch} pack: 1 +, 2 and 4 -, 3 NTC (103AT to -); all three packs share this pinout. Horizontal on a '
+                           f'long edge (D-14Dec.1). {family}'}))
 PARTS += [
-    ('J4', 'Connector_Generic:Conn_01x02', '43045-0200', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal',
+    ('J4', 'Connector_Generic:Conn_01x02', '105313-1102', 'Ogma2:105313-1102',
      114.3, 127.0, {'1': 'CHG_AV', '2': G},
-     {'Note': 'AV lead to Burrito J101: Micro-Fit here, horizontal (D-14Dec.1); the lead ends in a Nano-Fit 105310 at Burrito (D-27Nov.3). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it'}),
+     {'Note': 'AV lead to Burrito J101 (D-27Nov.3): Nano-Fit, 2 circuits, the same plug at both ends, wired straight, so the umbilical\'s 5 V plug fits neither end (D-31Dec.2). Horizontal (D-14Dec.1). Beside J601, so the AV current stays short (D-14Dec.14); no fuse on Churro, the pack-end fuse covers it'}),
     ('J5', 'Connector_Generic:Conn_01x06', 'GH 6-pin', 'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal',
      190.5, 127.0, {'1': 'EXT_3V3', '2': 'SCL', '3': 'SDA', '4': G, '5': 'EXT_IO2', '6': 'NC'},
      {'Note': 'Mates Burrito J102 one to one: 1 EXT_3V3, 2 SCL, 3 SDA, 4 GND, 5 EXT_IO2 from U505 INT '

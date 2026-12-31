@@ -175,15 +175,15 @@ drawings govern the harness.
 
 | Visual | Selected part and use |
 | --- | --- |
-| ![Molex Nano-Fit 1053111102](https://www.molex.com/content/dam/molex/molex-dot-com/products/manual/en-us/images/105/105311/1053111102_hires.jpg?wid=480&hei=327) | **Nano-Fit, 2.5 mm, two contacts.** Burrito J101: the 2S pack or Churro's lead. Board **1053111102**, mate **1053071202**. [Molex](https://www.molex.com/en-us/products/part-detail/1053111102) |
+| ![Molex Nano-Fit 1053111102](https://www.molex.com/content/dam/molex/molex-dot-com/products/manual/en-us/images/105/105311/1053111102_hires.jpg?wid=480&hei=327) | **Nano-Fit, 2.5 mm.** Two contacts, Burrito J101: the 2S pack or Churro's lead. Board **1053111102**, mate **1053071202**. Churro, right-angle (D-31Dec.2): J604, the other end of that lead, **1053131102** with the same mate; J601, the avionics battery, four contacts, **1053131104 / 1053071204**. [Molex](https://www.molex.com/en-us/products/part-detail/1053111102) |
 | ![JST GH connector family](https://www.jst-mfg.com/product/images/pict/GH.jpg) | **JST GH, 1.25 mm.** Six-contact **BM06B-GHS-TBT**: Burrito J102, the external port: 1 `EXT_3V3`, 2 SCL, 3 SDA, 4 GND, 5 Churro's status line (D-16Dec.4), 6 power hold, unused by Churro (D-14Dec.8) (D-27Nov.3, D-1Dec.5); Churro's J605 is the side-entry **SM06B-GHS-TB**. Burrito's enable J103 is a Micro-Fit 3.0 43650-0215 (D-22Nov.18), and CAN J501 and J502 are Harwin Gecko-SL **G125-MV10605M2P** (D-9Dec.6). [JST family and exact variants](https://www.jst-mfg.com/product/index.php?series=105) |
-| ![Molex Micro-Fit 430451000 ten-contact header](https://www.molex.com/content/dam/molex/molex-dot-com/products/manual/en-us/images/430/43045/0430451000_hires.jpg?wid=480&hei=327) | **Micro-Fit 3.0.** Photo: the ten-contact **430451000**, the family's look (Burrito's J6602 was removed, D-19Nov.2). Exact variants in use: J6601 six-contact **430450600 / 430250600**, three-pyro output harness; Churro J601–J603 four-contact **430450400 / 430250400**, the three packs; J401 and J604 two-contact **430450200 / 430250200**, the umbilical's 5 V and the lead to Burrito. The pyro arm J6101 (Mini-Fit Jr. 39281023) must not mate the two-contact part. [Ten-contact part](https://www.molex.com/en-us/products/part-detail/430451000) |
+| ![Molex Micro-Fit 430451000 ten-contact header](https://www.molex.com/content/dam/molex/molex-dot-com/products/manual/en-us/images/430/43045/0430451000_hires.jpg?wid=480&hei=327) | **Micro-Fit 3.0.** Photo: the ten-contact **430451000**, the family's look (Burrito's J6602 was removed, D-19Nov.2). Exact variants in use: J6601 six-contact **430450600 / 430250600**, three-pyro output harness; Churro J602 and J603 four-contact **430450400 / 430250400**, the actuator's and the CATS Vega's packs; J401 two-contact **430450200 / 430250200**, the umbilical's 5 V. The pyro arm J6101 (Mini-Fit Jr. 39281023) must not mate the two-contact part. [Ten-contact part](https://www.molex.com/en-us/products/part-detail/430451000) |
 | ![GCT USB4105 render](https://cdn.gct.co/products/USB/USB4105/USB4105_0_3D-Render.png) | **GCT USB4105-GF-A**, USB-C USB 2.0 service socket, Burrito J4401. Data only; it powers nothing (D-1Dec.9). Footprint matches the library since capture steps 11 and 11c. [GCT](https://gct.co/connector/usb4105) |
 | ![Amphenol 132134 SMA jack](https://s3.us-west-2.amazonaws.com/catsy.582/132134.jpg) | **Amphenol 132134**, vertical through-hole, 50 Ω standard SMA jack. Burrito J4501 GNSS and J4601 radio. Passive GNSS baseline; identical sockets need distinct retained leads. [Amphenol](https://www.amphenolrf.com/en-us/part/132134/662/) |
 | ![Tag-Connect TC2030-CTX-NL programming cable](https://www.tag-connect.com/wp-content/uploads/2018/03/tc2030-ctx-nl-programming-cable-380x253.jpg) | **TC2030-NL-FP** six-pad/locating-hole patterns at J2301/J4201, separate MCU debug. No mounted header. Shown **TC2030-CTX-NL** cable connects six spring contacts to Cortex ten-contact debug. [Tag-Connect](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors) |
 
-Same family isn't a safety key: Churro's J401 and J604 are the same part, as are the two
-SMA sockets, so their plugs can be swapped. The pyro arm J6101 must not mate with
+Same family isn't a safety key: Churro's J602 and J603 are the same part, as are Burrito's two
+CAN sockets and its two SMAs, so their plugs can be swapped. Every other power plug has one socket (D-31Dec.2). The pyro arm J6101 must not mate with
 Churro's Micro-Fits, the PROP or ACT connectors or the enable loop (D-19Nov.5). The
 umbilical's pull-away at the skin is chosen with the
 vehicle owner. Harnesses need cavity-numbered drawings, wire-matched contacts
@@ -198,7 +198,7 @@ and strain relief. [Connector inventory](09-connectors-arming.md) ·
    umbilical, igniters, arm-switch parts, the CATS Vega's buyer.
 3. The active board, from its requirements, with the build group.
 4. Burrito: review and merge the routed board, then the footprint, rating and
-   assembly review before order (G1) and the order (D-1Dec.8). Churro: the
-   connector keying test with real parts, then the same order (D-10Dec.4).
+   assembly review before order (G1) and the order (D-1Dec.8). Churro: circuit 1
+   and the clip holes against Molex's drawings, then the same order (D-10Dec.4).
 5. First board on inert loads, per [11 Verification](11-verification.md);
    firmware bring-up; radio range test.

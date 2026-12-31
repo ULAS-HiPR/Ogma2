@@ -30,6 +30,9 @@ BOM = {
     ('43045-0200', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal'):
         ('C122431', '430450200', 'Molex'),
     ('43045-0400', 'Ogma2:430450400'): ('C122413', '430450400', 'Molex'),
+    # the avionics battery's path (D-31Dec.2), tin like the plugs' 1053002100 crimps: tin never mates gold
+    ('105313-1104', 'Ogma2:105313-1104'): ('C561765', '1053131104', 'Molex'),
+    ('105313-1102', 'Ogma2:105313-1102'): ('C564339', '1053131102', 'Molex'),
     ('GH 6-pin', 'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal'):
         ('C133065', 'SM06B-GHS-TB(LF)(SN)', 'JST'),
     # inductor, transistor
