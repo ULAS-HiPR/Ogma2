@@ -5,6 +5,7 @@ bundle. Nothing is built: the wire list is the harness as designed on 31 Decembe
 
 Stack, top to bottom (26 November meeting): av-bay, nitrogen bottle, e-reg 1 (fuel), fuel tank, e-reg 2 (nitrous),
 nitrous tank, main valves and Fajita. The access panel sits low (D-21Nov.5), so its wires go past both tanks.
+If both e-regs sit between the tanks instead, the third table is the fuel tank's pipe.
 Burrito's USB stays in the av-bay on this rocket (D-1Jan.1). The second table is what its four wires would have taken.
 
 Sourced:
@@ -14,6 +15,7 @@ Assumed:
 - A hand-laid harness is 1.2 x the root of the sum of the squared diameters, and fills at most three quarters of the
   bore, so it can still be pulled through.
 - Wire sizes: below, one a line. The servos' stay thick for their current; the rest goes as thin as its job allows.
+  An e-reg's own pair is 18 AWG because it also feeds its two vents: about 9 A for a few seconds with both stuck.
 Run: python3 docs/calculations/cable-pipe.py
 """
 from math import sqrt
@@ -48,6 +50,15 @@ def fuel(servo, key):
     ]
 
 
+
+def together(servo, key):
+    """The fuel tank's pipe with both e-regs between the tanks: their servo + and their CAN line stay below it."""
+    return [r for r in shared(servo, key) if 'e-regs' not in r[0]] + [
+        ("both e-regs' electronics and their four vents", 4, [OD[18]] * 4),
+        ("the e-regs' valve servos: one GND that splits", 1, [OD[servo]]),
+    ]
+
+
 def bore(rows):
     return 1.2 * sqrt(sum(d * d for _, _, ds in rows for d in ds)) / 0.75
 
@@ -61,3 +72,7 @@ if __name__ == '__main__':
         for servo, s in ((12, 'SER0064, servo wire 12 AWG'), (10, 'a stronger servo, 10 AWG')):
             for key, k in ((28, "Salsa's key a signal"), (12, "Salsa's key carrying its current")):
                 print(f'  {bore(fuel(servo, key) + usb):4.1f} / {bore(shared(servo, key) + usb):4.1f}   {s}; {k}')
+    print(f'Both e-regs between the tanks: {sum(n for _, n, _ in together(12, 28))} wires in the fuel tank\'s pipe, mm:')
+    for servo, s in ((12, 'SER0064, servo wire 12 AWG'), (10, 'a stronger servo, 10 AWG')):
+        for key, k in ((28, "Salsa's key a signal"), (12, "Salsa's key carrying its current")):
+            print(f'  {bore(together(servo, key)):4.1f}   {s}; {k}')

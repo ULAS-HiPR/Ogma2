@@ -7752,3 +7752,12 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - Changed: `current-system.md`, the propulsion boundary, the access panel brief, the behaviour map and the recovery
   logic. 05-can in shared-circuits says which board carries the 120 Ω.
 - No change to Burrito or Churro.
+
+## 1 January 2027: two of the day's lines made exact (D-31Dec.3, D-31Dec.4)
+
+- D-31Dec.3 said that an e-reg which stops hearing Fajita closes its valve. That holds on the pad. In flight a closed
+  valve starves the engine, so what the valve does there is James's to say, like the vents.
+- D-31Dec.4 gave 12.8 mm for the fuel tank's pipe. That's with Salsa's arm key as a signal. As decided (D-14Dec.10) the
+  key carries Salsa's 25 A, and then it's 14.1 mm. It still fits the 15.
+- `docs/calculations/cable-pipe.py` also counts both e-regs between the tanks now: 22 wires in the fuel tank's pipe, and
+  13.7 mm, or 12.2 with the key as a signal.
