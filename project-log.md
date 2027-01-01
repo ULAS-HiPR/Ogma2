@@ -7706,3 +7706,31 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
 - For the av-bay: the avionics battery's lead and Burrito's lead take other plugs, the umbilical's doesn't change, and
   the two Nano-Fit latches stand 1.4 mm past Churro's edge.
 - No change to Burrito.
+
+## 31 December 2026: the umbilical's plug and Burrito's J103 are still open
+
+- Since the entry above, three pages said that every power plug but the actuator's and the CATS Vega's packs' has one
+  socket. The check of the av-bay's requirements found a pair nobody had compared: the umbilical's plug (430250200, for
+  J401) and Burrito's on/off socket, J103. J103's keys are on none of the models we have, and 5 V there sits straight on
+  U1002, a 3.0 V reference.
+- Compared since, on a model of J103 made from Molex's own three-way (43650-0303), with each of its two wells
+  keyed at any corner or at none. In 22 of the 25 combinations the plug stops at the mouth. In the other three
+  it goes 3.2 mm in out of 6.3, 0.8 mm past the pins' tips, and only the latch stops it. The keys and the latch
+  are guesses, so this doesn't settle it.
+- J103's own plug goes all the way into a four-way or a six-way socket in three of the 25. Burrito then stays off, so
+  it shows.
+- 09, the system tour and `current-system.md` say so now. The try by hand that D-22Nov.18 left open stays open: on the
+  first boards, before the umbilical's first plug-in.
+- No change to a board or to the order.
+
+## 31 December 2026: circuit 1 on Churro's Nano-Fits is settled
+
+- J601 and J604 waited for somebody to look at the picture in Molex's right-angle drawing (SD-105313-100). It isn't
+  needed for circuit 1. The vertical header's drawing (SD-105311-100 rev H1, Burrito's J101) shows circuit 1 on the
+  right, looking into the header with the latch up. The same plug, 105307, fits both headers, so it is on the same side
+  of the latch on both. J601's and J604's latch is on top: the body ends 3.78 mm above the board and the latch 6.64.
+  Our footprints have circuit 1 on that side.
+- The clip holes stay slots. On that drawing C is the distance between the two clip holes, so C = 3.14 and 8.14 mm is
+  the likelier reading on the right-angle part too, and the slots take it.
+- Still open before the order: circuit 1 on the Micro-Fits (J401, J602, J603) against Molex's drawing.
+- No change to the board.

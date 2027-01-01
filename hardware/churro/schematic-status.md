@@ -17,7 +17,7 @@ ERC 0; DRC no errors, parity clean, 0 unconnected, eight accepted `lib_footprint
 
 ## Before the order
 
-- Circuit 1 on the Micro-Fits and the Nano-Fits, and the Nano-Fits' clip holes, against the pictures in Molex's drawings.
+- Circuit 1 on the Micro-Fits, against the picture in Molex's drawing.
 - The fab set, the STEP files and the pictures, made again.
 - JLC's placement preview, part by part.
 

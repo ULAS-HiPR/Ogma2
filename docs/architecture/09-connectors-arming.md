@@ -82,11 +82,20 @@ EuRoC access rule as the arm switches.
 
 - **Two batteries:** J101 takes one source, the pack or Churro's lead; J102
   carries no battery since D-27Nov.3.
-- **The wrong power plug (D-31Dec.2):** each feed's plug has one socket. Avionics battery: Nano-Fit, four-way, J601.
-  Lead to Burrito: Nano-Fit, two-way, J604 to J101, the same at both ends. Umbilical's 5 V: Micro-Fit, two-way in two
-  rows, J401. Pyro outputs: Micro-Fit, six-way, J6601. On/off loop: Micro-Fit, two-way in one row, J103. Arm switch:
-  Mini-Fit Jr., J6101. Only the actuator's and the CATS Vega's packs (Micro-Fit, four-way, J602 and J603) can be
-  swapped: both still charge safely, but their readings swap.
+- **The wrong power plug (D-31Dec.2):** on paper, each feed's plug has one socket. Avionics battery: Nano-Fit, four-way,
+  J601. Lead to Burrito: Nano-Fit, two-way, J604 to J101, the same at both ends. Umbilical's 5 V: Micro-Fit, two-way in
+  two rows, J401. Pyro outputs: Micro-Fit, six-way, J6601. On/off loop: Micro-Fit, two-way in one row, J103. Arm switch:
+  Mini-Fit Jr., J6101. Two pairs are left:
+  - The actuator's and the CATS Vega's packs (Micro-Fit, four-way, J602 and J603) can be swapped: both still charge
+    safely, but their readings swap.
+  - The umbilical's plug and J103. 5 V there lands on Burrito's on/off lines: straight on U1002, a 3.0 V reference,
+    one way round, and on `BAT_SHDN_N`, which switches Burrito on, the other way round. Molex doesn't list them as
+    mates. J103's keys aren't known, so it was compared on a model with guessed ones: the plug stops at the mouth, or
+    halfway in, 0.8 mm past the tips of the pins, where only a guessed latch stops it. Nobody has tried. Try it on the
+    first boards, before the umbilical's first plug-in (open since D-22Nov.18).
+- **The on/off loop's plug (J103's):** with some of those keys it would go into J602, J603 or J6601, and join two
+  contacts there. With the umbilical in, that can short a charger's output in J602 or J603. Burrito stays off, because
+  J103 is empty, so it shows.
 - **J101 vs J102 leads:** never in one bundle (D-26Dec.1). If they chafe
   together, the pack's 8.4 V can reach `FLIGHT_3V3` and destroy U7001.
 - **Servo vs output harness:** moot since D-19Nov.2; J6602 is gone.

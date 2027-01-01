@@ -183,7 +183,8 @@ drawings govern the harness.
 | ![Tag-Connect TC2030-CTX-NL programming cable](https://www.tag-connect.com/wp-content/uploads/2018/03/tc2030-ctx-nl-programming-cable-380x253.jpg) | **TC2030-NL-FP** six-pad/locating-hole patterns at J2301/J4201, separate MCU debug. No mounted header. Shown **TC2030-CTX-NL** cable connects six spring contacts to Cortex ten-contact debug. [Tag-Connect](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors) |
 
 Same family isn't a safety key: Churro's J602 and J603 are the same part, as are Burrito's two
-CAN sockets and its two SMAs, so their plugs can be swapped. Every other power plug has one socket (D-31Dec.2). The pyro arm J6101 must not mate with
+CAN sockets and its two SMAs, so their plugs can be swapped. On paper, every other power plug has one socket (D-31Dec.2);
+the umbilical's in Burrito's J103 is still to be tried. The pyro arm J6101 must not mate with
 Churro's Micro-Fits, the PROP or ACT connectors or the enable loop (D-19Nov.5). The
 umbilical's pull-away at the skin is chosen with the
 vehicle owner. Harnesses need cavity-numbered drawings, wire-matched contacts
@@ -199,6 +200,6 @@ and strain relief. [Connector inventory](09-connectors-arming.md) ·
 3. The active board, from its requirements, with the build group.
 4. Burrito: review and merge the routed board, then the footprint, rating and
    assembly review before order (G1) and the order (D-1Dec.8). Churro: circuit 1
-   and the clip holes against Molex's drawings, then the same order (D-10Dec.4).
+   on its Micro-Fits against Molex's drawing, then the same order (D-10Dec.4).
 5. First board on inert loads, per [11 Verification](11-verification.md);
    firmware bring-up; radio range test.

@@ -11,11 +11,13 @@ text on 31 Dec 2026, not its pictures:
 KiCad's own footprints for the family (Connector_Molex:Molex_Nano-Fit_105313-xx02 and -xx04, from the same drawing)
 give the arrangement: pin 1 at the origin, the row along +y, the mating face toward +x, and the clip holes level with
 the first and last pin, 2.50 and 7.50 mm apart. C reads as the spacing of those holes instead, 0.32 mm further out on
-each side. Until somebody has looked at the drawing's picture, each clip hole is a slot 0.32 mm longer than it is
-wide, which takes the clip in either place. Make them round before the order if the picture settles it.
+each side: on the vertical part's drawing (SD-105311-100 rev H1, seen 31 Dec 2026) C is the distance between the clip
+holes. This drawing's own picture hasn't been seen, so each clip hole is a slot 0.32 mm longer than it is wide, which
+takes the clip in either place.
 
 Pin 1 is on the same side as on Burrito's J101 (105311-1102): seen from the mating face with the latch up, both
-footprints number the same way, so a straight lead joins pin 1 to pin 1.
+footprints number the same way, so a straight lead joins pin 1 to pin 1. SD-105311-100 shows circuit 1 on the right in
+that view, and the same plug (105307) mates with both headers.
 
 Pads: the pins' as KiCad's (2.2 x 1.7 mm); the clips' with a 0.3 mm ring and no net, as on J101.
 Models: plain bodies to the drawing's outline, no wells or keys. Unverified; for room, not for fit.

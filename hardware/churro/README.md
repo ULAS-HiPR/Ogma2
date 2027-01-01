@@ -54,10 +54,12 @@ In1 plane was 0.19 mm from five pegs). Passing these is not hardware qualificati
 
 ## Open
 
-- Pin numbering against Molex's own drawings (17 Dec; review C7): which end is circuit 1 on J401, J602 and J603, and
-  on J601 and J604. The Micro-Fits' holes and pegs agree with the drawings' numbers (31 Dec).
-- J601's and J604's clip holes: Molex's table reads 3.14 and 8.14 mm apart, KiCad's footprint has 2.50 and 7.50, and the
-  slots take either. One look at the drawing's picture (SD-105313-100, first page) settles it and circuit 1 (D-31Dec.2).
+- Pin numbering against Molex's own drawings (17 Dec; review C7): which end is circuit 1 on J401, J602 and J603. The
+  Micro-Fits' holes and pegs agree with the drawings' numbers (31 Dec).
+- J601's and J604's clip holes stay slots. Molex's table gives C as 3.14 and 8.14 mm, KiCad's footprint has 2.50 and 7.50,
+  and the slots take either. On the vertical part's drawing (SD-105311-100 rev H1) C is the distance between the two clip
+  holes, so Molex's is the likelier. Their circuit 1 is settled (31 Dec): the same plug fits both headers, and that drawing
+  shows circuit 1 on the right, looking into the header with the latch up, as on ours.
 - The fab set, the STEP files and the pictures above still show Micro-Fits at J601 and J604. All are made again before
   the order, with the last silkscreen pass.
 - JLC's placement preview, part by part, at order: [jlc-order.md](jlc-order.md).
