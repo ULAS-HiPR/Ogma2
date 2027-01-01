@@ -199,7 +199,7 @@ and strain relief. [Connector inventory](09-connectors-arming.md) ·
    umbilical, igniters, arm-switch parts, the CATS Vega's buyer.
 3. The active board, from its requirements, with the build group.
 4. Burrito: review and merge the routed board, then the footprint, rating and
-   assembly review before order (G1) and the order (D-1Dec.8). Churro: circuit 1
-   on its Micro-Fits against Molex's drawing, then the same order (D-10Dec.4).
+   assembly review before order (G1) and the order (D-1Dec.8). Churro: the last
+   silkscreen pass and a new fab set, then the same order (D-10Dec.4).
 5. First board on inert loads, per [11 Verification](11-verification.md);
    firmware bring-up; radio range test.

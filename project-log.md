@@ -7761,3 +7761,11 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   key carries Salsa's 25 A, and then it's 14.1 mm. It still fits the 15.
 - `docs/calculations/cable-pipe.py` also counts both e-regs between the tanks now: 22 wires in the fuel tank's pipe, and
   13.7 mm, or 12.2 with the key as a signal.
+
+## 1 January 2027: circuit 1 on the Micro-Fits is settled
+
+- Molex's drawing for the right-angle header (SD-43045-001 rev H) was the last one nobody had looked at. Seán got the
+  file. Its *PCB layout: component side* puts circuit 1 in the row next to the peg. Turned to face the same way, all four
+  of our sockets agree with it, pin for pin and at the peg: J401, J602 and J603 on Churro, and the pyro outputs, J6601,
+  on Burrito.
+- So pack + and GND are where the plug's own numbers put them. Nothing changes on the boards.
