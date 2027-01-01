@@ -151,8 +151,9 @@ production third node and doesn't bridge the vehicle bus to GSE.
   firing path (D-20Nov.1, D-21Nov.2). Independent recovery keeps its own pack
   and path; its charge lead is protected so no Foinse fault can drain or short
   that pack (C-23).
-- The e-reg is its own board on its own CAN link to Fajita, and never joins this
-  link. Fajita protects against overpressure independently of it (D-21Nov.10).
+- The two e-regs are their own boards, on one CAN line they share to Fajita
+  (D-31Dec.3), and never join this link. Fajita protects against overpressure
+  independently of them (D-21Nov.10).
 
 ## EuRoC items on the propulsion side
 

@@ -22,8 +22,9 @@ Ogma 2 is HiPR's workhorse flight computer. It owns two boards:
 | Foinse2 | Churro | MCU-less power board: three identical 2S charge channels (AV, actuator, CATS Vega) and their monitoring; PROP and ACT leave the actuator pack through their own fuses in the harness, not through Churro; the umbilical only charges (D-14Dec.5–D-14Dec.10) |
 
 Fajita, the propulsion controller, is ours too since 20 November, as its own
-project (D-20Nov.2); it governs itself. The e-reg is its own board beside the
-valve bay, on its own CAN link to Fajita (D-21Nov.10). The active board, Salsa, runs roll
+project (D-20Nov.2); it governs itself. The two e-regs, one a tank, are their own
+boards beside the valves (D-21Nov.10) and share one CAN line to Fajita
+(D-31Dec.3). The active board, Salsa, runs roll
 control and the grid fins in a closed loop, on its
 own CAN bus from Burrito, powered from the 2S actuator pack's ACT feed, fused at
 the pack and through its own key, not through Churro (D-2Nov.8, D-5Nov.3, D-14Dec.10); at IREC it also drives Ériú's nose canards (D-21Nov.7). It is
@@ -167,7 +168,7 @@ ACT's connector on Salsa carries 40 A, because the lab's solenoids take 80 W eac
 | Umbilical J401 (Churro) | The 5 V charge pair only, on a two-way Micro-Fit 430450200 (D-14Dec.7, D-14Dec.9). The pull-away at the skin and its mechanism with the vehicle owner |
 | Packs and Burrito's lead (Churro) | The avionics battery on J601 and the lead to J101 on J604 are Nano-Fit, 1053131104 and 1053131102; the actuator's pack on J602 and the CATS Vega's on J603 are Micro-Fit 430450400 (D-31Dec.2). On paper, no power plug fits another feed's socket on either board, except those two packs' (safe). The umbilical's plug in J103 is still to be tried ([09](docs/architecture/09-connectors-arming.md#mix-ups-to-design-out)) |
 | Inter-MCU | Framed UART, 2 Mbaud |
-| Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |
+| Service | USB-C (USB4105-GF-A) on comms, data only (D-1Dec.9); on Ériú a USB-C extension takes it to the access panel, its plug clamped to the sled (D-24Nov.18, D-1Dec.13); on the EuRoC rocket it stays in the av-bay (D-1Jan.1). The running firmware's USB writes settings and reads logs only; flashing needs the av-bay open (SWD, or the ROM bootloader with BOOT0 high at TP11), so nothing is flashed on the rail (D-21Nov.4, D-24Nov.18); TC2030 debug pads for both MCUs |
 
 Full contracts: [power](interfaces/power-contract.md), [flight fault](interfaces/flight-fault-contract.md),
 [reset and retained state](interfaces/reset-recovery-contract.md),
@@ -190,8 +191,8 @@ Firmware: [firmware interface](docs/firmware-interface.md).
   Micro-Fit instead, since no 2-contact Gecko exists (D-22Nov.18). Batteries and
   connectors get particular attention: they are where student vehicles fail.
 - One USB-C per programmable board; no firmware over CAN (D-19Nov.9). The ports
-  stay at the av-bay (D-21Nov.4); Burrito's reaches the access panel by an
-  extension (D-24Nov.18).
+  stay at the av-bay (D-21Nov.4); on Ériú, Burrito's reaches the access panel by
+  an extension (D-24Nov.18, D-1Jan.1).
 - Firmware writes the in-flight checkpoint first at launch detect, and PAD
   catches a missed launch (D-19Nov.1).
 
@@ -216,7 +217,7 @@ Target vehicles, as said at the 14 October requirements meeting:
   Aerostructures AER-07, AER-11). Bottom up (Jay, 20 Nov): engine, tanks and
   COPVs, valve bay (e-reg, burst discs, relief valves, vent), grid-fin and RCS
   module, av-bay, recovery, nose and payload. Harness runs through a downcomer
-  in the tanks, with no raceways; pad-touched items sit in the lowest ≈1.8 m
+  in the tanks, 15 mm inside (D-31Dec.4), with no raceways; pad-touched items sit in the lowest ≈1.8 m
   (AER-18). The 14 October stack is history. Armed on the pad before filling; nobody within 600 m once anything is
   pressurised; the umbilical charges the packs (D-14Dec.7) until it disconnects remotely at
   Go. EuRoC SRD Issue 1.1: ≥6 h on the rail (LV-0320); no LiPo (0300); a CATS
@@ -273,7 +274,8 @@ have GND rings; the sled mounts it on insulating standoffs or washers
   configurator, it stays through resets and power cycles until the configurator
   ends it; the lamp never goes green, the sounder plays a test pattern at
   arming, and every frame says MODE: TEST, a no-go on the pad checklist
-  (D-24Nov.18). The in-flight checkpoint is
+  (D-24Nov.18). On the EuRoC rocket the mode is read over USB before the av-bay
+  is closed (D-1Jan.1). The in-flight checkpoint is
   written first at launch detect, and PAD catches a missed launch (D-19Nov.1).
 - Initial budgets: 128 MHz, 1 kHz essential loop, 200 Hz estimation/policy,
   30% timing reserve. These are allocations, not measurements.

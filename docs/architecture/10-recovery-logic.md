@@ -110,7 +110,7 @@ profile while the board sits still.
 
 | Item | Rule |
 | --- | --- |
-| Enable | A flag in the stored configuration, set by the configurator over USB (at the access panel, D-24Nov.18) and shown in the readback before arming. Never from the radio or CAN |
+| Enable | A flag in the stored configuration, set by the configurator over USB (at Ériú's access panel, D-24Nov.18; in the av-bay on the EuRoC rocket, D-1Jan.1) and shown in the readback before arming. Never from the radio or CAN |
 | Launch | The operator declares it over USB; the IMUs can't see a launch on a bench |
 | Events | Apogee and main come from the barometric logic alone. The inertial confirmations are bypassed, and the record says so |
 | Who fires | The flight MCU's own event logic, as in flight |

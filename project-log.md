@@ -7734,3 +7734,21 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   the likelier reading on the right-angle part too, and the slots take it.
 - Still open before the order: circuit 1 on the Micro-Fits (J401, J602, J603) against Molex's drawing.
 - No change to the board.
+
+## 1 January 2027: one CAN line for both e-regs, a 15 mm cable pipe, and no USB at EuRoC's panel (D-31Dec.3, D-31Dec.4, D-1Jan.1)
+
+- The first two were agreed on 31 December. Serafina asked whether the two e-regs could share Fajita's second CAN port.
+  Seán had planned a link each. Counting the wires through the nitrous tank settled it: sharing saves three there, and a
+  chip on Fajita.
+- A second link as a backup was looked at too. Fajita has no port left for it, and the pipe was full. What covers a
+  broken cable is the e-reg making itself safe when it stops hearing Fajita. Its valve closes; what its vents do is for
+  James.
+- The same count showed that the 10 mm pipe asked for in November was too small: it was sized before the valve servos had
+  their own wire, and it left out the access panel. Jay made it 15 mm inside, and Seán agreed. The wire list is in
+  `docs/calculations/cable-pipe.py`.
+- On 1 January Seán chose where Burrito's USB goes on the EuRoC rocket: it stays in the av-bay. Its four wires would have
+  fitted. The mode is read before the rocket is raised, and the lamp, the sounder and the telemetry repeat it. Ériú keeps
+  the extension, because its panel is on the av-bay.
+- Changed: `current-system.md`, the propulsion boundary, the access panel brief, the behaviour map and the recovery
+  logic. 05-can in shared-circuits says which board carries the 120 Ω.
+- No change to Burrito or Churro.

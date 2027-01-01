@@ -17,7 +17,7 @@ without a ladder: everything the pad crew touches (EuRoC LV-0260–0280, 0310,
 | The CATS Vega's switch, and its cell if batteries must be reachable | EuRoC LV-0310, 0470 |
 | Burrito's enable loop (J103) | Micro-Fit 3.0, two circuits (43650-0215, D-22Nov.18). Churro has none (D-14Dec.8, D-14Dec.10) |
 | The umbilical | Two contacts, 5 V at up to 3 A, for charging only (D-14Dec.7, D-16Dec.5). At the skin, a pull-away that releases at Go (proposed: a magnetic breakaway or a lanyard-pulled power connector); on Churro it lands on J401, a two-way Micro-Fit. Part chosen with the vehicle owner once who pulls it is known |
-| USB-C service | Not on the panel. The ports stay at the av-bay; nothing is flashed on the rail (D-21Nov.4) |
+| USB-C service | On the EuRoC rocket, not on the panel: the ports stay in the av-bay (D-1Jan.1). On Ériú, Burrito's alone, through an extension (D-24Nov.18). Nothing is flashed on the rail (D-21Nov.4) |
 | Cornstar's screw switch (IREC) | Not on our panel: it sits at the nose with its own access hole, and Cornstar has no wires to Ogma |
 | The COTS GPS tracker's switch (IREC) | Switched and powered on its own (IREC DTEG 4.2.3), unless the CATS Vega counts as the tracker |
 | Labels | On every switch, plug and port. Burrito's two SMA antenna plugs are identical: label or key them in the av-bay |
@@ -29,7 +29,8 @@ without a ladder: everything the pad crew touches (EuRoC LV-0260–0280, 0310,
 - Every harness: a cavity-numbered drawing, wire and contact, retention, strain
   relief, and a tug test (LV-0490). The panel is low and the av-bay sits above
   the tanks, and Jay wants no raceways, so the panel runs go through the tank
-  downcomer: PTFE wire (LV-0500), with a connector at every joint they cross.
+  downcomer, 15 mm inside (D-31Dec.4): PTFE wire (LV-0500), with a connector at
+  every joint they cross.
 - The arm switches carry pyro energy (D-6.1). All-fire is checked at minimum
   battery through the real panel loop (D-21Nov.5).
 - The packs stay inside and charge through the umbilical (D-20Nov.1); no battery hatch.
