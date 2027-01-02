@@ -41,11 +41,13 @@ Foinse (Churro):
 
 - Three 2S packs, AV, actuator and the CATS Vega's, each feeding its own load all the
   time (D-14Dec.5, D-14Dec.7).
-- Three feeds: AV (logic and pyro), PROP (Fajita) and ACT (the active board,
-  through its arm key). PROP and ACT leave the actuator pack, each through its
-  own time-delay fuse in the harness, 20 A and 25 A, not through Churro (D-14Dec.10,
-  D-14Dec.13). ACT's connector carries 40 A (D-28Dec.1). Neither is a load on
-  Croí's logic rail, and nothing takes actuator power from Croí.
+- AV (logic and pyro), PROP (propulsion) and ACT (the active board, through its arm
+  key). PROP and ACT leave the actuator pack through time-delay fuses in the harness,
+  not through Churro (D-14Dec.10). PROP is four feeds (D-1Jan.2): the valve servos'
+  wire, 25 A and then a key on the access panel, and a small one each for Fajita and
+  the two e-regs, which stays on. ACT's fuse is 25 A (D-14Dec.13) and its connector
+  carries 40 A (D-28Dec.1). None is a load on Croí's logic rail, and nothing takes
+  actuator power from Croí.
 - AV reaches Croí through Churro's shunt, with no fuse or eFuse on Churro: the fuse at
   the pack end protects the lead (D-14Dec.14), and U101 keeps its provisional 6 A
   limit.
@@ -193,7 +195,7 @@ devices"]
   LOGIC <-->|"CAN, two nodes"| FJ["Fajita
 self-governing"]
   CP["2S actuator pack
-PROP feed, own fuse"] --> FJ
+Fajita's own feed, own fuse"] --> FJ
 ```
 
 Rules the drawing implies:

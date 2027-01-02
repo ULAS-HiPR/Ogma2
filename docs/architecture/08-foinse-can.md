@@ -34,8 +34,11 @@ charger"]
   AV ==>|"Churro's shunt
 and J604"| B["Burrito
 J101"]
-  ACT ==>|"PROP
-20 A fuse"| F["Fajita"]
+  ACT ==>|"valve servos
+25 A slow fuse, key"| F["Fajita's and the
+e-regs' valves"]
+  ACT -->|"a small fuse each"| E["Fajita and the
+two e-regs"]
   ACT ==>|"ACT
 25 A fuse, arm key"| S["Salsa"]
   CP ==> V["CATS Vega"]
@@ -43,10 +46,12 @@ J101"]
 
 - **Every pack feeds its own load all the time (D-14Dec.7).** The umbilical only
   charges, so pulling it at Go stops the charging and switches nothing over.
-- **PROP and ACT don't pass through Churro (D-14Dec.10).** Each leaves the 2S actuator
-  pack through its own time-delay fuse at the pack, in the harness: PROP to Fajita, ACT
-  to Salsa through Salsa's arm key (D-14Dec.13). ACT's connector carries 40 A
-  (D-28Dec.1). Nothing on Churro switches either. A small fused lead brings that pack to
+- **PROP and ACT don't pass through Churro (D-14Dec.10).** They leave the 2S actuator
+  pack through time-delay fuses at the pack, in the harness. PROP is four feeds
+  (D-1Jan.2): the valve servos' wire, 25 A and then a key on the access panel, and a
+  small one each for Fajita and the two e-regs, which stays on. ACT goes to Salsa through
+  Salsa's arm key, 25 A (D-14Dec.13), and its connector carries 40 A (D-28Dec.1).
+  Nothing on Churro switches any of them. A small fused lead brings that pack to
   Churro for its charger and its voltage reading. The servos run straight off 2S, with
   no converter at the load (D-14Dec.5).
 - **The AV path has no fuse or eFuse on Churro (D-14Dec.14).** The fuse at the pack end

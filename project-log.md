@@ -7769,3 +7769,14 @@ decided and no CAD field has changed: Seán accepts rows, Anav says whether 1 MB
   of our sockets agree with it, pin for pin and at the peg: J401, J602 and J603 on Churro, and the pyro outputs, J6601,
   on Burrito.
 - So pack + and GND are where the plug's own numbers put them. Nothing changes on the boards.
+
+## 1 January 2027: PROP is four feeds (D-1Jan.2)
+
+- Fajita's first two pull requests merged today. The first one gives the valve servos a wire of their own from the
+  actuator pack, with a 25 A slow fuse and a key on the access panel. Fajita and the two e-regs each get a small fused
+  wire for the board, and an e-reg's vents run from that one.
+- Here it was still one PROP feed with a 20 A fuse, from 14 December. D-1Jan.2 replaces that.
+- Also out of date since 14 December: `current-system.md` still called PROP at 2S provisional. D-14Dec.13 settled it.
+- Changed: `current-system.md`, the propulsion boundary, the power contract, the Foinse and connector chapters and the
+  system tour.
+- No change to Burrito or Churro.

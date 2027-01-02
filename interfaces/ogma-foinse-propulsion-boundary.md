@@ -112,7 +112,7 @@ production third node and doesn't bridge the vehicle bus to GSE.
   PROP and ACT straight from the actuator pack (D-14Dec.10, D-14Dec.14).
 - Ogma makes and supervises its own internal rails from its defined input.
 - The propulsion controller makes and supervises its own logic and sensor rails
-  from its PROP feed.
+  from its electronics feed, which stays on when the valves' key is out (D-1Jan.2).
 - Ogma's logic rail never powers propulsion logic, sensors or actuators.
 - Foinse may take only the bounded, protected low-power return accepted in the
   current architecture. It is not a general Ogma power bus.
@@ -137,9 +137,10 @@ production third node and doesn't bridge the vehicle bus to GSE.
 - The fuse at each pack's end protects its lead. Foinse has no eFuse; its 5 V input has
   a reverse block, a fuse and a TVS (D-14Dec.11, D-14Dec.14, D-19Dec.1). Its INA237s,
   ADS1115 and TCA9535 are bounded monitoring, never needed for boot or protection.
-- The actuator pack is 2S, 6.0–8.4 V, with two feeds in the harness: PROP to
-  Fajita (20 A fuse) and ACT to the active board (25 A fuse, then its arm key)
-  (D-14Dec.5, D-14Dec.10, D-14Dec.13). The valve servos run straight off it. Jay (20 Nov,
+- The actuator pack is 2S, 6.0–8.4 V (D-14Dec.5). In the harness, each through its own
+  fuse at the pack: the valve servos' wire (25 A slow, then a key on the access panel),
+  a small one each for Fajita and the two e-regs (D-1Jan.2), and ACT to the active board
+  (25 A, then its arm key; D-14Dec.13). The valve servos run straight off it. Jay (20 Nov,
   said): about nine valve servos, three per bank, angle sensors on all but the
   main fuel valves, no propulsion solenoids. Each valve's unpowered state, and the
   vent's, are still to define (ECU-06, LV-0190).
@@ -166,8 +167,10 @@ touches this boundary. None is decided.
   the umbilical (D-20Nov.1), and must be good for 6 h on the rail with whatever Fajita
   and the active board draw there.
 - **Valve power disconnect (Appendix E1, a "should"):** a manual, ground-level
-  disconnect (pull-plug or key) in the valves' hot line, not the return. Where it
-  sits (the PROP harness or Fajita) is to agree.
+  disconnect (pull-plug or key) in the valves' hot line, not the return. It's a
+  switch with a key on the access panel, in the valve servos' wire only (D-1Jan.2).
+  The e-regs' four vents aren't on it. What the panel has to provide is on
+  [Fajita's page](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md#what-the-access-panel-has-to-provide).
 - **Remote vent after an abort (LV-0190):** once the umbilical is pulled at Go,
   which path carries the command: Fajita's own link, or Ogma's radio relayed over
   this link (firmware, not hardware).

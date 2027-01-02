@@ -105,8 +105,10 @@ EuRoC access rule as the arm switches.
 - **Enable loop vs arm:** Croí J103 is a 2-contact enable
   loop (a Micro-Fit 3.0, D-22Nov.18); J6101 must
   stay physically distinct from it and from the PROP and ACT connectors.
-- **PROP vs ACT:** both carry the actuator pack, but only ACT's lead has Salsa's arm key in
-  it, so the two plugs shouldn't fit each other's board (proposed, shared circuit 02).
+- **PROP vs ACT:** the valve servos' wire and ACT both carry the actuator pack, each through
+  its own key (D-1Jan.2), so the two plugs shouldn't fit each other's board (proposed,
+  shared circuit 02). On Fajita and the e-regs the valves' plug shouldn't fit the
+  electronics' socket either, or the key cuts nothing (proposed).
 
 For every external harness, release the mating part, cavity-numbered drawing,
 wire and contact, retention, strain relief and mounting together. Include

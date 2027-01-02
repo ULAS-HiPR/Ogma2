@@ -88,10 +88,11 @@ external. Start with the [system tour](docs/architecture/system-tour.md).
   vehicle and charge through the umbilical (D-20Nov.1, D-14Dec.6); the umbilical
   carries the charge pair only, and each pack feeds its load all the time, held up
   by its charger on the rail (D-14Dec.7). Churro is three identical charge
-  channels; PROP (Fajita) and ACT (Salsa, through its key) leave the actuator pack
-  through their own fuses in the harness, not through Churro (D-14Dec.10), servos
-  straight off 2S; PROP at 2S is provisional until the actuator
-  inputs exist ([14 Dec pass](docs/briefs/churro-2s-pass.md)). The Vega's pack is
+  channels. PROP and ACT leave the actuator pack through fuses in the harness, not
+  through Churro (D-14Dec.10), and the servos run straight off 2S
+  ([14 Dec pass](docs/briefs/churro-2s-pass.md)). ACT goes to Salsa through its key.
+  PROP is four feeds (D-1Jan.2): the valve servos' wire, through a key on the access
+  panel, and a small one each for Fajita and the two e-regs. The Vega's pack is
   charged at its own lead, never through the Vega (LV-0430). The Vega takes 7–24 V
   (CATS manual §5.1.1), so its 2S1P P45B is usable from 8.4 V down to 7.0 V only:
   it flies fully charged.
@@ -132,7 +133,8 @@ rail; they do not balance them. Each charger's input limit is 1.01 A, so the thr
 the 5 A fuse (D-16Dec.5); each stops charging below 0 °C and above 60 °C by its own TS window
 (D-16Dec.3). The input is protected by a fuse and a TVS (D-14Dec.11). Three status LEDs (green, white, amber) sit on the TCA9535, the one
 thing Burrito writes on Churro (D-14Dec.12). Fins and valves use the DFRobot SER0064
-(5–8.4 V) straight off 2S, PROP fused at 20 A and ACT at 25 A at the pack (D-14Dec.13).
+(5–8.4 V) straight off 2S. At the pack, the valves' wire is fused at 25 A, slow
+(D-1Jan.2), and ACT at 25 A (D-14Dec.13).
 ACT's connector on Salsa carries 40 A, because the lab's solenoids take 80 W each to open (D-28Dec.1).
 
 ## Parts (8 Sep CAD, with decided changes)

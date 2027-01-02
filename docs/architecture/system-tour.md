@@ -34,7 +34,7 @@ own 2S pack, switch and e-matches"]
 engine control, redlines, abort"]
   B <-->|"CAN bus 2 · Safe / Active / Abort"| N["Active board, Salsa
 RCS and grid fins, own IMU and magnetometer"]
-  F ---|"PROP · own fuse"| ACT["2S actuator pack
+  F ---|"PROP · own fuses, a key for the valves"| ACT["2S actuator pack
 feeds both, not through Churro"]
   N ---|"ACT · own fuse, arm key"| ACT
 ```
